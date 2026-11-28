@@ -17,6 +17,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The selected commutative coherence supplies the operation on arbitrary finite unordered index families; in the ordinary realization associativity, one and commutativity give the comparison between all finite enumerations.
+
 The selected commutative multiplicative monoids of integers, rationals, residue rings and admitted polynomial/field parents as those parent versions become available. Use fun.commutative_monoids.monoid and fun.commutative_rings.multiplicative_commutative_monoid. Preserve actual multiplication, unit, commutativity evidence and map actions; finite products use the declared finite-product binder at the supplied structure. Do not apply this commutative structure to general square matrix multiplication.
 
 ## Implementation and verification

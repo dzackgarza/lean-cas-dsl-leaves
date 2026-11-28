@@ -17,6 +17,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The fixed binary operation m has exactly two arguments. A longer composite requires an actual specified tree of operations or the admitted associative refinement.
+
 Actual finite nonempty labeled carriers with a supplied closed binary table, plus the selected multiplicative operation of the initial integer/rational/residue/monoid parents. Formal Magmas is the total of clf.sets.binary_operation (Algebra/Catalogue/Magmas). Preserve the chosen operation and actual carrier/operation-preserving maps. Expose the binary map M x M -> M on the selected operation; if a general magma evaluation row is absent, register it at this mathematical owner with agreement with existing op.monoids.mul on the selected forgetful action. No associativity or unit is presumed. Evaluate native supplied table or actual parent operation; no new multiplication semantics in the kernel.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

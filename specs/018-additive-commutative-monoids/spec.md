@@ -17,6 +17,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The selected commutative coherence supplies the operation on arbitrary finite unordered index families; in the ordinary realization associativity, zero and commutativity give the comparison between all finite enumerations.
+
 The commutative additive structures of the initial scalar/vector domains, with fun.additive_commutative_monoids.additive_monoid and fun.rings.additive_commutative_monoid (Algebra/CommutativeMonoids). Retain the selected addition and zero. On finite-index families, the declared finite sum uses this operation, including the empty index set. Extend to admitted exact algebraic coefficients and formal series through their actual structural actions.
 
 ## Implementation and verification

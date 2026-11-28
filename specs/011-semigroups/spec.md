@@ -18,6 +18,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+Associativity induces the nonempty ordered finite-family fold with its actual coherent associative structure. For the ordinary realization all bracketings agree by associativity; empty input requires a unit refinement. This is not a change of the binary map domain.
+
 Associative finite tables and the actual semigroup structure forgotten from the initial monoid parents. Formal Semigroups is the total of clf.magmas.associative, with its actual classifier forget and morphism action. The selected operation is the underlying magma map; retain associativity evidence. No independent replacement product is required for a computation realized by the declared underlying action.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

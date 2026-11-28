@@ -19,6 +19,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The admitted unital associative structure supplies the ordered finite-family product, including empty product one. In the higher ambient this uses its chosen associative operadic action; ordinary MonCat supplies its truncated realization.
+
 Finite associative tables with a selected two-sided identity, and the multiplicative monoids of the concrete Z, Q and Z/n parents, n > 0. Use fun.monoids.semigroup, op.monoids.mul and op.monoids.one (Algebra/MonoidOperations), and the actual map actions. Multiplication maps M x M -> M and unit Fin(1) -> M are typed; a monoid does not supply arbitrary integer numerals or subtraction. Compose the selected product for nonnegative powers with the registered operation agreement; units are the result of fun.monoids.units in Groups, not all elements. Extend the same ports to later selected ring parents by their actual underlying actions.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

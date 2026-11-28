@@ -18,6 +18,6 @@ Existing exact rank and isomorphism routines.
 
 ### Version 1
 
-Use native exact integer module and polynomial data, Sage rank/annihilator routines as applicable, and selected defining quotient maps. The ideal of the scalar quotient is represented by the actual ring ideal, not its index.
+Use native exact integer module and polynomial data, Sage rank/annihilator routines (rank returns the actual cardinal, with a finite integer encoding only via the finite-cardinal comparison) as applicable, and selected defining quotient maps. The ideal of the scalar quotient is represented by the actual ring ideal, not its index.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

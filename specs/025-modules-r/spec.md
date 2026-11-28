@@ -26,6 +26,16 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+A finite family a:S→U(M) corresponds by the free-module adjunction
+to the actual linear map R^(S)→M. Its image is the generated submodule
+with its epi–mono factorization. A reverse choice of generators is
+the point of the actual FreeCover(R,S) fibre, not an inverse to the
+span operation. For finite S use the actual finite-support/product
+comparison. For M the regular module R, this is the ideal-generation
+interface. The intrinsic rank of a linear map is the cardinal rank
+of the domain of its actual image mono.
+
+
 Fixed scalar ring R, initially Q (finite-dimensional vector spaces), Z (regular and finite free modules) and selected finite residue-ring regular modules. Include actual restriction of a regular residue-ring module along the integer quotient, with the resulting Z-module, not a free Z-module. Use fam.modules, obj.modules.regular, obj.modules.vectors, obj.modules_r.restricted_regular, op.modules.zero/scalar_action and the actual additive-group and fibre-inclusion actions. Include actual finite-dimensional coordinate-linear maps via mor.modules.matrix_linear_map/row_linear_map and the declared linearity evidence for formula-defined maps; all source/target/scalar parameters are retained. Addition uses the selected additive structure. Keep native basis/coordinate data and actual maps for later application/composition.
 
 ## Version 1

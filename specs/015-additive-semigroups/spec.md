@@ -17,6 +17,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The associative structure supplies the nonempty ordered finite additive fold. Empty sum requires the chosen zero. The higher associative coherences are part of the actual refinement.
+
 The associative finite additive tables and selected additive semigroup structures of the initial scalar/vector parents. Use the accepted AdditiveSemigroups declaration and the actual operation-preserving projection to AdditiveMagmas; complete the typed structural action if absent. Addition is the selected underlying additive map, not a second local evaluator. No zero or inverse follows from associativity.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

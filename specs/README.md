@@ -11,40 +11,73 @@ value in a signature have the meaning of the actual selected
 lean-categories declarations. These are mathematical interface
 requirements, not implementation types or a second catalogue.
 
-**Objects, arrows and points are different kinds of mathematical data.**
-Write X ∈ Ob(C) for an object of the selected category C and
-f : X ⟶_C Y for a morphism in C. For a named functor F : C ⥤ D, its
-two actions have signatures X ↦ F(X) ∈ Ob(D) and
-f ↦ F(f) : F(X) ⟶_D F(Y). The notation does not declare new data types
-named Ob or Hom. Use the category's actual Lean object and hom types.
+**The ambient universe is higher-categorical.** Use
+[lean-categories FOUNDATIONS.md](https://github.com/dzackgarza/lean-categories/blob/main/FOUNDATIONS.md),
+and the [research foundations](https://github.com/dzackgarza/research/blob/main/references/mathematical-theory-foundations.md).
+An object X of C is a point h_X:*→C; a morphism f:X→Y is a
+point h_f:*→Map_C(X,Y); the same construction applies recursively
+to higher cells. In the intended (∞,2)-category of ∞-categories
+the mapping object between categories is their functor category,
+not its set of isomorphism classes. Classifier membership is
+the chosen homotopy-fibre point. A functor's action is evaluation
+on the selected point, map and applicable higher cells.
 
-In Sets, X is an object (a Lean type); a value x of X is the point
-x : 1 ⟶_Sets X, with 1 the selected singleton. The usual registered point
-source is Fin 1; declarations using the terminal object PUnit keep that
-actual source. Their comparison is
-Foundation/Terminals.singletonComparison. For a structured object
-A ∈ Ob(C), U(A) means its underlying set under the actual selected
-declared carrier functor U : C ⥤ Sets, including all parameters and
-comparisons. Write x ∈ U(A) as shorthand for a point of that set.
-This is not a morphism from the terminal object of C. For example,
-the points of a ring are not ring homomorphisms from the zero ring.
+The tables use ordinary object/morphism notation for the
+initial locally 0-truncated realizations. Sets are the
+0-truncated spaces; a point x of the decoded set X is *→X.
+The registered singleton Fin 1 and terminal PUnit have their
+actual comparison. For a structured object A in C, U(A)
+means the selected underlying set under its actual functor,
+with all parameters and comparisons. Write x∈U(A) for the
+point of that set; where the underlying-element functor is
+corepresentable, use its actual generalized element
+(e.g. R→M in Mod_R for an element of M). This does not mean a
+map from the terminal object of every structured category.
 
-An element operation is a morphism of the declared domain object to the
-declared codomain object. With m : X × Y ⟶_Sets Z and actual points
-x : 1 ⟶ X, y : 1 ⟶ Y, its computed result is
-m ∘ ⟨x,y⟩ : 1 ⟶ Z. Thus gcd : ℤ × ℤ ⟶_Sets ℤ returns a point of the
-selected integer object; matrix rank returns a point of ℕ. A natural
-index n ∈ ℕ is a mathematical parameter, not a host integer type.
-For a parameterized family m_n : X ⟶ Y use the actual parameter n,
-rather than conflate this with a registered morphism X × ℕ ⟶ Y.
-The distinction is determined by the formal declaration.
+The mathematical API is model-independent in the stated
+higher framework. Homological constructions are intrinsic
+to their stable/derived ∞-category. A chain complex,
+resolution, ordinary category or discrete set is a selected
+realization or classical restriction with its actual comparison,
+not a different ontology. The formal owner establishes adequacy
+for the operations, higher cells and continuations in scope;
+ordinary arithmetic need not implement arbitrary higher
+coherence calculations.
 
-By contrast, cardinality : Core(Sets) ⥤ Cardinals returns an object
-of the discrete category on Cardinal, and its action on an isomorphism
-returns the actual equality arrow in that category. Module rank has
-the analogous categorical target; annihilator : Core(Mod_R) ⥤ Ideals(R)
-returns an object of the discrete category on Ideal R. Neither is a
-point of an invented numeric type or a generator-valued result.
+An operation is a morphism in the chosen ambient domain, or
+a functor or classifier lift as specified by the formal owner.
+For an element operation m:X×Y→Z in Sets, the result on points
+x:1→X and y:1→Y is m∘⟨x,y⟩. The registered fixed arity and
+mathematical parameters determine its domain. A finite
+associative fold uses the actual coherent associative
+(Ass/A-infinity) structure, a nullary fold the chosen unit,
+and an unordered finite-family fold the actual commutative
+coherence. In Sets the corresponding ordinary laws suffice;
+binary product syntax does not by itself supply variadic
+semantics. A finite family has a selected index object,
+with tuples as the specialization Fin(n).
+
+Cardinality:Core(Sets)→Cardinals is an invariant functor.
+Module rank is likewise cardinal-valued; matrix rank and
+span dimension are obtained from the actual linear-map image
+or generated submodule followed by that same rank. Use the
+explicit comparison n↦card(Fin(n)) from discrete naturals to
+finite cardinal objects, and its inverse only on finite
+cardinals. Native integer outputs are representations,
+not the mathematical distinction between those targets.
+
+For commutative R, Ideals(R) is the inclusion poset of
+ideals. Its core has the existing discrete ideal realization.
+Annihilator is the actual ideal-valued invariant on the core
+of modules, with this comparison. A finite generating family
+a:S→U(R) gives the image of the free-module map R^(S)→R;
+retain the actual inclusion and any demanded free cover.
+A choice of generators or of a normalized principal generator
+is a lift in the relevant classifier fibre, not an
+identification of ideals with tuples or elements. Gcd on
+integers is the normalized principal generator of this ideal.
+See the [ideal interface](047-ideals-r/spec.md) and
+[mathematical analysis](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/research.md#higher-categorical-semantics-and-intrinsic-invariants).
 
 In the API tables, 𝒫(X) is the registered Sets object Set X,
 𝒫_fin(X) is the registered Sets object Finset X, and
@@ -144,3 +177,5 @@ lifetime. None is a mathematical operation.
 | `cat.quotients_modules_r` | 0, 1 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |
 | `cat.module_points` | 0, 1 | [spec](049-module-points/spec.md) | [research](049-module-points/research.md) |
 | `cat.subobjects_bilin_module` | 0, 1 | [spec](050-subobjects-bilin-module/spec.md) | [research](050-subobjects-bilin-module/research.md) |
+| `cat.free_cover_indexed` | 0 | [spec](051-free-cover-indexed/spec.md) | [research](051-free-cover-indexed/research.md) |
+| `cat.free_cover` | 0 | [spec](052-free-cover/spec.md) | [research](052-free-cover/research.md) |

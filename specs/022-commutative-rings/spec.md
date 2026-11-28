@@ -23,6 +23,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+For each selected R, use its actual ideal inclusion category and the regular-module image construction. The PID property is the full replete refinement of commutative rings with every ideal principal, not a chosen generator section. The selected family of ideal/presentation operations is specified at Ideals(R); ring quotient objects and quotient morphisms retain the actual ideal and ring homomorphism.
+
 Integers, rationals and finite residue rings with actual commutative structure, integer coefficient maps and forgetful actions. NamedCommutativeRings: obj.commutative_rings.integers/integers_mod/rationals, mor.commutative_rings.integer_coefficients; fun.commutative_rings.ring and multiplicative_commutative_monoid. Co-develop Rings@0 and the selected commutative monoids. Preserve the chosen quotient morphism.
 
 ## Version 1

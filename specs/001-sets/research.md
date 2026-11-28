@@ -127,7 +127,7 @@ Use exact native named Sage parents, FiniteSetMaps and product/filter pullbacks 
 
 ### Version 3
 
-Use Sage ZZ.gcd, factor, is_prime (on positive absolute values for the integer prime-element predicate), PolynomialRing and native degree/evaluation/factor/roots, exact matrix det/trace/rank/charpoly/inverse and finite folds of the selected parent. Keep the factorization unit and exponents and both root support and root multiplicities. Translate zero-polynomial degree to WithBot bottom. For maps use actual coordinate representations and Sage native homomorphisms.
+Use native integer ideal generation plus its normalized principal-generator selection (or fuse through Sage ZZ.gcd with the declared comparison), factor, is_prime (on positive absolute values for the integer prime-element predicate), PolynomialRing and native degree/evaluation/factor/roots, exact matrix det/trace/rank/charpoly/inverse (native rank is encoded as the finite cardinal of the actual linear-map image; the natural observation uses the declared finite-cardinal comparison) and finite folds of the selected parent. Keep the factorization unit and exponents and both root support and root multiplicities. Translate zero-polynomial degree to WithBot bottom. For maps use actual coordinate representations and Sage native homomorphisms.
 
 ### Version 4
 

@@ -18,6 +18,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+Use the actual two selected operation roles and their coherent finite-arity extensions, with the chosen identities and distributivity cells. A product-type signature alone does not admit a variadic call.
+
 Natural numbers and the selected semiring views of integer, rational and finite residue rings. Use num.semirings, obj.semirings.naturals, op.semirings.add/mul/pow, fun.semirings.forget and fun.semirings.monoid, with cell.semirings.carrier. Retain additive/multiplicative monoid structures and their actual identities and morphism actions. A nonnegative numeral is its admitted unit-sum map, and a natural power uses the selected multiplication. Extend these same interfaces to the selected later ring parents by the actual declared actions.
 
 ## Implementation and verification

@@ -17,6 +17,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The selected additive binary operation has two arguments; longer expressions require their specified tree or admitted associative refinement.
+
 Finite labeled closed additive tables and the actual selected addition on the initial scalar and vector parents. Preserve the supplied addition map A x A -> A, actual carrier and additive maps. Use the accepted AdditiveMagmas declaration in Algebra/CatalogueRegistration. If the catalogue only supplies addition at AdditiveMonoids, establish the more general additive magma row and its actual comparison with that restriction upstream. Associativity, zero and inverses require their own evidence; do not use multiplicative operation selection to infer addition.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

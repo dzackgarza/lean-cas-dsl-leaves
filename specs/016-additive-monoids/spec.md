@@ -18,6 +18,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+The unital associative additive structure supplies ordered finite sums, including empty zero; unordered finite sums use the commutative refinement.
+
 Concrete additive natural, integer, rational, finite residue and finite-dimensional rational vector parents, as well as the supplied associative finite additive tables with zero. Use op.additive_monoids.add, fun.additive_monoids.underlying and obj.additive_monoids.vectors. Retain actual additive operation and zero; establish the registered nullary zero and actual semigroup/magma projections if needed by the selected domains. Finite sums use the actual identity and additive structure through the declared binder; no product of vectors is inferred.
 
 The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.

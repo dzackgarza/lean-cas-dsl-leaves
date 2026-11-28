@@ -21,6 +21,14 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
+Rank of the selected arrow is the composite through its actual
+image subobject, domain, core and the cardinal rank functor.
+This is a core invariant of arrows; it does not require that
+rank be monotone for arbitrary commutative squares. Use the
+same construction on the arrow obtained from a chosen matrix
+presentation, with the actual finite-cardinal comparison.
+
+
 Actual linear arrows and commutative squares over the rational finite-dimensional and selected scalar domains of Modules@0. Modules/Operations and Modules/Bilinear/Valued/Kernels register fun.arrows_modules.kernel, image, cokernel, coimage and coimage_image_comparison. Return the actual subobject or quotient with defining inclusion/projection and map on a square where demanded. Use the same native map for composition, kernel and subsequent application. Co-develop the selected Subobjects(Modules) and Quotients(Modules) outputs. Ordinary rational matrix kernels/images do not require bilinear-form lifts.
 
 ## Version 1
