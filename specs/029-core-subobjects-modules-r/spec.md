@@ -6,6 +6,15 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | coreIso(S,T,e) → Hom_Core(Subobjects)(S,T), with forward/inverse squares and composition; rank(S) → Cardinal, rank(e) → equality arrow between actual rank values. | Actual Core(Subobjects(Mod_R)); fun.subobjects_modules.rank, meth.subobject_dim. |
+| @1 | Extend selected isomorphisms/rank and induced core forgetful action to integral and polynomial subobject domains of Subobjects(Modules)@1. | Same functor, actual coefficient ring and inclusion. Core of fun.subobjects_modules.forget retains the actual core arrow. |
+
 ## Version 0
 
 Actual isomorphisms of selected rational finite-dimensional subobjects, with both inverse maps, their ambient/inclusion data and fun.subobjects_modules.rank: Core(Subobjects(Mod_R)) -> Cardinals. The dim method uses the actual rank value. Equality of ranks is not an isomorphism or equality of subobjects.

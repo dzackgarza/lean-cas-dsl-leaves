@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | semigroup(X,m;associative m) → Semigroups; hom(S,T,f;preserves multiplication) → Hom(S,T). | clf.magmas.associative total category; expose the actual associative finite-table constructor and map if absent. |
+| @0 | toMagma(S),toMagma(f) → actual magma and homomorphism; multiply(S,x,y) → U(S) via that selected underlying operation. | clf.magmas.associative forget; use Magmas@0, not a second multiplication algorithm. |
+| @0 | isAssociative(m) → Prop on admitted explicit finite tables where demanded; admission uses the actual formal law. | Registered classifier; computed decision distinct from evidence. |
+
 ## Version 0
 
 Associative finite tables and the actual semigroup structure forgotten from the initial monoid parents. Formal Semigroups is the total of clf.magmas.associative, with its actual classifier forget and morphism action. The selected operation is the underlying magma map; retain associativity evidence. No independent replacement product is required for a computation realized by the declared underlying action.

@@ -6,6 +6,19 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | specifiedIso(X,Y,e:X≅Y) → Hom_Core(X,Y); forward(e):X→Y; inverse(e):Y→X; compose(e:X≅Y,d:Y≅Z) → X≅Z | mor.core_sets.specified_iso; actual CoreHom and Iso components, with both inverse laws. |
+| @0 | cardinality(X) → Cardinal; cardinality(e:X≅Y) → Hom_DiscreteCard(card(X),card(Y)) | fun.sets.cardinality, meth.cardinality; retain exact cardinal object and the actual discrete arrow. |
+| @1 | `coreRev(n) → Core(Sets)(Fin(n),Fin(n))`; `twoSubsets(X) → TwoSubsets(X)` in Sets; `twoSubsetsMap(e:X≅Y) → TwoSubsets(X)→TwoSubsets(Y)` by direct image, with inverse map from e⁻¹. | `mor.core_sets.fin_rev`, `cmp.sets.fin_reversal`, `fun.core_sets.two_subsets` object/map actions. |
+| @1 | Extend specifiedIso, inverse, composition, cardinality and induced direct images to all admitted finite subset/finite carrier isomorphisms. | Same declarations and whole-map equality. |
+| @2 | `automorphisms(X) → Aut(X)` in Groups; `endomorphisms(X) → End(X)` in Monoids; both map actions along e:X≅Y by conjugation e∘(-)∘e⁻¹, on admitted finite carriers. Retain the actual comparison Aut(X)≅Units(End(X)). | `fun.core_sets.automorphisms`, `fun.core_sets.endomorphisms`, `cell.core_sets.automorphisms_units`; these later outputs do not gate the first finite extent/cardinality interface. |
+| @2 | Extend cardinality and its map action to admitted named countable and finite algebraic carriers, including Q[x] and finite-dimensional Q-spaces. | fun.sets.cardinality; actual selected carrier and finite/countable result. No general isomorphism search. |
+
 ## Version 0
 
 Explicit finite labeled carriers with supplied mutually inverse maps, including identities and composites. ConstructorRegistration supplies Core(Sets); Foundation/Cardinality supplies fun.sets.cardinality: Core(Sets) -> Cardinals. Use the actual finite native extent and its bijections, producing exact finite cardinal values. Co-develop Sets@0 and Cardinals@0. No isomorphism is synthesized from equal cardinalities.

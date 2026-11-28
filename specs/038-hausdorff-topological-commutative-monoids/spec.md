@@ -6,6 +6,15 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | powerSeriesTopMonoid(R) → HausdorffTopologicalMonoids on R[[t]]; underlyingAdditiveCommMonoid(Y), underlyingAdditiveCommMonoid(f). | obj.hausdorff_topological_monoids.power_series, fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid. |
+| @0 | summableFamily(Y,I,f:I→U(Y);Summable f) → admitted summable input; actual sum(f) and requested coefficient maps use Sets-owned declared binders and series coefficient operations. | obj.sets.summable_families, bind.sets.real_series, bind.sets.complex_series, bind.sets.power_series_sum. Summability is a mathematical domain hypothesis; no backend success implies it. |
+
 ## Version 0
 
 The actual additive Hausdorff topological monoids of the admitted real/complex scalar and formal power-series domains. Use fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid and obj.hausdorff_topological_monoids.power_series (Algebra/Series). Summable families carry their actual index object and independent summability evidence. The finite-demand coefficient computations of the power-series sum use the actual declared summability and coefficient interfaces; preserve the full successor family and reject the constant-one nonsummable family before dispatch. Co-develop Rings@3 and Sets@6, not a separate numeric convergence oracle.

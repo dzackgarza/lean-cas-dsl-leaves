@@ -6,6 +6,18 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | subobject(X,E,i:E↪X) → S:Subobjects(Sets); domain(S) → E; ambient(S) → X; inclusion(S) → i:E→X. | Actual mono-arrow object from Foundation/Subsets; fun.subobjects_sets.domain; expose selected arrow projections if not registered. i must be admitted mono. |
+| @0 | square(S,T,a:E→E',b:X→X';b∘i=j∘a) → Hom_Subobjects(S,T); domain(square) → a; inclusion/ambient projections retain actual b and i,j. | Actual full subcategory of arrows on monos; mathematical square, no ambient inferred from carrier. |
+| @0 | contains(S,x:X) → Prop; set_eq(S,A:Set(X)) → Prop via the selected Core(Subobjects) functors and evaluation in their target categories. | meth.contains, meth.set_eq; actual computations at fun.subsets.contains and fun.subsets.set_eq (Core(Subobjects)) and predicate element evaluation. |
+| @1 | Extend subobject, domain, square and selected inclusion/predicate actions to named ambient domains, finite-image and pullback subobjects; transport by actual direct-image maps. | Same mono-arrow construction; selected Sets finite-subset/limit outputs. |
+| @2 | Extend the contains/set_eq domains to the specified progression/image, root-support, included-number-system, bounded predicate and primitive-coset subobjects, retaining their actual ambient. | Same declared methods and their target predicates; no arbitrary infinite equality oracle. |
+
 ## Version 0
 
 A finite explicit subset of a selected ambient in Sets@0/1 is an actual monomorphism with its domain, ambient and point inclusion. Use Foundation/Subsets, fun.sets.whole_subset and fun.subobjects_sets.domain. Co-develop the finite Core(Subobjects(Sets)) and point/subset predicate interfaces. Preserve the selected ambient for membership and extensional subset equality; compare extents in that ambient. Retain actual maps between selected subobjects when supplied.

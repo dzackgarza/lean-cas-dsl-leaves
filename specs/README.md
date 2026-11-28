@@ -2,6 +2,42 @@
 
 Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit.
 
+## Mathematical API notation
+
+Every category's spec has a version-tagged **Mathematical API**. Its rows
+specify the actual mathematical functions, constructions, predicates and
+functor actions that a realization must support, at the domains of the
+corresponding versions. The local tag @n is the first required version of
+that operation or domain extension. Versions are cumulative requirements;
+an operation needed by a different category may be implemented earlier
+without waiting for unrelated parts of the later version.
+
+A signature names the selected mathematical parameters as well as operands.
+U(C) denotes the actual selected carrier, Hom_C(X,Y) an actual morphism
+set, and an arrow X→Y retains X and Y. The identity on X, composition of
+composable arrows, point application when defined, and equality at the
+declared admitted comparison domain use the same typed categorical
+machinery in every category. A functor's object action F(X) and map action
+F(f):F(X)→F(Y) use the actual selected functor, including dependent
+parameters. A named comparison retains both maps when it is an
+isomorphism. Products, kernels, quotients and lifts retain their actual
+defining maps and any demanded mediators, not just object invariants.
+Prop denotes a mathematical proposition: a computational decision is not
+itself a formal proof.
+
+These signatures are requirements on the accepted mathematical
+declarations, not a separate language, wire schema or list of invented
+operation IDs. The formal interface column names the existing declaration
+or describes the exact missing declaration to establish upstream.
+A formal-only construction uses its checked declaration. If an inherited
+operation or declared computation derivation realizes the same selected
+mathematical obligation, reuse it; a leaf need not register a redundant
+port. The released contract generates exact typed computational addresses
+from the accepted declarations and supported domains. Native engine
+methods are selected in each category's research document. Protocol
+registration, decoding, dispatch, lifetime and rendering are shared
+infrastructure, not mathematical APIs.
+
 | Category | Versions | Specification | Engine research |
 | --- | --- | --- | --- |
 | `cat.sets` | 0, 1, 2, 3, 4, 5, 6 | [spec](001-sets/spec.md) | [research](001-sets/research.md) |

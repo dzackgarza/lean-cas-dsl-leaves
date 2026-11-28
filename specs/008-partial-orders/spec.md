@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | partialOrder(X,le:X×X→Prop; reflexive,transitive,antisymmetric) → P; monotoneMap(P,Q,f; monotone f) → Hom(P,Q); forget(P),forget(f) → actual carrier and map. | PartOrd, fun.partial_orders.forget; required constructor/morphism exposure for explicitly supplied relation tables; formal laws. |
+| @0 | le(P,x,y:U(P)) → Prop. | op.partial_orders.le; finite selected relation, not host ordering. |
+| @1 | Extend le and actual ordered maps/forget action to named N,Z,Q and supported exact real-algebraic order presentations. | Same declared partial-order comparison; use selected linear-order refinement and actual coefficient maps. |
+
 ## Version 0
 
 Finite labeled carriers with supplied partial order relation, including the orders underlying FinOrder and ReverseFinOrder. Foundation/PowerSets: fun.partial_orders.forget and op.partial_orders.le; preserve actual order and monotone maps, not the engine's sort order. A selected reflexive/transitive/antisymmetric relation comes with its formal evidence.

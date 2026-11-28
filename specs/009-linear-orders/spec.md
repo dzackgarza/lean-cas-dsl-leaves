@@ -6,6 +6,17 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Mathematical operation and typed result | Formal interface |
+| --- | --- | --- |
+| @0 | finOrder(n) → Fin(n) with ordinary order; reverseFinOrder(n) → Fin(n) with opposite order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. |
+| @0 | linearOrder(X,le; partial-order and totality laws) → L; monotoneMap(L,K,f;monotone f) → Hom(L,K). | LinOrd; required general finite relation constructor only on admitted explicit tables. |
+| @0 | le(L,x,y:U(L)) → Prop; lt(L,x,y) → Prop; toPartialOrder(L),toPartialOrder(f); forget(L),forget(f). | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. |
+| @1 | orderNat(),orderInt(),orderRat(),orderReal() → LinearOrders; extend le,lt and both forget actions to their supported exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. |
+
 ## Version 0
 
 Ordinary and reversed Fin(n) for arbitrary admitted n, their actual selected relations, monotone maps and forgetful action. Foundation/FiniteOrders obj.linear_orders.fin_ordinary/fin_reverse and Foundation/PowerSets fun.linear_orders.to_partial_orders, fun.linear_orders.forget, op.linear_orders.le/lt. Co-develop PartialOrders@0. The same point data may have different chosen orders.
