@@ -3,26 +3,33 @@
 The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
 preserves historical design discussion, not a competing authority.
 
-- A leaf **implements one category or parameterized category family** at a
-  version of its formal interface. Each operation registration is a port of
-  that leaf; an executable may implement several category interfaces.
-- lean-categories owns all mathematical definitions, domains, laws and
-  structural actions. Implement against the published typed interface from
-  lean-cas-dsl-leaf-contracts, not kernel source, acceptance statements or
-  private engine types. Supply the actual objects, maps, dependent fields
-  and results required by that interface.
-- Work on successive category versions concurrently with the common Lean
-  kernel, following actual categorical dependencies. Establish the formal
-  interface at its owner before implementing the leaf. The first real leaf
-  exercises the typed contract before dependent versions rely on it.
-- Use statically typed implementation code; new adapters are Rust. Reuse
-  established computational engines and standard data structures. Existing
-  external providers may use any language. The protocol does not require
-  Python, and the kernel does not depend on leaf libraries.
-- Validate the actual registered ports, errors, retained values and lifetime
-  behavior using the released contract. Computational output is not formal
-  evidence. Independent mathematical acceptance belongs to the kernel
-  consumer; do not read or tailor implementations to its protected tests.
+## Implement a category
+
+A leaf implements one version of a category's declared interface. The purpose
+is to expose existing mathematical software through that interface with
+minimal additional implementation code.
+
+1. Read the accepted mathematical declarations and published category
+   interface. Identify the native operations in an existing CAS/library that
+   realize its constructors, morphisms, methods and structural actions.
+2. Import the engine and released contract binding in the engine's natural
+   language. Reuse the existing adapters and codecs. Connect each declared
+   port to its native engine operation, converting only the necessary arguments
+   and results. Retain actual native objects and returned maps for later calls.
+3. Register the category implementation and its supported ports. Use the
+   shared binding's invocation, dispatch, handle and lifetime machinery.
+   Implement a genuinely missing computation by composing available engine
+   routines and established algorithms.
+4. Exercise the actual registered interface, including dependent results and
+   subsequent uses. The independent mathematical acceptance is owned by the
+   common kernel. Develop category versions concurrently with the kernel.
+
+For Sets, reuse the installed Sage engine and existing set/limit adapters:
+`Set(points)`, membership, equality, `cardinality()`, Cartesian products,
+tagged disjoint unions and subsets. For other categories, bind the respective
+existing mathematical implementations in the same way. If ordinary engine
+calls require extensive adapter machinery, improve the shared contract
+binding at its owner. The implementation language is a leaf-local choice.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 

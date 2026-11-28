@@ -12,18 +12,24 @@ owns the published typed computational interface. This repository realizes
 that interface, retaining complete dependent data and actual selected maps.
 The kernel remains independent of every leaf's implementation.
 
-- **Versioned categories:** establish the mathematical prerequisites at
-  lean-categories, then implement the category's declared computational
-  interface. Develop the common kernel and real leaves concurrently.
-- **Typed implementation:** use Rust for new adapters and established native
-  libraries or engine bindings for computations. Existing providers can use
-  any language, including SageMath and SymPy. No new Python glue.
-- **Protocol:** register declared operation/input-form ports in
-  [leaves.json](leaves.json); speak the released protocol through the
-  contract owner's bindings. No private dialect or copied SDK.
-- **Independent acceptance:** test the actual computational ports and
-  returned data here. Do not import kernel source or its acceptance corpus;
-  leaf outputs do not establish mathematical truth.
+## Adding a leaf
 
-The existing adapters are deployed in the shared research environment.
-Their current implementation languages are not requirements for future leaves.
+Choose an existing mathematical implementation of the accepted category
+interface. Import its native API and the released contract binding, connect
+the declared operations to the corresponding engine calls, and register the
+category implementation in [leaves.json](leaves.json). Use the binding for
+the data conversions, invocation and lifetime machinery it supplies. Retain
+native engine objects and actual dependent results for later calls.
+
+For example, the initial Sets implementation reuses the Sage adapters and
+the native `Set(points)` and `S.cardinality()` calls. Products, coproducts,
+power sets and maps extend that implementation through the corresponding
+existing Sage routines. The leaf's language is chosen to suit its engine;
+the public interface is independent of the language.
+
+Develop category versions alongside the common Lean kernel. Exercise their
+actual registered ports and complete results against the released interface.
+The kernel consumer owns independent mathematical acceptance.
+
+See [AGENTS.md](AGENTS.md) for the implementation procedure and
+[CONTRIBUTING.md](CONTRIBUTING.md) for the repository policies.
