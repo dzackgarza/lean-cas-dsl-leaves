@@ -1,11 +1,28 @@
 # Computational leaves of cas-dsl
 
-[`INTENT.md`](INTENT.md) and [`dzackgarza/cas-dsl/SPEC.md`](https://github.com/dzackgarza/cas-dsl/blob/main/SPEC.md) state the architecture:
+The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
+preserves historical design discussion, not a competing authority.
 
-1. **Single semantic authority (`dzackgarza/lean-categories`).** Leaves author zero mathematics, zero Lean declarations, and zero semantic routes.
-2. **One-way evidence firewall.** Nothing a leaf returns is trusted. A leaf registers `(operation, input) -> backend` in [`leaves.json`](leaves.json) and speaks `cas-computation/2` frames (`cas_port` from `lean-cas-dsl-leaf-contracts`). Its answers are checked exclusively against `cas-dsl`'s formal side and acceptance corpus, which this repository never imports or reads.
-3. **Glue over mature engines (`ENG001`, `ENG002`).** Backends run under `/sage/.venv/bin/python3` inside `ghcr.io/dzackgarza/sage:develop` (`sage-research`), delegating algorithms to SageMath (`sage.all`), GAP (`libgap`), PARI, Singular, SymPy, and Julia/Catlab rather than hand-rolling mathematics.
-4. **Consume supplied data (`DAT001`, `DAT002`).** Backends decode the complete supplied input envelope (including retained `finiteData`, `subobject`, `functorAction`, `objectPresentation`, and `liftInput` prefixes) and fail explicitly on unsupported forms without inventing silent substitutes.
+- A leaf **implements one category or parameterized category family** at a
+  version of its formal interface. Each operation registration is a port of
+  that leaf; an executable may implement several category interfaces.
+- lean-categories owns all mathematical definitions, domains, laws and
+  structural actions. Implement against the published typed interface from
+  lean-cas-dsl-leaf-contracts, not kernel source, acceptance statements or
+  private engine types. Supply the actual objects, maps, dependent fields
+  and results required by that interface.
+- Work on successive category versions concurrently with the common Lean
+  kernel, following actual categorical dependencies. Establish the formal
+  interface at its owner before implementing the leaf. The first real leaf
+  exercises the typed contract before dependent versions rely on it.
+- Use statically typed implementation code; new adapters are Rust. Reuse
+  established computational engines and standard data structures. Existing
+  external providers may use any language. The protocol does not require
+  Python, and the kernel does not depend on leaf libraries.
+- Validate the actual registered ports, errors, retained values and lifetime
+  behavior using the released contract. Computational output is not formal
+  evidence. Independent mathematical acceptance belongs to the kernel
+  consumer; do not read or tailor implementations to its protected tests.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 

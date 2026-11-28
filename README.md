@@ -1,8 +1,29 @@
 # Computational leaves of cas-dsl
 
-Untrusted computational backends registered in [`leaves.json`](leaves.json) for [`dzackgarza/cas-dsl`](https://github.com/dzackgarza/cas-dsl) over the generated category interfaces of [`dzackgarza/lean-categories`](https://github.com/dzackgarza/lean-categories) and [`dzackgarza/lean-cas-dsl-leaf-contracts`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts).
+This repository implements categories for the [categorical CAS kernel](https://github.com/dzackgarza/cas-dsl).
+A leaf is a computational implementation of a category or parameterized
+category family, not an operation or an engine. An executable may supply
+multiple such implementations.
 
-- **Semantic authority:** `lean-categories` owns every operation ID, input form, and category signature. Leaves ship no Lean and hold zero semantic authority ([`INTENT.md`](INTENT.md)).
-- **Protocol:** Each program in [`backends/`](backends/) speaks `cas-computation/2` frames over stdio (`cas_port`).
-- **Engines:** Executed inside `ghcr.io/dzackgarza/sage:develop` (`sage-research`) under `/sage/.venv/bin/python3` (`sage.all`, `libgap`, PARI, Singular, SymPy, Julia/Catlab).
-- **Boundary enforcement:** Leaves never import `CasElaborator`, `cas_runtime`, or `tests/acceptance`.
+The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs every implementation.
+[lean-categories](https://github.com/dzackgarza/lean-categories) owns the
+mathematics; [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts)
+owns the published typed computational interface. This repository realizes
+that interface, retaining complete dependent data and actual selected maps.
+The kernel remains independent of every leaf's implementation.
+
+- **Versioned categories:** establish the mathematical prerequisites at
+  lean-categories, then implement the category's declared computational
+  interface. Develop the common kernel and real leaves concurrently.
+- **Typed implementation:** use Rust for new adapters and established native
+  libraries or engine bindings for computations. Existing providers can use
+  any language, including SageMath and SymPy. No new Python glue.
+- **Protocol:** register declared operation/input-form ports in
+  [leaves.json](leaves.json); speak the released protocol through the
+  contract owner's bindings. No private dialect or copied SDK.
+- **Independent acceptance:** test the actual computational ports and
+  returned data here. Do not import kernel source or its acceptance corpus;
+  leaf outputs do not establish mathematical truth.
+
+The existing adapters are deployed in the shared research environment.
+Their current implementation languages are not requirements for future leaves.
