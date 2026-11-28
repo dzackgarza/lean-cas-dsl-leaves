@@ -6,15 +6,15 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | rankedFin(X,n,r:X≃Fin(n)) → EnumeratedSets; rankedCountable(X,r:X≃ℕ) → EnumeratedSets; enumeratedNaturals(); rankedIntegers(),rankedRationals() with the actual selected Mathlib rankings. | obj.enumerated_sets.ranked_fin, obj.enumerated_sets.ranked_countable, obj.enumerated_sets.naturals; required named Denumerable ranking objects using actual equivalences. |
-| @0 | realizedPositions(X) → {k:ℕ // k realized by the chosen decoder}; rank(X,x),indexOf(X,x) → ℕ; nth(X,k:realizedPositions(X)) → X; le(X,x,y) → Prop via index comparison. | obj.enumerated_sets.realized_positions; op.enumerated_sets.ranked.rank, op.enumerated_sets.ranked.index_of, op.enumerated_sets.ranked.nth, op.enumerated_sets.ranked.le. |
-| @0 | forget(X),forget(f) → actual set/map; toCountable(X),toCountable(f) → actual countable set/map. | clf.sets.enumerated and fun.sets.enumerated_to_countable. |
-| @1 | rankedSingleton(S;its extent has exactly one point) → ranked object with Fin(1); selected progression ranking via the actual admitted index equivalence. | Required named singleton and progression ranking constructions using the existing ranked object declarations; actual singleton/position evidence. |
-| @1 | Extend realizedPositions,rank,indexOf,nth,le and forget/countable actions to those selected singleton and progression presentations. | Same declarations; no arbitrary indexing of an unordered set. |
+| @0 | For X∈Ob(Sets), n∈ℕ, selected RankingData X (Fin n) or RankingData X ℕ (actual rank/unrank with inverse laws), construct the declared object of EnumeratedSets with that encoding. Enumerated ℕ and the required named ℤ/ℚ rankings use the actual selected Denumerable equivalences. | obj.enumerated_sets.ranked_fin, obj.enumerated_sets.ranked_countable, obj.enumerated_sets.naturals; required named Denumerable ranking objects using actual equivalences. |
+| @0 | For E∈Ob(EnumeratedSets), Pos(E)={n∈ℕ: the chosen decoder is realized at n} as the actual enumerated object. indexMap_E: E⟶_EnumeratedSets EnumeratedNaturals, rank/indexOf denote its action at a point; nthMap_E:Pos(E)⟶_EnumeratedSets E; le_E:EnumeratedSetCat.of(U(E)×U(E))⟶_EnumeratedSets EnumeratedSetCat.of(Prop), the comparison of the two selected indices. Here EnumeratedSetCat.of uses the actual declared construction of an enumerated object, including the chosen enumeration; the underlying set of the codomain is Ω. Results use the actual underlying point types. | obj.enumerated_sets.realized_positions; op.enumerated_sets.ranked.rank, op.enumerated_sets.ranked.index_of, op.enumerated_sets.ranked.nth, op.enumerated_sets.ranked.le. |
+| @0 | The actual forgetful functors EnumeratedSets⥤Sets and EnumeratedSets⥤CountableSets on E and its maps. | clf.sets.enumerated and fun.sets.enumerated_to_countable. |
+| @1 | For an admitted singleton extent E, with actual singleton evidence, the unique ranking E≅Fin(1) determines its EnumeratedSets object. For an admitted progression with its selected index equivalence, the ranked object uses that equivalence, not the default CAS ordering. | Required named singleton and progression ranking constructions using the existing ranked object declarations; actual singleton/position evidence. |
+| @1 | Extend the same realized-position, index, nth and relation maps and forgetful actions to these chosen rankings. | Same declarations; no arbitrary indexing of an unordered set. |
 
 ## Version 0
 

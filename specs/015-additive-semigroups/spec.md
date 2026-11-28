@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | additiveSemigroup(X,add;associative add) → AdditiveSemigroups; additiveMap(A,B,f;preserves add) → Hom(A,B). | Actual AdditiveSemigroups; required finite-table exposure. |
-| @0 | toAdditiveMagma(A),toAdditiveMagma(f); add(A,x,y) via that selected action. | Required actual typed projection and agreement if not registered; reuse AdditiveMagmas@0. No zero or inverses from associativity. |
+| @0 | For a:X×X⟶X associative, construct the corresponding AdditiveSemigroup object. Actual maps in AdditiveSemigroups preserve the chosen addition. | Actual AdditiveSemigroups; required finite-table exposure. |
+| @0 | Forget:AdditiveSemigroups⥤AdditiveMagmas; use the chosen add_A:U(A)×U(A)⟶U(A) through that actual object/map action. | Required actual typed projection and agreement if not registered; reuse AdditiveMagmas@0. No zero or inverses from associativity. |
 
 ## Version 0
 

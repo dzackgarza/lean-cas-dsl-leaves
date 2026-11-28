@@ -8,14 +8,14 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | coreIso(M,N,e:M≅N) → Hom_Core(M,N), actual forward/inverse linear maps and composition. | Actual Core(Mod_R). |
-| @0 | rank(R,M) → Cardinal; rank(e) → discrete equality arrow. annihilator(R,M) → Ideal(R) as an object of Ideals(R); annihilator(e) → equality arrow between actual ideals. | fun.modules.rank, fun.modules.annihilator; meth.rank, meth.dim, meth.annihilator on their admitted receiver routes. For restricted integer residue modules compute actual ideal, not the cardinality. |
-| @1 | aut(M) → Groups on module automorphisms; end(M) → Monoids on linear endomorphisms; both map actions along e:M≅N by conjugation; selected Aut≅Units(End) comparison. | fun.core_modules_r.automorphisms, fun.core_modules_r.endomorphisms, cell.core_modules_r.automorphisms_units, at the admitted finite and explicitly supplied coordinate automorphism/endomorphism presentations; no requirement to enumerate infinite groups. Keep actual endomorphisms and inverse maps. |
-| @1 | Extend rank, annihilator and core comparisons to admitted polynomial and finitely presented integral modules, including lattice free carriers/quotients. | Same rank and ideal-valued functors, with actual scalar and relation presentation; no arbitrary enumeration of automorphism groups over infinite domains. |
+| @0 | For M,N∈Ob(Mod_R), e:M≅N determines M⟶_Core(Mod_R)N with actual forward/inverse linear maps. | Actual Core(Mod_R). |
+| @0 | Rank_R:Core(Mod_R)⥤Disc(Cardinal), M↦⟨Module.rank R M⟩; Ann_R:Core(Mod_R)⥤Disc(Ideal R), M↦⟨Module.annihilator R M⟩. Both map actions take an actual module isomorphism to the equality arrow on the resulting objects. The annihilator denotes the ideal {r∈R:∀m∈M,r·m=0}, not its index or a generator. | fun.modules.rank, fun.modules.annihilator; meth.rank, meth.dim, meth.annihilator on their admitted receiver routes. For restricted integer residue modules compute actual ideal, not the cardinality. |
+| @1 | Aut:Core(Mod_R)⥤Groups and End:Core(Mod_R)⥤Monoids, actual module automorphism group and linear endomorphism monoid. Induced arrows by conjugation along actual module isomorphisms; Aut(M)≅Units(End(M)) in Groups with both maps. Supported explicitly selected coordinate presentations; no infinite-group enumeration implied. | fun.core_modules_r.automorphisms, fun.core_modules_r.endomorphisms, cell.core_modules_r.automorphisms_units, at the admitted finite and explicitly supplied coordinate automorphism/endomorphism presentations; no requirement to enumerate infinite groups. Keep actual endomorphisms and inverse maps. |
+| @1 | Extend Rank_R,Ann_R and actual core isomorphisms to selected polynomial and integral presented modules. The targets remain Disc(Cardinal) and Disc(Ideal R). | Same rank and ideal-valued functors, with actual scalar and relation presentation; no arbitrary enumeration of automorphism groups over infinite domains. |
 
 ## Version 0
 

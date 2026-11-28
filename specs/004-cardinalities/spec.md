@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | le(κ,λ:Cardinal) → Prop on finite/ℵ₀ inputs; arrow(κ,λ;κ≤λ) → Hom_Cardinalities(κ,λ), including identity and composition of admitted inequality arrows. | Foundation/Cardinality: actual preorder category on Cardinal; cardinalities_hom_iff. Require typed decided comparison where computation is demanded; a true computed Boolean is not itself a proof of an inequality. |
-| @0 | Equal cardinal values compare by their actual denotations; an equality arrow from Cardinals maps to the corresponding order arrow. | fun.cardinals.to_cardinalities is Cardinals-owned; no duplicate ordering based on wire tags. |
+| @0 | Cardinalities is the category of the preorder (Cardinal,≤). For κ,λ∈Ob(Cardinalities), decide κ≤λ on admitted finite/ℵ₀ inputs. The mathematical hom is the unique κ⟶_Cardinalities λ admitted by κ≤λ. Id and composition use reflexivity/transitivity. A computational decision is distinct from the proof needed to construct that arrow. | Foundation/Cardinality: actual preorder category on Cardinal; cardinalities_hom_iff. Require typed decided comparison where computation is demanded; a true computed Boolean is not itself a proof of an inequality. |
+| @0 | For κ=λ the equality arrow in Disc(Cardinal) maps to the actual inequality arrow by CardinalsToCardinalities. Compare the actual cardinal denotations. | fun.cardinals.to_cardinalities is Cardinals-owned; no duplicate ordering based on wire tags. |
 
 ## Version 0
 

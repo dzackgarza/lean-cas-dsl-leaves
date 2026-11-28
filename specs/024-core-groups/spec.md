@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | coreIso(G,H,e:G≅H) → Hom_Core(G,H), forward(e),inverse(e),compose(e,d) retain actual group maps. | Actual Core(GrpCat); use admitted isomorphism data, no inferred equality from order. |
-| @0 | aut(G) → Groups on Aut(G); autMap(e:G≅H):Aut(G)→Aut(H), α↦e∘α∘e⁻¹; end(G) → Monoids on End(G); endMap(e) by same conjugation. | fun.core_groups.automorphisms, fun.core_groups.endomorphisms. Actual whole homomorphism and inverse conjugation. |
-| @0 | autUnitsComparison(G) → Aut(G)≅Units(End(G)) and inverse; center(G) → subgroup of G; centerMap(e) → actual induced subgroup map. | cell.core_groups.automorphisms_units, fun.core_groups.centers. Retain actual inclusion and comparison. The computed automorphism group elements expose their actual forward/backward maps in Groups. |
+| @0 | For G,H∈Ob(Groups), selected e:G≅H determines G⟶_Core(Groups)H, with actual inverse group homomorphisms and their composition. | Actual Core(GrpCat); use admitted isomorphism data, no inferred equality from order. |
+| @0 | Aut:Core(Groups)⥤Groups and End:Core(Groups)⥤Monoids. Their objects are actual automorphism groups and endomorphism monoids; maps along e:G≅H are conjugation a↦e∘a∘e⁻¹. | fun.core_groups.automorphisms, fun.core_groups.endomorphisms. Actual whole homomorphism and inverse conjugation. |
+| @0 | Registered comparison Aut(G)≅Units(End(G)) in Groups and its inverse; Center:Core(Groups)⥤Subobjects(Groups), G↦(Z(G)↪G) and e↦its actual restriction to the center together with e on the ambient. | cell.core_groups.automorphisms_units, fun.core_groups.centers. Retain actual inclusion and comparison. The computed automorphism group elements expose their actual forward/backward maps in Groups. |
 
 ## Version 0
 

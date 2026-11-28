@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | partialOrder(X,le:X×X→Prop; reflexive,transitive,antisymmetric) → P; monotoneMap(P,Q,f; monotone f) → Hom(P,Q); forget(P),forget(f) → actual carrier and map. | PartOrd, fun.partial_orders.forget; required constructor/morphism exposure for explicitly supplied relation tables; formal laws. |
-| @0 | le(P,x,y:U(P)) → Prop. | op.partial_orders.le; finite selected relation, not host ordering. |
-| @1 | Extend le and actual ordered maps/forget action to named N,Z,Q and supported exact real-algebraic order presentations. | Same declared partial-order comparison; use selected linear-order refinement and actual coefficient maps. |
+| @0 | For X∈Ob(Sets), relation le:X×X⟶Ω with reflexivity, transitivity and antisymmetry, construct the corresponding PartOrd object P. For P,Q∈Ob(PartialOrders), monotone f:U(P)⟶U(Q) denotes the actual morphism P⟶_PartialOrders Q. Forget:PartialOrders⥤Sets. | PartOrd, fun.partial_orders.forget; required constructor/morphism exposure for explicitly supplied relation tables; formal laws. |
+| @0 | For P∈Ob(PartialOrders), le_P:U(P)×U(P)⟶Ω is its selected partial-order relation. | op.partial_orders.le; finite selected relation, not host ordering. |
+| @1 | Extend le_P and forgetful map actions to the partial orders obtained from the selected natural, integer, rational and real-algebraic linear-order domains. | Same declared partial-order comparison; use selected linear-order refinement and actual coefficient maps. |
 
 ## Version 0
 

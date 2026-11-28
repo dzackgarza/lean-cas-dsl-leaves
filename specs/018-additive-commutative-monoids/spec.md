@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | commutativeAdditiveMonoid(A;commutative addition) → AdditiveCommutativeMonoids; toAdditiveMonoid(A),toAdditiveMonoid(f). | Actual commutative additive structure; fun.additive_commutative_monoids.additive_monoid. |
-| @0 | Addition and zero at the selected underlying additive monoid; finiteSum(X,A,S,f) at the selected commutative structure uses the Sets binder and its empty identity. | op.additive_monoids.add, declared zero, mor.sets.finite_sum and bind.sets.finite_sum through the selected action. Extend to later scalar/series parents without redefining the operation. |
+| @0 | For A∈Ob(AdditiveMonoids) with commutative addition, use the actual additive commutative monoid object and the declared forgetful functor AdditiveCommutativeMonoids⥤AdditiveMonoids. | Actual commutative additive structure; fun.additive_commutative_monoids.additive_monoid. |
+| @0 | Use add_A:U(A)×U(A)⟶U(A), zero_A:1⟶U(A) via the actual underlying additive monoid. For finite S:1⟶𝒫_fin(X), the Sets-owned sumOver_S:U(A)^X⟶U(A) retains the selected additive commutative monoid parameter. | op.additive_monoids.add, declared zero, mor.sets.finite_sum and bind.sets.finite_sum through the selected action. Extend to later scalar/series parents without redefining the operation. |
 
 ## Version 0
 

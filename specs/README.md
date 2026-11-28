@@ -4,39 +4,93 @@ Each directory owns one category's versioned computational specification and res
 
 ## Mathematical API notation
 
-Every category's spec has a version-tagged **Mathematical API**. Its rows
-specify the actual mathematical functions, constructions, predicates and
-functor actions that a realization must support, at the domains of the
-corresponding versions. The local tag @n is the first required version of
-that operation or domain extension. Versions are cumulative requirements;
-an operation needed by a different category may be implemented earlier
-without waiting for unrelated parts of the later version.
+Each category specification states **categorical signatures** with the
+first required version of each operation and later extensions of its
+supported domain. The category and every object, arrow and mathematical
+value in a signature have the meaning of the actual selected
+lean-categories declarations. These are mathematical interface
+requirements, not implementation types or a second catalogue.
 
-A signature names the selected mathematical parameters as well as operands.
-U(C) denotes the actual selected carrier, Hom_C(X,Y) an actual morphism
-set, and an arrow X→Y retains X and Y. The identity on X, composition of
-composable arrows, point application when defined, and equality at the
-declared admitted comparison domain use the same typed categorical
-machinery in every category. A functor's object action F(X) and map action
-F(f):F(X)→F(Y) use the actual selected functor, including dependent
-parameters. A named comparison retains both maps when it is an
-isomorphism. Products, kernels, quotients and lifts retain their actual
-defining maps and any demanded mediators, not just object invariants.
-Prop denotes a mathematical proposition: a computational decision is not
-itself a formal proof.
+**Objects, arrows and points are different kinds of mathematical data.**
+Write X ∈ Ob(C) for an object of the selected category C and
+f : X ⟶_C Y for a morphism in C. For a named functor F : C ⥤ D, its
+two actions have signatures X ↦ F(X) ∈ Ob(D) and
+f ↦ F(f) : F(X) ⟶_D F(Y). The notation does not declare new data types
+named Ob or Hom. Use the category's actual Lean object and hom types.
 
-These signatures are requirements on the accepted mathematical
-declarations, not a separate language, wire schema or list of invented
-operation IDs. The formal interface column names the existing declaration
-or describes the exact missing declaration to establish upstream.
-A formal-only construction uses its checked declaration. If an inherited
-operation or declared computation derivation realizes the same selected
-mathematical obligation, reuse it; a leaf need not register a redundant
-port. The released contract generates exact typed computational addresses
-from the accepted declarations and supported domains. Native engine
-methods are selected in each category's research document. Protocol
-registration, decoding, dispatch, lifetime and rendering are shared
-infrastructure, not mathematical APIs.
+In Sets, X is an object (a Lean type); a value x of X is the point
+x : 1 ⟶_Sets X, with 1 the selected singleton. The usual registered point
+source is Fin 1; declarations using the terminal object PUnit keep that
+actual source. Their comparison is
+Foundation/Terminals.singletonComparison. For a structured object
+A ∈ Ob(C), U(A) means its underlying set under the actual selected
+declared carrier functor U : C ⥤ Sets, including all parameters and
+comparisons. Write x ∈ U(A) as shorthand for a point of that set.
+This is not a morphism from the terminal object of C. For example,
+the points of a ring are not ring homomorphisms from the zero ring.
+
+An element operation is a morphism of the declared domain object to the
+declared codomain object. With m : X × Y ⟶_Sets Z and actual points
+x : 1 ⟶ X, y : 1 ⟶ Y, its computed result is
+m ∘ ⟨x,y⟩ : 1 ⟶ Z. Thus gcd : ℤ × ℤ ⟶_Sets ℤ returns a point of the
+selected integer object; matrix rank returns a point of ℕ. A natural
+index n ∈ ℕ is a mathematical parameter, not a host integer type.
+For a parameterized family m_n : X ⟶ Y use the actual parameter n,
+rather than conflate this with a registered morphism X × ℕ ⟶ Y.
+The distinction is determined by the formal declaration.
+
+By contrast, cardinality : Core(Sets) ⥤ Cardinals returns an object
+of the discrete category on Cardinal, and its action on an isomorphism
+returns the actual equality arrow in that category. Module rank has
+the analogous categorical target; annihilator : Core(Mod_R) ⥤ Ideals(R)
+returns an object of the discrete category on Ideal R. Neither is a
+point of an invented numeric type or a generator-valued result.
+
+In the API tables, 𝒫(X) is the registered Sets object Set X,
+𝒫_fin(X) is the registered Sets object Finset X, and
+Y^X is the registered object of maps X → Y. Multiset(X) is the quotient
+of finite lists of points of X by permutation (Lean Multiset X), not
+a serialization format. Ω is the registered truth-value object Prop
+in Sets. A predicate is a morphism P : X ⟶_Sets Ω; evaluation at x
+gives P ∘ x : 1 ⟶ Ω. A computed decision of the proposition is not a
+Lean proof or a proof-producing leaf. For nonconcrete categories the
+actual mathematical equality or relation on their objects/arrows is
+specified directly; the existing formal judgement and its computation
+remain distinct.
+
+A selected limit is its actual cone over the specified diagram;
+a selected colimit is its actual cocone. A subobject is the actual
+mono-arrow object in the corresponding full subcategory; a quotient
+is the epi-arrow object. An isomorphism retains its two actual
+arrows and the formal inverse laws. A cartesian lift retains its
+actual dependent object and all defining/comparison maps, with its
+factorization map on the actual admitted domain. The API can demand
+all the data of a mathematical construction, without turning its
+laws into certificates to be supplied by an engine.
+
+The formal interface column identifies the actual declaration family.
+The exact dependent signature of an existing registered declaration
+is authoritative, including implicit hypotheses, selected categories,
+universes, and its object/map action. A required addition describes
+the actual mathematical object or morphism to formalize and its
+defining relation; it does not declare a locally invented formal
+type, pretend a registry ID exists, or authorize a private wire
+operation. Establish the actual upstream definition/registration
+before generating the public contract. Purely formal constructions
+use the checked mathematical path. Reuse declared derivations and
+inherited actions; the table names mathematical requirements even
+where one implementation serves several of them.
+
+Native integers, strings, arrays, opaque handles and other host or
+wire data are representations at the implementation boundary only.
+For example an exact integer encoding denotes a point of the
+selected ℤ, and a polynomial encoding denotes a point of the selected
+R[x]; its coefficient map is part of the selected mathematical data.
+The public typed contract must bind every encoding to that actual
+object or morphism type. The category's research document identifies
+native routines and conversions for those denotations. The common
+binding supplies transport, registration, codecs, dispatch and
+lifetime. None is a mathematical operation.
 
 | Category | Versions | Specification | Engine research |
 | --- | --- | --- | --- |

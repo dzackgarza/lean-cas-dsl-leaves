@@ -8,14 +8,14 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | subgroup(G,K≤G) → Subobjects(Groups) with actual inclusion; alternating(n:ℕ) → subgroup of Sym(Fin(n)); kernel(f:G→H) → subgroup with actual kernel inclusion; center(G) → subgroup of G. | obj.subgroups.subgroup, obj.subgroups.alternating, obj.subgroups.kernel, obj.subgroups.center; compute on supplied group/subgroup presentation. |
-| @0 | stabilizer(G,action,x) → actual subgroup of G fixing x at the selected action. | obj.subgroups.action_stabilizer. The supplied action and point are part of the mathematical input; no enumeration of unrelated group actions. |
-| @0 | domain(S) → Groups; inclusion(S) → Arr(Groups); domain(square),inclusion(square) → actual group/arrow maps. | fun.subobjects_groups.domain, fun.subobjects_groups.inclusion, meth.inclusion. |
-| @0 | isAbelian(S),isCommutative(S),isFinite(S),cardinality(S) on admitted subgroup domains by the selected group/underlying-set route. | prop.is_abelian, prop.is_commutative, prop.is_finite, meth.cardinality; no separate subgroup arithmetic. |
+| @0 | For G∈Ob(Groups) and H:Subgroup G, the mono-arrow (H↪G)∈Ob(Subobjects(Groups)). Alternating(n)=(Alt(Fin n)↪Sym(Fin n)), kernel(f)=(ker f↪G), center(G)=(Z(G)↪G) for f:G⟶H, are the actual subgroup objects. | obj.subgroups.subgroup, obj.subgroups.alternating, obj.subgroups.kernel, obj.subgroups.center; compute on supplied group/subgroup presentation. |
+| @0 | For G∈Ob(Groups), X∈Ob(Sets), action homomorphism ρ:G⟶_Groups Sym(X) (the group Equiv.Perm X) and x:1⟶X, stabilizer is the subgroup object ({g∈G:ρ(g)(x)=x}↪G), with its actual ambient. | obj.subgroups.action_stabilizer. The supplied action and point are part of the mathematical input; no enumeration of unrelated group actions. |
+| @0 | Domain:Subobjects(Groups)⥤Groups and Inclusion:Subobjects(Groups)⥤Arr(Groups), object and square actions on the selected subgroup. | fun.subobjects_groups.domain, fun.subobjects_groups.inclusion, meth.inclusion. |
+| @0 | Decide the actual abelian/commutative/finiteness predicates via the selected group and set interfaces; card of the underlying domain is an object of Cardinals via the declared core functor. | prop.is_abelian, prop.is_commutative, prop.is_finite, meth.cardinality; no separate subgroup arithmetic. |
 
 ## Version 0
 

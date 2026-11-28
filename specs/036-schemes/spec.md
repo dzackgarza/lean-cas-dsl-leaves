@@ -8,11 +8,11 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | spec(R:CommRing) → Scheme; specMap(φ:R→S) → Spec(S)→Spec(R), actual contravariant action with source/target coordinate rings. | obj.schemes.spec_base and actual Mathlib Spec functor. Expose the map action where demanded; formal placement uses Lean, with no fabricated leaf call. |
+| @0 | Spec(R)∈Ob(Schemes) for R∈Ob(CommutativeRings); for φ:R⟶_CommRing S, Spec.map(φ):Spec(S)⟶_Schemes Spec(R), the action of the actual contravariant Spec functor. Use formal interpretation for the selected affine placements. | obj.schemes.spec_base and actual Mathlib Spec functor. Expose the map action where demanded; formal placement uses Lean, with no fabricated leaf call. |
 
 ## Version 0
 

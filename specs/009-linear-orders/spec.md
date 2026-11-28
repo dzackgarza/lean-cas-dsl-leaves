@@ -8,14 +8,14 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | finOrder(n) → Fin(n) with ordinary order; reverseFinOrder(n) → Fin(n) with opposite order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. |
-| @0 | linearOrder(X,le; partial-order and totality laws) → L; monotoneMap(L,K,f;monotone f) → Hom(L,K). | LinOrd; required general finite relation constructor only on admitted explicit tables. |
-| @0 | le(L,x,y:U(L)) → Prop; lt(L,x,y) → Prop; toPartialOrder(L),toPartialOrder(f); forget(L),forget(f). | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. |
-| @1 | orderNat(),orderInt(),orderRat(),orderReal() → LinearOrders; extend le,lt and both forget actions to their supported exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. |
+| @0 | For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. |
+| @0 | For X∈Ob(Sets) with a supplied total partial-order relation, construct the actual LinOrd object L; monotone f:U(L)⟶U(K) determines a morphism L⟶_LinearOrders K. | LinOrd; required general finite relation constructor only on admitted explicit tables. |
+| @0 | For L∈Ob(LinearOrders), le_L,lt_L:U(L)×U(L)⟶Ω. The actual functors LinearOrders⥤PartialOrders and LinearOrders⥤Sets act on the selected objects and monotone maps. | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. |
+| @1 | The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. |
 
 ## Version 0
 

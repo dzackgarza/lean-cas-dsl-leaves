@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | coreIso(S,T,e) → Hom_Core(Subobjects)(S,T), with forward/inverse squares and composition; rank(S) → Cardinal, rank(e) → equality arrow between actual rank values. | Actual Core(Subobjects(Mod_R)); fun.subobjects_modules.rank, meth.subobject_dim. |
-| @1 | Extend selected isomorphisms/rank and induced core forgetful action to integral and polynomial subobject domains of Subobjects(Modules)@1. | Same functor, actual coefficient ring and inclusion. Core of fun.subobjects_modules.forget retains the actual core arrow. |
+| @0 | An actual isomorphism e:S≅T in Subobjects(Mod_R) determines the arrow in its core, retaining both squares. Rank:Core(Subobjects(Mod_R))⥤Cardinals is Domain.core followed by module rank; its object value is an object of Disc(Cardinal), its map value the actual equality arrow. | Actual Core(Subobjects(Mod_R)); fun.subobjects_modules.rank, meth.subobject_dim. |
+| @1 | Extend rank, selected core isomorphisms and the core of the underlying-subobject functor to the admitted integral/polynomial subobjects. | Same functor, actual coefficient ring and inclusion. Core of fun.subobjects_modules.forget retains the actual core arrow. |
 
 ## Version 0
 

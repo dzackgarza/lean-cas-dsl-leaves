@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | E8() → IntegralLattice(Z); integral lattice object from admitted carrier/form, with actual integer lattice evidence; forgetForm(L),forgetForm(f) → BilinModule. | obj.integral_lattice.e8, fam.integral_lattice, fun.integral_lattice.forget_form; expose actual IntegralLattice constructor when required. Existing rootA constructors in BilWForm do not become IntegralLattice ports by spelling. |
-| @0 | rank(L),cardinality(L),pairing(L,x,y) use the selected carrier/form actions and actual module/set APIs. | Existing rank/cardinality and pairing declarations at their respective owners; no duplicated lattice rank operation. |
-| @1 | Actual metricDual(L),discriminant(L),toMetricDual(L),toDiscriminant(L) through the declared variable-value form interface; extend admitted integral-lattice maps and selected continuations on these forms. | BilWForm@1 operations with actual selected L and defining maps. Integer elementary divisors/invariants computed via their admitted quotient/group interfaces. Do not identify lattice with an arbitrary same-rank form. |
+| @0 | E8∈Ob(IntegralLattice(ℤ)) with its actual specified form and carrier; a selected admitted integral lattice is an object of IntegralLattice(R) with the formal lattice structure/evidence. ForgetForm:IntegralLattice(R)⥤BilinModule(R,R), with actual map action. | obj.integral_lattice.e8, fam.integral_lattice, fun.integral_lattice.forget_form; expose actual IntegralLattice constructor when required. Existing rootA constructors in BilWForm do not become IntegralLattice ports by spelling. |
+| @0 | Rank and cardinality use the declared core functors after actual carrier selection, with outputs in Cardinals. Pairing is the Sets morphism U(M)×U(M)⟶U(W) for the selected lattice form, with its actual value module W. | Existing rank/cardinality and pairing declarations at their respective owners; no duplicated lattice rank operation. |
+| @1 | Use actual BilWForm(R) metric dual/discriminant objects and their defining formed morphisms from the integral-form object, as specified by BilWForm@1. Extend the selected lattice/form maps and quotient continuations without losing the actual scalar/value/ambient data. | BilWForm@1 operations with actual selected L and defining maps. Integer elementary divisors/invariants computed via their admitted quotient/group interfaces. Do not identify lattice with an arbitrary same-rank form. |
 
 ## Version 0
 

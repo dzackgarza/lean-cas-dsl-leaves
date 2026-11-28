@@ -6,13 +6,13 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | admitCountable(X;Countable X) → CountableSets; forget(X),forget(f) → Sets with actual carrier and map. | clf.sets.countable and classifier forget; actual countability hypothesis. |
-| @0 | finiteToCountable(X),finiteToCountable(f) from the finite category; enumeratedToCountable(X),enumeratedToCountable(f) from the selected enumerated category. | fun.sets.finite_to_countable, fun.sets.enumerated_to_countable, whose actions belong to their respective source categories. Countability supplies no chosen enumeration. |
-| @0 | cardinality(X) uses the selected Core(Sets) cardinality action on the actual underlying set and returns a finite or countable cardinal, not a ranking. | meth.cardinality via declared underlying action. |
+| @0 | For X∈Ob(Sets) with Countable X, the admitted CountableSets object retains X and its actual countability evidence. Its forget functor to Sets returns X and the actual underlying map. | clf.sets.countable and classifier forget; actual countability hypothesis. |
+| @0 | FiniteSets⥤CountableSets and EnumeratedSets⥤CountableSets are the declared source-owned functors on objects and maps; no chosen enumeration follows from Countable X. | fun.sets.finite_to_countable, fun.sets.enumerated_to_countable, whose actions belong to their respective source categories. Countability supplies no chosen enumeration. |
+| @0 | Cardinality uses Core(Sets)⥤Disc(Cardinal) on the actual forgotten carrier, returning an object of Cardinals. | meth.cardinality via declared underlying action. |
 
 ## Version 0
 

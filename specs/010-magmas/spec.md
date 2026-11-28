@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | magma(X,m:X×X→X) → Magmas; hom(M,N,f:U(M)→U(N);f(m(x,y))=m'(f(x),f(y))) → Hom(M,N). | clf.sets.binary_operation total category and actual map law; required selected finite-table constructor exposure. |
-| @0 | multiply(M,x,y:U(M)) → U(M); forget(M) → U(M); forget(f) → actual carrier map. | Required general magma operation and agreement with selected monoid multiplication; clf.sets.binary_operation classifier-forget object/map action. No associativity or unit required. |
+| @0 | For X∈Ob(Sets), m:X×X⟶X, (X,m)∈Ob(Magmas) in the actual total of the binary-operation classifier. For (Y,n), f:X⟶Y satisfying f∘m=n∘(f×f) determines (X,m)⟶_Magmas(Y,n). | clf.sets.binary_operation total category and actual map law; required selected finite-table constructor exposure. |
+| @0 | For M∈Ob(Magmas), its selected binary operation m_M:U(M)×U(M)⟶U(M). The classifier forget functor Magmas⥤Sets acts on M and its actual multiplication-preserving arrows. | Required general magma operation and agreement with selected monoid multiplication; clf.sets.binary_operation classifier-forget object/map action. No associativity or unit required. |
 
 ## Version 0
 

@@ -6,12 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | principalIdeal(R,a:R) → Ideal(R); equal(R,I,J:Ideal(R)) → Prop, initially R=ℤ and selected principal ideals; identity/equality arrow in Disc(Ideal(R)) when admitted. | Modules/Operations idealsCategory; required PrincipalIdeal and admitted equality declarations based on actual Ideal.span and ideal equality. Retain the actual base R and ideal value. |
-| @0 | annihilator(R,M) is the input ideal produced by the Core(Modules) functor, consumed by the same equality operation; it does not define a separate generator-valued API. | fun.modules.annihilator is Core(Modules)-owned; no ideal-membership/arithmetic port is implied merely by a scalar encoding. |
+| @0 | For commutative R, Ideals(R)=Disc(Ideal R). For a:1⟶U(R), principalIdeal_R(a)=⟨Ideal.span{a(*)}⟩∈Ob(Ideals(R)). Equality compares the actual ideals, initially for R=ℤ and selected principal ideals; the equality arrow is an arrow of Disc(Ideal R). The ideal is not a point of R. | Modules/Operations idealsCategory; required PrincipalIdeal and admitted equality declarations based on actual Ideal.span and ideal equality. Retain the actual base R and ideal value. |
+| @0 | The input to this equality can be Ann_R(M)∈Ob(Ideals(R)) produced by the declared Core(Mod_R) functor. For R=ℤ an ideal may be encoded by its unique nonnegative generator, but that encoding denotes the ideal object, not an integer point. | fun.modules.annihilator is Core(Modules)-owned; no ideal-membership/arithmetic port is implied merely by a scalar encoding. |
 
 ## Version 0
 

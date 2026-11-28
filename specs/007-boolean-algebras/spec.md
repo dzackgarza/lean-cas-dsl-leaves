@@ -8,14 +8,14 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | powerBooleanAlgebra(X) → BooleanAlgebras on Set(X); forget(B) → U(B); forget(f) → actual Boolean homomorphism's set map. | obj.boolean_algebras.power_set, fun.boolean_algebras.forget. |
-| @0 | union(B,a,b:U(B)) → U(B); intersection(B,a,b) → U(B); difference(B,a,b) → U(B); symmetricDifference(B,a,b) → U(B); subset(B,a,b) → Prop. | op.boolean_algebras.union, op.boolean_algebras.inter, op.boolean_algebras.diff, op.boolean_algebras.symm_diff, op.boolean_algebras.subset. For power objects these are actual set operations. |
-| @0 | complement(B,a) → U(B), relative to selected top; bottom(B),top(B) → U(B), when demanded by selected set algebra. | Required expose selected Boolean complement and bounds, or derive by the registered difference and actual top/bottom; do not define relative to a different ambient. |
-| @1 | Extend powerBooleanAlgebra and the five operations/complement/bounds to explicit finite subsets of admitted named ambient sets and specified symbolic subsets. | Same declarations and chosen ambient. Decision of subset/equality restricted to supported representations. |
+| @0 | For X∈Ob(Sets), BoolAlg.of(Set X)∈Ob(BooleanAlgebras) is the power Boolean algebra. Forget:BooleanAlgebras⥤Sets with actual Boolean homomorphism action. | obj.boolean_algebras.power_set, fun.boolean_algebras.forget. |
+| @0 | For B∈Ob(BooleanAlgebras), union_B,inter_B,diff_B,symmDiff_B:U(B)×U(B)⟶U(B); subset_B:U(B)×U(B)⟶Ω, the selected order predicate. On 𝒫(X) these are union/intersection/difference/symmetric difference/containment. | op.boolean_algebras.union, op.boolean_algebras.inter, op.boolean_algebras.diff, op.boolean_algebras.symm_diff, op.boolean_algebras.subset. For power objects these are actual set operations. |
+| @0 | Require complement_B:U(B)⟶U(B) and bottom_B,top_B:1⟶U(B), or use the actual declared difference with top. For a power Boolean algebra top is X and bottom is ∅. | Required expose selected Boolean complement and bounds, or derive by the registered difference and actual top/bottom; do not define relative to a different ambient. |
+| @1 | Extend the same morphisms to the explicit finite subsets of named ambient objects and the specified symbolic subsets, preserving the actual chosen power object. | Same declarations and chosen ambient. Decision of subset/equality restricted to supported representations. |
 
 ## Version 0
 

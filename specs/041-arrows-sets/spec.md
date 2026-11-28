@@ -6,12 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | arrow(f:X→Y) → Arr(Sets); square(f,g,a:X→X',b:Y→Y';g∘a=b∘f) → Hom_Arr(f,g); domain/codomain projections yield X,Y and a,b; identity/composition are those of actual squares. | ConstructorRegistration and actual Arrow category. Expose selected projections where demanded, otherwise use the formal arrow construction. |
-| @0 | arrowMap(F,f),arrowMap(F,square) → Arr(D) for selected declared F:Sets→D; in particular whole-subset action with actual square. | ctor.arrow action on the selected functor; actual component maps, not independent graph evaluator. Underlying map primitives are Sets-owned. |
+| @0 | For f:X⟶_Sets Y, Arrow.mk f∈Ob(Arr(Sets)); an arrow to g:X'⟶Y' is (a:X⟶X',b:Y⟶Y') satisfying g∘a=b∘f. Domain and codomain functors return X,Y and a,b respectively; identities and composites use the actual squares. | ConstructorRegistration and actual Arrow category. Expose selected projections where demanded, otherwise use the formal arrow construction. |
+| @0 | For a selected declared functor F:Sets⥤D, Arr(F):Arr(Sets)⥤Arr(D) sends f to F(f) and (a,b) to (F(a),F(b)). In particular the whole-subset action retains the square (f,f); it does not introduce another map evaluator. | ctor.arrow action on the selected functor; actual component maps, not independent graph evaluator. Underlying map primitives are Sets-owned. |
 
 ## Version 0
 

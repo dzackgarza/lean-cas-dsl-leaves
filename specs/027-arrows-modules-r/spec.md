@@ -8,16 +8,16 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | arrow(f:M→N) → Arr(Mod_R); square(f,g,a:M→M',b:N→N';g∘a=b∘f) → Hom_Arr(f,g). | Actual Arrow construction and commutative-square type. |
-| @0 | kernel(f) → Subobjects(Mod_R) with inclusion K→M; kernel(square) → induced square between kernel subobjects. | fun.arrows_modules.kernel, meth.kernel, meth.arrow_ker. |
-| @0 | image(f) → Subobjects(Mod_R) with inclusion I→N; image(square) → induced subobject map. | fun.arrows_modules.image, meth.arrow_im. |
-| @0 | cokernel(f) → Quotients(Mod_R) with projection N→Q; cokernel(square) → induced quotient map. | fun.arrows_modules.cokernel, meth.arrow_coker. |
-| @0 | coimage(f) → Quotients(Mod_R) with projection M→Coim(f); coimage(square) → induced quotient map; coimageImageComparison(f) → actual coimage-to-image arrow and selected inverse. | fun.arrows_modules.coimage, fun.arrows_modules.coimage_image_comparison, meth.arrow_coim, meth.arrow_coimage_image_comparison, cell.modules.coimage_image. Module maps belong to Modules(R). |
-| @1 | Extend arrow, square and all five functor actions to selected polynomial derivative and exact integral presentation arrows of Modules@1. | Same declarations, retaining the actual selected subquotient maps and their domains. |
+| @0 | For f:M⟶_Mod_R N, Arrow.mk f∈Ob(Arr(Mod_R)). For f,g with endpoints M,N and M',N', a:M⟶M',b:N⟶N' satisfying g∘a=b∘f, (a,b) is the actual arrow Arrow.mk f⟶_Arr(Mod_R)Arrow.mk g. | Actual Arrow construction and commutative-square type. |
+| @0 | Kernel:Arr(Mod_R)⥤Subobjects(Mod_R), f↦(ker(f)↪M), and a square ↦ the induced actual square on these mono arrows. | fun.arrows_modules.kernel, meth.kernel, meth.arrow_ker. |
+| @0 | Image:Arr(Mod_R)⥤Subobjects(Mod_R), f↦(im(f)↪N), and the induced map of actual mono-arrow objects. | fun.arrows_modules.image, meth.arrow_im. |
+| @0 | Cokernel:Arr(Mod_R)⥤Quotients(Mod_R), f↦(N↠coker(f)), and square ↦ actual induced epi-arrow square. | fun.arrows_modules.cokernel, meth.arrow_coker. |
+| @0 | Coimage:Arr(Mod_R)⥤Quotients(Mod_R), f↦(M↠coim(f)); comparison:Arr(Mod_R)⥤Arr(Mod_R) sends f to the actual arrow coim(f)⟶im(f). Retain the chosen inverse comparison in Mod_R and the induced map of actual arrows. | fun.arrows_modules.coimage, fun.arrows_modules.coimage_image_comparison, meth.arrow_coim, meth.arrow_coimage_image_comparison, cell.modules.coimage_image. Module maps belong to Modules(R). |
+| @1 | Extend the same functors and squares to the selected polynomial-derivative and integral-presentation maps. | Same declarations, retaining the actual selected subquotient maps and their domains. |
 
 ## Version 0
 

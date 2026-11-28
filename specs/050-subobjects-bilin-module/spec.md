@@ -6,13 +6,13 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | subobject(B,K,j:K↪B) → Subobjects(BilinModule(R,W)); subobjectMap(S,T,a,b; actual square) → Hom(S,T); domain(S) → BilinModule(R,W); inclusion(S) → Arr(BilinModule); their map actions. | Actual formed mono-arrow category; fun.subobjects_bilin_module.domain, fun.subobjects_bilin_module.inclusion, meth.bilin_module.inclusion. Retain underlying module inclusion and actual restricted pairing. |
-| @0 | The selected restriction of B along an admitted ordinary module mono uses lift.bilin_module.restrict; the resulting actual formed mono is this subobject's input. | Lift remains owned by its declared source interface, not a duplicate subobject computation. |
-| @1 | Extend subobject, domain, inclusion and square actions to actual change-value and successive restriction lift outputs with their selected parameter and comparison data. | Same declarations; lift.bilin_module.change_value_restriction and actual composite continuations supply the selected inputs. |
+| @0 | For C=BilinModule(R,W), a selected mono j:K↪B in C defines (j,Mono j)∈Ob(Subobjects(C)), and a commuting square defines its morphism. Domain:Subobjects(C)⥤C and Inclusion:Subobjects(C)⥤Arr(C) on actual objects and square actions. | Actual formed mono-arrow category; fun.subobjects_bilin_module.domain, fun.subobjects_bilin_module.inclusion, meth.bilin_module.inclusion. Retain underlying module inclusion and actual restricted pairing. |
+| @0 | For the selected ordinary-module mono i:K↪Forget(B), the registered lift at the arrow interface supplies the actual formed mono j:B'↪B. This mono is the selected subobject's input, with all its dependent comparison maps. | Lift remains owned by its declared source interface, not a duplicate subobject computation. |
+| @1 | Extend the same mono-arrow objects, domain/inclusion functors and square actions to the actual successive change-value and restriction lift outputs. | Same declarations; lift.bilin_module.change_value_restriction and actual composite continuations supply the selected inputs. |
 
 ## Version 0
 

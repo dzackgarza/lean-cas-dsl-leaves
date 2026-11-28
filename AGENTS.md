@@ -5,7 +5,7 @@ preserves historical design discussion, not a competing authority.
 
 ## Implement a category
 
-Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and released contract. Work in that feature directory.
+Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and released contract. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
 
 A leaf implements one version of a category's declared interface. The purpose
 is to expose existing mathematical software through that interface with

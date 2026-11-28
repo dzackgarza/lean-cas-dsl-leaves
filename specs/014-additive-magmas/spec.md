@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | additiveMagma(X,add:X×X→X) → AdditiveMagmas; additiveMap(A,B,f;preserves add) → Hom(A,B); forget(A),forget(f) → selected carrier/map. | Actual AdditiveMagmas; required finite-table constructor, typed forgetful action and map exposure. |
-| @0 | add(A,x,y:U(A)) → U(A). | Required general additive operation and comparison to existing op.additive_monoids.add on selected restriction. No implicit identification with a multiplicative operation. |
+| @0 | For X∈Ob(Sets), a:X×X⟶X, construct (X,a)∈Ob(AdditiveMagmas). An additive map f:X⟶Y obeys f∘a=b∘(f×f), giving the actual morphism in AdditiveMagmas. Its forget functor sends objects and morphisms to their selected Sets data. | Actual AdditiveMagmas; required finite-table constructor, typed forgetful action and map exposure. |
+| @0 | For A∈Ob(AdditiveMagmas), add_A:U(A)×U(A)⟶U(A). Its selected law is not a multiplicative structure. | Required general additive operation and comparison to existing op.additive_monoids.add on selected restriction. No implicit identification with a multiplicative operation. |
 
 ## Version 0
 

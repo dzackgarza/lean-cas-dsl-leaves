@@ -6,13 +6,13 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | evaluate((S,P),A:Set(ambient(S))) → Prop, P the actual selected predicate; for set_eq, decide A=range(i_S). | Actual Elements(ambientSubsetPredicates) object and typed predicate application, with fun.subsets.set_eq. Required evaluation/port exposure where needed. |
-| @0 | transport((S,P),e:S≅T) → (T, A↦P(ambientEquiv(e)⁻¹(A))) with actual element-category arrow; projection returns S. | Actual elements construction and underlying ambientSubsetPredicates action at Core(Subobjects). |
-| @1 | Extend evaluation and transport to the admitted named/image/progression/primitive-coset subobjects using actual ambient inclusions and exact decidable comparisons. | Same selected predicate; no arbitrary symbolic extensionality claim. |
+| @0 | For actual Elements(SubsetPredicatesFunctor) object (S,P), P:𝒫(ambient(S))⟶Ω and A:1⟶𝒫(ambient(S)), evaluate P∘A:1⟶Ω. On selected set_eq, this is A=range(i_S) in the actual ambient. | Actual Elements(ambientSubsetPredicates) object and typed predicate application, with fun.subsets.set_eq. Required evaluation/port exposure where needed. |
+| @0 | For e:S≅T, transported P':𝒫(ambient(T))⟶Ω is A↦P(ambientEquiv(e)⁻¹[A]); the actual element-category arrow (S,P)⟶(T,P') projects to e. Projection:Elements(SubsetPredicatesFunctor)⥤Core(Subobjects(Sets)). | Actual elements construction and underlying ambientSubsetPredicates action at Core(Subobjects). |
+| @1 | Extend predicate evaluation and transport to the selected named/image/progression/primitive-coset domains, using the same actual ambient and maps. | Same selected predicate; no arbitrary symbolic extensionality claim. |
 
 ## Version 0
 

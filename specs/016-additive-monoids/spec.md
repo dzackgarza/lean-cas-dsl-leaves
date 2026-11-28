@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | additiveMonoid(X,add,z;associativity,unit laws) → AdditiveMonoids; additiveMap(A,B,f;preserves add,zero) → Hom(A,B); vectors(R,n) → additive monoid Rⁿ. | Actual AddMonCat constructor exposure; obj.additive_monoids.vectors. |
-| @0 | add(A,x,y:U(A)) → U(A); zero(A) → 1→U(A); forget(A),forget(f) → Sets; toAdditiveSemigroup(A),toAdditiveSemigroup(f). | op.additive_monoids.add, fun.additive_monoids.underlying; required zero and actual additive-semigroup projection where absent. |
-| @0 | Finite sums on the selected commutative refinement use the Sets-owned declared binder, including empty sum; no multiplication follows from this interface. | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
+| @0 | For X∈Ob(Sets), a:X×X⟶X and z:1⟶X satisfying associativity and both zero laws, construct the actual AddMonCat object. Its arrows preserve addition and zero. For A∈Ob(AdditiveMonoids), n∈ℕ, the pointwise additive monoid A^Fin(n)∈Ob(AdditiveMonoids). | Actual AddMonCat constructor exposure; obj.additive_monoids.vectors. |
+| @0 | For A∈Ob(AdditiveMonoids), add_A:U(A)×U(A)⟶U(A); zero_A:1⟶U(A); forget:AdditiveMonoids⥤Sets and the actual projection to AdditiveSemigroups. | op.additive_monoids.add, fun.additive_monoids.underlying; required zero and actual additive-semigroup projection where absent. |
+| @0 | Finite sums use the declared Sets morphism sumOver_S:U(Y)^X⟶U(Y) at the actual additive commutative refinement Y and finite subset point S. Empty sum is zero_Y:1⟶U(Y). | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
 
 ## Version 0
 

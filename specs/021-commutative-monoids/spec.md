@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | commutativeMonoid(M;commutative multiplication) → CommutativeMonoids; toMonoid(M),toMonoid(f) → actual monoid/hom. | Actual commutative monoid structure, fun.commutative_monoids.monoid. |
-| @0 | mul,one and natural powers at the selected monoid; finiteProduct(X,M,S,f) uses the declared Sets binder with this commutative parameter, including empty product. | op.monoids.mul, op.monoids.one, mor.sets.monoid_power, mor.sets.finite_product and bind.sets.finite_product; selected admitted domains as parent versions extend. |
+| @0 | For a commutative monoid structure on a selected M, the corresponding actual CommutativeMonoids object and its functor to Monoids on objects and arrows. | Actual commutative monoid structure, fun.commutative_monoids.monoid. |
+| @0 | Use mul_M:U(M)×U(M)⟶U(M), one_M:1⟶U(M), and power_M:U(M)×ℕ⟶U(M) at the actual monoid. For S:1⟶𝒫_fin(X), the Sets binder productOver_S:U(M)^X⟶U(M) has the selected commutative parameter. | op.monoids.mul, op.monoids.one, mor.sets.monoid_power, mor.sets.finite_product and bind.sets.finite_product; selected admitted domains as parent versions extend. |
 
 ## Version 0
 

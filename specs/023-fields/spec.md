@@ -8,14 +8,14 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | rationals() → Fields; primeResidues(p;Nat.Prime p) → Fields on ZMod(p); forget(K),forget(f) → CommutativeRings. | obj.fields.rationals, obj.fields.prime_residues, clf.commutative_rings.field. |
-| @0 | inverse(K,a:Kˣ) → K; divide(K,a:K,b:Kˣ) → K; arithmetic and exact map application via the selected underlying ring and actual unit maps. | op.groups.inverse and mor.sets.divide through declared units/field actions. If nonzero-to-unit admission is needed, expose the existing field construction; no division by zero. |
-| @1 | Admit the actual F9x/F9y fields and both directions of their selected comparison; map the actual generator and constants and compose the actual inverse maps. | clf.commutative_rings.field and cmp.f9.translation; comparison belongs to CommutativeRings, field evidence is actual. |
-| @2 | reals(),complexes() → Fields; extend arithmetic, inverse and division to the selected exact algebraic point domains and actual field maps. | obj.fields.reals, obj.fields.complexes; selected coefficient/inclusion maps and same ring/units interfaces. |
+| @0 | ℚ as a field object; for p∈ℕ with Nat.Prime p the actual prime residue field ZMod p∈Ob(Fields). Classifier forget:Fields⥤CommutativeRings on objects and actual field homomorphisms. | obj.fields.rationals, obj.fields.prime_residues, clf.commutative_rings.field. |
+| @0 | For K∈Ob(Fields), the selected unit domain U(K)^×; inversion is the Groups inverse map on the actual units group, and its composite with the inclusion gives U(K)^×⟶U(K). Division is divide:U(K)×U(K)^×⟶U(K). The nonzero-element refinement uses its actual unit admission. | op.groups.inverse and mor.sets.divide through declared units/field actions. If nonzero-to-unit admission is needed, expose the existing field construction; no division by zero. |
+| @1 | The selected F9x and F9y field refinements of the two actual quotient rings, with their admitted isomorphism in Fields and both actual directions. Constants and generator actions follow the actual underlying ring maps. | clf.commutative_rings.field and cmp.f9.translation; comparison belongs to CommutativeRings, field evidence is actual. |
+| @2 | ℝ,ℂ as actual field objects; extend selected arithmetic, unit inversion/division and actual field maps to exact algebraic points in their carriers. | obj.fields.reals, obj.fields.complexes; selected coefficient/inclusion maps and same ring/units interfaces. |
 
 ## Version 0
 

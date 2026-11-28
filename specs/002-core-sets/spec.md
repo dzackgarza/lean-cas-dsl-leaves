@@ -8,16 +8,16 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | specifiedIso(X,Y,e:X≅Y) → Hom_Core(X,Y); forward(e):X→Y; inverse(e):Y→X; compose(e:X≅Y,d:Y≅Z) → X≅Z | mor.core_sets.specified_iso; actual CoreHom and Iso components, with both inverse laws. |
-| @0 | cardinality(X) → Cardinal; cardinality(e:X≅Y) → Hom_DiscreteCard(card(X),card(Y)) | fun.sets.cardinality, meth.cardinality; retain exact cardinal object and the actual discrete arrow. |
-| @1 | `coreRev(n) → Core(Sets)(Fin(n),Fin(n))`; `twoSubsets(X) → TwoSubsets(X)` in Sets; `twoSubsetsMap(e:X≅Y) → TwoSubsets(X)→TwoSubsets(Y)` by direct image, with inverse map from e⁻¹. | `mor.core_sets.fin_rev`, `cmp.sets.fin_reversal`, `fun.core_sets.two_subsets` object/map actions. |
-| @1 | Extend specifiedIso, inverse, composition, cardinality and induced direct images to all admitted finite subset/finite carrier isomorphisms. | Same declarations and whole-map equality. |
-| @2 | `automorphisms(X) → Aut(X)` in Groups; `endomorphisms(X) → End(X)` in Monoids; both map actions along e:X≅Y by conjugation e∘(-)∘e⁻¹, on admitted finite carriers. Retain the actual comparison Aut(X)≅Units(End(X)). | `fun.core_sets.automorphisms`, `fun.core_sets.endomorphisms`, `cell.core_sets.automorphisms_units`; these later outputs do not gate the first finite extent/cardinality interface. |
-| @2 | Extend cardinality and its map action to admitted named countable and finite algebraic carriers, including Q[x] and finite-dimensional Q-spaces. | fun.sets.cardinality; actual selected carrier and finite/countable result. No general isomorphism search. |
+| @0 | For X,Y∈Ob(Sets) and an actual isomorphism e:X≅Y, CoreHom.mk(e) : X⟶_Core(Sets)Y. Its forward arrow f:X⟶Y and inverse g:Y⟶X satisfy g∘f=id_X, f∘g=id_Y. Composition uses those maps. | mor.core_sets.specified_iso; actual CoreHom and Iso components, with both inverse laws. |
+| @0 | card : Core(Sets) ⥤ Cardinals=Disc(Cardinal); card(X)=⟨Cardinal.mk X⟩ ∈ Ob(Cardinals). For e:X≅Y, card(e):card(X)⟶_Cardinals card(Y), the arrow of equality of the two cardinals. | fun.sets.cardinality, meth.cardinality; retain exact cardinal object and the actual discrete arrow. |
+| @1 | coreRev_n : Fin(n)⟶_Core(Sets)Fin(n) with both arrows Fin.rev; TwoSubsets : Core(Sets)⥤Sets, X↦{A∈𝒫(X):card(A)=2}, e↦direct image along e.forward. The inverse action uses e.inverse. | `mor.core_sets.fin_rev`, `cmp.sets.fin_reversal`, `fun.core_sets.two_subsets` object/map actions. |
+| @1 | Extend the finite isomorphism, inverse, composition, cardinality and direct-image actions to the stated finite subset and carrier domains, with equality of the actual whole maps. | Same declarations and whole-map equality. |
+| @2 | Aut : Core(Sets)⥤Groups and End : Core(Sets)⥤Monoids. Aut(X) is the group of invertible endomorphisms of X; End(X) is its endomorphism monoid. Along e:X≅Y each map acts by a↦e∘a∘e⁻¹. Retain Aut(X)≅Units(End(X)) in Groups. | `fun.core_sets.automorphisms`, `fun.core_sets.endomorphisms`, `cell.core_sets.automorphisms_units`; these later outputs do not gate the first finite extent/cardinality interface. |
+| @2 | Extend card and its equality-arrow action to the selected named countable and finite algebraic objects, including ℚ[x] and ℚⁿ as sets. Their target remains Disc(Cardinal). | fun.sets.cardinality; actual selected carrier and finite/countable result. No general isomorphism search. |
 
 ## Version 0
 

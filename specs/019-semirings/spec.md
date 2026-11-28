@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | naturals() → Semirings; numeral(S,n:ℕ) → 1→U(S); add(S,x,y),mul(S,x,y) → U(S); pow(S,x,n:ℕ) → U(S). | obj.semirings.naturals, num.semirings, op.semirings.add, op.semirings.mul, op.semirings.pow. |
-| @0 | toMonoid(S),toMonoid(f); forget(S),forget(f); selected carrier comparison (and inverse). | fun.semirings.monoid, fun.semirings.forget, cell.semirings.carrier. Use selected additive/multiplicative units. |
-| @0 | semiringMap(S,T,f;preserves +,×,0,1) → Hom(S,T); application/composition/equality at the admitted exact maps. | Actual semiring morphism type; constructor/admission at formal owner. Extend these operations along later ring-to-semiring actions. |
+| @0 | ℕ as the declared Semirings object. For S∈Ob(Semirings), k∈ℕ, numeral_{S,k}:1⟶U(S), add_S,mul_S:U(S)×U(S)⟶U(S), pow_{S,k}:U(S)⟶U(S) (the actual fixed-exponent family). | obj.semirings.naturals, num.semirings, op.semirings.add, op.semirings.mul, op.semirings.pow. |
+| @0 | The functors Semirings⥤Monoids and Semirings⥤Sets, with their actual object/morphism actions and the registered natural carrier comparison and inverse. | fun.semirings.monoid, fun.semirings.forget, cell.semirings.carrier. Use selected additive/multiplicative units. |
+| @0 | For S,T∈Ob(Semirings), a map f:U(S)⟶U(T) preserving +,×,0,1 determines the actual arrow S⟶_Semirings T. Application via U(f) to points, composition and extensional equality on admitted maps. | Actual semiring morphism type; constructor/admission at formal owner. Extend these operations along later ring-to-semiring actions. |
 
 ## Version 0
 

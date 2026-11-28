@@ -6,13 +6,13 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | quotient(M,Q,p:M↠Q) → Quotients(Mod_R) with actual admitted epi; projection(Q) → Arr(Mod_R) containing p; codomain(Q) → Mod_R; their actions on quotient squares. | Actual quotient category in Modules/Operations; fun.quotients_modules.projection, fun.quotients_modules.codomain, meth.quotient_projection, meth.quotient_codomain. |
-| @0 | desc(Q,g:M→N;g factors through p at the actual relation) → Q→N, with g=desc∘p; actual comparison/induced map for selected quotient presentations. | Use actual selected quotient/epi universal-property declaration at formal owner; if needed expose the mediator, not a guessed lift based on quotient dimension. |
-| @1 | Extend the quotient, projection, codomain and mediator map domains to exact integral relation presentations and selected polynomial modules; retain actual relation and maps. | Same declared quotient operations; ordinary module coimage/cokernel computations are Arrows(Modules)-owned. |
+| @0 | For p:M↠Q an actual epi in Mod_R, the quotient object is (p,Epi p)∈Ob(Quotients(Mod_R)), the full subcategory of Arr(Mod_R) on epis. Projection:Quotients(Mod_R)⥤Arr(Mod_R) and Codomain:Quotients(Mod_R)⥤Mod_R send p to its actual arrow and Q; maps to the actual square and its codomain component. | Actual quotient category in Modules/Operations; fun.quotients_modules.projection, fun.quotients_modules.codomain, meth.quotient_projection, meth.quotient_codomain. |
+| @0 | For selected epi p:M↠Q and g:M⟶_Mod_R N killing its actual relation kernel, the unique desc:Q⟶_Mod_R N with desc∘p=g. Return that linear map with actual endpoints (existence/uniqueness from the module quotient's universal property). | Use actual selected quotient/epi universal-property declaration at formal owner; if needed expose the mediator, not a guessed lift based on quotient dimension. |
+| @1 | Extend quotient objects, projections/codomain actions and mediators to exact integral/polynomial presentations, retaining actual relation and quotient map. | Same declared quotient operations; ordinary module coimage/cokernel computations are Arrows(Modules)-owned. |
 
 ## Version 0
 

@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | powerSeriesTopMonoid(R) → HausdorffTopologicalMonoids on R[[t]]; underlyingAdditiveCommMonoid(Y), underlyingAdditiveCommMonoid(f). | obj.hausdorff_topological_monoids.power_series, fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid. |
-| @0 | summableFamily(Y,I,f:I→U(Y);Summable f) → admitted summable input; actual sum(f) and requested coefficient maps use Sets-owned declared binders and series coefficient operations. | obj.sets.summable_families, bind.sets.real_series, bind.sets.complex_series, bind.sets.power_series_sum. Summability is a mathematical domain hypothesis; no backend success implies it. |
+| @0 | For commutative R, PowerSeries R with its declared t-adic additive topology is the actual HausdorffTopologicalCommutativeMonoids object. The functor to AdditiveCommutativeMonoids acts on it and the actual declared maps. | obj.hausdorff_topological_monoids.power_series, fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid. |
+| @0 | For Y in this topological category and I∈Ob(Sets), summableFamilies(Y,I)={f:I→U(Y):Summable f} is the declared Sets object. The corresponding sum maps to U(Y) are the Sets-owned binders at their actual scalar/series specializations. The summability proposition is an admission condition, not an engine convergence flag. | obj.sets.summable_families, bind.sets.real_series, bind.sets.complex_series, bind.sets.power_series_sum. Summability is a mathematical domain hypothesis; no backend success implies it. |
 
 ## Version 0
 

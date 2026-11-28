@@ -8,13 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | additiveGroup(X,add,z,neg;additive group laws) → AdditiveGroups; additiveGroupMap(A,B,f;preserves add,zero) → Hom(A,B). | Actual AddGrpCat; required finite-table and homomorphism constructor exposure. |
-| @0 | negate(A,x:U(A)) → U(A); toAdditiveMonoid(A),toAdditiveMonoid(f); toGroup(A),toGroup(f) with multiplication the selected addition. | Required selected negation exposure; fun.additive_groups.additive_monoid, fun.additive_groups.to_groups; inverse uses actual group presentation if so derived. |
-| @0 | carrierComparison(A) and its inverse between the two declared carrier routes; transport along the actual maps. | cell.additive_groups.carrier. Compare the carriers, not ring addition with multiplication. |
+| @0 | For X∈Ob(Sets), a:X×X⟶X, z:1⟶X, neg:X⟶X satisfying additive group laws, construct the AddGrpCat object. Actual arrows preserve addition and zero. | Actual AddGrpCat; required finite-table and homomorphism constructor exposure. |
+| @0 | For A∈Ob(AdditiveGroups), neg_A:U(A)⟶U(A); the functors AdditiveGroups⥤AdditiveMonoids and AdditiveGroups⥤Groups (multiplicative wrapper of the selected additive structure), with their actual object/map actions. | Required selected negation exposure; fun.additive_groups.additive_monoid, fun.additive_groups.to_groups; inverse uses actual group presentation if so derived. |
+| @0 | The registered natural isomorphism of the two selected carrier functors on AdditiveGroups: each component is an isomorphism of Sets objects with its actual two arrows, natural in the actual group maps. | cell.additive_groups.carrier. Compare the carriers, not ring addition with multiplication. |
 
 ## Version 0
 

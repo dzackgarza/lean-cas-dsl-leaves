@@ -6,14 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | coreIso(S,T,e) → Hom_Core(Subobjects)(S,T) with actual inverse square; ambientEquiv(e):ambient(S)≅ambient(T) and domainEquiv(e):domain(S)≅domain(T). | Actual Core of the mono-arrow category; Foundation/Subsets ambientEquiv and selected projections. |
-| @0 | pointPredicates(S) → (ambient(S)→Prop) in Sets; pointPredicates(e)(p) → p∘ambientEquiv(e)⁻¹; subsetPredicates(S) → (Set(ambient(S))→Prop); subsetPredicates(e)(p)(A) → p(preimage of A under ambientEquiv(e)). | fun.subsets.point_predicates, fun.subsets.subset_predicates; use actual ambient equivalence and inverse transport. |
-| @0 | contains(S) → (S,p) in PointPredicates, p(x) means x∈range(i); contains(e) → actual element-category map. set_eq(S) → (S,P) in SubsetPredicates, P(A) means A=range(i); set_eq(e) → induced element-category map. | fun.subsets.contains, fun.subsets.set_eq. These are predicate-valued functor actions, not Boolean operations on a subobject with no argument. |
-| @1 | Extend all these functor actions and selected core comparisons to named and admitted symbolic subobjects of Subobjects(Sets)@1/2. | Same declared domains/transport; native decisions evaluated at actual points or subset arguments in target categories. |
+| @0 | For S,T∈Ob(Subobjects(Sets)), e:S≅T determines the arrow in Core(Subobjects(Sets)), retaining its two squares. The ambient and domain components induce the actual isomorphisms ambient(S)≅ambient(T), domain(S)≅domain(T) in Sets. | Actual Core of the mono-arrow category; Foundation/Subsets ambientEquiv and selected projections. |
+| @0 | PointPredicatesFunctor:Core(Subobjects(Sets))⥤Sets, S↦Ω^ambient(S), e↦p↦p∘ambientEquiv(e)⁻¹; SubsetPredicatesFunctor sends S↦Ω^𝒫(ambient(S)), e↦P↦(A↦P(ambientEquiv(e)⁻¹[A])). These are the actual predicate-set functors. | fun.subsets.point_predicates, fun.subsets.subset_predicates; use actual ambient equivalence and inverse transport. |
+| @0 | Contains:Core(Subobjects(Sets))⥤Elements(PointPredicatesFunctor), S↦(S,p_S:ambient(S)⟶Ω) with p_S(x)=(x∈range i_S). SetEq:Core(Subobjects(Sets))⥤Elements(SubsetPredicatesFunctor), S↦(S,P_S:𝒫(ambient(S))⟶Ω) with P_S(A)=(A=range i_S). Map actions are the actual lifted core isomorphism arrows preserving these predicates. | fun.subsets.contains, fun.subsets.set_eq. These are predicate-valued functor actions, not Boolean operations on a subobject with no argument. |
+| @1 | Extend the same functors and comparisons to selected named/symbolic subobjects, with actual ambient and inclusion maps. | Same declared domains/transport; native decisions evaluated at actual points or subset arguments in target categories. |
 
 ## Version 0
 

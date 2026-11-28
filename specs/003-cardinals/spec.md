@@ -8,17 +8,17 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | finite(n:ℕ) → Discrete(Cardinal); equal(κ,λ) → Prop on finite cardinal objects; pow(κ,λ) → Cardinal on finite values (including zero exponent) | lit.cardinals; declared equality; required finite restriction of Cardinal.power with its actual formal signature. |
-| @0 | toCardinalities(κ) → κ as an object of Cardinalities; map the actual equality arrow to its order arrow. | fun.cardinals.to_cardinalities. |
-| @1 | aleph0() → Discrete(Cardinal); extend equal and toCardinalities to finite cardinals and ℵ₀. | lit.cardinals; do not identify different infinite cardinals by an infinity sentinel. |
+| @0 | Cardinals=Disc(Cardinal). A finite cardinal literal n denotes the object ⟨(n:Cardinal)⟩, not the natural point n. Equality is equality in this discrete category. For κ,λ∈Ob(Cardinals), require the object operation (κ,λ)↦⟨κ.as ^ λ.as⟩ (the actual Pow Cardinal Cardinal operation) on finite cardinals, and its discrete equality-arrow action. The finite result remains a cardinal. | lit.cardinals; declared equality; required finite restriction of cardinal exponentiation (the actual Pow Cardinal Cardinal instance) with its actual formal signature. |
+| @0 | CardinalsToCardinalities : Disc(Cardinal)⥤Cardinalities, ⟨κ⟩↦κ, and the actual equality arrow maps to the corresponding inequality arrow. | fun.cardinals.to_cardinalities. |
+| @1 | The literal ℵ₀ denotes ⟨Cardinal.aleph0⟩∈Ob(Cardinals). Extend actual equality and the preceding functor to this object and finite cardinal objects. | lit.cardinals; do not identify different infinite cardinals by an infinity sentinel. |
 
 ## Version 0
 
-Discrete Cardinal category with finite values, as in Foundation/Cardinality and lit.cardinals. Exact arbitrary natural-size literals and equality of their denotations. Include the finite restriction of Cardinal.power (including 0^0 as 1) as required for cardinality of power objects; establish its actual typed map and admission upstream. Inputs/results are cardinal values, not machine integers or raw collection sizes. Core(Sets) supplies the cardinality functor's source.
+Discrete Cardinal category with finite values, as in Foundation/Cardinality and lit.cardinals. Exact arbitrary natural-size literals and equality of their denotations. Include the finite restriction of cardinal exponentiation (the actual Pow Cardinal Cardinal instance) (including 0^0 as 1) as required for cardinality of power objects; establish its actual typed map and admission upstream. Inputs/results are cardinal values, not machine integers or raw collection sizes. Core(Sets) supplies the cardinality functor's source.
 
 ## Version 1
 

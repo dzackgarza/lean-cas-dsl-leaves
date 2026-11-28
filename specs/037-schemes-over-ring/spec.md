@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | specPolynomialOver(R) → SchemeOver(Spec R) on Spec(R[x]); specMvPolynomialOver(R,n) → SchemeOver(Spec R) on Spec(R[x₀,…,xₙ₋₁]). | family.schemes_over_ring, obj.schemes_over.spec_polynomials, obj.schemes_over.spec_mv_polynomials; actual structure map from the chosen coefficient inclusion. |
-| @0 | relativeSpec(A:Algebra_R) → object (Spec A→Spec R); relativeSpecMap(f:A→ₐ[R]B) → Spec B→Spec A over Spec R; retain structural morphism and actual commuting triangle. | Actual relative affine construction/action; register a general form only if required by the declared domain. The fixed placements are formal, not new numerical leaf methods. |
+| @0 | For R∈Ob(CommutativeRings), the relative polynomial and multivariate polynomial schemes are (Spec(R[x])⟶Spec(R)), (Spec(R[x₀,…,xₙ₋₁])⟶Spec(R)), objects of Over(Spec(R)) via Spec.map of the actual coefficient morphisms. | family.schemes_over_ring, obj.schemes_over.spec_polynomials, obj.schemes_over.spec_mv_polynomials; actual structure map from the chosen coefficient inclusion. |
+| @0 | For A=(φ:R⟶A₀)∈Ob(Algebras(R)), relative Spec(A)=Over.mk(Spec.map φ)∈Ob(Over(Spec(R))). An algebra map f:A→B induces the actual arrow relativeSpec(B)⟶_Over(Spec(R))relativeSpec(A) with its commuting triangle over Spec(R). | Actual relative affine construction/action; register a general form only if required by the declared domain. The fixed placements are formal, not new numerical leaf methods. |
 
 ## Version 0
 

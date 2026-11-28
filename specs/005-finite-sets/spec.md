@@ -8,17 +8,17 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | fin(n) → finite object with carrier Fin(n); admitFinite(X;Finite X) → FiniteSets; forget(X,h) → X and forget(f) → its actual set map. | obj.finite_sets.fin; clf.sets.finite and its forgetful action; formal finite witness. |
-| @0 | graph(X,Y,L) → f:X→Y in FiniteSets; first coordinates list X exactly once. | graph.finite_sets; actual total graph and finite endpoints. |
-| @0 | isFinite(X) → Prop at admitted set domains, with actual refinement evidence for admission. | prop.is_finite; source mathematical classification; decision and proof admission distinct. |
-| @0 | product/coproduct of finite extents → finite apex with actual projections/injections, obtained from selected set construction and finite witnesses. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
-| @1 | pullback(f:X→Z,g:Y→Z) → finite cone (P,p,q); forget and mediating maps use the same actual cone; finite square-bound extent with supplied bound and finite evidence. | `lift.finite_sets.pullbacks`, Limits/Lifts and Foundation/IntegerSquareBounds: selected creates-limits evidence and registered square-bound extent; actual finite output, not enumeration-as-proof. |
-| @1 | finiteToCountable(X),finiteToCountable(f) → CountableSets, retaining the actual map. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
-| @1 | Extend graph, finite admission and forget actions to named finite domains and these finite limit outputs. | Same declarations. |
+| @0 | For n∈ℕ, finiteFin(n)=FintypeCat.of(Fin n)∈Ob(FiniteSets). Admitted finite carrier X with its actual Fintype structure is a FintypeCat object in FiniteSets; its forgetful functor to Sets returns the carrier X and sends a finite-set morphism to its actual function. | obj.finite_sets.fin; clf.sets.finite and its forgetful action; formal finite witness. |
+| @0 | For X,Y∈Ob(FiniteSets) with decidable equality on U(X), and L∈List(U(X)×U(Y)) listing each first coordinate exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with the prescribed function graph. | graph.finite_sets; actual total graph and finite endpoints. |
+| @0 | Finiteness is the mathematical property Finite X of X∈Ob(Sets); evaluate the selected declared decision and admit the refinement using the actual formal finite structure. | prop.is_finite; source mathematical classification; decision and proof admission distinct. |
+| @0 | For selected finite product/coproduct diagrams in FiniteSets, return their actual finite apex objects and projections/injections in FiniteSets, and the selected mediating arrows. Use the actual inherited/created finite limit data. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
+| @1 | For f:X⟶_FiniteSets Z,g:Y⟶_FiniteSets Z, return the selected pullback cone in FiniteSets and its mediator, with the actual underlying cone and finite data. A bounded-square predicate on ℤ has the registered finite extent and inclusion into ℤ. | `lift.finite_sets.pullbacks`, Limits/Lifts and Foundation/IntegerSquareBounds: selected creates-limits evidence and registered square-bound extent; actual finite output, not enumeration-as-proof. |
+| @1 | FiniteToCountable : FiniteSets⥤CountableSets with the actual carrier and map actions. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
+| @1 | Extend finite admission, graph construction and forgetful actions to the named finite objects and the actual finite limit outputs. | Same declarations. |
 
 ## Version 0
 

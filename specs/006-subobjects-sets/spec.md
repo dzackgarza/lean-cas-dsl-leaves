@@ -8,15 +8,15 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | subobject(X,E,i:E↪X) → S:Subobjects(Sets); domain(S) → E; ambient(S) → X; inclusion(S) → i:E→X. | Actual mono-arrow object from Foundation/Subsets; fun.subobjects_sets.domain; expose selected arrow projections if not registered. i must be admitted mono. |
-| @0 | square(S,T,a:E→E',b:X→X';b∘i=j∘a) → Hom_Subobjects(S,T); domain(square) → a; inclusion/ambient projections retain actual b and i,j. | Actual full subcategory of arrows on monos; mathematical square, no ambient inferred from carrier. |
-| @0 | contains(S,x:X) → Prop; set_eq(S,A:Set(X)) → Prop via the selected Core(Subobjects) functors and evaluation in their target categories. | meth.contains, meth.set_eq; actual computations at fun.subsets.contains and fun.subsets.set_eq (Core(Subobjects)) and predicate element evaluation. |
-| @1 | Extend subobject, domain, square and selected inclusion/predicate actions to named ambient domains, finite-image and pullback subobjects; transport by actual direct-image maps. | Same mono-arrow construction; selected Sets finite-subset/limit outputs. |
-| @2 | Extend the contains/set_eq domains to the specified progression/image, root-support, included-number-system, bounded predicate and primitive-coset subobjects, retaining their actual ambient. | Same declared methods and their target predicates; no arbitrary infinite equality oracle. |
+| @0 | For X,E∈Ob(Sets), mono i:E↪X, S=(i:E⟶X,Mono i)∈Ob(Subobjects(Sets)), the actual full subcategory of Arrow(Sets) on monos. Its domain is E, ambient X, and inclusion i:E⟶X. Domain:Subobjects(Sets)⥤Sets. | Actual mono-arrow object from Foundation/Subsets; fun.subobjects_sets.domain; expose selected arrow projections if not registered. i must be admitted mono. |
+| @0 | For S=(i:E↪X), T=(j:E'↪X'), a:E⟶E', b:X⟶X' with b∘i=j∘a, the pair (a,b) is the actual arrow S⟶_Subobjects(Sets)T. Domain maps it to a; ambient maps it to b. | Actual full subcategory of arrows on monos; mathematical square, no ambient inferred from carrier. |
+| @0 | For selected S, contains is the predicate ambient(S)⟶Ω, x↦x∈range(i_S); set_eq is the predicate 𝒫(ambient(S))⟶Ω, A↦A=range(i_S). Obtain them through the actual core and predicate-element functors; evaluating yields a point of Ω. | meth.contains, meth.set_eq; actual computations at fun.subsets.contains and fun.subsets.set_eq (Core(Subobjects)) and predicate element evaluation. |
+| @1 | Extend the same actual mono-arrow objects, squares, domain/inclusion actions and predicates to named ambient sets and finite image/pullback subobjects; image transport uses the supplied map. | Same mono-arrow construction; selected Sets finite-subset/limit outputs. |
+| @2 | Extend the same predicates to the admitted symbolic subobjects (progressions, images, root supports, selected inclusions, bounded predicates, primitive cosets). Their ambient and inclusion are part of the actual object. | Same declared methods and their target predicates; no arbitrary infinite equality oracle. |
 
 ## Version 0
 

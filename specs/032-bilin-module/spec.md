@@ -8,17 +8,17 @@ Implement the specified category versions through their complete accepted interf
 
 ## Mathematical API
 
-See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the mathematical signature at the stated supported domain, or extends an earlier signature's domain. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-| Since | Mathematical operation and typed result | Formal interface |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | bilinearForm(R,W,M,b:M→ₗ[R]M→ₗ[R]W) → BilinModule(R,W); hom(B,C,f; preserves pairing in W) → Hom(B,C). | obj.bilin_module.bilinear_form; actual fixed-value BilinModuleCat morphism type. W is fixed within this fibre. |
-| @0 | forget(B),forget(f) → Mod_R; fixedValue(B),fixedValue(f) → BilWForm(R), retaining W and identity value map. | fun.bilin_module.forget, fun.bilin_module.fixed_value, cell.bilin_module.carrier_routes. |
-| @0 | restrict(B,N≤U(B)) → B restricted to N; restrictionInclusion(B,N) → restrict(B,N)→B; restricted pairing via Sets. | obj.bilin_module.restriction, mor.bilin_module.restriction_inclusion, mor.sets.restricted_form_pairing. |
-| @0 | The selected restriction lift returns the actual formed object and its defining map, with comparison maps and factorization on the registered arrow interface. | See [Arrows(BilinModule)@0](../033-arrows-bilin-module/spec.md#mathematical-api), the source of lift.bilin_module.restrict. |
-| @1 | changeValue(α:W→W',B) → BilinModule(R,W'); changeValue(α,f) → actual induced fixed-value map; baseChange(q:R→S,B) → BilinModule(S,S⊗_R W); baseChange(q,f) → induced map. | fun.bilin_module.change_value, fun.bilin_module.base_change. Actual parameters and tensor/coefficient maps. |
-| @1 | The selected change-value restriction uses the actual lifted object, defining map and comparison maps returned by the arrow interface. | See [Arrows(BilinModule)@1](../033-arrows-bilin-module/spec.md#mathematical-api), the source of lift.bilin_module.change_value_restriction. |
-| @1 | Extend the fixed-value/forget/restriction actions to the admitted integral carriers, using the actual stages and maps of the composite lift. | Same declarations and the actual arrow-lift interface. |
+| @0 | For commutative R and W∈Ob(Mod_R), a fixed-value object B=(M,b)∈Ob(BilinModule(R,W)) with b∈B_R(M,M;W). An arrow f:B⟶C is an R-linear map of carriers preserving b exactly in the fixed W. | obj.bilin_module.bilinear_form; actual fixed-value BilinModuleCat morphism type. W is fixed within this fibre. |
+| @0 | Forget:BilinModule(R,W)⥤Mod_R and FixedValue:BilinModule(R,W)⥤BilWForm(R), the latter sends (M,b) to (M,W,b) and f to (f,id_W). Their selected carrier comparison is the actual natural isomorphism. | fun.bilin_module.forget, fun.bilin_module.fixed_value, cell.bilin_module.carrier_routes. |
+| @0 | For B=(M,b), N an actual Submodule R M, restrict(B,N)∈Ob(BilinModule(R,W)) with pairing b restricted along N↪M. Its defining arrow restrict(B,N)⟶_BilinModule(R,W)B uses the actual module inclusion. | obj.bilin_module.restriction, mor.bilin_module.restriction_inclusion, mor.sets.restricted_form_pairing. |
+| @0 | The selected restriction lift is a lift of the mono along the actual declared functor, with typed object, defining map and both base comparison maps, as specified at Arrows(BilinModule). | See [Arrows(BilinModule)@0](../033-arrows-bilin-module/spec.md#mathematical-api), the source of lift.bilin_module.restrict. |
+| @1 | For α:W⟶_Mod_R W', ChangeValue_α:BilinModule(R,W)⥤BilinModule(R,W') sending b to α∘b and preserving the actual carrier maps; for q:R⟶_CommRing S, BaseChange_q:BilinModule(R,W)⥤BilinModule(S,S⊗_R W) with selected scalar-extension map action. | fun.bilin_module.change_value, fun.bilin_module.base_change. Actual parameters and tensor/coefficient maps. |
+| @1 | The selected change-value restriction uses the actual four lift outputs at the registered arrow interface and its actual induced factor map. | See [Arrows(BilinModule)@1](../033-arrows-bilin-module/spec.md#mathematical-api), the source of lift.bilin_module.change_value_restriction. |
+| @1 | Extend the same object/map actions and restriction to the admitted integral modules and actual composed-lift outputs. | Same declarations and the actual arrow-lift interface. |
 
 ## Version 0
 
