@@ -8,8 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** CommutativeRings@1; Spec functor, actual contravariant map/domain, scheme object and relative construction. Algebra/Schemes.
+The declared affine Spec constructions of the selected polynomial/commutative ring parents, with actual contravariant morphism action where selected. Use Algebra/Schemes and obj.schemes.spec_base; retain the selected coordinate ring and map. The existing affine scheme typing judgments are formal. Expose native affine computations only for actual declared computational obligations, not an ad hoc scheme representation for formally settled questions.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

@@ -8,8 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@0/1 and actual selected Subobjects(Sets) and power-object inputs; registered Boolean algebra of a power object and its meet/join/complement and structural action. Foundation/PowerSets.
+The finite power object of a selected finite carrier is the admitted Boolean algebra (Foundation/PowerSets, obj.boolean_algebras.power_set and fun.boolean_algebras.forget). Wire union, inter, diff, symm_diff and subset under op.boolean_algebras.* on actual elements of that power object. Retain the ambient, actual subset members and native extensional equality; complement, when demanded, is relative to that ambient.
+
+## Version 1
+
+Extend the subset operations to explicit finite subsets of named countable or algebraic ambient sets, and the admitted symbolic progression/image/predicate subsets of Sets@4. Use the actual selected decidable domains of the predicate interfaces for membership/equality/subset; do not replace these with a propositional truth-table comparison divorced from the ambient.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

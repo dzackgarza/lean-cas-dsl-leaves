@@ -11,3 +11,9 @@ Existing manifest: 4 registrations whose input forms are associated with this ca
 ### Version 0
 
 Existing Sage/FLINT exact module and matrix routines via typed adapters.
+
+### Version 1
+
+Use the native Sage polynomial module/coefficient and derivative maps on Q[x], and Sage exact integer matrices, free-module submodules and finitely presented quotients with their defining maps. For integral normal forms use native transforms where needed; no reconstruction from abstract invariant factors alone. Compare broader polynomial-module engines such as Singular, Macaulay2 and Oscar against the actual map/quotient ports before introducing another engine.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

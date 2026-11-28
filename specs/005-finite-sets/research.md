@@ -11,3 +11,9 @@ Existing manifest: 2 registrations whose input forms are associated with this ca
 ### Version 0
 
 Reuse Sage finite sets/maps and their actual declared witnesses.
+
+### Version 1
+
+Reuse the finite-graph and finite pullback APIs of Sets@2, preserving the actual legs, mediating maps and finite evidence. No extra enumeration just to construct a finite classification.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

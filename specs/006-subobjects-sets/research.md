@@ -11,3 +11,13 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Sage subsets with actual ambient identity and inclusion.
+
+### Version 1
+
+Reuse native finite sets and actual maps on named ambient parents, with FiniteSetMaps/direct image and native subset operations; retain the inclusion and ambient.
+
+### Version 2
+
+Reuse the symbolic domain representations of Sets@4/5, selected native membership/equality decisions and actual inclusion maps. Never infer infinite-set extensional equality from finite sampling.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

@@ -8,10 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Modules@0; actual core maps and `fun.modules.rank`.
+Actual isomorphisms of the rational finite-dimensional, integer free and selected residue modules of Modules@0. Use fun.modules.rank: Core(Mod_R) -> Cardinals and fun.modules.annihilator: Core(Mod_R) -> Ideals(R) in Modules/Rank and Operations. Rank is the selected module rank; the restricted residue module over Z is torsion, not rank-one free. Compute the annihilator of the actual integer restricted regular module using its scalar quotient and return the actual ideal in Ideals(Z). Co-develop Cardinals and Ideals@0, retaining actual isomorphism maps.
 
-The registered fun.modules.annihilator targets cat.ideals_r at the actual base ring (Modules/Operations); include annihilators of selected finite cyclic residue modules over the integers using their restricted scalar action. Require the admitted ideal construction, ideal equality and result representation upstream. Neither rank nor annihilator is a change of base ring.
+## Version 1
+
+Extend to the actual polynomial and finitely presented integral modules of Modules@1 as demanded by the declared rank, cardinality and annihilator interfaces. Include the integer free lattices and their selected finite quotients. Retain actual scalar parameters, isomorphism and subquotient maps; a countable carrier alone determines neither rank nor annihilator.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

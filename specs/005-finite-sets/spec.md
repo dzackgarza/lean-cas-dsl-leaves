@@ -8,12 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** The actual finite classification and its forgetful action, for finite labeled extents of Sets@0 and their finite products/coproducts in Sets@1. Preserve the selected finite witness and actual finite maps. Foundation/FiniteObjects, Finiteness and the corresponding limit declarations.
+Finite labeled extents of Sets@0/1, including empty extents, Fin(n) and finite products/coproducts, with selected finite witness. Use clf.sets.finite, its classifier forget, prop.is_finite, obj.finite_sets.fin and graph.finite_sets in Foundation/FiniteObjects and Finiteness. The finite graph data are the actual function, not an enumeration-dependent index function.
 
 ## Version 1
 
-**Formal interface required:** Version 0 with the named carriers and selected limits of Sets@2, including obj.finite_sets.fin, graph.finite_sets, and the actual created limits with their defining maps. Include the prior required square-bound extent and all named finite-domain cases.
+Extend to finite named domains and selected finite limit constructions of Sets@2, in particular pullbacks of finite graphs, with actual legs and selected mediators, and the registered integer square-bound extent with its finite witness and actual forgetting. The classifier uses mathematical evidence, not the success of a native enumeration.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

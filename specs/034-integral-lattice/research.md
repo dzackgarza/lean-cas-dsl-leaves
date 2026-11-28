@@ -11,3 +11,9 @@ Existing manifest: 4 registrations whose input forms are associated with this ca
 ### Version 0
 
 Existing Sage/GAP lattice algorithms.
+
+### Version 1
+
+Use Sage integral-lattice and native integer matrix normal forms, returning the actual maps required by the selected discriminant/quotient. Oscar/Hecke is an additional existing lattice engine to assess on wider lattice domains, not a reason to replace the first exact Sage implementation.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

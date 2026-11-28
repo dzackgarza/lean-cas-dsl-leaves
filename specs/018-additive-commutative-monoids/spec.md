@@ -8,8 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** AdditiveMonoids@0; commutativity and `fun.additive_commutative_monoids.additive_monoid`; actual selected addition.
+The commutative additive structures of the initial scalar/vector domains, with fun.additive_commutative_monoids.additive_monoid and fun.rings.additive_commutative_monoid (Algebra/CommutativeMonoids). Retain the selected addition and zero. On finite-index families, the declared finite sum uses this operation, including the empty index set. Extend to admitted exact algebraic coefficients and formal series through their actual structural actions.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

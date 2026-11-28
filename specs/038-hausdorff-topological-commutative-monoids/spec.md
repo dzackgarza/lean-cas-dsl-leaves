@@ -8,10 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** CommutativeMonoids@0; actual topology, summability evidence, registered series/binder/coefficient maps and structural transport. Algebra/Series, SuccessorSeries.
-
-**Computational behavior:** Use the actual topology and summability inputs and the declared coefficient and series operations. Admissibility and formal rejection use the selected upstream interface.
+The actual additive Hausdorff topological monoids of the admitted real/complex scalar and formal power-series domains. Use fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid and obj.hausdorff_topological_monoids.power_series (Algebra/Series). Summable families carry their actual index object and independent summability evidence. The finite-demand coefficient computations of the power-series sum use the actual declared summability and coefficient interfaces; preserve the full successor family and reject the constant-one nonsummable family before dispatch. Co-develop Rings@3 and Sets@6, not a separate numeric convergence oracle.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

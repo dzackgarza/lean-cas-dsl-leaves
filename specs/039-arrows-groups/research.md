@@ -11,3 +11,5 @@ Existing manifest: 2 registrations whose input forms are associated with this ca
 ### Version 0
 
 Reuse the existing GAP group-homomorphism and kernel implementation in `backends/gap_groups.py`.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

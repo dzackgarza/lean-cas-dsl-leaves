@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@2; additive operation as a separately selected structure, additive carrier and morphism action. Algebra/Catalogue/Magmas and CatalogueRegistration.
+Finite labeled closed additive tables and the actual selected addition on the initial scalar and vector parents. Preserve the supplied addition map A x A -> A, actual carrier and additive maps. Use the accepted AdditiveMagmas declaration in Algebra/CatalogueRegistration. If the catalogue only supplies addition at AdditiveMonoids, establish the more general additive magma row and its actual comparison with that restriction upstream. Associativity, zero and inverses require their own evidence; do not use multiplicative operation selection to infer addition.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

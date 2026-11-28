@@ -8,8 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Actual multiplicative monoid and additive commutative monoid with distributivity, `fun.semirings.forget`, `fun.semirings.monoid`, `num.semirings` and declared add/mul/pow operations. Algebra/Semirings.
+Natural numbers and the selected semiring views of integer, rational and finite residue rings. Use num.semirings, obj.semirings.naturals, op.semirings.add/mul/pow, fun.semirings.forget and fun.semirings.monoid, with cell.semirings.carrier. Retain additive/multiplicative monoid structures and their actual identities and morphism actions. A nonnegative numeral is its admitted unit-sum map, and a natural power uses the selected multiplication. Extend these same interfaces to the selected later ring parents by the actual declared actions.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

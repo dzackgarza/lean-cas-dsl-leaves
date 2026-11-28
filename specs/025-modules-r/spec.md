@@ -8,8 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Rings@0, AdditiveGroups@0; `fam.modules`, actual fixed-ring module objects, vector/matrix maps, scalar action, zero, products and map domains. Algebra/LinearAlgebra, Modules/CatalogueRegistration. Begin with regular/free modules and the restriction of the regular residue-ring module along the actual quotient from the integers (Modules/IntegerResidueModules, obj.modules_r.restricted_regular). Include actual module homomorphisms, not just carriers. Core(Modules), Ideals, Arrows, Subobjects and Quotients supply the selected rank, annihilator, kernel/image and quotient interfaces in the same algebraic frontier. A scalar-ring parameter is not a structural forgetful edge.
+Fixed scalar ring R, initially Q (finite-dimensional vector spaces), Z (regular and finite free modules) and selected finite residue-ring regular modules. Include actual restriction of a regular residue-ring module along the integer quotient, with the resulting Z-module, not a free Z-module. Use fam.modules, obj.modules.regular, obj.modules.vectors, obj.modules_r.restricted_regular, op.modules.zero/scalar_action and the actual additive-group and fibre-inclusion actions. Include actual finite-dimensional coordinate-linear maps via mor.modules.matrix_linear_map/row_linear_map and the declared linearity evidence for formula-defined maps; all source/target/scalar parameters are retained. Addition uses the selected additive structure. Keep native basis/coordinate data and actual maps for later application/composition.
+
+## Version 1
+
+Extend to the polynomial module over Q, its actual constants inclusion and linear derivative, and selected exact finitely presented integral modules (including finite cokernels) needed by lattice and subquotient workloads. Establish the actual polynomial-module objects and derivative/constant morphisms at the formal owner. Include actual submodule, quotient and map representations and the comparison maps with their selected inputs. Use the module-arrow, subobject and quotient interfaces on the admitted domains; no general module classification is implied.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

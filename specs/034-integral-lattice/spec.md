@@ -8,8 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** BilWForm@0, Core(Modules)@0; registered integral lattice object, actual form and forgetful structure, root/dual/discriminant constructions and actual comparisons. Lattices/Valued.
+The actual registered A_n and E8 integral lattice objects on their selected free integer modules and Gram/form data, including rank, actual form and underlying module maps. Use fam.integral_lattice, fun.integral_lattice.forget_form, the actual integral lattice constructors and their selected comparisons. Co-develop BilWForm/BilinModule and ordinary integer module interfaces. Return actual lattice values and maps, not rank alone.
+
+## Version 1
+
+The selected dual/discriminant and quotient continuations through BilWForm@1 and actual formed-module/lattice comparisons. Preserve the supplied form, defining inclusion, ambient and quotient map; compute exact integer elementary divisors and invariants on the actual input. Broader isometry groups, lattice gluing and research consumers have their own explicitly admitted later domain requirements; no general indefinite isometry implementation is claimed here.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

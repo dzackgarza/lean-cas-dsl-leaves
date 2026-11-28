@@ -11,3 +11,9 @@ Existing manifest: 4 registrations whose input forms are associated with this ca
 ### Version 0
 
 Reuse actual formed-module maps, not just ambient matrix data.
+
+### Version 1
+
+Use native module-map composition and exact pairing compatibility for the selected formed morphisms; keep the maps supplied by the actual lifts rather than recalculate a matching example from its shape.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

@@ -11,20 +11,10 @@ A leaf implements one version of a category's declared interface. The purpose
 is to expose existing mathematical software through that interface with
 minimal additional implementation code.
 
-1. Read the accepted mathematical declarations and published category
-   interface. Identify the native operations in an existing CAS/library that
-   realize its constructors, morphisms, methods and structural actions.
-2. Import the engine and released contract binding in the engine's natural
-   language. Reuse the existing adapters and codecs. Connect each declared
-   port to its native engine operation, converting only the necessary arguments
-   and results. Retain actual native objects and returned maps for later calls.
-3. Register the category implementation and its supported ports. Use the
-   shared binding's invocation, dispatch, handle and lifetime machinery.
-   Implement a genuinely missing computation by composing available engine
-   routines and established algorithms.
-4. Exercise the actual registered interface, including dependent results and
-   subsequent uses. The independent mathematical acceptance is owned by the
-   common kernel. Develop category versions concurrently with the kernel.
+1. Read the actual accepted category and parameter declarations and the supported input/output domains in the category's spec. Identify the existing native routines and actual selected maps that realize that interface. The category version describes a mathematical computational domain, not an engine or a serial implementation stage.
+2. Develop the needed neighboring interfaces together (including input, parameter and result categories). For example, a module annihilator uses the actual scalar ring and ideal-valued result; an ordinary finite subset uses the selected ambient and its inclusion. Purely formal target interfaces do not require artificial executable leaves.
+3. Import the engine and the released binding in its natural language. Reuse native objects and existing adapters/codecs, bind the actual declared ports and register the supported category version. Keep actual results, maps and parameters available to later computations through the common interface.
+4. Exercise all declared supported computations and result fields, including subsequent map uses. The independent literal acceptance is owned by the common kernel. Grow the broad concrete category graph and deepen its versions with the actual mathematical consumers.
 
 Use the selected category's own research to wire the native operations. If
 ordinary engine calls require extensive adapter machinery, improve the shared

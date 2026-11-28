@@ -15,3 +15,9 @@ Exact integer/residue/rational arithmetic, selected coefficient maps.
 ### Version 1
 
 Reuse existing Sage/Singular/FLINT routines and exact domains.
+
+### Version 2
+
+Use Sage exact AA/QQbar coefficient data and polynomial/multivariate parents, retaining native coefficient homomorphisms. Reuse the Rings@2/3 implementation choices for the actual commutative scalar, power-series and quotient parents.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

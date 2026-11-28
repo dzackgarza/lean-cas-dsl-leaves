@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Semigroups@0; unit, multiplication, `fun.monoids.semigroup`, `op.monoids.mul`, `op.monoids.one`, actual morphism actions.
+Finite associative tables with a selected two-sided identity, and the multiplicative monoids of the concrete Z, Q and Z/n parents, n > 0. Use fun.monoids.semigroup, op.monoids.mul and op.monoids.one (Algebra/MonoidOperations), and the actual map actions. Multiplication maps M x M -> M and unit Fin(1) -> M are typed; a monoid does not supply arbitrary integer numerals or subtraction. Compose the selected product for nonnegative powers with the registered operation agreement; units are the result of fun.monoids.units in Groups, not all elements. Extend the same ports to later selected ring parents by their actual underlying actions.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@2; `clf.sets.binary_operation`, actual binary operation and morphism preservation, carrier-forgetting action. Algebra/Catalogue/Magmas and CatalogueRegistration.
+Actual finite nonempty labeled carriers with a supplied closed binary table, plus the selected multiplicative operation of the initial integer/rational/residue/monoid parents. Formal Magmas is the total of clf.sets.binary_operation (Algebra/Catalogue/Magmas). Preserve the chosen operation and actual carrier/operation-preserving maps. Expose the binary map M x M -> M on the selected operation; if a general magma evaluation row is absent, register it at this mathematical owner with agreement with existing op.monoids.mul on the selected forgetful action. No associativity or unit is presumed. Evaluate native supplied table or actual parent operation; no new multiplication semantics in the kernel.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

@@ -11,3 +11,9 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Sage set operations on the actual power object.
+
+### Version 1
+
+Use Sage finite-subset algebra and SymPy set union/intersection/complement on the admitted symbolic representations, keeping the selected ambient. General Boolean algebra equality outside these forms is not supplied by native symbolic normalization.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

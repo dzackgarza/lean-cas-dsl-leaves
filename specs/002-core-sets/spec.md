@@ -8,16 +8,16 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** `Core(Sets)`, its inclusion, actual isomorphism maps and the source of `fun.sets.cardinality` in `Foundation/Cardinality.lean`.
-
-**Computational behavior:** Retain the actual forward and inverse maps of the selected finite isomorphism and its inclusion into Sets; the cardinality functor uses this selected interface.
+Explicit finite labeled carriers with supplied mutually inverse maps, including identities and composites. ConstructorRegistration supplies Core(Sets); Foundation/Cardinality supplies fun.sets.cardinality: Core(Sets) -> Cardinals. Use the actual finite native extent and its bijections, producing exact finite cardinal values. Co-develop Sets@0 and Cardinals@0. No isomorphism is synthesized from equal cardinalities.
 
 ## Version 1
 
-**Formal interface required:** CoreSets@0, Sets@2; actual isomorphism arrows, inverses, core functor actions and direct image on selected finite subsets. Foundation/CoreIsomorphisms and TwoSubsets.
+Finite objects, selected finite subsets and their direct-image action under actual isomorphisms, including TwoSubsets on arbitrary admitted finite carrier sizes; Foundation/CoreIsomorphisms and TwoSubsets. Retain inverse, composition and the whole induced subset map, including equality of maps on the full selected domain.
 
-**Computational behavior:** Implement the selected direct image and composition on actual finite isomorphisms and subsets, retaining all inverse and defining maps.
+## Version 2
+
+Named countable carriers, polynomial and finite-dimensional vector spaces over the selected countable fields, finite algebraic parents, and actual cardinality actions required by their declared interfaces. Reuse the named presentations of Sets@2/3 and subsequent exact domains when admitted; return countably infinite cardinal only where the mathematical domain warrants it. Do not require general isomorphism search on arbitrary sets.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

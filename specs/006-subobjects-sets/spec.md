@@ -8,14 +8,16 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Co-develop with Sets@0: registered subobjects, actual inclusion and extent, the structural fun.sets.whole_subset and fun.subobjects_sets.domain, and the selected predicate interfaces in Foundation/Subsets. The two structural directions are a mathematical cycle, not successive completion gates.
-
-**Computational behavior:** For arbitrary finite labeled extents, retain the actual ambient and inclusion, and implement the selected whole-subset, extent, membership and equality routes. Reuse finite maps.
+A finite explicit subset of a selected ambient in Sets@0/1 is an actual monomorphism with its domain, ambient and point inclusion. Use Foundation/Subsets, fun.sets.whole_subset and fun.subobjects_sets.domain. Co-develop the finite Core(Subobjects(Sets)) and point/subset predicate interfaces. Preserve the selected ambient for membership and extensional subset equality; compare extents in that ambient. Retain actual maps between selected subobjects when supplied.
 
 ## Version 1
 
-**Formal interface required:** Version 0 with the actual named carriers, maps and power objects of Sets@1/2, Core(Sets)@1 and FiniteSubsets/TwoSubsets. Preserve the map actions and equality with fixed ambient object, including the finite-image and admitted symbolic predicate-defined domains. This includes all previously required subobject cases.
+Extend to named finite and countable ambient objects of Sets@2, explicitly finite subobjects, selected finite pullback/image/direct-image maps and TwoSubsets. Preserve actual inclusions and the full selected image maps, not only cardinality.
+
+## Version 2
+
+Extend the actual subobject and predicate interfaces to the explicit symbolic domains of Sets@4/5: bounded integer predicates, progression/image subobjects, root supports, included number systems, and primitive cosets with their selected ambient and membership/equality domains. Compute the declared predicates on these supported forms, without claiming general extensionality decision for arbitrary infinite subsets.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

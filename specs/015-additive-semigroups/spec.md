@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** AdditiveMagmas@0; associative addition and its actual forgetful action.
+The associative finite additive tables and selected additive semigroup structures of the initial scalar/vector parents. Use the accepted AdditiveSemigroups declaration and the actual operation-preserving projection to AdditiveMagmas; complete the typed structural action if absent. Addition is the selected underlying additive map, not a second local evaluator. No zero or inverse follows from associativity.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Monoids@0; inverse and group law, `fun.groups.monoid`, `op.groups.inverse`, named cyclic/residue group constructors and actual quotient maps. Algebra/GroupMaps, CyclicQuotients, MonoidOperations.
+Finite group tables with an admitted unit and inverse map, cyclic/residue additive group presentations and their actual maps, finite permutation groups of the selected finite carriers, and the units of the admitted finite residue and rational/matrix monoids. Use Algebra/FiniteGroups, CyclicQuotients, GroupMaps, Units: fun.groups.monoid, op.groups.inverse, obj.groups.cyclic_quotient, mor.groups.cyclic_quotient_aut_by_unit and the registered quotient/presentation maps. Preserve actual unit evidence and the selected group law, identity, forward/inverse maps and composition. Include the finite automorphism groups and their actual elements/actions required by Core(Groups)@0. Use native GAP/Sage group operations. Do not treat the residue ring's additive law as its multiplication.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

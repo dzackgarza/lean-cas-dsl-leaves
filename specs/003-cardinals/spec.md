@@ -8,16 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** `Cardinals`, `lit.cardinals`, finite cardinal values and their declared equality; the actual `fun.sets.cardinality : Core(Sets) ⥤ Cardinals` and `meth.cardinality` interpretation.
-
-**Computational behavior:** Represent finite cardinal values exactly, with the declared finite-cardinal encoding and equality.
+Discrete Cardinal category with finite values, as in Foundation/Cardinality and lit.cardinals. Exact arbitrary natural-size literals and equality of their denotations. Include the finite restriction of Cardinal.power (including 0^0 as 1) as required for cardinality of power objects; establish its actual typed map and admission upstream. Inputs/results are cardinal values, not machine integers or raw collection sizes. Core(Sets) supplies the cardinality functor's source.
 
 ## Version 1
 
-**Formal interface required:** Cardinals@0; actual countable and infinite cardinal values, `lit.cardinals`, required comparison/equality.
-
-**Computational behavior:** Represent declared countable and other admitted infinite cardinal values without enumerating their carriers. Preserve the distinction between an engine infinity marker and an actual selected cardinal.
+Extend the literal/data domain to aleph0 and actual equality/comparison on finite or countably infinite cardinals. No arbitrary uncountable arithmetic is implied. A named infinite carrier must supply the actual cardinal rather than a generic infinity tag; the target ordered category is Cardinalities. Finite and countable domains suffice for the named scalar/polynomial/vector workloads.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

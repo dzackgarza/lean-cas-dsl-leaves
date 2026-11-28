@@ -11,3 +11,9 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Existing exact kernel/image operations, retaining inclusions and mediators.
+
+### Version 1
+
+Use native Sage submodule and integer matrix normal-form routines and the exact polynomial constants inclusion. Return the actual selected submodule and embedding, not merely an ambient dimension or basis without its map.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

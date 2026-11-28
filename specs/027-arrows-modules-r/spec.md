@@ -8,8 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Modules@0; arrow construction, actual endpoints, commutative squares and the registered kernel, image, cokernel, coimage and comparison constructions in Modules/Operations. Co-develop with the selected Subobjects(Modules) and Quotients(Modules) outputs and actual defining maps. Start with ordinary linear maps between rational vector spaces independently of formed-module lifts.
+Actual linear arrows and commutative squares over the rational finite-dimensional and selected scalar domains of Modules@0. Modules/Operations and Modules/Bilinear/Valued/Kernels register fun.arrows_modules.kernel, image, cokernel, coimage and coimage_image_comparison. Return the actual subobject or quotient with defining inclusion/projection and map on a square where demanded. Use the same native map for composition, kernel and subsequent application. Co-develop the selected Subobjects(Modules) and Quotients(Modules) outputs. Ordinary rational matrix kernels/images do not require bilinear-form lifts.
+
+## Version 1
+
+Extend to the selected polynomial derivative arrow and exact finitely presented integral module arrows of Modules@1. Use actual kernel, image, cokernel, coimage and comparison maps; for the derivative the kernel is the actual constants submodule. Preserve the selected defining maps and mediators into later formed and integral workloads.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

@@ -8,8 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Modules@0; `fam.bil_wform`, actual pairing/value module, metric dual, discriminant, maps, `colim.bil_w_form.cokernel` and projections/mediators. Modules/Bilinear/Valued and Algebra/Ports.
+Actual scalar-valued bilinear forms over Q and Z on the selected finite-dimensional/free modules; retain carrier and scalar value module, form map and actual form-preserving morphisms. Use fam.bil_wform, fun.bil_wform.carrier, obj.bil_wform.formed/integral_form and mor.bil_wform.from_module_maps, together with the actual pairing and carrier/value maps registered in Modules/Bilinear/Valued/Constructions. Co-develop the ordinary module and selected form interfaces.
+
+## Version 1
+
+Extend to the admitted integral root-lattice forms, metric dual and discriminant, actual to_dual and to_discriminant maps, and cokernel with its projection and mediating map. Use obj.bil_wform.metric_dual/discriminant/cokernel, mor.bil_wform.to_metric_dual/to_discriminant/cokernel_projection/cokernel_desc and the declared cokernel port. Include actual selected quotient/subobject and invariant maps, not merely determinant or cardinality. The required dual/nondegeneracy and integral hypotheses come from the formal declarations.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

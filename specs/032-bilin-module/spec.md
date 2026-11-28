@@ -8,10 +8,12 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Modules@0, BilWForm@0 where selected; `fam.bilin_module`, actual carrier/value module, change-value/base-change/forget actions, `lift.bilin_module.restrict` with its four declared output ports and factorization.
+Selected finite-dimensional rational modules M and W, actual bilinear map M x M -> W and morphisms with their carrier/value maps and compatibility. Use fam.bilin_module, obj.bilin_module.bilinear_form, fun.bilin_module.forget/fixed_value and actual declared pairing/formed-map interfaces. Include the selected mono restriction and actual ordinary-kernel induced formed subobject; the restriction output retains object, hom, forward and backward maps via lift.bilin_module.restrict, and its declared factorization.
 
-**Computational behavior:** Return all four declared outputs of the selected lift and the factorization, including the actual dependent maps and their later uses.
+## Version 1
+
+Extend to the full selected change-value/base-change and composed-lift interfaces (fun.bilin_module.change_value/base_change, lift.bilin_module.change_value_restriction and the actual registered lift plans). Retain actual preceding output objects/maps, all dependent scalar/value parameters, comparisons, and nonzero factorization mediators. For the declared rational degenerate-plane workload all 22 bindings and both full lift continuations use their actual outputs; no generic square is replaced by a canonical zero representative. Develop with the corresponding arrow/subobject versions and ordinary exact module maps. Extend the integral carrier/value domains needed by the declared lattice interfaces.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

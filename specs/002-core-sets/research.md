@@ -15,3 +15,9 @@ Use native Sage `FiniteSetMaps` on the actual labeled domains; retain the select
 ### Version 1
 
 Reuse Sage map and permutation implementations and retain actual inverse maps.
+
+### Version 2
+
+Retain the actual named native parents and their admitted bijections; reuse Sets@2/3 and native cardinality on finite extents. Countability of rational polynomial/vector domains is supplied by the formal mathematical result, not an attempt to enumerate them.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

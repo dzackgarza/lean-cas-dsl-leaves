@@ -11,3 +11,9 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Sage finite posets with selected relation and ordering.
+
+### Version 1
+
+Use exact Sage integer/rational/algebraic order comparisons at the selected linear-order presentations, preserving the morphism and inclusion data. Do not re-sort a selected order.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

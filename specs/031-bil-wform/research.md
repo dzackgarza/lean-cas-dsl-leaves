@@ -11,3 +11,9 @@ Existing manifest: 13 registrations whose input forms are associated with this c
 ### Version 0
 
 Existing Sage integral/rational formed-module and lattice routines, including actual maps.
+
+### Version 1
+
+Reuse Sage exact matrix dual, kernel and Smith/elementary-divisor computations, with actual basis and relation transforms needed for the dual/discriminant and cokernel maps. The existing root-A cardinality call does not by itself return the quotient or map.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** AdditiveMonoids@0, Groups@0; inverse, `fun.additive_groups.additive_monoid`, `fun.additive_groups.to_groups` with actual action.
+The additive groups of integers, rationals, finite residue and rational vector spaces with actual inverse and additive maps. Use fun.additive_groups.additive_monoid and fun.additive_groups.to_groups, with cell.additive_groups.carrier (Algebra/AdditiveOperations) and the actual admitted operation agreement. The explicit presentation as a multiplicatively written group may carry addition as its product; its actual map action must be retained. A ring's multiplication and addition remain different selected operations, even where the carrier comparison is an identity. Resolve the ambiguity with the declared operation bindings/comparisons or explicit selection, not an engine convention.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

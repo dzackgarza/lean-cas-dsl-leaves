@@ -8,8 +8,10 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** AdditiveSemigroups@0; zero, `op.additive_monoids.add`, `fun.additive_monoids.underlying`, selected additive operation and maps.
+Concrete additive natural, integer, rational, finite residue and finite-dimensional rational vector parents, as well as the supplied associative finite additive tables with zero. Use op.additive_monoids.add, fun.additive_monoids.underlying and obj.additive_monoids.vectors. Retain actual additive operation and zero; establish the registered nullary zero and actual semigroup/magma projections if needed by the selected domains. Finite sums use the actual identity and additive structure through the declared binder; no product of vectors is inferred.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

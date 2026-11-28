@@ -8,22 +8,28 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Actual named integer/residue/rational ring constructors, their numeral maps (`num.rings`), additive group, multiplicative monoid, semiring and additive commutative monoid functors, declared arithmetic and `cmp.rings.carrier`. Algebra/NamedRings, NumberSystems, CatalogueRegistration, MonoidOperationAgreement.
+**exact scalar rings.**
 
-The early algebraic frontier uses the actual integer, rational and residue-ring parents, with selected numeral maps, addition and multiplication and the registered structural comparisons. Co-develop the relevant additive and multiplicative carrier actions. Polynomial and matrix element computations registered in Sets remain owned there; their selected ring parameters require this version.
+Integers, rationals and ZMod(n), n > 0 (the actual ZMod(0) integer case where selected). Use obj.rings.integers/integers_mod/rationals, num.rings, op.rings.add/mul/pow/neg and the actual inherited operation derivations. Co-develop the relevant additive and multiplicative interfaces, semirings, and the selected ring carrier cells in NamedRings, ComputationDerivations, MonoidOperationAgreement and AdditiveOperations. Implement actual ring homomorphism actions, including the integer coefficient quotient. Retain the scalar parent and selected zero/unit; division belongs to its admitted units/field reading.
 
 ## Version 1
 
-**Formal interface required:** Rings@0; actual polynomial, multivariate polynomial and matrix ring constructors, variable/constant maps, coefficient embeddings and operations at their actual domains. Algebra/Polynomials, MvPolynomials, LinearAlgebra, PolynomialPresentations.
+**finite algebraic parents.**
 
-Start the integer/rational polynomial and rational matrix parents as soon as the selected scalar interfaces exist. Retain actual coefficient maps and matrix data, enabling the Sets-owned operations and module maps of the spike. Extend to the full previously specified multivariate and other admitted coefficient domains.
+Integer/rational univariate polynomial rings and the required finite residue-coefficient polynomial rings; square matrices of arbitrary admitted finite size over rationals and residue rings. Use obj.rings.polynomials, obj.rings.matrices and the actual coefficient and variable maps. Return actual parent, polynomial coefficients, matrix dimensions and entries. The selected matrix ring need not be commutative. Co-develop the exact Sets morphisms and ordinary module linear-map interfaces. Include all prior required polynomial/matrix constructions as their stated coefficient domains extend.
 
 ## Version 2
 
-**Formal interface required:** Rings@1 and the registered power-series ring, actual variable, coefficient/series construction and operation interfaces. Algebra/Series and SuccessorSeries.
+**exact algebraic real/complex coefficient domains.**
 
-**Computational behavior:** Return the selected variable, coefficient maps and lazy exact series representation. Construct without eagerly enumerating coefficients.
+Extend the ring interface to the actual real/complex objects in NumberSystems with supported exact algebraic point representations (not a claim to implement all real or complex values), polynomials with exact algebraic coefficients, and required multivariate polynomial parents. Preserve selected coefficient inclusions and their actual induced maps. Co-develop the corresponding CommutativeRings/Fields and Sets arithmetic/root/comprehension domains. Analytic expressions are separate admitted symbolic representations, not arbitrary precision floating replacements for exact algebraic values.
+
+## Version 3
+
+**formal series and quotients.**
+
+The actual registered power-series rings over the selected integer, rational and real coefficient domains (Algebra/Calculus, Series and SuccessorSeries), with exact lazy coefficients, variable/constant maps and ring operations at the admitted representations. Establish the actual quotient by the ideal (t^n), its projection and the coefficientwise induced map along the admitted inclusions. Use the selected demanded coefficient and truncation interfaces of Sets@6, retaining the whole series and actual quotient value. Construction does not enumerate an infinite coefficient family.
 
 ## Implementation and verification
 
-Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

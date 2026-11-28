@@ -111,32 +111,32 @@ kernel–leaf implementation. Establish the full published category
 interfaces and exercise the independent literal mathematics through
 the real checked session as specified in the category milestones.
 
-## Additional implementation versions
+## Version-specific implementation choices
 
 ### Version 0
 
-SageMath `Set` on decoded exact symbol atoms; use its membership, extensional equality and `cardinality()`. Marshal the selected extent/inclusion and actual element data; no separate Rust set engine.
+Use the tested Sage Set, exact string atoms and FiniteSetMaps. Retain the actual selected extent, inclusion and graph maps; native equality of the selected finite maps must compare the whole graph, not their handles.
 
 ### Version 1
 
-Sage `cartesian_product`, `DisjointUnionEnumeratedSets(..., keepkey=True)`, `Subsets` and `Set` operations, retaining the actual pair/tagged values and defining maps.
+Use Sage cartesian_product, DisjointUnionEnumeratedSets(keepkey=True), Subsets and finite-set operations; return actual defining maps, including zero-factor products.
 
 ### Version 2
 
-Reuse Sage set/limit/map backends, `FiniteSetMaps`, product/filter pullbacks with both native projection maps, exact named parents, and existing GAP residue-domain computations.
+Use exact native named Sage parents, FiniteSetMaps and product/filter pullbacks with both actual projections; countable inputs retain their exact domain representation.
 
 ### Version 3
 
-Use SymPy native `ImageSet`, `ConditionSet`, `Interval` and symbolic set algebra for the declared symbolic domains, alongside existing Sage map/limit/symbolic implementations; retain the actual maps and lazy exact descriptions.
+Use Sage ZZ.gcd, factor, is_prime (on positive absolute values for the integer prime-element predicate), PolynomialRing and native degree/evaluation/factor/roots, exact matrix det/trace/rank/charpoly/inverse and finite folds of the selected parent. Keep the factorization unit and exponents and both root support and root multiplicities. Translate zero-polynomial degree to WithBot bottom. For maps use actual coordinate representations and Sage native homomorphisms.
 
 ### Version 4
 
-Existing exact/symbolic engines, with no approximation of exact assertions.
+Use Sage AA/QQbar for exact algebraic coefficients and roots, and SymPy ImageSet, ConditionSet, Range and finite-set operations for the declared symbolic families. Use existing exact polynomial roots for bounded/root predicates rather than general undecidable symbolic equality. For approximation enclose the actual AA value with RealIntervalField, extract exact rational endpoints using exact_rational(), choose a rational in that enclosure and refine precision until its certified error bound is strictly less than the requested tolerance. Preserve both tolerances and the source. The shared image exercised the enclosure API, exact complex square root and repeated polynomial root multiplicities.
 
 ### Version 5
 
-Existing engines and lazy exact values.
+Use Sage polynomial derivative/integral and existing symbolic Sage/SymPy limit, integrate and composition APIs on the admitted function domains. SymPy is the symbolic implementation choice; Sage native polynomial differentiation/integration keeps exact coefficient parents and actual module maps. Build differential/primitive coset outputs with the selected declared coordinate and constants maps; a held symbolic expression is not an exact evaluated result.
 
-### Early algebraic maps and functions
+### Version 6
 
-Reuse Sage integer gcd/factor and exact polynomial parents, evaluation/degree/factor routines, matrix determinant/trace/rank/characteristic polynomial/inverse, and selected native module map constructors. The researched Sage/passagemath and SymPy choices remain. Ring/module inputs are supplied by their category interfaces; Sets-owned morphisms stay here. Preserve factorization units, factors and exponents, and distinguish root multiset from support. Do not let general symbolic predicates delay these closed exact domains. Verify the new typed ports with the actual chosen parameters.
+Use Sage LazyPowerSeriesRing with actual callable coefficients and the selected scalar parent. Evaluate only demanded coefficients; add_bigoh(n) supplies the native truncation calculation, not the mathematical quotient constructor. Return the actual declared quotient value and map. In the shared image LazyPowerSeriesRing(QQ,"t")(lambda n: QQ(n*n), valuation=0) returned coefficients 0,1,4,9,16 and the expected truncation through degree four.

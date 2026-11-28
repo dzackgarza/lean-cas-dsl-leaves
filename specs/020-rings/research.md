@@ -10,12 +10,18 @@ Existing manifest: 2 registrations whose input forms are associated with this ca
 
 ### Version 0
 
-Existing Sage exact integer, residue and rational ring APIs.
+Use Sage ZZ, QQ and Zmod(n), native element arithmetic and actual coefficient homomorphisms. Reuse the existing exact arithmetic adapter and selected parents.
 
 ### Version 1
 
-Existing polynomial/matrix engine via typed adapters.
+Use Sage PolynomialRing and MatrixSpace/matrix over the selected coefficient parent; reuse Singular/FLINT-backed native arithmetic and native change_ring/hom maps.
 
 ### Version 2
 
-Lazy coefficient operations from existing engine.
+Use Sage AA/QQbar exact algebraic point representations with the selected real/complex inclusions and actual coefficient map, and Sage polynomial parents for admitted algebraic coefficient and multivariate domains. Native AA/QQbar are representations of supported points, not the mathematical real/complex field objects.
+
+### Version 3
+
+Use Sage LazyPowerSeriesRing, native coefficient evaluation and finite truncation, and the actual declared quotient by the ideal (t^n), represented by its coefficient data below degree n. Use add_bigoh(n) only to compute the finite coefficients, not as a replacement for exact quotient semantics. Reuse the tested callable-coefficient API in Sets research.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.

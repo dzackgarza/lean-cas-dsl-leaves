@@ -11,3 +11,9 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Existing formed-module routines and actual dependent maps.
+
+### Version 1
+
+Use native exact Sage module maps and matrix pairing operations, compose the actual previously returned maps, and preserve all selected scalar/value parameters. The existing [bilinear lift adapter](../../backends/sage_bilinear_lift.py) is a reuse candidate only at its verified interface; use actual declared outputs for every prescribed stage.
+
+The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
