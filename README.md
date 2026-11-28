@@ -21,11 +21,10 @@ category implementation in [leaves.json](leaves.json). Use the binding for
 the data conversions, invocation and lifetime machinery it supplies. Retain
 native engine objects and actual dependent results for later calls.
 
-For example, the initial Sets implementation reuses the Sage adapters and
-the native `Set(points)` and `S.cardinality()` calls. Products, coproducts,
-power sets and maps extend that implementation through the corresponding
-existing Sage routines. The leaf's language is chosen to suit its engine;
-the public interface is independent of the language.
+Each leaf has its own [category specification and research](specs/README.md),
+including its supported versions, formal prerequisites, native engine choices
+and implementation interfaces. Select that category's feature when working
+on it. The public interface is independent of the leaf's language.
 
 Develop category versions alongside the common Lean kernel. Exercise their
 actual registered ports and complete results against the released interface.

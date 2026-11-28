@@ -1,0 +1,17 @@
+# Commutative Rings implementation research
+
+## Native computational implementation
+
+Reuse the exact parents, polynomials and coefficient maps of [ring implementation research](../020-rings/research.md). [sage_presentations.py](../../backends/sage_presentations.py) uses two actual finite-field presentations and `F.hom` for their selected nonidentity comparison; [sage_symbolic.py](../../backends/sage_symbolic.py) has coefficient changes, polynomial factor and root calls. Sage's existing Singular/FLINT-backed routines are the planned candidates for the required polynomial operations. Preserve the actual coefficient embeddings and comparison maps. Verify the declared nonzero/monic domains rather than assuming every polynomial factorization interface is identical.
+
+Existing manifest: 6 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/sage_presentations.py`](../../backends/sage_presentations.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+
+## Version-specific implementation choices
+
+### Version 0
+
+Exact integer/residue/rational arithmetic, selected coefficient maps.
+
+### Version 1
+
+Reuse existing Sage/Singular/FLINT routines and exact domains.

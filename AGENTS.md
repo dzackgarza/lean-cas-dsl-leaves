@@ -5,6 +5,8 @@ preserves historical design discussion, not a competing authority.
 
 ## Implement a category
 
+Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and formal interfaces; its `research.md` records the existing computational implementation and native API decisions. Work in that feature directory.
+
 A leaf implements one version of a category's declared interface. The purpose
 is to expose existing mathematical software through that interface with
 minimal additional implementation code.
@@ -24,12 +26,10 @@ minimal additional implementation code.
    subsequent uses. The independent mathematical acceptance is owned by the
    common kernel. Develop category versions concurrently with the kernel.
 
-For Sets, reuse the installed Sage engine and existing set/limit adapters:
-`Set(points)`, membership, equality, `cardinality()`, Cartesian products,
-tagged disjoint unions and subsets. For other categories, bind the respective
-existing mathematical implementations in the same way. If ordinary engine
-calls require extensive adapter machinery, improve the shared contract
-binding at its owner. The implementation language is a leaf-local choice.
+Use the selected category's own research to wire the native operations. If
+ordinary engine calls require extensive adapter machinery, improve the shared
+contract binding at its owner. The implementation language is a leaf-local
+choice.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 

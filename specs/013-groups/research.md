@@ -1,0 +1,13 @@
+# Groups implementation research
+
+## Native computational implementation
+
+[gap_groups.py](../../backends/gap_groups.py) uses `libgap.SymmetricGroup`, `CyclicGroup`, `AbelianGroup`, `GeneratorsOfGroup`, native homomorphisms, `Size`, `IsFinite`, `IsAbelian` and `Kernel`. These are the reuse basis for group construction, inverse/operations, quotient maps and finite-group computations. See [GAP reference manual](https://docs.gap-system.org/doc/ref/chap0.html). Inspect the actual selected source/target and retain native maps and their actual images. The existing adapter covers only specific admitted forms; its presence is not a complete group-category implementation.
+
+Existing manifest: 12 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/gap_groups.py`](../../backends/gap_groups.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+
+## Version-specific implementation choices
+
+### Version 0
+
+Native residues and existing GAP group operations via typed leaf adapters.

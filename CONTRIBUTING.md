@@ -1,6 +1,6 @@
 # Contributing to lean-cas-dsl-leaves
 
-The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs all category implementations.
+The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs all category implementations. Work in the category's own [specification and research directory](specs/README.md).
 
 - **INP001 — Blind to acceptance tests.** Leaves never import, read, or reference `cas-dsl` acceptance `.cas` files or `CasElaborator` source.
 - **MTH001 — Zero leaf-authored mathematics.** Every operation ID and input form comes from `lean-categories` via `declared-ports.json` / `extension-ports.json`. Missing mathematics is an upstream `lean-categories` task.
