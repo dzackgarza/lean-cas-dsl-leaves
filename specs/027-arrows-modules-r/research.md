@@ -11,3 +11,7 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Exact matrix maps/commutative squares.
+
+### Ordinary linear algebra first
+
+Reuse native Sage matrix kernels and images over the selected rational parent, with basis matrices and inclusion maps. Cokernel/coimage computations use the selected quotient and actual projection; see [Quotients research](../048-quotients-modules-r/research.md). Develop this with ordinary module maps before dependent formed-module lifts. Verify orientation and equations of the actual maps, not just basis sizes.

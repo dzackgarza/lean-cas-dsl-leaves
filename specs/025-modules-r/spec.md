@@ -8,7 +8,7 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Rings@0, AdditiveGroups@0; `fam.modules`, actual fixed-ring module objects, vector/matrix maps, scalar action, zero, products and map domains. Algebra/LinearAlgebra, Modules/CatalogueRegistration.
+**Formal interface required:** Rings@0, AdditiveGroups@0; `fam.modules`, actual fixed-ring module objects, vector/matrix maps, scalar action, zero, products and map domains. Algebra/LinearAlgebra, Modules/CatalogueRegistration. Begin with regular/free modules and the restriction of the regular residue-ring module along the actual quotient from the integers (Modules/IntegerResidueModules, obj.modules_r.restricted_regular). Include actual module homomorphisms, not just carriers. Core(Modules), Ideals, Arrows, Subobjects and Quotients supply the selected rank, annihilator, kernel/image and quotient interfaces in the same algebraic frontier. A scalar-ring parameter is not a structural forgetful edge.
 
 ## Implementation and verification
 

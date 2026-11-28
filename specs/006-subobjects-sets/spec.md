@@ -8,7 +8,13 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@2; registered subobjects, actual inclusion, extent, map action and equality with fixed ambient object. Foundation/Subsets, FiniteSubsets, TwoSubsets.
+**Formal interface required:** Co-develop with Sets@0: registered subobjects, actual inclusion and extent, the structural fun.sets.whole_subset and fun.subobjects_sets.domain, and the selected predicate interfaces in Foundation/Subsets. The two structural directions are a mathematical cycle, not successive completion gates.
+
+**Computational behavior:** For arbitrary finite labeled extents, retain the actual ambient and inclusion, and implement the selected whole-subset, extent, membership and equality routes. Reuse finite maps.
+
+## Version 1
+
+**Formal interface required:** Version 0 with the actual named carriers, maps and power objects of Sets@1/2, Core(Sets)@1 and FiniteSubsets/TwoSubsets. Preserve the map actions and equality with fixed ambient object, including the finite-image and admitted symbolic predicate-defined domains. This includes all previously required subobject cases.
 
 ## Implementation and verification
 

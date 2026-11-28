@@ -8,7 +8,7 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Modules@0; arrow construction, actual endpoints, commutative squares and the registered kernel construction.
+**Formal interface required:** Modules@0; arrow construction, actual endpoints, commutative squares and the registered kernel, image, cokernel, coimage and comparison constructions in Modules/Operations. Co-develop with the selected Subobjects(Modules) and Quotients(Modules) outputs and actual defining maps. Start with ordinary linear maps between rational vector spaces independently of formed-module lifts.
 
 ## Implementation and verification
 

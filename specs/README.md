@@ -8,8 +8,8 @@ Each directory owns one category's versioned computational specification and res
 | `cat.core_sets` | 0, 1 | [spec](002-core-sets/spec.md) | [research](002-core-sets/research.md) |
 | `cat.cardinals` | 0, 1 | [spec](003-cardinals/spec.md) | [research](003-cardinals/research.md) |
 | `cat.cardinalities` | 0 | [spec](004-cardinalities/spec.md) | [research](004-cardinalities/research.md) |
-| `cat.finite_sets` | 0 | [spec](005-finite-sets/spec.md) | [research](005-finite-sets/research.md) |
-| `cat.subobjects_sets` | 0 | [spec](006-subobjects-sets/spec.md) | [research](006-subobjects-sets/research.md) |
+| `cat.finite_sets` | 0, 1 | [spec](005-finite-sets/spec.md) | [research](005-finite-sets/research.md) |
+| `cat.subobjects_sets` | 0, 1 | [spec](006-subobjects-sets/spec.md) | [research](006-subobjects-sets/research.md) |
 | `cat.boolean_algebras` | 0 | [spec](007-boolean-algebras/spec.md) | [research](007-boolean-algebras/research.md) |
 | `cat.partial_orders` | 0 | [spec](008-partial-orders/spec.md) | [research](008-partial-orders/research.md) |
 | `cat.linear_orders` | 0 | [spec](009-linear-orders/spec.md) | [research](009-linear-orders/research.md) |
@@ -26,7 +26,7 @@ Each directory owns one category's versioned computational specification and res
 | `cat.rings` | 0, 1, 2 | [spec](020-rings/spec.md) | [research](020-rings/research.md) |
 | `cat.commutative_monoids` | 0 | [spec](021-commutative-monoids/spec.md) | [research](021-commutative-monoids/research.md) |
 | `cat.commutative_rings` | 0, 1 | [spec](022-commutative-rings/spec.md) | [research](022-commutative-rings/research.md) |
-| `cat.fields` | 0 | [spec](023-fields/spec.md) | [research](023-fields/research.md) |
+| `cat.fields` | 0, 1 | [spec](023-fields/spec.md) | [research](023-fields/research.md) |
 | `cat.core_groups` | 0 | [spec](024-core-groups/spec.md) | [research](024-core-groups/research.md) |
 | `cat.modules_r` | 0 | [spec](025-modules-r/spec.md) | [research](025-modules-r/research.md) |
 | `cat.modules_total` | 0 | [spec](026-modules-total/spec.md) | [research](026-modules-total/research.md) |
@@ -44,3 +44,13 @@ Each directory owns one category's versioned computational specification and res
 | `cat.hausdorff_topological_commutative_monoids` | 0 | [spec](038-hausdorff-topological-commutative-monoids/spec.md) | [research](038-hausdorff-topological-commutative-monoids/research.md) |
 | `cat.arrows_groups` | 0 | [spec](039-arrows-groups/spec.md) | [research](039-arrows-groups/research.md) |
 | `cat.subobjects_groups` | 0 | [spec](040-subobjects-groups/spec.md) | [research](040-subobjects-groups/research.md) |
+| `cat.arrows_sets` | 0 | [spec](041-arrows-sets/spec.md) | [research](041-arrows-sets/research.md) |
+| `cat.core_subobjects_sets` | 0 | [spec](042-core-subobjects-sets/spec.md) | [research](042-core-subobjects-sets/research.md) |
+| `cat.subsets.point_predicates` | 0 | [spec](043-subsets-point-predicates/spec.md) | [research](043-subsets-point-predicates/research.md) |
+| `cat.subsets.subset_predicates` | 0 | [spec](044-subsets-subset-predicates/spec.md) | [research](044-subsets-subset-predicates/research.md) |
+| `cat.countable_sets` | 0 | [spec](045-countable-sets/spec.md) | [research](045-countable-sets/research.md) |
+| `cat.enumerated_sets` | 0 | [spec](046-enumerated-sets/spec.md) | [research](046-enumerated-sets/research.md) |
+| `cat.ideals_r` | 0 | [spec](047-ideals-r/spec.md) | [research](047-ideals-r/research.md) |
+| `cat.quotients_modules_r` | 0 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |
+| `cat.module_points` | 0 | [spec](049-module-points/spec.md) | [research](049-module-points/research.md) |
+| `cat.subobjects_bilin_module` | 0 | [spec](050-subobjects-bilin-module/spec.md) | [research](050-subobjects-bilin-module/research.md) |

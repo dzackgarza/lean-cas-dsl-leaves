@@ -11,3 +11,7 @@ The existing manifest has no registration whose input form is associated with th
 ### Version 0
 
 Existing exact rank and isomorphism routines.
+
+### Annihilator
+
+The registered annihilator functor targets Ideals at the actual coefficient ring. For an integer residue module, use its native quotient presentation and scalar-action kernel; the resulting principal ideal uses Sage's integer-ring ideal constructor. See [Ideals research](../047-ideals-r/research.md). Do not infer an annihilator from cardinality.

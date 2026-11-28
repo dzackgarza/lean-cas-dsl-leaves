@@ -8,7 +8,7 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@1; registered Boolean algebra of a power object and its meet/join/complement and structural action. Foundation/PowerSets.
+**Formal interface required:** Sets@0/1 and actual selected Subobjects(Sets) and power-object inputs; registered Boolean algebra of a power object and its meet/join/complement and structural action. Foundation/PowerSets.
 
 ## Implementation and verification
 

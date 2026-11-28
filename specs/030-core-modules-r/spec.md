@@ -10,6 +10,8 @@ Implement the specified category versions through their complete accepted interf
 
 **Formal interface required:** Modules@0; actual core maps and `fun.modules.rank`.
 
+The registered fun.modules.annihilator targets cat.ideals_r at the actual base ring (Modules/Operations); include annihilators of selected finite cyclic residue modules over the integers using their restricted scalar action. Require the admitted ideal construction, ideal equality and result representation upstream. Neither rank nor annihilator is a change of base ring.
+
 ## Implementation and verification
 
 Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.

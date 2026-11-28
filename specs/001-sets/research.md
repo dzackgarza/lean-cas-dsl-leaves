@@ -136,3 +136,7 @@ Existing exact/symbolic engines, with no approximation of exact assertions.
 ### Version 5
 
 Existing engines and lazy exact values.
+
+### Early algebraic maps and functions
+
+Reuse Sage integer gcd/factor and exact polynomial parents, evaluation/degree/factor routines, matrix determinant/trace/rank/characteristic polynomial/inverse, and selected native module map constructors. The researched Sage/passagemath and SymPy choices remain. Ring/module inputs are supplied by their category interfaces; Sets-owned morphisms stay here. Preserve factorization units, factors and exponents, and distinguish root multiset from support. Do not let general symbolic predicates delay these closed exact domains. Verify the new typed ports with the actual chosen parameters.

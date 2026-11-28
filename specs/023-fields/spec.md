@@ -8,7 +8,11 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** CommutativeRings@0; `clf.commutative_rings.field`, actual prime-residue proof and division/inversion domains; Fields, PrimeResidueFields and nonidentity F9 presentations.
+**Formal interface required:** CommutativeRings@0; `clf.commutative_rings.field`, actual prime-residue proof and division/inversion domains; Fields and PrimeResidueFields. Begin with rational and prime-residue field parents and actual coefficient/forgetful actions.
+
+## Version 1
+
+**Formal interface required:** Version 0 extended to the actual nonidentity F9 presentations and their forward/backward comparison maps. Include all previously required presentation/transport cases.
 
 ## Implementation and verification
 

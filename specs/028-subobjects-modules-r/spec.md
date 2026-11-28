@@ -10,6 +10,8 @@ Implement the specified category versions through their complete accepted interf
 
 **Formal interface required:** Modules@0, Arrows(Modules) where selected; actual kernel/image subobjects and inclusions, factorization with its defining maps, rank.
 
+**Computational behavior:** Start with ordinary finite-dimensional rational module inclusions, kernels and images. Verify defining maps and their composition before the formed-module refinements. Co-develop the selected arrows/subobjects; no completion dependency on formed modules is required.
+
 ## Implementation and verification
 
 Use the existing engine's native routines through the public contract; exercise the registered constructors, operations, structural actions and complete dependent results at the stated domains, including later uses. Formal-only obligations use the registered formal path. The independent public DSL acceptance belongs to the kernel owner.

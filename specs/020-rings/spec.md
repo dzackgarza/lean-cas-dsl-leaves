@@ -10,9 +10,13 @@ Implement the specified category versions through their complete accepted interf
 
 **Formal interface required:** Actual named integer/residue/rational ring constructors, their numeral maps (`num.rings`), additive group, multiplicative monoid, semiring and additive commutative monoid functors, declared arithmetic and `cmp.rings.carrier`. Algebra/NamedRings, NumberSystems, CatalogueRegistration, MonoidOperationAgreement.
 
+The early algebraic frontier uses the actual integer, rational and residue-ring parents, with selected numeral maps, addition and multiplication and the registered structural comparisons. Co-develop the relevant additive and multiplicative carrier actions. Polynomial and matrix element computations registered in Sets remain owned there; their selected ring parameters require this version.
+
 ## Version 1
 
 **Formal interface required:** Rings@0; actual polynomial, multivariate polynomial and matrix ring constructors, variable/constant maps, coefficient embeddings and operations at their actual domains. Algebra/Polynomials, MvPolynomials, LinearAlgebra, PolynomialPresentations.
+
+Start the integer/rational polynomial and rational matrix parents as soon as the selected scalar interfaces exist. Retain actual coefficient maps and matrix data, enabling the Sets-owned operations and module maps of the spike. Extend to the full previously specified multivariate and other admitted coefficient domains.
 
 ## Version 2
 

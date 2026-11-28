@@ -8,7 +8,11 @@ Implement the specified category versions through their complete accepted interf
 
 ## Version 0
 
-**Formal interface required:** Sets@2; `clf.sets.finite`, finite witnesses and actual forgetful functor, `obj.finite_sets.fin`, `graph.finite_sets`, created limits with maps. Foundation/FiniteObjects, Finiteness and limits registrations.
+**Formal interface required:** The actual finite classification and its forgetful action, for finite labeled extents of Sets@0 and their finite products/coproducts in Sets@1. Preserve the selected finite witness and actual finite maps. Foundation/FiniteObjects, Finiteness and the corresponding limit declarations.
+
+## Version 1
+
+**Formal interface required:** Version 0 with the named carriers and selected limits of Sets@2, including obj.finite_sets.fin, graph.finite_sets, and the actual created limits with their defining maps. Include the prior required square-bound extent and all named finite-domain cases.
 
 ## Implementation and verification
 
