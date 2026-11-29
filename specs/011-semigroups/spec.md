@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Associativity refinement of [010-magmas](../010-magmas/spec.md); ordered fold only after admission.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,18 +21,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For a magma (X,m) with associative m, construct the corresponding object of Semigroups, the total of the associativity classifier. Its maps are actual multiplication-preserving arrows of the underlying magmas. | clf.magmas.associative total category; expose the actual associative finite-table constructor and map if absent. |
 | @0 | The classifier forget functor Semigroups⥤Magmas retains the actual chosen multiplication m_S:U(S)×U(S)⟶U(S) and the underlying morphism. Use that morphism for multiplication. | clf.magmas.associative forget; use Magmas@0, not a second multiplication algorithm. |
 | @0 | On admitted finite tables the property is ∀x,y,z, m(m(x,y),z)=m(x,m(y,z)). The decision is a decision of this proposition, not a new Semigroup object or formal proof. | Registered classifier; computed decision distinct from evidence. |
-| @0 | For finite nonempty ordered family (x_i) in a selected semigroup, its product is the evaluation of any binary bracketing of the ordered family. For x and n≥1, positive powers are the constant-family instance. A word in the free semigroup S⁺ is a nonempty list of generators; retain its universal map to the target semigroup.  | Associative operadic action and free semigroup (nonempty words); actual selected positive-index object. |
-| @0 | Generate the subsemigroup from a finite family in a finite semigroup by the magma closure; include membership, actual inclusion and chosen generating family. Compute principal left/right/two-sided ideals as S¹x, xS¹ and S¹xS¹ (S¹ is S with a unit adjoined if needed), and their inclusion relations. These are subsets of S, not ring ideals. | Semigroup closure, unit adjunction and selected subobjects; ordinary domain. |
-| @0 | For finite S, idempotents {x:x²=x}, regular elements {x:∃y,xyx=x}, the left/right multiplication maps U(S)→U(S) at a selected x, and their images/fibres. Compute the actual monoid of translations by composition, respecting the side (right translations are contravariant). | Selected semigroup operation, classifier predicates and endomorphism monoid. |
-| @0 | Semigroup hom set, products/equalizers, generated congruences and quotient/descent specialize the magma constructions with the inherited associative law. Compute on the actual finite table, without requiring a unit. | Magmas@0 and associativity classifier. |
+| @0 | For a selected associative multiplication the nonempty ordered finite fold is its coherent finite-arity extension. A unit belongs to the monoid refinement. | algebra-v0.cas; RX05 and selected powers/folds. |
 
 ## Version 0
 
-Associativity induces the nonempty ordered finite-family fold with its actual coherent associative structure. For the ordinary realization all bracketings agree by associativity; empty input requires a unit refinement. This is not a change of the binary map domain.
-
-Associative finite tables and the actual semigroup structure forgotten from the initial monoid parents. Formal Semigroups is the total of clf.magmas.associative, with its actual classifier forget and morphism action. The selected operation is the underlying magma map; retain associativity evidence. No independent replacement product is required for a computation realized by the declared underlying action.
-
-The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
+Selected associative tables and their operation/fold action; admit associativity on actual finite tables and retain the structural functor to Magmas. No general semigroup-ideal or congruence computation is part of the initial workload.
 
 ## Implementation and verification
 

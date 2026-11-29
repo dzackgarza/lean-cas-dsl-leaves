@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas), [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas) and named cardinal comparisons. Required closure: Actual inclusion of discrete cardinal objects into their order category; [003-cardinals](../003-cardinals/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,8 +20,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | Cardinalities is the category of the preorder (Cardinal,≤). For κ,λ∈Ob(Cardinalities), decide κ≤λ on admitted finite/ℵ₀ inputs. The mathematical hom is the unique κ⟶_Cardinalities λ admitted by κ≤λ. Id and composition use reflexivity/transitivity. A computational decision is distinct from the proof needed to construct that arrow. | Foundation/Cardinality: actual preorder category on Cardinal; cardinalities_hom_iff. Require typed decided comparison where computation is demanded; a true computed Boolean is not itself a proof of an inequality. |
 | @0 | For κ=λ the equality arrow in Disc(Cardinal) maps to the actual inequality arrow by CardinalsToCardinalities. Compare the actual cardinal denotations. | fun.cardinals.to_cardinalities is Cardinals-owned; no duplicate ordering based on wire tags. |
-| @0 | On finite, ℵ₀ and the continuum expression in Cardinals@1, compare ≤,<,= using the actual cardinal order. Finite nonempty meet/join are minimum/maximum, empty join zero; return actual universal inequalities. Finite-cardinal observation is the inverse of the order isomorphism from ℕ onto the finite-cardinal subposet. | Cardinal order and finite-cardinal comparison. |
-| @0 | Addition and multiplication act monotonically on the two cardinal variables. Exponentiation is monotone in the base and in the exponent for nonempty base. Return induced inequalities on the admitted finite/countable arithmetic domain. | Mathlib Cardinal order/arithmetic; use actual injection-induced comparisons. |
+| @0 | Compare the admitted finite and countable cardinals using the actual cardinal order; preserve the finite-cardinal/natural comparison. | Cardinals@0/@1; actual rank and cardinality comparisons. |
 
 ## Version 0
 

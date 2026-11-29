@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas), [rx08-ordinary-kernel.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx08-ordinary-kernel.cas). Required closure: Actual inclusion, ambient, generated subobject, membership and relation maps. [025-modules-r](../025-modules-r/spec.md)@0, [027-arrows-modules-r](../027-arrows-modules-r/spec.md), [029-core-subobjects-modules-r](../029-core-subobjects-modules-r/spec.md).
+
+**@1.** [lattices.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/lattices.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Actual inclusion, ambient, generated subobject, membership and relation maps. [025-modules-r](../025-modules-r/spec.md)@1, [027-arrows-modules-r](../027-arrows-modules-r/spec.md), [029-core-subobjects-modules-r](../029-core-subobjects-modules-r/spec.md).
+
+**@2.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7); [module_methods.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/module_methods.sage) and [misc.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/misc.sage). Required closure: Actual inclusion, ambient, generated subobject, membership and relation maps. [025-modules-r](../025-modules-r/spec.md)@2, [027-arrows-modules-r](../027-arrows-modules-r/spec.md), [029-core-subobjects-modules-r](../029-core-subobjects-modules-r/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -18,9 +28,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For fixed M, submodules with their chosen mono representatives yield the actual inclusion poset; compute sum as image of the copairing S⊕T→M and intersection as pullback S×_M T, with the comparison maps and inclusion in M. Bottom and top are 0↪M and id_M. For finite families use sums/intersections and corresponding universal factorizations. Equality means equality over the actual ambient. | Actual Submodule lattice, biproduct/image and pullback. |
 | @0 | For f:M→N, inverse image of T↪N is pullback, direct image of S↪M is im(f∘i_S); give actual squares/factorization and the adjunction on fixed-ambient submodule posets. For S⊆T⊆M return the unique inclusion S→T, and quotient T/S with the actual projection and induced mono into M/S. | Mathlib Submodule.map/comap, quotient and third-isomorphism comparison; actual linear maps. |
 | @0 | For a finite family a:S→U(M), span is im(F_R(S)→M) with free cover and inclusion. For y∈M decide membership via factorization through that inclusion; select coefficients in the fibre of the free cover when asked. Choose a generating cover or (on admitted free domains) a basis framing, retain both maps of any coordinate iso. Linear independence is injectivity of the free extension, spanning is epimorphy, basis iff both. | FOUNDATIONS §§13,73–74; FreeCover/BasedModule comparison and actual span membership. |
-| @0 | For finite-dimensional vector spaces, compute basis extension and complement selection as an actual splitting M≅S⊕C respecting the inclusion of S; compare the quotient M/S with C via the projection. This is a choice of complement, not a canonical submodule determined by dimension. | Actual split short exact sequence, framing and quotient. |
 | @1 | Extend mono-arrow objects, span and equality where admitted to the actual polynomial constants and integral submodules and retain the selected inclusions and map actions. | Same mathematical signatures, actual integer relation/inclusion data. Use the separately admitted polynomial/integral presentations, not rationalization. |
 | @1 | Extend sum/intersection, map/comap, inclusion, generating covers and quotients to exact integral and polynomial module presentations. Over a PID, saturation of S in a finite free M is {m:∃r≠0,rm∈S} with actual inclusion and quotient; compute it via fraction-field span intersected with M. Primitive iff M/S torsion-free. Preserve integral submodules rather than comparing only rational spans. | FOUNDATIONS §28.1, §§73–78; PID submodule and saturation constructions. |
+| @2 | For a selected free splitting of the torsion-free quotient, retain the actual section, projection and comparison of the biproduct decomposition; a free part as an embedded submodule is chosen, not canonical. For a supplied subspace complement retain its actual splitting data. | #7 corrected mixed integral module examples; FreeCover/Coord actual maps. |
 
 ## Version 0
 
@@ -29,6 +39,10 @@ Finite-dimensional rational subspaces as actual submodules with their inclusion 
 ## Version 1
 
 Extend to the selected polynomial constants submodule and exact integral free-module subobjects, including the inclusions and kernel/image maps required by the formed/lattice constructions. Compare actual submodules via their selected inclusions; include the finite presented quotient maps and factorization/mediator actions when demanded. Do not replace an integral submodule with its rational span.
+
+## Version 2
+
+The selected integral submodules in #7, with intersections and their maps, torsion inclusions, invariant/coinvariant and quotient relation comparisons, and chosen free splittings; co-develop Modules@2 and Quotients(Modules)@2.
 
 ## Implementation and verification
 

@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas), [rx08-ordinary-kernel.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx08-ordinary-kernel.cas). Required closure: Actual selected linear map → kernel/image/coimage/cokernel and inclusion/projection → induced square and comparison. [025-modules-r](../025-modules-r/spec.md)@0, [028-subobjects-modules-r](../028-subobjects-modules-r/spec.md), [048-quotients-modules-r](../048-quotients-modules-r/spec.md).
+
+**@1.** [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas), [lattices.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/lattices.cas). Required closure: Actual selected linear map → kernel/image/coimage/cokernel and inclusion/projection → induced square and comparison. [025-modules-r](../025-modules-r/spec.md)@1, [028-subobjects-modules-r](../028-subobjects-modules-r/spec.md), [048-quotients-modules-r](../048-quotients-modules-r/spec.md).
+
+**@2.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7); [module_methods.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/module_methods.sage) and [misc.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/misc.sage). Required closure: Actual selected linear map → kernel/image/coimage/cokernel and inclusion/projection → induced square and comparison. [025-modules-r](../025-modules-r/spec.md)@2, [028-subobjects-modules-r](../028-subobjects-modules-r/spec.md), [048-quotients-modules-r](../048-quotients-modules-r/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -18,10 +28,10 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Cokernel:Arr(Mod_R)⥤Quotients(Mod_R), f↦(N↠coker(f)), and square ↦ actual induced epi-arrow square. | fun.arrows_modules.cokernel, meth.arrow_coker. |
 | @0 | Coimage:Arr(Mod_R)⥤Quotients(Mod_R), f↦(M↠coim(f)); comparison:Arr(Mod_R)⥤Arr(Mod_R) sends f to the actual arrow coim(f)⟶im(f). Retain the chosen inverse comparison in Mod_R and the induced map of actual arrows. | fun.arrows_modules.coimage, fun.arrows_modules.coimage_image_comparison, meth.arrow_coim, meth.arrow_coimage_image_comparison, cell.modules.coimage_image. Module maps belong to Modules(R). |
 | @0 | Given a commutative square f:M→N to g:M′→N′ with components a,b, the kernel map is a restricted to ker f, the image map is b restricted to im f, and cokernel/coimage maps are descended b/a respectively. Require actual factorization equations at the chosen inclusion/projection, with the actual natural comparison Coim≅Im. For f zero, mono, epi or iso compute the corresponding kernel/image/quotient comparisons and the respective predicates. | FOUNDATIONS §§54–57; actual abelian-category image/coimage package. |
-| @0 | For a composable pair M→N→P with composite zero, homology at N in the classical heart is ker(g)/im(f), with actual inclusion of im(f) into ker(g), quotient projection and induced map on chain-map squares. Exactness at N is the equality im(f)=ker(g) as subobjects. This is the heart realization of the governing stable construction, not equality of isolated ranks. | Actual short complexes, image/kernel/quotient, FOUNDATIONS §§54–56,76–79. |
 | @0 | For an actual linear map f, rank is the cardinal rank of its image domain; nullity is cardinal rank of ker f, and defect rank that of coker f. For finite-dimensional vector spaces the two rank-nullity comparisons follow from the short exact sequences and additivity of basis cardinal. The determinant is only for a selected endomorphism of a finite projective object with the required determinant-line comparison, not for arbitrary arrows. | Core(Mod_R), actual exact sequences and rank; matrix finrank is a finite observation. |
 | @1 | Extend the same functors and squares to the selected polynomial-derivative and integral-presentation maps. | Same declarations, retaining the actual selected subquotient maps and their domains. |
 | @1 | For maps between finitely presented ℤ- or K[t]-modules, compute the full kernel, image, coimage, cokernel and compatible mediator maps using the actual presentation descents; for a map of selected short complexes, compute the induced actual homology map by restriction then descent. Keep the relation submodules and any chosen changes of presentation. | FOUNDATIONS §§54,74–78,81; Modules@1 and FreeCover presentation calculus. |
+| @2 | For a composable pair M→N→P with composite zero, homology at N in the classical heart is ker(g)/im(f), with actual inclusion of im(f) into ker(g), quotient projection and induced map on chain-map squares. Exactness at N is the equality im(f)=ker(g) as subobjects. This is the heart realization of the governing stable construction, not equality of isolated ranks. | Actual short complexes, image/kernel/quotient, FOUNDATIONS §§54–56,76–79. |
 
 ## Version 0
 
@@ -38,6 +48,10 @@ Actual linear arrows and commutative squares over the rational finite-dimensiona
 ## Version 1
 
 Extend to the selected polynomial derivative arrow and exact finitely presented integral module arrows of Modules@1. Use actual kernel, image, cokernel, coimage and comparison maps; for the derivative the kernel is the actual constants submodule. Preserve the selected defining maps and mediators into later formed and integral workloads.
+
+## Version 2
+
+For the selected #7 finite integral presentation and short-complex observations, compute actual kernels, images, relation submodules, cokernels, comparison maps and the selected homology object. This is used by the specified Tor/Ext computations, not a claim to all derived functors.
 
 ## Implementation and verification
 

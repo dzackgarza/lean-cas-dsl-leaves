@@ -1,21 +1,15 @@
-# Subset predicates of subobjects: native implementation research
+# subsets subset predicates — implementation research
 
-Reuse native extensional Sage set equality for finite subsets of the admitted ambient, retaining inclusion data and comparison context. Symbolic equality uses the selected decidable domain or declared unknown result.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** sets-v0 extensional equality, finite_sets inclusion/equality and actual inverse-map transports. Requires Core(Subobjects)@0 and power object.
 
-### Version 0
+**Selected computation.** Native Sage finite set equality/issubset, comparison in common actual ambient. For set_eq the selected predicate's true subset is the singleton of its defining extent; preserve actual ambient and singleton comparison when needed.
 
-Use the native implementation and retained interface described above for the supported Version 0 domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** ellipses/functions/spike polynomial-root supports and normalized primitive singleton, #7 equal/different affine images.
 
-Use native finite extensional comparisons and exact symbolic predicates for the selected families; compare the actual admitted ambient and subset representations, not strings or arbitrary point samples.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-For P(A)=(A=S), exactly S lies in its truth extent, giving the singleton comparison. For an ambient bijection, direct image is a bijection of power objects and equality/inclusion are preserved and reflected by it; this proves predicate transport. Equality of subsets is equality of their membership predicates, not of their symbolic descriptions.
+**Selected computation.** Use admitted symbolic set equalities and native exact polynomial/module subset comparison; the even-image equality via negation and odd-image separator are source-defined mathematical relations, not equality of printed functions. Preserve actual selected maps and hypotheses. No general symbolic equality decision.

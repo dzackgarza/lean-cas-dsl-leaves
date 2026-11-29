@@ -4,6 +4,14 @@ Category: `cat.enumerated_sets`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public typed interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). [Implementation research](research.md).
 
+## Workload and dependency closure
+
+**@0.** [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Selected ranking and inverse maps, positions and order; [045-countable-sets](../045-countable-sets/spec.md) and [001-sets](../001-sets/spec.md).
+
+**@1.** [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Actual finite progression/singleton ranking → actual primitive/selection value; [001-sets](../001-sets/spec.md)@4/@5.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,10 +22,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For E∈Ob(EnumeratedSets), Pos(E)={n∈ℕ: the chosen decoder is realized at n} as the actual enumerated object. indexMap_E: E⟶_EnumeratedSets EnumeratedNaturals, rank/indexOf denote its action at a point; nthMap_E:Pos(E)⟶_EnumeratedSets E; le_E:EnumeratedSetCat.of(U(E)×U(E))⟶_EnumeratedSets EnumeratedSetCat.of(Prop), the comparison of the two selected indices. Here EnumeratedSetCat.of uses the actual declared construction of an enumerated object, including the chosen enumeration; the underlying set of the codomain is Ω. Results use the actual underlying point types. | obj.enumerated_sets.realized_positions; op.enumerated_sets.ranked.rank, op.enumerated_sets.ranked.index_of, op.enumerated_sets.ranked.nth, op.enumerated_sets.ranked.le. |
 | @0 | The actual forgetful functors EnumeratedSets⥤Sets and EnumeratedSets⥤CountableSets on E and its maps. | clf.sets.enumerated and fun.sets.enumerated_to_countable. |
 | @0 | For selected encoding enc:X↪ℕ and decoder inverse on Pos(X)=im enc, actual encode/decode and both inverse equations on Pos(X). Decide realization of positions in the admitted finite and named rankings; a failed decoder outside Pos(X) is not a point of X. A ranking r:X≅Fin(n) or X≅ℕ compares enc with its actual inclusion. Two encodings of X have comparison enc′∘decode:Pos(X)→Pos′(X) with inverse; order depends on the selected encoding. | Actual EnumeratedSetCat and RankingData, not a chosen arbitrary sort order. |
-| @0 | For finite selected ranked X,Y, give selected rankings of product/coproduct and finite function/list-of-fixed-length presentations via explicit index comparisons (mixed radix for products and sums of prior cardinalities for tags). Return actual encode/decode maps with boundary cases of empty factors and empty family. A finite map f:X→Y acts on realized positions by enc_Y∘f∘decode_X; this is not monotone unless the selected order condition is satisfied. | Sets finite constructions and actual ranking choices. |
 | @1 | For an admitted singleton extent E, with actual singleton evidence, the unique ranking E≅Fin(1) determines its EnumeratedSets object. For an admitted progression with its selected index equivalence, the ranked object uses that equivalence, not the default CAS ordering. | Required named singleton and progression ranking constructions using the existing ranked object declarations; actual singleton/position evidence. |
 | @1 | Extend the same realized-position, index, nth and relation maps and forgetful actions to these chosen rankings. | Same declarations; no arbitrary indexing of an unordered set. |
-| @1 | For selected integer/rational/natural progression or singleton extent, choose the actual admitted finite or countable ranking with inverse. For a countable product of two selected countably infinite domains use a selected pairing bijection ℕ×ℕ≅ℕ and its inverse, not arbitrary countable product. Recover a sequence by evaluation of the actual selected nth map and compare enumerations via the realized-position iso.  | Actual selected RankingData, Denumerable and position equivalences. |
+| @1 | Use the selected finite progression/singleton ranking and inverse. Do not replace the declared ranking of a given carrier with an arbitrary native enumeration. | spike/finite-sets.cas; spike/calculus-series.cas I06/I10. |
 
 ## Version 0
 

@@ -1,19 +1,15 @@
-# Finite-rank free covers: native implementation research
+# free cover — implementation research
 
-Reuse Sage/passagemath exact free modules and native linear maps on the actual selected scalar parent, index and coordinates. For finite S, the native linear map with columns a(s) evaluates the free extension on the chosen basis; its native image and the defining map produce the actual epi–mono factorization. For an ideal over the integers, the existing native ideal generators and linear-combination map give the actual free cover. Retain the chosen source, target, cover and inclusion rather than reconstruct a presentation from a cardinal or rank.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use the [module research](../025-modules-r/research.md) and [ideal research](../047-ideals-r/research.md). Native coordinate data implement the actual mathematical map; they are not its definition. The formal comparisons come from Mathlib Finsupp.linearCombination, Finsupp.range_linearCombination and the existing FreeCover construction.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** Finite Fin(n)-specialization of the preceding free cover; ideal-generators, linear map coordinate and image rank.
 
-### Version 0
+**Selected computation.** Reuse IndexedFreeCover@0 and actual finite-support comparison. Construct rectangular native matrix using images of the selected basis, not by inferring a matrix from rank; preserve actual linear map. Native Smith/kernel transformations supply comparison when integral.
 
-Use the finite-index exact Sage module/map and ideal routines. The index-to-basis identification, actual image and chosen cover are selected data in the declared interface; arbitrary higher or infinite free-cover computations are not required by this first finite domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** #7 actual presentation matrices, relation maps and compatible free lifts; #9 finite polynomial relations.
 
-Reuse the same native free-cover operations with the selected Fin(n) comparison.
-
-## Mathematical basis of the API
-
-The finite-matrix semantics is the finite-index specialization of the indexed presentation calculus. The kernel-zero case gives a unique matrix only for basis frames, not for a free cover. If im d=ker q, the cokernel universal property gives the actual isomorphism coker d≅M with both directions. See FOUNDATIONS Corollaries 74.4–74.5 and Definition 75.1.
+**Selected computation.** Reuse IndexedFreeCover@1 actual selected map and relation data, with explicit Fin(n) comparison. Sage Extensions presentation_matrix and selected free_resolution produce maps, Oscar native subquotient morphisms support polynomial domain. No duplicate finite-coordinate implementation.

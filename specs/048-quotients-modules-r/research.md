@@ -1,21 +1,21 @@
-# Quotients of fixed-ring modules: native implementation research
+# quotients modules r — implementation research
 
-Reuse Sage native module quotients and submodules on the selected parent and relation submodule (existing sage_modules quotient/rank routines). Obtain actual quotient projection and induced map in the engine representation; verify orientation and equations, not dimension alone. Other scalar domains require their actual admitted presentations.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** linear_algebra.cas and spike W04/W09 actual coimage/image and quotient, RX08 module maps. Requires Modules/Arrows/Subobjects@0.
 
-### Version 0
+**Selected computation.** Use native Sage finite vector subspace quotient and actual projection, with source and relation submodule. A descendant sends class of v to class of f(v) when actual relation maps admit it. Native linear solve selects representative with actual fibre; no need to choose an unrelated complement.
 
-Use the native implementation and retained interface described above for the supported Version 0 domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** lattices.cas actual integral discriminant/Smith quotient, and polynomial derivative/constant submodule.
 
-Use native Sage module quotients and integer relation matrices, preserving actual projection and transforms and their comparison maps. For selected polynomial quotient maps retain their coefficient structure and actual relation submodule.
+**Selected computation.** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For polynomial relation modules use Oscar quo(M,V) with actual projection and submodule data. Compute two directions of the comparison using actual relations, not only invariant factors.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+## Version 2
 
-## Mathematical basis of the API
+**Required use and dependencies.** #7 mixed integral module, canonical torsion-free quotient, coinvariants, actual selected splitting and Tor/Ext homology.
 
-The kernel relation of p identifies m,m′ iff m−m′∈ker p, giving the quotient comparison. A map of quotients exists precisely when a sends the first relation submodule into the second, and the formula [m]↦[a(m)] gives its unique descent. Applying the same universal property twice proves the third isomorphism theorem. A vector-space basis lifts along an epi and defines a splitting; the choice need not be natural. See FOUNDATIONS §§54,73–78.
+**Selected computation.** Use native Sage Extensions torsion_free_quotient_projection, free_resolution, group-module coinvariants, and actual relation/quotient maps. Choose section of epi only on the stated split domain, using a chosen basis lift; do not identify torsion-free quotient with a chosen submodule. Preserve arbitrary selected quotient maps through later Hom/tensor computations.

@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [rx01-selected-orders.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx01-selected-orders.cas). Required closure: Selected ordinary/reversed Fin order and actual order-map comparison; [001-sets](../001-sets/spec.md) finite maps.
+
+**@1.** [numbers.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/numbers.cas), [exact-algebraic.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/exact-algebraic.cas). Required closure: Exact scalar comparison on the selected order; [020-rings](../020-rings/spec.md), [023-fields](../023-fields/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,10 +23,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. |
 | @0 | For X∈Ob(Sets) with a supplied total partial-order relation, construct the actual LinOrd object L; monotone f:U(L)⟶U(K) determines a morphism L⟶_LinearOrders K. | LinOrd; required general finite relation constructor only on admitted explicit tables. |
 | @0 | For L∈Ob(LinearOrders), le_L,lt_L:U(L)×U(L)⟶Ω. The actual functors LinearOrders⥤PartialOrders and LinearOrders⥤Sets act on the selected objects and monotone maps. | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. |
-| @0 | For a nonempty finite family compute its min/max with the order inequalities. A finite linear order L has the unique order isomorphism L≅Fin(n), where position(x) is the finite natural observation of card{y:y<x}. Sorting a finite list chooses a permutation of positions whose transported list is nondecreasing, retaining repetitions. | Actual finite order and enumeration comparison. |
-| @0 | Opposite order, ordered subtype, closed/open/half-open intervals and actual monotone/embedding map actions. The selected order, not native sorting of labels, determines comparisons. | OrderDual, interval subobjects and order-preserving maps. |
 | @1 | The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. |
-| @1 | Extend finite extrema and intervals to ℕ,ℤ,ℚ and selected real-algebraic values; floor and ceiling on ℚ/ℝ yield the integer point n characterized respectively by n≤x<n+1 and n−1<x≤n. Sup/inf of infinite subsets use the admitted completeness and bound hypotheses, not a generic decision oracle. | Actual ordered scalar maps and selected number-system inclusions. |
 
 ## Version 0
 

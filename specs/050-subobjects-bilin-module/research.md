@@ -1,21 +1,21 @@
-# Subobjects of bilinear modules: native implementation research
+# subobjects bilin module — implementation research
 
-Reuse native exact module inclusion, kernel and form restriction routines with actual scalar/value modules and basis transformations. Existing sage_bilinear_lift supplies the starting leaf. Ranks or Gram entries alone do not identify selected subobjects.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** RX08 and first RX-LIFT actual restricted formed subobject, inclusion and pairings. Requires BilinModule@0 and Subobjects(Mod_R)@0.
 
-### Version 0
+**Selected computation.** Use native module subobject and pull back the actual pairing along inclusion; reuse sage_bilinear_lift.py. Domain/inclusion functors retain actual formed map, not a newly inferred isomorphic object.
 
-Use the native implementation and retained interface described above for the supported Version 0 domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** RX-LIFT full successive restrictions and actual composed comparison.
 
-Retain the selected native inclusion and actual pairing maps of successive restrictions; use the composed native module maps and the same declared formed-module interfaces, not a fresh subobject with coincident cardinality.
+**Selected computation.** Reuse native module map composition and pairing postcomposition/restriction from BilinModule@1 and Arrows@1. Preserve actual intermediate map and its inverse comparison; no same-rank reconstruction.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+## Version 2
 
-## Mathematical basis of the API
+**Required use and dependencies.** #8 degenerate isotropic line, orthogonal complement, invariant sublattice, quotient and gluing maps.
 
-The restriction of a form along a module mono is determined by pullback of its pairing, so a containment over B induces a unique form-preserving map. This proves the meet/join descriptions on fixed-ambient subobjects. Image and inverse image use the module factorization and actual restricted pairings; preservation follows from the formed-map equation. Radical-freeness is not inherited by arbitrary restrictions, so lattice admission remains separate (FOUNDATIONS §§15,18–19).
+**Selected computation.** Use Sage Extensions form/lattice subobject operations, adjoint kernels, actual restricted form and isotropic_reduction at selected inclusion. Retain actual inclusion and value parameters; use Modules@2 for integral quotient and relation. Do not collapse degenerate submodule into IntegralLattice.

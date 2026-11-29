@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Both additive and multiplicative structural routes; [012-monoids](../012-monoids/spec.md) and [018-additive-commutative-monoids](../018-additive-commutative-monoids/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -16,8 +22,6 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | The functors Semirings⥤Monoids and Semirings⥤Sets, with their actual object/morphism actions and the registered natural carrier comparison and inverse. | fun.semirings.monoid, fun.semirings.forget, cell.semirings.carrier. Use selected additive/multiplicative units. |
 | @0 | For S,T∈Ob(Semirings), a map f:U(S)⟶U(T) preserving +,×,0,1 determines the actual arrow S⟶_Semirings T. Application via U(f) to points, composition and extensional equality on admitted maps. | Actual semiring morphism type; constructor/admission at formal owner. Extend these operations along later ring-to-semiring actions. |
 | @0 | For semiring S, the unique map ℕ→S sends n to the sum of n copies of one. Use the selected commutative additive fold and ordered multiplicative fold, multiplication distributing over arbitrary finite sums. On finite tables decide zero/unit, additive and multiplicative laws and compatibility as actual classifier predicates; preserve both operation roles. | FOUNDATIONS §§8,12; actual semiring numeral and operations. |
-| @0 | For finite semiring S and specified generators, least subsemiring is closure under both operations and zero/one; homs are maps preserving these four operations. Compute finite products/equalizers and quotient by a compatible semiring congruence with universal map. The kernel of a semiring hom as a congruence is equality of images; it need not be determined by the zero fibre. | Actual two-operation classifier and ordinary universal properties. |
-| @0 | For the admitted commutative semiring ℕ, divisibility and quotient-remainder for b>0 are the point (q,r)∈ℕ² determined by a=bq+r, r<b. Primality, prime factorization and multiplicity use the actual positive/prime subobjects and their multiplicity comparison; integer negation is not a semiring operation on ℕ. | Mathlib Nat.div/mod/prime factors; registered Sets realization, scalar parameter and semiring structure. |
 
 ## Version 0
 

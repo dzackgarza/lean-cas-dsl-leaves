@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [rx06-reindexing.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx06-reindexing.cas), [rx10-fixed-execution-question.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx10-fixed-execution-question.cas). Required closure: Actual q:ℤ→ZMod(n), restricted regular module, cartesian map and its actual application; [022-commutative-rings](../022-commutative-rings/spec.md)@0, [025-modules-r](../025-modules-r/spec.md)@0.
+
+**@1.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7); [module_methods.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/module_methods.sage) and [misc.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/misc.sage). Required closure: Extension along the selected quotient/localization: tensor, comparison maps, unit and counit; [025-modules-r](../025-modules-r/spec.md)@2, [022-commutative-rings](../022-commutative-rings/spec.md)@3.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,14 +22,18 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | TotalModules is the total of the selected module family: objects (R,M) with R∈Ob(Rings), M∈Ob(Mod_R). Projection:TotalModules⥤Rings sends (R,M)↦R and an actual total morphism to its base homomorphism q:R⟶S. Fibre inclusion is owned by Mod_R. | fun.modules.fibre_inclusion (source fibre); fun.modules.projection (source TotalModules). |
 | @0 | Underlying:TotalModules⥤Sets and AdditiveGroup:TotalModules⥤AdditiveGroups act on actual total objects and morphisms, preserving the selected module and scalar map. | fun.modules.underlying, fun.modules.additive_group. Projection/underlying are explicit functors, not all structural edges. |
-| @0 | For q:R⟶_Rings S, reindex(q):Mod_S⥤Mod_R is restriction of scalars. Its object action N↦q*N and map action h↦q*h retain q. The cartesian arrow (R,q*N)⟶_TotalModules(S,N) lies over q, with its actual mediators on the admitted commuting diagrams. | fun.modules.reindex and the actual fibration/cartesian data in Modules/CatalogueRegistration and IntegerResidueModules. Use the actual q and restricted map. |
+| @0 | For q:R⟶_Rings S, reindex(q):Mod_S⥤Mod_R is restriction of scalars. Its object action N↦q*N and map action h↦q*h retain q. The cartesian arrow (R,q*N)⟶_TotalModules(S,N) lies over q, with its actual mediators on the admitted commuting diagrams. | fun.modules.reindex; fib.modules and the actual fibration/cartesian data in Modules/CatalogueRegistration and IntegerResidueModules. Use the actual q and restricted map. |
 | @0 | For total points (R,M),(S,N), a map over q:R→S is the actual R-linear map f:M→q^*N, equivalently the semilinear function satisfying f(rm)=q(r)f(m) and additivity. Compose maps over p:S→T by reindexing the second along q and using the selected composition comparison (p∘q)^*≅q^*p^*. The cartesian lift of N over q is (q,id_{q^*N}); retain the actual fibre-identification and unique factorization of maps over q. | FOUNDATIONS §§83–84; Modules/Total, actual restriction pseudofunctor. |
 | @0 | For q and regular S, restriction q^*S acts by q; a ring map q gives a map of regular modules over q. Compute the base-ring and additive/carrier functor actions on actual semilinear maps, including comparison to the carrier of the restricted object. Coherent comparisons for identity and composite restrictions are induced by the actual actions, not arbitrary equality of ring labels. | FOUNDATIONS §§13.3,88; selected fibre/forget actions. |
-| @0 | Extension q_!:Mod_R→Mod_S is left adjoint to restriction; for left modules q_!M=S⊗_R M using the (S,R)-bimodule S. Return extension, canonical map M→q^*q_!M, and counit q_!q^*N→N, s⊗n↦sn, with adjunction transposes. Initially finite free presentations and their admitted quotients. The cocartesian presentation of a semilinear map is q_!M→N; compare it with the cartesian presentation via this adjunction.  | FOUNDATIONS §§83,90,93–96. Derived extension in the stable model uses relative derived tensor, not ordinary right-exact extension substituted as an equivalence. |
+| @1 | Extension q_!:Mod_R→Mod_S is left adjoint to restriction; for left modules q_!M=S⊗_R M using the (S,R)-bimodule S. Return extension, canonical map M→q^*q_!M, and counit q_!q^*N→N, s⊗n↦sn, with adjunction transposes. Initially finite free presentations and their admitted quotients. The cocartesian presentation of a semilinear map is q_!M→N; compare it with the cartesian presentation via this adjunction.  | FOUNDATIONS §§83,90,93–96. Derived extension in the stable model uses relative derived tensor, not ordinary right-exact extension substituted as an equivalence. |
 
 ## Version 0
 
 Total family of modules over the selected scalar parents of Modules@0, with actual selected base-ring homomorphisms. Use fun.modules.fibre_inclusion, fun.modules.additive_group, fun.modules.underlying, fun.modules.projection and fun.modules.reindex, and the registered cartesian actions. The underlying and base projection are explicit functors, not arbitrary inheritance paths. Reindexing along q: Z -> Z/n restricts the actual regular module and its actual linear map, with scalar action r*x = q(r)*x. Return the selected cartesian arrow and its base q, not just a new carrier. Preserve full map equality and continued application.
+
+## Version 1
+
+The actual extension-of-scalars adjunction for the #7 finite presented integral modules, especially ℤ→ℤ/2, with tensor, units/counits and maps; the specified localizations and fraction field use the same selected adjunction. Use the derived relative tensor product when the consumer asks for derived base change.
 
 ## Implementation and verification
 

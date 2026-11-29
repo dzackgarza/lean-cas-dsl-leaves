@@ -1,23 +1,15 @@
-# Partial Orders implementation research
+# partial orders — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Evaluate Sage's finite-poset implementation (see [posets reference](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)) with the actual supplied relation and labeled carrier; reuse the set and map codecs from [Sets engine comparison](../001-sets/research.md#comparative-engine-selection). Preserve the selected ordering and check the map actions. No poset-specific adapter is present in the existing manifest; native relation and morphism handling still require verification.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** RX01: two actual orders on the same finite carrier, and selected monotone maps. Requires Sets@1 and LinearOrders@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use Sage Poset((points,relations), facade=True) with admitted relation data, is_lequal and is_less_than ([manual](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html)). Do not replace selected relation by Python sort. GAP Digraphs/M2 Posets can represent the same finite order but add no needed operation for these comparisons.
 
-### Version 0
+## Version 1
 
-Sage finite posets with selected relation and ordering.
+**Required use and dependencies.** numbers.cas, factorization.cas, RX04 integer bound and spike approximation inequalities.
 
-### Version 1
-
-Use exact Sage integer/rational/algebraic order comparisons at the selected linear-order presentations, preserving the morphism and inclusion data. Do not re-sort a selected order.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-In a finite poset every strict inequality is a chain of covers by induction on the number of intermediate points. A linear extension exists by recursively selecting minimal points of the remaining finite poset. These need not be unique; preserve the chosen extension. Extremal bounds are unique by antisymmetry.
+**Selected computation.** Use the actual ZZ/QQ/AA comparison at the selected order; preserve underlying map and relation. No generic extremum search is required.

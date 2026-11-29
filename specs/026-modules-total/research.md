@@ -1,19 +1,15 @@
-# Modules Total implementation research
+# modules total — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the Sage module and exact coefficient-map primitives in [module implementation research](../025-modules-r/research.md) and [sage_presentations.py](../../backends/sage_presentations.py). The computational interface needs the supplied base-ring morphism and actual restriction/reindexing and cartesian maps; preserve these instead of reconstructing them from an equal scalar ring. Existing parent/field transport code is a candidate, not an established implementation of the total module category. Determine the native map calls from the declared fibre/reindexing signatures.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** RX06 named restricted regular module and full cartesian carrier action, spike/modules R01–R03. Depends on Modules@0, Rings/CommutativeRings@0 and actual scalar maps.
 
-## Version-specific implementation choices
+**Selected computation.** For q:Z→Z/n use the actual native Zmod(n) parent and q as the scalar action r·x=q(r)x; do not reinterpret as a free Z-module. The total object/map, cartesian arrow and reindexing comparisons are formal actions on the same native data. Preserve q and the selected module map; native coercion does not determine which scalar map was chosen. Reuse Sage Extensions [base_change.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/base_change.py) and the existing [fibered_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/fibered_modules.py) where their interfaces supply these operations.
 
-### Version 0
+## Version 1
 
-Preserve actual selected base and reindexed maps.
+**Required use and dependencies.** #7 finite presented base change, including Z→F2, Z→Q and stated localizations; needed by lattice scalar extension and #9 relative affine geometry.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-The semilinear definition and cartesian factorization follow from the Grothendieck construction of the restriction pseudofunctor. The tensor universal property identifies Hom_S(S⊗_R M,N) with Hom_R(M,q^*N) by restriction along m↦1⊗m. This gives both transposes, unit and counit and their triangle laws by uniqueness. FOUNDATIONS §§83–90,93–96 fix the left/right conventions and variance, including why underlying-carrier forgetfulness on the extension side is not an arbitrary strict natural identification.
+**Selected computation.** Use the actual extension-of-scalars implementation in Sage Extensions, acting on chosen relation maps via the actual coefficient hom; over a finite presentation this is extension of both free terms followed by the cokernel. Unit is m↦1⊗m and counit on pure tensors is s⊗n↦sn; retain their actual map actions. For polynomial modules use the native Oscar subquotient/map operations of Modules@1 when their coefficient rings are admitted. If the source calls for derived extension, use the specified resolution and actual derived tensor, not just the ordinary quotient.

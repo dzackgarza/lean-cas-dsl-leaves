@@ -1,27 +1,21 @@
-# Core Sets implementation research
+# core sets — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-The selected concrete interface uses Sage `FiniteSetMaps(A,B).from_dict(graph)` with the actual labeled domains and codomains; retain both maps of a selected bijection. The installed Sage and modular passagemath probes in [Sets engine comparison](../001-sets/research.md#comparative-engine-selection) accepted labeled maps. Sage also passed application, composition through a native finite-map constructor and inverse application. `SetMorphism` coercion on raw string sets failed, so use the finite-map interface rather than that coercion. The existing [finite reversal adapter](../../backends/sage_fin_rev.py) uses a Sage permutation. Use actual bijections, not a replacement computed from equal cardinalities. The later direct-image and whole functor-action interfaces still need execution against the published declarations.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** sets-v0.cas and sets-maps-v0.cas require the supplied actual inverse maps and cardinality. Depends on Sets@0 and Cardinals@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use the same Sage Set and FiniteSetMaps values; apply supplied inverse graphs and compare their composites on the whole finite domain. No search for an unrelated bijection. Count using cardinality(); the equality arrow in the discrete category is formal.
 
-### Version 0
+## Version 1
 
-Use native Sage `FiniteSetMaps` on the actual labeled domains; retain the selected bijection and inverse.
+**Required use and dependencies.** RX02: actual fin reversal presentation, both directions, TwoSubsets image map, composition and identities. Depends on Sets@1/2 and Subobjects(Sets)@1.
 
-### Version 1
+**Selected computation.** Use Subsets(S,2), FiniteSetMaps and the actual direct-image map A↦Set(e(x) for x in A). Existing sage_fin_rev.py and sage_power_set.py supply the relevant reversal and cardinal computations. Retain the chosen isomorphism, not merely its cardinal.
 
-Reuse Sage map and permutation implementations and retain actual inverse maps.
+## Version 2
 
-### Version 2
+**Required use and dependencies.** sets.cas and spike/enumeration.cas countable polynomial/vector carriers; RX03 actual automorphism action and declared Aut/End comparisons. Requires Groups/Monoids@0 and named Sets@2/3.
 
-Retain the actual named native parents and their admitted bijections; reuse Sets@2/3 and native cardinality on finite extents. Countability of rational polynomial/vector domains is supplied by the formal mathematical result, not an attempt to enumerate them.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-Two bijections Fin(n)→X differ by the unique permutation e⁻¹e′. Units of End(X) are precisely invertible maps by the two inverse equations. FOUNDATIONS Definitions 2.4–2.5 and 48.2 and the presentation-space addendum identify these choices; use the actual isomorphisms.
+**Selected computation.** Use native parent cardinality plus the actual finite/countable formal interpretation; for supplied automorphisms use their actual forward/inverse maps and compose them by the declared conjugation. FiniteSetMaps(X) supplies actual endomaps and composition. A finite symmetric group supplies invertible maps via its chosen label bijection. No enumeration of infinite End.

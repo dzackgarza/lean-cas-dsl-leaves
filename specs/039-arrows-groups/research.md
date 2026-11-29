@@ -1,19 +1,15 @@
-# Arrows Groups implementation research
+# arrows groups — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-[gap_groups.py](../../backends/gap_groups.py) already builds native homomorphisms and calls their `Kernel()`, returning the actual subgroup inventory and inclusion. [GAP reference manual](https://docs.gap-system.org/doc/ref/chap0.html) documents the native group operations. Reuse those computations for the registered object kernel. For the functor's action on a square, use the supplied actual homomorphism restricted to the selected kernels; retain the corresponding inclusion square. The two current registrations are the starting interface, not proof of complete functorial map support.
+## Version 0
 
-Existing manifest: 2 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/gap_groups.py`](../../backends/gap_groups.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** B0 groups.kernel.sign_card, trivial_card, identity_card; RX03 actual group maps and automorphisms. Requires Groups@0 and Subobjects(Groups)@0.
 
-## Version-specific implementation choices
+**Selected computation.** Reuse gap_groups.py with GAP GroupHomomorphismByImages, Kernel, Source, Range, Image and IsInjective/IsSurjective. Keep the actual kernel subgroup, its inclusion into source, and induced square from the actual group maps. A sign hom is not replaced by a scalar count. [GAP ch.40](https://docs.gap-system.org/doc/ref/chap40.html) documents maps and their preimages.
 
-### Version 0
+## Version 1
 
-Reuse the existing GAP group-homomorphism and kernel implementation in `backends/gap_groups.py`.
+**Required use and dependencies.** #8 action on finite discriminant module, image and discriminant kernel, quotient and lifting.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-The map [g]↦f(g) is well-defined, injective by the kernel relation, and surjective onto im f; its inverse gives the comparison. A fibre containing x is x·ker f, by multiplying another solution by x⁻¹. A hom out of H coequalizes f and g precisely when it kills all f(x)g(x)⁻¹ and hence their normal closure, proving the coequalizer. See [GAP Group Homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html) and the kernel/image framework in FOUNDATIONS 54.1.
+**Selected computation.** GAP Image, Kernel, NaturalHomomorphismByNormalSubgroup, PreImagesRepresentative on the actual supported group map; induced comparison G/ker→im from generator images and its inverse via actual lifts. On integral infinite groups use the existing selected Sage Extensions group-action map and its finite image or admitted algorithms; GAP general kernel requires a suitable presentation/word decomposition (ch.40.3). Retain actual domain and codomain and subgroup restriction.

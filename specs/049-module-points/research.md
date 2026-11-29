@@ -1,21 +1,15 @@
-# Module points: native implementation research
+# module points — implementation research
 
-Reuse native Sage module element and map interfaces, with actual coefficient and module parents. Carry the selected point and projection rather than reconstruct the module from the point. Formal placement needs no separate computational registration.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** RX05/RX06 and spike/modules actual scalar action on selected module points, linear map evaluation. Requires Modules@0 and TotalModules@0.
 
-### Version 0
+**Selected computation.** Native point in actual Sage parent, regular-module map r↦rx and evaluation at one implement the chosen generalized-element comparison. Map point via actual hom and preserve scalar-map parameter. The element-category projection is formal.
 
-Use the native implementation and retained interface described above for the supported Version 0 domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** spike differential/primitive and integral/formed points, #7 element annihilator and lifts.
 
-Retain the actual native point in the selected polynomial/integral/formed module and its projection and scalar parent; reuse Modules@1 instead of defining new point arithmetic.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-Evaluation at 1 is inverse to m↦(r↦rm), since R-linear maps satisfy f(r)=rf(1). This is natural in M, proving the generalized-element comparison. The elements-category condition is exactly the commutation of that map; pointwise addition remains an operation in a fixed module, not a monoidal operation on arbitrary pointed modules.
+**Selected computation.** Reuse actual native module/quotient point and map (Sage FGP_Module and Sage Extensions presentation); selected lift uses native hom.lift/linear solve on actual fibre. Element annihilator uses Ideals@0, not numeric order by itself. Formed point pairing uses actual selected value module and pairing map.

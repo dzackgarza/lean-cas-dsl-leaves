@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [modules.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/modules.cas), [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas). Required closure: Actual core invariant actions, selected iso and annihilator ideal target; [025-modules-r](../025-modules-r/spec.md)@0, [047-ideals-r](../047-ideals-r/spec.md) and [003-cardinals](../003-cardinals/spec.md).
+
+**@1.** [lattices.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/lattices.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Actual core invariant actions, selected iso and annihilator ideal target; [025-modules-r](../025-modules-r/spec.md)@1, [047-ideals-r](../047-ideals-r/spec.md) and [003-cardinals](../003-cardinals/spec.md).
+
+**@2.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7) and [#9](https://github.com/dzackgarza/cas-dsl/issues/9) and [original variety specifications](https://github.com/dzackgarza/research/tree/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/variety_spec). Required closure: Actual core invariant actions, selected iso and annihilator ideal target; [025-modules-r](../025-modules-r/spec.md)@2, [047-ideals-r](../047-ideals-r/spec.md) and [003-cardinals](../003-cardinals/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,11 +25,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For M,N∈Ob(Mod_R), e:M≅N determines M⟶_Core(Mod_R)N with actual forward/inverse linear maps. | Actual Core(Mod_R). |
 | @0 | Rank_R:Core(Mod_R)⥤Disc(Cardinal), M↦⟨Module.rank R M⟩; Ann_R:Core(Mod_R)⥤Disc(Ideal R), M↦⟨Module.annihilator R M⟩. Both map actions take an actual module isomorphism to the equality arrow on the resulting objects. Compare Disc(Ideal R) with the core of the actual ideal inclusion category, and use its inclusion to Ideal(R) for subsequent ideal operations. The annihilator denotes the ideal {r∈R:∀m∈M,r·m=0}, not its index or a generator. | fun.modules.rank, fun.modules.annihilator; meth.rank, meth.dim, meth.annihilator on their admitted receiver routes. For restricted integer residue modules compute actual ideal, not the cardinality. |
 | @0 | For finite-dimensional vector spaces, isomorphism existence is equality of cardinal dimension, with an actual selected iso obtained from two chosen bases with the same index. Compute evaluation and inverse comparisons through those bases; for finite presented modules require an actual presentation comparison rather than using rank/annihilator alone.  | Actual basis cardinal theorem and Iso fibre (FOUNDATIONS §§2,13). |
-| @0 | For finitely generated modules with a supplied exact presentation, isomorphism-invariant cardinality of the underlying set, rank, torsion and annihilator use the actual maps to the respective invariant categories. For ℤ/n as a ℤ-module, rank zero for n>0, cardinal n, annihilator (n); do not infer one invariant from another. For modules over finite fields, card M=(card K)^(rank M) through the finite basis comparison. | Core rank, actual module scalar action, ideal and cardinal objects. |
+| @0 | For the selected cyclic residue module ℤ/n over ℤ, rank is the rank after the declared module comparison, cardinality is that of the actual finite quotient, and annihilator is (n). | spike/modules.cas R01/R02; ideal-generators-v0.cas. |
 | @1 | Aut:Core(Mod_R)⥤Groups and End:Core(Mod_R)⥤Monoids, actual module automorphism group and linear endomorphism monoid. Induced arrows by conjugation along actual module isomorphisms; Aut(M)≅Units(End(M)) in Groups with both maps. Supported explicitly selected coordinate presentations; no infinite-group enumeration implied. | fun.core_modules_r.automorphisms, fun.core_modules_r.endomorphisms, cell.core_modules_r.automorphisms_units, at the admitted finite and explicitly supplied coordinate automorphism/endomorphism presentations; no requirement to enumerate infinite groups. Keep actual endomorphisms and inverse maps. |
 | @1 | Extend Rank_R,Ann_R and actual core isomorphisms to selected polynomial and integral presented modules. The targets remain Disc(Cardinal) and Disc(Ideal R). | Same rank and ideal-valued functors, with actual scalar and relation presentation; no arbitrary enumeration of automorphism groups over infinite domains. |
 | @1 | For finitely presented modules over the selected PIDs compute invariant factors via a chosen Smith presentation, with actual iso M≅R^r⊕⊕R/(d_i) and its inverse. Decide iso using normalized invariant-factor ideals and rank on this domain; select iso via the two actual presentations. For any admitted module iso e transport the End ring/Aut group by conjugation; evaluate and compose actual endomorphisms, compute units/inverse on admitted maps, and solve the actual homomorphism constraints. Infinite automorphism groups are exact group objects with selected generators/coordinate presentations where supported, not enumerated sets.  | PID structure theorem and FOUNDATION §§73–78; End ring via Mod_R and unit comparison. |
-| @1 | For a finite presentation R^J→R^I→M→0 over a commutative R, Fit_k(M) is the ideal generated by minors of size #I−k of its relation matrix (size ≤0 means unit ideal, larger than the available matrix size means zero ideal). Return the actual ideal in Ideals(R), with the presentation-independence and scalar-extension comparisons. For selected ℤ and polynomial finite presentations these ideals record rank loci; they do not determine an isomorphism class in general. | [Stacks Project, Fitting ideals (07Z6), Lemma 07Z8](https://stacks.math.columbia.edu/tag/07Z8); actual ideal generation and finite exterior powers. |
+| @2 | For a finite presentation on the selected polynomial-ring domain required by a geometric rank locus, the Fitting ideal is generated by the minors of the specified size, with its actual ideal/subobject and presentation comparison. | Research #9 Jacobian and rank-stratum presentations; use the actual Fitting ideal definition and selected geometric demand, not a general classification primitive. |
 
 ## Version 0
 
@@ -28,6 +38,10 @@ Actual isomorphisms of the rational finite-dimensional, integer free and selecte
 ## Version 1
 
 Extend to the actual polynomial and finitely presented integral modules of Modules@1 as demanded by the declared rank, cardinality and annihilator interfaces. Include the integer free lattices and their selected finite quotients. Retain actual scalar parameters, isomorphism and subquotient maps; a countable carrier alone determines neither rank nor annihilator.
+
+## Version 2
+
+The #7 mixed integral module invariants and actual selected isomorphisms/decomposition maps, and #9 finitely presented module rank loci at their selected polynomial coefficient domains. General finite cardinal rank, freeness and local rank are distinct.
 
 ## Implementation and verification
 

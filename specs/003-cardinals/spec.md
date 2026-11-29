@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v0.cas), [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas). Required closure: Finite set cardinality, finite powers and exact comparison with natural points, including rank; [002-core-sets](../002-core-sets/spec.md) and [030-core-modules-r](../030-core-modules-r/spec.md).
+
+**@1.** [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas), [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Named countability and empty-product cases; [045-countable-sets](../045-countable-sets/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -17,7 +25,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Finite cardinal sum and product are induced by disjoint union and cartesian product of representatives. Finite indexed sums/products include zero and one for the empty family. Exponentiation is induced by function objects. All values remain cardinal objects; use their actual comparisons to finite set constructions. | Mathlib Cardinal addition/multiplication/power and cardinality functor. |
 | @0 | A finite cardinal κ has the Fin(n) representative for the unique natural observation n with card Fin(n)=κ; an isomorphism to a supplied representative X requires a selected point of its enumeration fibre. | Finite-cardinal comparison and Core(Sets). |
 | @1 | The literal ℵ₀ denotes ⟨Cardinal.aleph0⟩∈Ob(Cardinals). Extend actual equality and the preceding functor to this object and finite cardinal objects. | lit.cardinals; do not identify different infinite cardinals by an infinity sentinel. |
-| @1 | For finite and ℵ₀ inputs, sum with an infinite summand is ℵ₀; product with zero is zero, and product with an infinite factor and nonzero other factor is ℵ₀. Extend exponentiation to finite exponents, bases zero/one and countably infinite exponent. For 2≤κ≤ℵ₀, κ^ℵ₀=2^ℵ₀; retain the continuum cardinal expression, not an infinity sentinel. | Mathlib Cardinal arithmetic, exact finite/countable comparisons; no CH-dependent decision. |
+| @1 | For admitted finite cardinals and ℵ₀, finite sums/products use the cardinal of the corresponding coproduct/product. Handle zero factors and the empty family exactly. The continuum expression remains a formal ceiling until the corresponding infinite function-space demand is selected. | sets.cas; spike/enumeration.cas N26; cardinal sum/product and exponent on actual finite domains. |
 
 ## Version 0
 

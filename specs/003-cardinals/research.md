@@ -1,23 +1,15 @@
-# Cardinals implementation research
+# cardinals — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Sage/passagemath supply arbitrary-precision integer cardinalities through `cardinality()`; use the actual selected finite value. [Sets engine comparison](../001-sets/research.md#comparative-engine-selection) includes exact cardinality of a power set with 100 atoms, without enumeration, and infinite/empty product checks. [sage_backend.py](../../backends/sage_backend.py) and [sage_set_limits.py](../../backends/sage_set_limits.py) already distinguish supported countable domains and translate the engine's infinity marker. [gap_backend.py](../../backends/gap_backend.py) uses existing GAP size computations. The contract must carry the declared cardinal, not treat every infinite carrier as countable. Keep exact finite integers and the declared infinite cardinal form.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** sets-v0/v1, spike/finite-sets F08 and rank/ideal fixture: finite cardinal equality/power, finite comparison and arithmetic induced by actual sets. Depends on Core(Sets)@0/1.
 
-## Version-specific implementation choices
+**Selected computation.** Sage ZZ arbitrary-precision values for finite cardinal data, exact product/sum/power. Use the existing finite_cardinal encoding (not a standalone integer type). python-flint fmpz and native Rust bigint can perform the same arithmetic, but would not reduce adapter work in the shared Sage domain.
 
-### Version 0
+## Version 1
 
-Use arbitrary-precision Sage integers for finite cardinal data and native exact integer exponentiation at the declared finite-cardinal power map, with 0^0=1. This represents the chosen finite cardinals, not a surrogate infinite cardinal arithmetic system.
+**Required use and dependencies.** sets.cas, session/cardinalities.cas, spike/enumeration N26, countable polynomial/vector sets and original uncountable-cardinal requirement. Depends on actual CountableSets@0 and Sets@2/3.
 
-### Version 1
-
-Exact finite/aleph-zero representation.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-Finite powers of countable sets are countable; countable products of two-or-more choices have continuum cardinal for constant finite/countably infinite base, by bounding between 2^ℵ₀ and (2^ℵ₀)^ℵ₀=2^ℵ₀. This is cardinal arithmetic, not a total projection to naturals. See Mathlib SetTheory/Cardinal/{Defs,Order,Arithmetic}.
+**Selected computation.** Carry the formal ℵ₀ and 2^ℵ₀ objects and apply their declared exact cardinal arithmetic/comparisons for the admitted expressions. Sage Infinity is insufficient to distinguish these cardinals. The finite-cardinal inverse is used only after finiteness; no arbitrary infinite-cardinal arithmetic library is assumed.

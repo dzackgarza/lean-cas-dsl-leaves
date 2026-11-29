@@ -1,23 +1,15 @@
-# Core Subobjects Modules R implementation research
+# core subobjects modules r — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the [Subobjects(Modules) research](../028-subobjects-modules-r/research.md) and [module research](../025-modules-r/research.md). Native exact rank and isomorphism routines are the candidate computations. Retain actual isomorphisms of the selected subobjects and their comparison maps; rank is an invariant output, not an identification. Verify the complete invariant functor/action interface.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** spike W06/W07 and linear_algebra.cas: rank and cardinality of actual spans, not ambient; changes of generating families retain actual inclusion. Depends on Subobjects(Mod_R)@0, Core(Mod_R)@0, Core(Subobjects(Sets)).
 
-## Version-specific implementation choices
+**Selected computation.** Use native span/kernel object and its actual domain/inclusion, native dimension/rank via the finite-cardinal comparison. An iso over fixed ambient is determined by equality of images; obtain actual comparison of basis coordinates via native linear solve. A general iso includes its ambient component.
 
-### Version 0
+## Version 1
 
-Reuse exact module isomorphisms and rank.
+**Required use and dependencies.** lattice and polynomial constant subobjects, integral index/quotient comparisons in #7.
 
-### Version 1
-
-Reuse exact Sage module invariants and the actual selected isomorphism maps of the integral and polynomial subobjects. Rank follows the declared scalar-ring semantics.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-The core remembers the ambient square. A map over id_M is unique because the target mono is monic; isomorphism over id is exactly equality of the two images. Index is by definition cardinality of the quotient, not rank of the submodule. Over a PID full-rank integral submodules have torsion quotients; finite index over ℤ follows from finite generation and finite residue rings. See FOUNDATIONS §§73–75 and 28.1.
+**Selected computation.** Use actual Sage integer submodule and its quotient, Smith normal form with maps, and the existing module-presentation engine; use index/cardinality of quotient, never an equality inferred from rank. Transport along the actual supplied module iso by restriction and image, with inverse.

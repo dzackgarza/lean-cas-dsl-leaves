@@ -1,27 +1,21 @@
-# Fields implementation research
+# fields — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use native Sage `QQ` and finite-field parents for exact field operations and selected fraction/inverse domains. [sage_presentations.py](../../backends/sage_presentations.py) already constructs distinct field presentations and native comparison/constant maps; its `field` and `comparison_map` functions are the reuse basis. [sage_symbolic.py](../../backends/sage_symbolic.py) supplies existing exact element arithmetic. Retain the selected presentation and actual map rather than identify fields by order. Verify the declared field and division ports, including nonidentity transports.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** fractions.cas, inverses.cas, prime residue field placements and arithmetic. Depends on CommutativeRings@0, Monoids/Groups unit domain.
 
-## Version-specific implementation choices
+**Selected computation.** Use Sage QQ and GF(p) or selected Zmod(p) field refinement, native nonzero test and inverse, actual field embeddings. The unit point includes inverse and underlying value; no division by zero or by arbitrary nonunit.
 
-### Version 0
+## Version 1
 
-Exact rational/finite field engines.
+**Required use and dependencies.** RX07 actual F9 generator/constant forward/backward actions and both inverse compositions.
 
-### Version 1
+**Selected computation.** Select Sage finite field/quotient parent for the actual polynomial presentation; use explicit generator image hom to other parent and actual inverse, preserving coefficients. GAP GF(p^d) and Oscar finite fields offer field arithmetic, but replacing chosen quotient with engine canonical field requires additional explicit comparisons. Reuse sage_presentations.py.
 
-Reuse Sage finite-field parent constructions and F.hom for the actual chosen comparison maps; test the prescribed generator image, coefficients and both inverse compositions rather than field cardinality.
+## Version 2
 
-### Version 2
+**Required use and dependencies.** spike exact-algebraic and polynomial complex roots/factorization.
 
-Use AA/QQbar for the supported algebraic points of the selected real/complex field, with exact inverse and division and the actual field embeddings. Sage QQbar exact square root of -4 returned 2i in the shared image.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-A unital hom from a field has kernel a proper ideal and therefore zero. The trace/norm of a finite extension are trace/determinant of its multiplication endomorphism; minimal polynomial is the normalized generator of the kernel of evaluation. This follows from K[x] being a PID and the algebraic relation. On F_{p^d}, Frobenius has inverse x↦x^{p^{d−1}} since x^{p^d}=x (Lagrange applied to the nonzero multiplicative group). These operations use the field presentation, not a separate algebraic-number token.
+**Selected computation.** Use Sage AA/QQbar exact algebraic arithmetic and comparison, with selected coefficient maps. They realize the supported algebraic points of the full mathematical fields, not all real/complex numbers. Use the approximation relation of Sets@4 and preserve branch selection for sqrt. SymPy's symbolic radicals are useful for analytic forms but are not the chosen exact algebraic equality domain.

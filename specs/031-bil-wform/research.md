@@ -1,23 +1,15 @@
-# Bil Wform implementation research
+# bil wform — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse Sage exact formed-module and matrix primitives. [sage_discriminant.py](../../backends/sage_discriminant.py) calls integer-matrix `elementary_divisors()` for discriminant cardinality and exposes a cokernel adapter; [sage_modules.py](../../backends/sage_modules.py) supplies exact rank/module routines. GAP's existing Smith-normal-form calls appear in [gap_groups.py](../../backends/gap_groups.py). See [module implementation research](../025-modules-r/research.md). [Sagebrush](https://sagebrush.space/) ([engine source](https://github.com/sagemathinc/sagebrush)) and [Symplex](https://docs.rs/symplex/latest/symplex/) ([matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html)) are additional exact matrix candidates if they supply the required transforms and maps. The existing discriminant adapter is specialized to declared root-A forms; complete the actual pairing, dual, quotient and mediator interface, retaining the source data instead of reconstructing a canonical form.
+## Version 0
 
-Existing manifest: 13 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/gap_groups.py`](../../backends/gap_groups.py), [`backends/sage_discriminant.py`](../../backends/sage_discriminant.py), [`backends/sage_modules.py`](../../backends/sage_modules.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** B0 formed hyperbolic pairings and RX08 actual carrier/value objects and maps. Requires Modules@0 and Sets@3 bilinear maps.
 
-## Version-specific implementation choices
+**Selected computation.** Use the existing native Sage form and matrix pairing computation (sage_bilinear_lift.py); pairing with values W is the actual linear map from the tensor, represented by component matrices only in a selected basis. Formed map (f,α) retains both components and compares αb with b'(f⊗f) on the generating pairs. Native matrix operations and tensor comparison from Modules, not a second form algebra. Reuse Sage Extensions [form_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/formed/form_modules.py) for actual variable/fixed value transformations on the admitted domain.
 
-### Version 0
+## Version 1
 
-Existing Sage integral/rational formed-module and lattice routines, including actual maps.
+**Required use and dependencies.** lattices.cas metric dual/discriminant and their actual defining maps/cokernel, RX-LIFT value/scalar map actions. Requires Modules/Quotients@1 and BilinModule@1.
 
-### Version 1
-
-Reuse Sage exact matrix dual, kernel and Smith/elementary-divisor computations, with actual basis and relation transforms needed for the dual/discriminant and cokernel maps. The existing root-A cardinality call does not by itself return the quotient or map.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-FOUNDATIONS 15.1–15.6 define forms by tensor pairing; currying gives the two maps and §18.2 gives their kernel/defect sequences. The two-sided component condition for a formed map is exactly its defining square. For the product, the projections and unique componentwise pairing follow from the product universal property in modules. For a cokernel, a map killing f must send any argument in im f to zero, so pairing compatibility forces its value map to kill the cross terms as well as im α. Conversely after quotienting by precisely these relations the pairing descends, proving the universal factorization. The actual formal owner must compare this construction to its existing chosen cokernel; no independent backend form quotient semantics.
+**Selected computation.** For integral nondegenerate form use native Gram matrix, rational inverse/dual, Sage IntegralLattice.dual_lattice() and discriminant_group(), and actual Smith quotient projection; existing sage_discriminant.py computes only order/descriptor and must be bound to the actual native quotient and maps rather than reconstructed from order. Use native module quotient for the actual formed cokernel, with its relation submodule in value module containing the image and cross terms demanded by descent; compare to the accepted formed cokernel at the declared domain. Sage Extensions form_modules.py and [discriminant_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/formed/discriminant_modules.py) are the reuse source for maps beyond the built-in scalar-valued lattice model. Do not use Oscar merely to calculate determinant when Sage already provides the actual module and form.

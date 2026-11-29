@@ -2,6 +2,14 @@
 
 Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit.
 
+## Selecting a version
+
+Begin with the actual fixed acceptance and planned research consumers, not the complete abstract operation inventory of a category and not the methods of a CAS. Close each workload under the typed inputs, result categories, selected morphism/equivalence data, and subsequent operations on those data. Mathematical definitions remain general; a computational version admits the specific domains needed by that closure. A formal construction or an existing mathematical composite does not imply a new provider port.
+
+The [earlier category-scope analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md), [workload routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.md), [spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) and [comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) are existing demand and implementation research. Re-read the actual current sources; the archived V1/V2 and route heuristic are not current category-version assignments. Local specs identify the source workload and mutual dependencies. Local research gives the selected native calls, their actual output representations, relevant alternatives and limitations.
+
+The old full B0 and broad parity scope and research-consumer issues #7–#9 remain due. Do not infer that the original workloads are discharged merely because the APIs include examples. Later domains are introduced by specific consumer and backend research, not by adding all mathematically possible operations to the initial versions.
+
 ## Mathematical API notation
 
 Each category specification states **categorical signatures** with the
@@ -127,12 +135,11 @@ lifetime. None is a mathematical operation.
 
 ### Scope of a mathematical API
 
-The versioned tables describe the mathematics of each category, not
-just constructors, forgetful functors or operations encountered in the
-archived spike. Include the intrinsic mapping objects and their
-evaluation, the operations of the selected algebraic structure,
-universal constructions and their mediators, property classifiers,
-invariants on the core, and choice-bearing presentation fibres.
+The versioned tables describe the intrinsic operations and their
+dependent data demanded by the planned workloads. Include mapping
+objects, evaluation, classifiers, universal mediators, invariants
+and presentation fibres where those workloads or their mathematical
+dependencies require them.
 A chosen computational domain restricts a mathematical operation
 without changing its codomain or laws. The table's introduction
 version is binding for the full mathematical interface in that domain;
@@ -179,24 +186,24 @@ a provider uses the same native matrix routines.
 | `cat.semirings` | 0 | [spec](019-semirings/spec.md) | [research](019-semirings/research.md) |
 | `cat.rings` | 0, 1, 2, 3 | [spec](020-rings/spec.md) | [research](020-rings/research.md) |
 | `cat.commutative_monoids` | 0 | [spec](021-commutative-monoids/spec.md) | [research](021-commutative-monoids/research.md) |
-| `cat.commutative_rings` | 0, 1, 2 | [spec](022-commutative-rings/spec.md) | [research](022-commutative-rings/research.md) |
+| `cat.commutative_rings` | 0, 1, 2, 3 | [spec](022-commutative-rings/spec.md) | [research](022-commutative-rings/research.md) |
 | `cat.fields` | 0, 1, 2 | [spec](023-fields/spec.md) | [research](023-fields/research.md) |
 | `cat.core_groups` | 0, 1 | [spec](024-core-groups/spec.md) | [research](024-core-groups/research.md) |
-| `cat.modules_r` | 0, 1 | [spec](025-modules-r/spec.md) | [research](025-modules-r/research.md) |
-| `cat.modules_total` | 0 | [spec](026-modules-total/spec.md) | [research](026-modules-total/research.md) |
-| `cat.arrows_modules_r` | 0, 1 | [spec](027-arrows-modules-r/spec.md) | [research](027-arrows-modules-r/research.md) |
-| `cat.subobjects_modules_r` | 0, 1 | [spec](028-subobjects-modules-r/spec.md) | [research](028-subobjects-modules-r/research.md) |
+| `cat.modules_r` | 0, 1, 2 | [spec](025-modules-r/spec.md) | [research](025-modules-r/research.md) |
+| `cat.modules_total` | 0, 1 | [spec](026-modules-total/spec.md) | [research](026-modules-total/research.md) |
+| `cat.arrows_modules_r` | 0, 1, 2 | [spec](027-arrows-modules-r/spec.md) | [research](027-arrows-modules-r/research.md) |
+| `cat.subobjects_modules_r` | 0, 1, 2 | [spec](028-subobjects-modules-r/spec.md) | [research](028-subobjects-modules-r/research.md) |
 | `cat.core_subobjects_modules_r` | 0, 1 | [spec](029-core-subobjects-modules-r/spec.md) | [research](029-core-subobjects-modules-r/research.md) |
-| `cat.core_modules_r` | 0, 1 | [spec](030-core-modules-r/spec.md) | [research](030-core-modules-r/research.md) |
+| `cat.core_modules_r` | 0, 1, 2 | [spec](030-core-modules-r/spec.md) | [research](030-core-modules-r/research.md) |
 | `cat.bil_wform` | 0, 1 | [spec](031-bil-wform/spec.md) | [research](031-bil-wform/research.md) |
-| `cat.bilin_module` | 0, 1 | [spec](032-bilin-module/spec.md) | [research](032-bilin-module/research.md) |
-| `cat.arrows_bilin_module` | 0, 1 | [spec](033-arrows-bilin-module/spec.md) | [research](033-arrows-bilin-module/research.md) |
+| `cat.bilin_module` | 0, 1, 2 | [spec](032-bilin-module/spec.md) | [research](032-bilin-module/research.md) |
+| `cat.arrows_bilin_module` | 0, 1, 2 | [spec](033-arrows-bilin-module/spec.md) | [research](033-arrows-bilin-module/research.md) |
 | `cat.integral_lattice` | 0, 1, 2 | [spec](034-integral-lattice/spec.md) | [research](034-integral-lattice/research.md) |
 | `cat.algebras` | 0, 1 | [spec](035-algebras/spec.md) | [research](035-algebras/research.md) |
 | `cat.schemes` | 0, 1 | [spec](036-schemes/spec.md) | [research](036-schemes/research.md) |
 | `cat.schemes_over_ring` | 0, 1 | [spec](037-schemes-over-ring/spec.md) | [research](037-schemes-over-ring/research.md) |
 | `cat.hausdorff_topological_commutative_monoids` | 0 | [spec](038-hausdorff-topological-commutative-monoids/spec.md) | [research](038-hausdorff-topological-commutative-monoids/research.md) |
-| `cat.arrows_groups` | 0 | [spec](039-arrows-groups/spec.md) | [research](039-arrows-groups/research.md) |
+| `cat.arrows_groups` | 0, 1 | [spec](039-arrows-groups/spec.md) | [research](039-arrows-groups/research.md) |
 | `cat.subobjects_groups` | 0, 1 | [spec](040-subobjects-groups/spec.md) | [research](040-subobjects-groups/research.md) |
 | `cat.arrows_sets` | 0 | [spec](041-arrows-sets/spec.md) | [research](041-arrows-sets/research.md) |
 | `cat.core_subobjects_sets` | 0, 1 | [spec](042-core-subobjects-sets/spec.md) | [research](042-core-subobjects-sets/research.md) |
@@ -205,9 +212,9 @@ a provider uses the same native matrix routines.
 | `cat.countable_sets` | 0 | [spec](045-countable-sets/spec.md) | [research](045-countable-sets/research.md) |
 | `cat.enumerated_sets` | 0, 1 | [spec](046-enumerated-sets/spec.md) | [research](046-enumerated-sets/research.md) |
 | `cat.ideals_r` | 0, 1 | [spec](047-ideals-r/spec.md) | [research](047-ideals-r/research.md) |
-| `cat.quotients_modules_r` | 0, 1 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |
+| `cat.quotients_modules_r` | 0, 1, 2 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |
 | `cat.module_points` | 0, 1 | [spec](049-module-points/spec.md) | [research](049-module-points/research.md) |
-| `cat.subobjects_bilin_module` | 0, 1 | [spec](050-subobjects-bilin-module/spec.md) | [research](050-subobjects-bilin-module/research.md) |
+| `cat.subobjects_bilin_module` | 0, 1, 2 | [spec](050-subobjects-bilin-module/spec.md) | [research](050-subobjects-bilin-module/research.md) |
 | `cat.free_cover_indexed` | 0, 1 | [spec](051-free-cover-indexed/spec.md) | [research](051-free-cover-indexed/research.md) |
 | `cat.free_cover` | 0, 1 | [spec](052-free-cover/spec.md) | [research](052-free-cover/research.md) |
 | `cat.based_module_indexed` | 0 | [spec](053-based-module-indexed/spec.md) | [research](053-based-module-indexed/research.md) |

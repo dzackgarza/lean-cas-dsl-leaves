@@ -1,9 +1,9 @@
-# Free-module property category — research
+# free modules — implementation research
+
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
 ## Version 0
 
-Reuse the selected Sage-family module, basis and exact matrix computations in [Modules](../025-modules-r/research.md) and [IndexedFreeCover](../051-free-cover-indexed/research.md). The category is a mathematical interface, not a separate required engine.
+**Required use and dependencies.** original module_methods/category_examples free vs torsion presentations, actual finite free scalar/module constructions; needed by basis and matrix comparison.
 
-## Mathematical basis of the API
-
-Freeness is existence of a basis isomorphism from a free source, not a choice of basis. The PID structure theorem identifies the actual torsion and free parts; a free module over a domain has no torsion. The stated recognition domain is precisely the admitted finite PID presentations.
+**Selected computation.** Formal freeness property on a named FreeModule; for finite presented PID examples use actual Smith presentation and relation/torsion comparison (Modules@1/2). Select basis through IndexedBasedModule only on admitted free domain; reuse Sage Extensions finite presentation engine. A module of finite rank need not be free, so native rank is not the freeness decision.

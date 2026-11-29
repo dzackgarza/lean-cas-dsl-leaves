@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [rx03-complete-automorphism-arrows.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx03-complete-automorphism-arrows.cas), [rx03-cyclic-automorphisms.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx03-cyclic-automorphisms.cas). Required closure: Actual Aut and End map with conjugation and selected inverse; [013-groups](../013-groups/spec.md)@0.
+
+**@1.** [#8](https://github.com/dzackgarza/cas-dsl/issues/8) and [original lattice specifications](https://github.com/dzackgarza/research/tree/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/lattice_spec). Required closure: Discriminant action hom and kernel plus selected automorphisms and subgroup maps; [013-groups](../013-groups/spec.md)@1, [039-arrows-groups](../039-arrows-groups/spec.md)@1.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,9 +23,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For G,H∈Ob(Groups), selected e:G≅H determines G⟶_Core(Groups)H, with actual inverse group homomorphisms and their composition. | Actual Core(GrpCat); use admitted isomorphism data, no inferred equality from order. |
 | @0 | Aut:Core(Groups)⥤Groups and End:Core(Groups)⥤Monoids. Their objects are actual automorphism groups and endomorphism monoids; maps along e:G≅H are conjugation a↦e∘a∘e⁻¹. | fun.core_groups.automorphisms, fun.core_groups.endomorphisms. Actual whole homomorphism and inverse conjugation. |
 | @0 | Registered comparison Aut(G)≅Units(End(G)) in Groups and its inverse; Center:Core(Groups)⥤Subobjects(Groups), G↦(Z(G)↪G) and e↦its actual restriction to the center together with e on the ambient. | cell.core_groups.automorphisms_units, fun.core_groups.centers. Retain actual inclusion and comparison. The computed automorphism group elements expose their actual forward/backward maps in Groups. |
-| @0 | For finite G,H compute the actual isomorphism set Iso_Grp(G,H) as invertible points of the group hom object; decide nonemptiness and choose a forward/inverse map where demanded. It is a torsor under Aut(G) by precomposition when nonempty. Conjugation transports subgroups, center, commutator subgroup and action homomorphisms along the actual chosen iso. | FOUNDATIONS §§2,46; Group and Subobjects(Groups) actual maps. |
-| @1 | Aut(G) is the group of group automorphisms, with composition, inverse, evaluation on points and actual generators or full finite extent. The inner map G→Aut(G), g↦(x↦gxg⁻¹), has image Inn(G) and kernel center(G); quotient comparison G/Z(G)≅Inn(G). Out(G)=Aut(G)/Inn(G), retaining its actual projection and conjugation action along group isos. | Actual group hom, kernel/image/normal quotient; core invariant construction, not a group hom from arbitrary G→H to Aut. |
-| @1 | For finite groups, use order as cardinal, conjugacy-class cardinal data and subgroup invariants with their actual core actions. A computed invariant can rule out an isomorphism when unequal, but equality is not itself an isomorphism. Require selected actual maps for positive classification. | Cardinality and actual invariants through the core; finite-domain isomorphism problem. |
+| @0 | For supplied group isomorphisms retain the actual forward and inverse homomorphisms and induced conjugation on End and Aut; use actual group actions on the selected points. | RX03; Core(Groups) actual functor action. |
+| @1 | For the finite discriminant and admitted integral matrix groups of the research workloads, retain the actual automorphism/isometry group with generator action and induced homomorphisms, their images/kernels and selected subgroup comparisons. Do not request the automorphism group of an arbitrary infinite group. | Research #8; actual O(L)→O(q_L) and stable/restricted group actions. |
 
 ## Version 0
 
@@ -25,7 +32,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 1
 
-The actual finite-group isomorphism and automorphism-group computations over the extended finite group presentations, inner/outer groups, orbit transport and invariant comparisons. Invariants do not replace isomorphism choices.
+The actual automorphism and induced group maps used by #8. In particular the orthogonal group and its image on the discriminant module, kernel and preimages are selected group computations, not arbitrary abstract automorphism enumeration.
 
 ## Implementation and verification
 

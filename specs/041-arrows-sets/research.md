@@ -1,17 +1,9 @@
-# Arrows of sets: native implementation research
+# arrows sets — implementation research
 
-Reuse Sage FiniteSetMaps and retained finite graphs. Construct squares from their actual component maps; use native composition. Formal-only constructions require no extra computational registration.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** sets-maps-v0, sets.cas pullback, RX02 selected map actions and inverse compositions. Requires Sets@0/2.
 
-### Version 0
-
-Use the native implementation and retained interface described above for the supported Version 0 domain.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-A square is precisely a natural transformation between the two [1]-diagrams; composition and inversion are componentwise. The kernel pair identifies x and x′ exactly when f(x)=f(x′), so the induced map from its quotient to im f is a bijection with actual factorization maps. This is a classical exactness comparison of Sets, not a claim about arbitrary higher images. FOUNDATIONS §§4.1,41–46.
+**Selected computation.** Arrow object is the actual f, square is pair of actual finite maps; compute equality/composition using FiniteSetMaps and selected native map action. For selected image or pullback use Sets@1/2 native routines and actual square. No extra engine for Arrow construction; formal functor action on arrows reuses the original endpoint/action maps.

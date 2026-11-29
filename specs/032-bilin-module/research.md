@@ -1,23 +1,21 @@
-# Bilin Module implementation research
+# bilin module — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-[sage_bilinear_lift.py](../../backends/sage_bilinear_lift.py) already uses Sage `FiniteSetMaps` and `cartesian_product` for supplied finite pairing/inclusion data and returns object, hom, forward and backward outputs. Reuse those native operations and the actual previous output data. [module implementation research](../025-modules-r/research.md) supplies the exact module/map basis. The finite adapter is not a general bilinear-module algorithm: expose the declared change-value, base-change, forgetful and lift operations on their actual domains; preserve source/value modules and all dependent maps. Where existing formed-module software supplies a computation, bind it directly.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** B0 formed hyperbolic, zero rank and RX08 selected rational ordinary-kernel restrictions, first RX-LIFT. Requires Modules@0, Subobjects(Mod_R)@0 and actual BilWForm@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use native Sage exact module/linear map operations to restrict a pairing by the actual kernel/submodule inclusion i:K→M. In coordinates pull back each value component by iᵀB_j i; retain actual i and the value W. Use selected coordinate comparison to factor maps through the restriction. Reuse sage_bilinear_lift.py and Sage Extensions form_modules.py. A degenerate restriction is a valid formed object even when it cannot be admitted as a nondegenerate lattice.
 
-### Version 0
+## Version 1
 
-Existing formed-module routines and actual dependent maps.
+**Required use and dependencies.** RX-LIFT both full continuations, actual ChangeValue_α/baseChange_q, comparison forward/backward and nonzero factor. Requires Arrows(BilinModule)@1 and ordinary module maps.
 
-### Version 1
+**Selected computation.** Use actual native module maps and bilinear coefficient maps: postcompose each pairing by α and extend coefficients by q; compose selected restriction and comparison maps. The native solve/coordinate routines factor the supplied compatible map, never replace it by zero. Retain all four outputs of each lift (object, defining arrow, forward and backward) and compose those same maps. The required whole-map comparison is equality on actual finite-free generator families, not just observations at two sample points.
 
-Use native exact Sage module maps and matrix pairing operations, compose the actual previously returned maps, and preserve all selected scalar/value parameters. The existing [bilinear lift adapter](../../backends/sage_bilinear_lift.py) is a reuse candidate only at its verified interface; use actual declared outputs for every prescribed stage.
+## Version 2
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+**Required use and dependencies.** #8 isotropic line in U, orthogonal complement, isotropic reduction e^⊥/Ze, swap, actual degenerate formed sublattices and scaling.
 
-## Mathematical basis of the API
-
-Pullback of a bilinear map is linear in that form, and composition of pullbacks is contravariant; this is exactly FOUNDATIONS 15.2. A quotient pairing is well-defined iff replacing either argument by an element of the relation submodule leaves its value unchanged, hence both radical conditions. Orthogonal complement is the specified adjoint kernel. Orthogonal sum has mutually orthogonal injections, but an arbitrary pair of maps out of the summands need not have orthogonal images, so the sum is not in general a categorical coproduct (FOUNDATIONS 22.2). The quadratic and bilinear conventions are those of §§16–17.
+**Selected computation.** Reuse Sage Extensions form_modules.py and [lattice_morphisms.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/lattice_morphisms.py) isotropic_reduction, actual adjoint kernel and quotient operations. Scale the actual pairing, form orthogonal sum by block pairings; identity on carrier is not an isometry between scaled forms. The quotient by a relation descends only when the actual pairing vanishes on it in both arguments. Use native integral module/quotient maps from Modules@2; the nondegenerate lattice classifier is a separate question.

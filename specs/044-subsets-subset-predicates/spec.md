@@ -4,6 +4,14 @@ Category: `cat.subsets.subset_predicates`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public typed interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). [Implementation research](research.md).
 
+## Workload and dependency closure
+
+**@0.** [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v0.cas), [rx02-complete-core-action.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-complete-core-action.cas). Required closure: Selected extent/inclusion and ambient core comparison; [006-subobjects-sets](../006-subobjects-sets/spec.md) and [001-sets](../001-sets/spec.md); actual predicate object and evaluation.
+
+**@1.** [functions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/functions.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Selected extent/inclusion and ambient core comparison; [006-subobjects-sets](../006-subobjects-sets/spec.md) and [001-sets](../001-sets/spec.md); actual predicate object and evaluation.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -12,7 +20,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For actual Elements(SubsetPredicatesFunctor) object (S,P), P:𝒫(ambient(S))⟶Ω and A:1⟶𝒫(ambient(S)), evaluate P∘A:1⟶Ω. On selected set_eq, this is A=range(i_S) in the actual ambient. | Actual Elements(ambientSubsetPredicates) object and typed predicate application, with fun.subsets.set_eq. Required evaluation/port exposure where needed. |
 | @0 | For e:S≅T, transported P':𝒫(ambient(T))⟶Ω is A↦P(ambientEquiv(e)⁻¹[A]); the actual element-category arrow (S,P)⟶(T,P') projects to e. Projection:Elements(SubsetPredicatesFunctor)⥤Core(Subobjects(Sets)). | Actual elements construction and underlying ambientSubsetPredicates action at Core(Subobjects). |
-| @0 | For a selected equality predicate P:𝒫(X)→Ω, evaluate at an actual subset point A and recover its truth extent in 𝒫(X); for P(A)=(A=im i) this extent is the singleton of im i. Include membership in that fibre, and its actual singleton comparison when needed. For other admitted finite predicate points P compute their actual truth subsets in 𝒫(X).  | Actual predicate element and classified extent, not equality of encodings. |
+| @0 | Evaluate the selected equality predicate at an actual subset point; retain its equality domain and the selected singleton extent when needed. | sets-v0.cas; integration normalized singleton; actual predicate elements. |
 | @0 | At a common ambient X, subset inclusion A⊆B is the point of Ω determined by ∀x,x∈A⇒x∈B; equality is both inclusions. For an ambient iso a:X≅Y the actual map on subset arguments is direct image, and transport P′ is precomposition with its inverse. Compose the selected transports and compare equality predicates on their actual domain.  | Power-object core action and actual predicate naturality. |
 | @1 | Extend predicate evaluation and transport to the selected named/image/progression/primitive-coset domains, using the same actual ambient and maps. | Same selected predicate; no arbitrary symbolic extensionality claim. |
 | @1 | Extend evaluation and the fixed-ambient inclusion/equality decisions to the named symbolic subobjects (e.g. normalized arithmetic progressions and polynomial root supports). A proof or decision of arbitrary extensional equality is not available merely from a common finite description; only the admitted exact predicate domains are computed.  | Subobjects(Sets)@2 and actual symbolic-domain comparisons. |

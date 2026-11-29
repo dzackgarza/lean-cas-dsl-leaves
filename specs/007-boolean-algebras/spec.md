@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas). Required closure: Selected power object and actual point/subset predicates in [001-sets](../001-sets/spec.md) and [006-subobjects-sets](../006-subobjects-sets/spec.md).
+
+**@1.** [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [ellipses.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/ellipses.cas). Required closure: Selected power object and actual point/subset predicates in [001-sets](../001-sets/spec.md) and [006-subobjects-sets](../006-subobjects-sets/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,10 +23,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For X∈Ob(Sets), BoolAlg.of(Set X)∈Ob(BooleanAlgebras) is the power Boolean algebra. Forget:BooleanAlgebras⥤Sets with actual Boolean homomorphism action. | obj.boolean_algebras.power_set, fun.boolean_algebras.forget. |
 | @0 | For B∈Ob(BooleanAlgebras), union_B,inter_B,diff_B,symmDiff_B:U(B)×U(B)⟶U(B); subset_B:U(B)×U(B)⟶Ω, the selected order predicate. On 𝒫(X) these are union/intersection/difference/symmetric difference/containment. | op.boolean_algebras.union, op.boolean_algebras.inter, op.boolean_algebras.diff, op.boolean_algebras.symm_diff, op.boolean_algebras.subset. For power objects these are actual set operations. |
 | @0 | Require complement_B:U(B)⟶U(B) and bottom_B,top_B:1⟶U(B), or use the actual declared difference with top. For a power Boolean algebra top is X and bottom is ∅. | Required expose selected Boolean complement and bounds, or derive by the registered difference and actual top/bottom; do not define relative to a different ambient. |
-| @0 | For finite Boolean algebra B, implication a⇒b=¬a∨b, disjointness a∧b=0, equality by both inequalities, and arbitrary finite indexed meet/join (empty meet top, empty join bottom) use its actual selected algebra. Homomorphisms preserve meet, join, complement and bounds. | Actual Boolean algebra laws and finite operation families. |
-| @0 | For finite B, atoms(B)={a≠0:∀0≤b≤a,b=0∨b=a}; compute the finite atom extent and the Boolean isomorphism B≅𝒫(atoms(B)), a↦{p:p≤a}, inverse finite join. For f:X→Y the inverse-image map 𝒫(Y)→𝒫(X) is a Boolean homomorphism; direct image is not in general. | Finite Boolean representation and actual powerset pullback. |
+| @0 | For the selected Boolean algebra of subsets, finite joins/meets, complement and difference are the actual operations of the power object, with empty join/bottom and empty meet/top. Inclusion is its order. | finite_sets.cas; finite-set operations and actual subset inclusion. |
 | @1 | Extend the same morphisms to the explicit finite subsets of named ambient objects and the specified symbolic subsets, preserving the actual chosen power object. | Same declarations and chosen ambient. Decision of subset/equality restricted to supported representations. |
-| @1 | Extend finite meets/joins, implication/complement and inverse-image homomorphisms to admitted named and symbolic ambient sets. A finite-subset object of infinite X is not closed under complement; values belong to the full power object. | Actual Boolean algebra and Subobjects(Sets) domains. |
+| @1 | Apply the same operations to the admitted named and symbolic ambient sets, retaining the actual power object (finite subsets of an infinite ambient are not closed under complement). | spike/finite-sets.cas; ellipses.cas; actual finite-supported and selected symbolic predicates. |
 
 ## Version 0
 

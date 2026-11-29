@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas), [composed.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/composed.cas), [fractions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/fractions.cas). Required closure: Commutative refinement of [012-monoids](../012-monoids/spec.md); finite product binder and selected factors.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,9 +20,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For a commutative monoid structure on a selected M, the corresponding actual CommutativeMonoids object and its functor to Monoids on objects and arrows. | Actual commutative monoid structure, fun.commutative_monoids.monoid. |
 | @0 | Use mul_M:U(M)×U(M)⟶U(M), one_M:1⟶U(M), and power_M:U(M)×ℕ⟶U(M) at the actual monoid. For S:1⟶𝒫_fin(X), the Sets binder productOver_S:U(M)^X⟶U(M) has the selected commutative parameter. | op.monoids.mul, op.monoids.one, mor.sets.monoid_power, mor.sets.finite_product and bind.sets.finite_product; selected admitted domains as parent versions extend. |
-| @0 | The selected commutative multiplication extends to all finite indexed families, with unit empty. Free commutative monoid on S is ℕ^(S) under multiplicity addition, with letter insertion and universal extension by products. For a finite family in an admitted monoid, compute generated submonoid and its actual inclusion, and the chosen factorization fibre in the free commutative monoid. | Actual commutative operadic action and free commutative monoid. |
-| @0 | For M commutative, divisibility preorder a≼b iff ∃c,b=ac; the factor fibre is {c∈M:b=ac}. Associates quotient by mutual divisibility is a poset; for cancellative monoids mutual divisibility is unit association. On selected UFD multiplicative monoids, gcd/lcm are meets/joins of divisibility classes (including the admitted zero conventions), with generator normalization through its chosen fibre. Do not replace general UFD divisibility gcd by ideal generation. | Actual divisibility relation and associate quotient; Ideals for the Bézout comparison. |
-| @0 | Group completion of commutative M by pairs (a,b) modulo ∃e,ade=cbe, with actual universal map M→M^gp and descent of maps to abelian groups; use the selected ℕ multiplicative/additive-role and admitted cancellative submonoid domains, or finite tables. | Actual Grothendieck group completion; distinct from units. |
+| @0 | Use the selected commutative multiplication for finite products with empty unit. | composed.cas; factorization product; actual finite binder. |
+| @0 | In the admitted exact UFD factorization domain, use divisibility and normalized associates in the multiplicative monoid. Integer gcd is the ideal-generated section; the product of the normalized factors with its actual unit recovers the point. | factorization.cas; spike/arithmetic.cas; Ideals@0. |
 
 ## Version 0
 

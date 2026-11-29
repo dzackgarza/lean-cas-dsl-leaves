@@ -1,27 +1,21 @@
-# Core Modules R implementation research
+# core modules r — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse `rank()` and the exact module/linear-map implementation in [sage_modules.py](../../backends/sage_modules.py) and [module implementation research](../025-modules-r/research.md). Expose the declared rank functor and actual isomorphism actions on their admitted domains, including the fixed coefficient ring. The existing rank implementation is reusable; it does not by itself deliver the entire core-category map interface.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** linear_algebra.cas, spike/modules, matrix-image rank and ideal fixture: rank, annihilator and actual isomorphism/invariant actions. Depends on Modules@0, Ideals@0, Cardinals@0/1 and Groups/Monoids.
 
-### Annihilator
+**Selected computation.** Use Sage FreeModule.rank(), native cardinality, native finite residue annihilator via actual scalar-map kernel, rank converted to its finite cardinal. For finite linear map comparisons use native coordinate basis comparison; selected automorphism forward/inverse use actual hom and inverse matrices. End composition is actual linear-map composition, not group multiplication of arbitrary maps.
 
-The registered annihilator functor targets Ideals at the actual coefficient ring. For an integer residue module, use its native quotient presentation and scalar-action kernel; the resulting principal ideal uses Sage's integer-ring ideal constructor. See [Ideals research](../047-ideals-r/research.md). Do not infer an annihilator from cardinality.
+## Version 1
 
-## Version-specific implementation choices
+**Required use and dependencies.** lattices.cas rank/cardinality of root-lattice free carrier and finite dual quotient, derivative kernel and integral subobjects.
 
-### Version 0
+**Selected computation.** Use Sage FGP_Module for actual integer quotient presentation and Sage Extensions [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py) for normalized relation maps and actual annihilator. For free rank use the free basis cardinal; for torsion quotient use the actual rank/cardinal distinction. Do not return determinant as a surrogate ideal or module.
 
-Existing exact rank and isomorphism routines.
+## Version 2
 
-### Version 1
+**Required use and dependencies.** #7 mixed integral module invariants and point annihilator; #9 Fitting/rank-locus computations of finite presented modules.
 
-Use native exact integer module and polynomial data, Sage rank/annihilator routines (rank returns the actual cardinal, with a finite integer encoding only via the finite-cardinal comparison) as applicable, and selected defining quotient maps. The ideal of the scalar quotient is represented by the actual ring ideal, not its index.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-For finite-dimensional vector spaces a basis identifies each with the free module on its basis index, so equal rank yields a chosen comparison once bases are selected. Over ℤ/n every element is killed by n and the class of 1 detects the annihilator; finite torsion has rationalization zero. Over a PID the invariant-factor theorem classifies finitely generated modules using the actual diagonal presentation; equality of rank alone cannot decide their isomorphism. Conjugation transports the full End ring since e is linear and invertible. See FOUNDATIONS §§13,46,74–75.
+**Selected computation.** Use native Smith presentation with actual comparison arrows, torsion_free_quotient_projection(), torsion_submodule(), annihilator_of and [fitting_ideal(index)](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py). The source implements Fitting via a selected finite relation matrix; for polynomial subquotients use the native Oscar/M2 coefficient ideal computation if needed. Fitting ideal is an ideal-valued result and the rank locus a geometric/subobject construction, not the output of matrix.rank. For iso selection compose the actual two presentation comparisons, not an invariant-list equality. Fitting ideals are required by the selected local-rank consumers, not general module classification.

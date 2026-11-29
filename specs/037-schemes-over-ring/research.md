@@ -1,23 +1,15 @@
-# Schemes Over Ring implementation research
+# schemes over ring — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the actual affine algebra/ring maps and scheme computations chosen in [Schemes](../036-schemes/research.md) and [Algebras](../035-algebras/research.md). The selected map to Spec of the base ring is essential data for the relative interface. Formal placement needs no fabricated leaf call; any declared computation uses existing algebraic-geometry software with the supplied relative maps. No existing relative-scheme provider is registered.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** algebras_schemes.cas schemes.affine_line and affine_space. Depends on Schemes@0, Algebras@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra. No distinct engine for the relative category.
 
-### Version 0
+## Version 1
 
-Preserve the selected base map.
+**Required use and dependencies.** #9 families.sage and research_workflows.sage: actual fibre/sections/base change and compatibility of defining maps. Requires Algebras@1, Schemes@1, CommutativeRings@3 where localization is needed.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-### Version 1
-
-Reuse the Algebras@1 tensor, quotient and localization operations, with the selected base homomorphisms and the actual relative Spec comparison.
-
-## Mathematical basis of the API
-
-The slice product is the pullback of structure maps, so the affine tensor description follows from the relative Spec anti-equivalence. An R-section has composite identity on Spec R, which reverses to an augmentation A→R preserving the R-map. The fibre is base change along the actual residue-field morphism, not evaluation at an unspecified coordinate point. FOUNDATIONS §§31 and 33.1 fix the relative category and cartesian maps.
+**Selected computation.** Reuse Sage Extensions [relative_spec.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/relative_spec.py), [relative_proj.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/relative_proj.py), [base_change.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/base_change.py), [families.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/families.py) on admitted actual presentations. Compute tensor pushout of coordinate algebras, not a point sample; return actual cartesian square and residue maps from supplied point. Later geometry includes Legendre/A2 Picard–Fuchs and monodromy with actual integral/local-system maps, not merely indicial roots. Those require the differential/connection and cohomological interfaces, e.g. existing [monodromy.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/monodromy.py) and [connections.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/connections.py) and exact missing demands #9/sage-extensions#129/#192; these are additional source-prescribed mathematics, not supplied by affine base change alone.

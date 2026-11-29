@@ -1,9 +1,9 @@
-# Finite free rank property category — research
+# finite rank modules — implementation research
+
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
 ## Version 0
 
-Reuse the selected Sage-family module, basis and exact matrix computations in [Modules](../025-modules-r/research.md) and [IndexedFreeCover](../051-free-cover-indexed/research.md). The category is a mathematical interface, not a separate required engine.
+**Required use and dependencies.** matrix/lattice rank and #7 actual free vs finite-torsion comparisons; selected finite-free property category at mathematical owner.
 
-## Mathematical basis of the API
-
-The predicate in the formal catalogue is stronger than finite cardinal rank, since it requires freeness. For example ℤ/n with n>1 has rank zero as a ℤ-module but is not free. The basis-cardinality comparison is valid with its stated hypotheses (FOUNDATIONS §46.2a).
+**Selected computation.** Use actual native finite free module and chosen finite basis comparison, or native PID Smith comparison on admitted finite presentations when Modules@1/2 is available. The formal property combines freeness and finite basis index, not numerical finiteness of arbitrary Module.rank. Use the actual based module as chosen lift only when requested; no independent backend.

@@ -1,21 +1,15 @@
-# Core of subobjects of sets: native implementation research
+# core subobjects sets — implementation research
 
-Reuse Sage finite sets, inclusions and selected bijections. Execute the declared computed actions; preserve ambient and inverse maps. Do not equate selected subobjects by cardinality.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For the researched concrete engines and their sources, consult [Sets research](../001-sets/research.md), [Rings research](../020-rings/research.md) and [Modules research](../025-modules-r/research.md) for the relevant carriers and parameters. Use the native API for the selected port after its exact formal signature is released. These are source-based choices, not a claim that the new interfaces have been executed.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** sets-v0 membership/extensional equality and sets-maps-v0 actual core actions. Requires Subobjects(Sets)@0.
 
-### Version 0
+**Selected computation.** Use native finite Set and FiniteSetMaps for selected ambient/domain inverse squares. Image under the actual ambient bijection by applying it to selected elements; inverse is actual inverse graph. Predicate transport is composition with this inverse.
 
-Use the native implementation and retained interface described above for the supported Version 0 domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** RX02 actual core two-subset action and named/symbolic domain predicate transport of Sets@4/5.
 
-Reuse actual native finite/subset maps and declared inverse comparisons on the supported named and symbolic domains; the selected ambient/inclusion survives every core action.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-With a fixed ambient bijection a, the comparison of subobject domains is forced by monicity of j and exists exactly when the images agree after transport. For finite sets, a bijection carrying one subset to another can be assembled from independent bijections of the subset and its complement, proving the finite choice criterion. FOUNDATIONS 2.5 and 4.1.
+**Selected computation.** Use the same actual selected native isomorphisms and inverse map, with symbolic subset representations on admitted domains. For #7 even-image comparison use the actual negation map and actual ambient inclusion. Not an arbitrary infinite isomorphism search.

@@ -4,6 +4,14 @@ Category: `cat.core_subobjects_sets`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public typed interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). [Implementation research](research.md).
 
+## Workload and dependency closure
+
+**@0.** [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v0.cas), [rx02-complete-core-action.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-complete-core-action.cas). Required closure: Selected extent/inclusion and ambient core comparison; [006-subobjects-sets](../006-subobjects-sets/spec.md) and [001-sets](../001-sets/spec.md); actual predicate object and evaluation.
+
+**@1.** [functions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/functions.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Selected extent/inclusion and ambient core comparison; [006-subobjects-sets](../006-subobjects-sets/spec.md) and [001-sets](../001-sets/spec.md); actual predicate object and evaluation.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -13,8 +21,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For S,T∈Ob(Subobjects(Sets)), e:S≅T determines the arrow in Core(Subobjects(Sets)), retaining its two squares. The ambient and domain components induce the actual isomorphisms ambient(S)≅ambient(T), domain(S)≅domain(T) in Sets. | Actual Core of the mono-arrow category; Foundation/Subsets ambientEquiv and selected projections. |
 | @0 | PointPredicatesFunctor:Core(Subobjects(Sets))⥤Sets, S↦Ω^ambient(S), e↦p↦p∘ambientEquiv(e)⁻¹; SubsetPredicatesFunctor sends S↦Ω^𝒫(ambient(S)), e↦P↦(A↦P(ambientEquiv(e)⁻¹[A])). These are the actual predicate-set functors. | fun.subsets.point_predicates, fun.subsets.subset_predicates; use actual ambient equivalence and inverse transport. |
 | @0 | Contains:Core(Subobjects(Sets))⥤Elements(PointPredicatesFunctor), S↦(S,p_S:ambient(S)⟶Ω) with p_S(x)=(x∈range i_S). SetEq:Core(Subobjects(Sets))⥤Elements(SubsetPredicatesFunctor), S↦(S,P_S:𝒫(ambient(S))⟶Ω) with P_S(A)=(A=range i_S). Map actions are the actual lifted core isomorphism arrows preserving these predicates. | fun.subsets.contains, fun.subsets.set_eq. These are predicate-valued functor actions, not Boolean operations on a subobject with no argument. |
-| @0 | For S=(i:E↪X), T=(j:F↪Y), the actual isomorphism object consists of pairs (e:E≅F,a:X≅Y) with a∘i=j∘e. At fixed ambient and fixed a=id_X, its nonemptiness is exactly equality of extents; when a is selected, compute its unique domain comparison iff a[im i]=im j. For finite arbitrary ambient sets select a whole pair when extents and complements have matching finite cardinals.  | Actual core of mono-arrow category, isomorphism fibre and induced domain/ambient maps. |
-| @0 | Transport a selected subset point, its complement and inclusion under a:X≅Y, with inverse direct image under a⁻¹, and the corresponding predicates. Cardinality of the domain is the core-domain action followed by Sets cardinality, not the cardinal of the ambient.  | Actual core-domain/ambient and power-object comparisons. |
+| @0 | An isomorphism of the selected subobjects is an actual commuting pair of isomorphisms. Over a fixed ambient, equality of the extent gives the selected comparison over id. | RX02 whole subset map; subobject membership/equality. |
+| @0 | Transport the actual subset and inclusion along the selected ambient iso; cardinality is that of the domain of the subobject. | RX02; actual core functors. |
 | @1 | Extend the same functors and comparisons to selected named/symbolic subobjects, with actual ambient and inclusion maps. | Same declared domains/transport; native decisions evaluated at actual points or subset arguments in target categories. |
 | @1 | For named and symbolic ambient isos, extend transport of selected subsets, predicate elements and fixed-ambient equality to the supported actual map/domain representations. Do not infer arbitrary ambient isomorphisms by symbolic cardinal invariants. | Core(Sets) and Subobjects(Sets)@2 actual supported comparisons. |
 

@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Associativity refinement of [014-additive-magmas](../014-additive-magmas/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,7 +20,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For a:X×X⟶X associative, construct the corresponding AdditiveSemigroup object. Actual maps in AdditiveSemigroups preserve the chosen addition. | Actual AdditiveSemigroups; required finite-table exposure. |
 | @0 | Forget:AdditiveSemigroups⥤AdditiveMagmas; use the chosen add_A:U(A)×U(A)⟶U(A) through that actual object/map action. | Required actual typed projection and agreement if not registered; reuse AdditiveMagmas@0. No zero or inverses from associativity. |
-| @0 | Nonempty ordered finite sums, positive multiples and the free additive semigroup of nonempty words with its generator map and unique evaluation. For finite additive semigroups compute generated additive subsemigroup, left/right translation maps and their actual images, idempotents and compatible congruence quotients, with the selected additive law.  | Actual additive associative structure; transport Semigroups@0 by its role comparison. |
+| @0 | Use the selected associative addition for nonempty ordered finite folds; extend the actual homomorphism action. | algebra-v0.cas and RX05. |
 
 ## Version 0
 

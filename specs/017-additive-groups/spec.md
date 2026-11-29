@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Negation and inverse laws on [016-additive-monoids](../016-additive-monoids/spec.md); selected abelian refinement for module use.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,8 +21,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For X∈Ob(Sets), a:X×X⟶X, z:1⟶X, neg:X⟶X satisfying additive group laws, construct the AddGrpCat object. Actual arrows preserve addition and zero. | Actual AddGrpCat; required finite-table and homomorphism constructor exposure. |
 | @0 | For A∈Ob(AdditiveGroups), neg_A:U(A)⟶U(A); the functors AdditiveGroups⥤AdditiveMonoids and AdditiveGroups⥤Groups (multiplicative wrapper of the selected additive structure), with their actual object/map actions. | Required selected negation exposure; fun.additive_groups.additive_monoid, fun.additive_groups.to_groups; inverse uses actual group presentation if so derived. |
 | @0 | The registered natural isomorphism of the two selected carrier functors on AdditiveGroups: each component is an isomorphism of Sets objects with its actual two arrows, natural in the actual group maps. | cell.additive_groups.carrier. Compare the carriers, not ring addition with multiplication. |
-| @0 | For additive group A and a∈U(A), integer multiple map ℤ→A, n↦n·a, with actual inverse and addition; cyclic subgroup is its image, order its cardinal. For finite additive tables use the Groups@0 generated subgroup, hom, kernel, image, normal quotient and action interfaces through the actual additive-to-multiplicative comparison.  | Group role equivalence and declared carrier comparison. |
-| @0 | For commutative additive groups use the actual equivalence Ab≃Mod_ℤ (unique integer action). Free abelian group on S is ℤ^(S), relation quotients and maps from selected generators are the corresponding ℤ-module constructions. Torsion, annihilator and rank use the actual ℤ-module and ideal/cardinal outputs, not additive-group-size proxies. Initially finite abelian groups, ℤ^n and the selected finite-rank rational additive groups for arithmetic and supplied maps; finitely presented abelian invariant factors use Modules@1.  | FOUNDATIONS §90 and Addendum Free Objects §8.2; actual commutativity refinement, not every additive group is abelian. |
+| @0 | Integer multiples use the actual inverse and selected addition. The actual forgetful map retains addition separately from multiplication. | algebra-v0.cas; numbers.cas; RX05. |
+| @0 | For an admitted abelian additive group use the actual equivalence with ℤ-modules to interpret cyclic residue groups and the later finite integral module computations. Torsion, annihilator and rank use the module/ideal/cardinal targets, not a new group-size proxy. | RX03; spike/modules.cas; #7 mixed integral modules. |
 
 ## Version 0
 

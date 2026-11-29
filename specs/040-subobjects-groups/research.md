@@ -1,23 +1,15 @@
-# Subobjects Groups implementation research
+# subobjects groups — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-[gap_groups.py](../../backends/gap_groups.py) already reads a retained subgroup inclusion or inventory, builds `libgap.Subgroup(G, supplied)` and calls `IsAbelian()`; it also calls native size/finiteness routines. Reuse the actual subgroup and its ambient inclusion. [group implementation research](../013-groups/research.md) describes native group/map operations. The formal source declares domain and inclusion functors and subobject operations. Verify the complete declared actions, retaining the actual monomorphism instead of recomputing a different subgroup.
+## Version 0
 
-Existing manifest: 11 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/gap_groups.py`](../../backends/gap_groups.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** B0 Alt(3), sign kernel, trivial/full subgroup, abelianity; RX03 selected subgroup/action maps. Requires Groups@0 and Arrows(Groups)@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use GAP AlternatingGroup(n), Kernel, Subgroup, IsSubgroup, Size, IsAbelian and actual inclusion from native subgroup generators; compare in the selected ambient, retain actual group hom. The cardinality functor uses this subgroup's carrier.
 
-### Version 0
+## Version 1
 
-Reuse native GAP subgroups, kernel outputs, Size, IsFinite and IsAbelian through the existing group adapter.
+**Required use and dependencies.** #8 isotropic discriminant subgroups, stabilizer/centralizer, transporter and cosets under actual specified O, O⁺ and restricted groups. Depends on IntegralLattice@2, Groups/Arrows(Groups)@1.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-### Version 1
-
-Reuse GAP subgroup lattice, normalizer, centralizer, conjugacy, normal closure, Sylow, composition series and coset operations with their native actual groups and maps.
-
-## Mathematical basis of the API
-
-Subgroup intersection and generated union are the meet and join by inclusion. Image/preimage adjunction follows from f(H)⊆K iff H⊆f⁻¹(K). If t conjugates H to K, then every transporter element has the form tn with n∈N_G(H), and conversely. Thus transporters are cosets with a chosen point, not groups unless the actual locus contains identity. Sylow existence and the Jordan–Hölder theorem are standard finite-group results; their algorithms and actual subgroup/quotient operations are documented in [GAP ch. 39](https://docs.gap-system.org/doc/ref/chap39.html), especially §§39.3–4,39.7–11,39.17–18. The action and orbit comparisons are those of Groups@0 and FOUNDATIONS §34.
+**Selected computation.** Use GAP Subgroup, Intersection, Normalizer, Centralizer, Stabilizer, Orbit, Orbits, RepresentativeAction, RightCosets/DoubleCosets on the admitted finite action groups; use actual group maps Image/PreImage and retain chosen representative and inclusion. For finite discriminant subgroup loci combine the native finite subgroup enumeration with the actual bilinear/quadratic predicate. For arithmetic infinite matrix groups reuse Sage Extensions lattice_morphisms.py/lattice_centralizers.py and predicate_subgroups.py selected stabilizer/orbit implementations, not generic finite enumeration. The original Dawes/Sterk restricted groups require actual source-specific group definitions and induced homomorphisms; orbit counts alone do not determine their action.

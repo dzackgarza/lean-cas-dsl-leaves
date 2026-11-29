@@ -10,6 +10,14 @@ Use the declared comparison at the formal owner and the same native
 computations; the two registered families do not create two generator
 algebras.
 
+## Workload and dependency closure
+
+**@0.** [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas) and [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas). Required closure: Actual finite free extension/epi from selected index, relation kernel, coefficient lifting and comparison of two selected covers; [025-modules-r](../025-modules-r/spec.md) and [047-ideals-r](../047-ideals-r/spec.md) where the image is an ideal.
+
+**@1.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7); [module_methods.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/module_methods.sage) and [misc.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/misc.sage). Required closure: Actual finite free extension/epi from selected index, relation kernel, coefficient lifting and comparison of two selected covers; [025-modules-r](../025-modules-r/spec.md) and [047-ideals-r](../047-ideals-r/spec.md) where the image is an ideal.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | For R∈CommutativeRings and n∈ℕ, FreeCover(R,Fin(n)) has objects q:R^(Fin(n))↠M and the actual cover-preserving linear morphisms f. Compare the free source with R^n via the finite-index finite-support equivalence. | Modules/CatalogueRegistration.freeCoverCategory, fam.free_cover, Modules/TruncatedResolutions.FreeCover. |

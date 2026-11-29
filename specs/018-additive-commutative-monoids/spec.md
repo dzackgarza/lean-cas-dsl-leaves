@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas), [composed.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/composed.cas), [fractions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/fractions.cas). Required closure: Commutative refinement of [016-additive-monoids](../016-additive-monoids/spec.md) and finite-family sum binder.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,8 +20,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For A∈Ob(AdditiveMonoids) with commutative addition, use the actual additive commutative monoid object and the declared forgetful functor AdditiveCommutativeMonoids⥤AdditiveMonoids. | Actual commutative additive structure; fun.additive_commutative_monoids.additive_monoid. |
 | @0 | Use add_A:U(A)×U(A)⟶U(A), zero_A:1⟶U(A) via the actual underlying additive monoid. For finite S:1⟶𝒫_fin(X), the Sets-owned sumOver_S:U(A)^X⟶U(A) retains the selected additive commutative monoid parameter. | op.additive_monoids.add, declared zero, mor.sets.finite_sum and bind.sets.finite_sum through the selected action. Extend to later scalar/series parents without redefining the operation. |
-| @0 | For additive commutative monoid A, arbitrary finite indexed sum including empty, independent of selected enumeration by associativity and commutativity; the actual hom action preserves these folds. Free commutative additive monoid on S is ℕ^(S), finitely supported natural multiplicities, with map S→ℕ^(S) at basis vectors and universal extension by finite sums.  | Commutative operadic action and free commutative monoid adjunction. |
-| @0 | On finite presentations compute generated additive submonoid, homs and congruence quotient with projection; for the admitted cancellative domains, group completion is the universal abelian group on differences a−b, retaining the unit map A→A^gp and descent of additive maps into abelian groups. For general A use relation (a,b)~(c,d) iff ∃e,a+d+e=c+b+e.  | Actual commutative monoid group completion, initial ℕ→ℤ and finite tables; no implicit identification of A with its completion. |
+| @0 | Arbitrary finite indexed sums use the selected additive commutative monoid, with empty sum zero and naturality under selected homomorphisms. | composed.cas root sum; spike/linear-algebra.cas; series finite support. |
 
 ## Version 0
 

@@ -1,19 +1,9 @@
-# Additive Commutative Monoids implementation research
+# additive commutative monoids — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the actual additive parent operation and zero from [AdditiveMonoids](../016-additive-monoids/research.md). Native sum routines of the existing engine are suitable for declared finite sums when their selected domain and zero agree. Wire the declared commutative structure and functor action; no new arithmetic engine is needed.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** spike finite sums over roots, vector sums and successor series: unordered finite-family addition with empty zero. Depends on AdditiveMonoids@0 and Sets@3/6.
 
-## Version-specific implementation choices
-
-### Version 0
-
-Reuse Sage/GAP native operations on the selected concrete scalar or vector parent and actual homomorphisms. Extend the same native calls along the admitted later parents; preserve operation and map identity. Use accepted formal laws, not backend classification as Lean evidence.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-For a free commutative monoid, order of letters is immaterial precisely because adjacent transpositions preserve products; multiplicity functions classify the quotient of finite words by permutations. The group completion relation makes pair addition and negation well-defined and gives the extension [a,b]↦f(a)−f(b), unique since all pairs are differences. This is the ordinary universal property, not an assumption that the unit is injective.
+**Selected computation.** Use native sum of a finite indexed family at its selected parent and zero(), or the exact Sage coefficient fold at the formal series domain. Keep support and multiset multiplicity distinct; no arbitrary infinite enumeration. The commutativity refinement and functor actions are formal.

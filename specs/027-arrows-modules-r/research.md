@@ -1,27 +1,21 @@
-# Arrows Modules R implementation research
+# arrows modules r — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the exact module and matrix operations in [module implementation research](../025-modules-r/research.md); use the selected arrow endpoints and native matrix/kernel computations. Sage matrix/module routines supply the algebraic primitives, but the existing [sage_modules.py](../../backends/sage_modules.py) registrations are primarily rank/cardinality, not a complete arrow-category kernel interface. Verify both the actual kernel object and its defining map, and the induced action on a square.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** linear_algebra.cas, spike W04–W09 and RX08, ideal rank comparison: actual kernel/image and induced maps; determinant and rank comparisons consume image domain. Depends on Modules@0, Subobjects/Quotients@0.
 
-### Ordinary linear algebra first
+**Selected computation.** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation.
 
-Reuse native Sage matrix kernels and images over the selected rational parent, with basis matrices and inclusion maps. Cokernel/coimage computations use the selected quotient and actual projection; see [Quotients research](../048-quotients-modules-r/research.md). Develop this with ordinary module maps before dependent formed-module lifts. Verify orientation and equations of the actual maps, not just basis sizes.
+## Version 1
 
-## Version-specific implementation choices
+**Required use and dependencies.** differentials I01 derivative kernel, root-lattice discriminant maps and actual integral quotient comparisons.
 
-### Version 0
+**Selected computation.** Polynomial derivative kernel is the constants inclusion under the selected QQ[x] linearity; use native polynomial derivative/integral for coordinates, with that formal comparison. For integral maps use Sage FGP_Module hom/kernel/image/lift and existing Sage Extensions cokernel_morphism/projection; retain actual relation module and maps. For polynomial presentations the Oscar subquotient API returns inclusion and projection (Modules@1).
 
-Exact matrix maps/commutative squares.
+## Version 2
 
-### Version 1
+**Required use and dependencies.** #7 misc.sage Tor/Ext and mixed integral matrix examples, and #9 presented relation maps.
 
-Use actual Sage polynomial linear derivative and constants inclusion with native polynomial coefficient data; use native exact integral matrix kernel/image and normal-form transforms for the admitted finitely presented arrows. Preserve the orientation and actual source/target maps.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-For the square b f=g a, a sends ker f into ker g and b sends im f into im g. Quotient universal properties give the cokernel/coimage maps and their natural comparison. A chain map sends cycles to cycles and boundaries to boundaries, so descends to homology; the quotient is zero iff cycles equal boundaries. Over a field choose a basis of ker f and extend to a basis of M; the images of the extra basis vectors form a basis of im f, proving rank-nullity. See FOUNDATIONS §§54–57. None of these classical observations equates an arrow with its cofiber in the derived category.
+**Selected computation.** Use actual finite complex differentials from free_resolution(steps) (Sage Extensions [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py)), kernel, image, cokernel and descent. Homology is ker(g)/im(f) with both selected relation and projection maps. Native Macaulay2 chain complexes and Oscar free-resolution routines are alternatives on polynomial domains; they must supply the actual complex maps. For the specified integral cases, reuse the existing integral presentation resolution and its native quotient calculus.

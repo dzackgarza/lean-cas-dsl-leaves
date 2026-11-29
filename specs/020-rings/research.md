@@ -1,31 +1,27 @@
-# Rings implementation research
+# rings — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse native Sage `ZZ`, `QQ`, `Zmod`, polynomial and matrix parents. [sage_symbolic.py](../../backends/sage_symbolic.py) constructs exact elements and polynomial coefficient maps and calls existing derivative/factor/root computations; [gap_backend.py](../../backends/gap_backend.py) already supplies residue-domain computations. See [Sage reference manual](https://doc.sagemath.org/html/en/reference/). Existing Sage/Singular/FLINT exact polynomial and matrix interfaces are the initial implementation candidates; for additional native computations consider [Sagebrush](https://sagebrush.space/) ([engine source](https://github.com/sagemathinc/sagebrush)) and [Symplex](https://docs.rs/symplex/latest/symplex/) ([matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html)) on their actual supported domains. Bind power-series coefficient operations to the engine's lazy/exact series interface, retaining the selected variable and coefficients. This is a source-based engine assignment, not an execution-tested complete Rings interface.
+## Version 0
 
-Existing manifest: 2 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/gap_backend.py`](../../backends/gap_backend.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** numbers.cas, session/ring-arithmetic.cas and RX05: scalar rings, exact arithmetic, both inherited carrier routes.
 
-## Version-specific implementation choices
+**Selected computation.** Sage ZZ, QQ, Zmod(n), +, *, unary -, power, numerator/denominator through the actual rational representation. Preserve the chosen ring and ring map; do not rely on native coercion to decide ambiguous formal routes. Sage native calls already used in sage_symbolic.py. FLINT/PARI are mature arithmetic engines exposed through Sage; direct python-flint fmpz/fmpq would add parent/map glue here.
 
-### Version 0
+## Version 1
 
-Use Sage ZZ, QQ and Zmod(n), native element arithmetic and actual coefficient homomorphisms. Reuse the existing exact arithmetic adapter and selected parents.
+**Required use and dependencies.** polynomials.cas, linear_algebra.cas, inverses.cas and spike M/P cases; depends on CommutativeRings@1, Modules@0, Coord and actual unit groups.
 
-### Version 1
+**Selected computation.** Sage PolynomialRing and matrix/MatrixSpace(R,n), native coefficient maps/hom, determinant/trace/charpoly/rank/inverse calls with actual source/target. For square matrices the unit test must use the actual ring; nonzero determinant is sufficient over a field, not over an arbitrary ring. Do not use inverse over QQ to answer membership in Mat_n(ZZ)^×. Symplex [matrix API](https://docs.rs/symplex/latest/symplex/matrix/index.html) has exact rational/integer and symbolic matrices, including normal forms; Sagebrush and Symox are candidates for exact kernels, but none of the read evidence supplies the full dependent module/quotient interface. Retain Sage native parent/map support instead of building that interface from scratch.
 
-Use Sage PolynomialRing and MatrixSpace/matrix over the selected coefficient parent; reuse Singular/FLINT-backed native arithmetic and native change_ring/hom maps.
+## Version 2
 
-### Version 2
+**Required use and dependencies.** spike exact algebraic and polynomial roots, several_variables.cas and composed.cas.
 
-Use Sage AA/QQbar exact algebraic point representations with the selected real/complex inclusions and actual coefficient map, and Sage polynomial parents for admitted algebraic coefficient and multivariate domains. Native AA/QQbar are representations of supported points, not the mathematical real/complex field objects.
+**Selected computation.** Use Sage AA/QQbar and PolynomialRing over actual algebraic coefficient domains; named real/complex field objects are not just AA/QQbar as mathematical objects. Use selected maps when changing coefficient parents and native multivariate degree/derivative. See Sets@4 for precise algebraic domain and SymPy symbolic roles.
 
-### Version 3
+## Version 3
 
-Use Sage LazyPowerSeriesRing, native coefficient evaluation and finite truncation, and the actual declared quotient by the ideal (t^n), represented by its coefficient data below degree n. Use add_bigoh(n) only to compute the finite coefficients, not as a replacement for exact quotient semantics. Reuse the tested callable-coefficient API in Sets research.
+**Required use and dependencies.** series.cas/RX09/spike series truncation and coefficients.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-Characteristic is the generator of an ideal of ℤ, by the unique coefficient map, so the ideal determines the normalization. For a matrix over a commutative ring the finite free determinant is the scalar on its top exterior power, independent of basis; see [Stacks Project, 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9) and FOUNDATIONS §14. The polynomial universal property gives evaluation and coefficient/variable change; for series a₀+a₁t+… with unit a₀, the inverse has b₀=a₀⁻¹ and b_n=−a₀⁻¹Σ_{i=1}^n a_i b_{n−i}, proving uniqueness/existence coefficientwise. Intrinsic linear invariants do not become independent set-level operations merely because an engine receives matrices.
+**Selected computation.** Use LazyPowerSeriesRing and coefficient(n), truncate(n), native +, * and powers, with actual R[[t]]/(t^n) class and coefficient map. Use declared finite observation, not a total equality on arbitrary infinite coefficient functions. [Sage lazy series](https://doc.sagemath.org/html/en/reference/power_series/sage/rings/lazy_series.html).

@@ -1,19 +1,9 @@
-# Hausdorff Topological Commutative Monoids implementation research
+# hausdorff topological commutative monoids — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use existing Sage or SymPy series/symbolic summation routines at the actual declared domains, not a new summation engine. [sage_symbolic.py](../../backends/sage_symbolic.py) has existing binder and limit calls; the required summability evidence, topology and successor-series interface are owned by the mathematical declarations. Use native exact series/coefficient operations as appropriate (see [ring implementation research](../020-rings/research.md)). The existing manifest does not establish this category's summability/action interfaces; determine the exact engine calls from the accepted port signatures and preserve the supplied evidence.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** series.cas, RX09 successor terms and protected constant-one rejection, spike/calculus-series: actual finite truncations and selected summability. Depends on AdditiveCommutativeMonoids@0, Sets@6, Rings@3.
 
-## Version-specific implementation choices
-
-### Version 0
-
-Existing symbolic/formal series machinery.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-The finite-subset net is directed by inclusion. Hausdorffness implies uniqueness of its limit, and a continuous additive hom commutes with each finite sum and with limits. For a t-adic family with finite support modulo each power t^n, finite sums eventually stabilize in every truncation; the compatible coefficients define the unique formal series. This proves the stated sufficient domain and explains why the constant-one family is not summable on a nontrivial coefficient ring. The real/complex geometric-series result follows from finite geometric sums and r^n→0 for abs(r)<1.
+**Selected computation.** Use native Sage LazyPowerSeriesRing with callable coefficient; for the selected locally finite coefficient family the actual sum is constructed from coefficient sums and then truncated by the actual quotient map. SymPy sum/series provides closed-form analytic expressions on admitted real/complex summability domains. Neither a finite prefix nor success of a numerical convergence test constitutes a point of the summable-family subtype. Preserve actual summability admission and finite-support comparison; the projection to additive monoid is formal. See [Sage lazy series](https://doc.sagemath.org/html/en/reference/power_series/sage/rings/lazy_series.html).

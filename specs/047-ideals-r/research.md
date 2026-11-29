@@ -1,61 +1,15 @@
-# Ideals: native implementation research
+# ideals r — implementation research
 
-Use the existing Sage/passagemath regular-ring ideal implementations,
-not a parallel ideal or gcd algebra. For the first integer domain,
-`ZZ.ideal([a_1,...,a_n])` constructs the actual generated ideal;
-`ZZ.ideal(0)` is the zero ideal. Use native ideal equality, inclusion,
-sum, `gens()` and the integer principal generator interface, normalizing
-the integer generator to the nonnegative one. Retain the actual ring
-and ideal throughout. For a requested generating family, its native
-generators define the actual free cover by the selected basis and
-linear-combination map. A returned native tuple is merely its
-representation. Retain the original generating family if that actual
-presentation was selected. Use native ring quotient and ideal
-extension along the actual coefficient homomorphism when admitted.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-For normalized gcd of a finite family, the engine may fuse
-generation plus generator selection into its native integer gcd;
-the required comparison is the generated ideal equality and
-nonnegative normalization, not the private algorithm or its arity.
-For a general commutative ring, Sage's ideal generator algorithms
-have their actual coefficient-domain requirements. Singular and
-Macaulay2 supply existing polynomial ideal/Gröbner algorithms for
-the subsequent domains. Reuse the actual ideal and free cover;
-a Gröbner basis is a selected generator presentation, and its
-order/normalization are additional mathematical data.
+## Version 0
 
-Formal prior art: Mathlib `Ideal.span`, `Ideal.span_singleton_generator`,
-`Finsupp.linearCombination`, `Finsupp.range_linearCombination`,
-`IsBezout.span_gcd` and `span_gcd` in RingTheory/PrincipalIdealDomain,
-and the existing [ideal category and functors](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Algebra/Ideals.lean).
-See [the mathematical analysis](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/research.md#higher-categorical-semantics-and-intrinsic-invariants).
+**Required use and dependencies.** ideal-generators-v0, spike/modules R01, gcd and #7 integer ideal/point annihilator: generated ideal, generator choice, actual inclusion and quotient. Depends on CommutativeRings@0, Modules@0, FreeCover@0 and Core(Mod_R)@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use Sage ZZ.ideal(list of actual generator values), I.gen() normalized nonnegative, I.gens(), native inclusion/equality, I+J, actual ideal quotient and coefficient hom. Gcd can use native gcd(family) for the same normalized ideal-generator composite, including empty zero. If chosen Bézout coefficients are needed, use actual free-cover lift (native xgcd or integral linear solve); keep original generating family and chosen cover. Annihilator of restricted Z/n uses actual scalar map kernel, not cardinality. In the #7 point annihilator use [annihilator_of(x)](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py) from selected presentation, returning actual ideal rather than zero module. Existing Sage Extensions [commutative_ideals.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/rings/commutative_ideals.py) supplies native ideal constructions; preserve selected ring and maps.
 
-### Version 0
+## Version 1
 
-Use Sage integer ideals and the existing exact Sage module/map
-implementation. The actual native ideal and selected free cover
-give the declared inclusion and image factorization. Integer
-annihilators of the restricted residue modules use the actual
-scalar quotient kernel. A normalized principal generator is
-a separate choice in the declared mathematical interface;
-native integer and ideal encodings preserve that distinction.
+**Required use and dependencies.** #9 affine equations/ideal containment, selected polynomial quotient and relation modules, original category examples ideal heights and polynomial gcd. Depends on CommutativeRings@1/2/3, FreeCover@1 and polynomial module presentations.
 
-### Version 1
-
-Use Sage/Singular's polynomial ideal and module implementations,
-or Macaulay2 for the corresponding ideal/module presentation
-computations. Native Gröbner bases, syzygies, ideal arithmetic,
-radical/decomposition and elimination supply actual ideal data
-and relation maps on their supported exact coefficient domains.
-A monomial order is selected mathematical data. Preserve the
-actual inclusion of the eliminated coefficient/variable subring,
-the quotient projection and the returned presentation. Prefer
-the existing exact Sage-family integration and native Singular
-routines; use a second engine only where its actual mathematical
-interface supplies a needed computation with less new code.
-
-## Mathematical basis of the API
-
-Product is the ideal generated by all pairwise products, so I·J⊆K iff each generator product lies in K iff I⊆(K:J). Coefficient solutions are fibres of the selected free cover, not inverse functions of the ideal. Over ℤ the radical formula follows directly by unique prime factorization. Over a field polynomial ideals have finite Gröbner bases; a reduced basis is unique for a fixed monomial order, and the normal form and elimination theorems supply the quotient and contraction comparisons (Cox–Little–O’Shea, Ideals, Varieties, and Algorithms, chapters 2–3). A primary decomposition is a chosen presentation whose intersection equals I; distinct decompositions need not coincide. The relevant intrinsic definitions are FOUNDATIONS 49.1–49.2 and 73–78.
+**Selected computation.** Use Sage polynomial R.ideal(gens), groebner_basis(), reduce, native ideal intersection/sum/product, actual quotient, and selected coefficient/variable map. For elimination use selected elimination ideal with actual subring contraction. For coefficient lifts/relations and polynomial module-valued continuations select Oscar's sub/quo and hom/preimage interface (Modules@1) with existing Singular kernel or Sage Extensions where already implemented. A reduced Gröbner basis over the selected field/order is a generating presentation, not a canonical tuple independent of order. Macaulay2 lift/syz/ideal maps are alternatives where required output includes relation maps; Sage/Singular already supplies ordinary polynomial ideal operations. Restrict primary/radical/prime requirements to the concrete source-prescribed loci; general primary decomposition is not introduced just because it is a standard CAS method.

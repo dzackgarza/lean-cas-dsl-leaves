@@ -14,6 +14,14 @@ The family presently has discrete selected parameters; an index
 bijection supplies a separate actual change-of-presentation
 isomorphism, not an arbitrary reindexing operation of that family.
 
+## Workload and dependency closure
+
+**@0.** [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas) and [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas). Required closure: Actual finite free extension/epi from selected index, relation kernel, coefficient lifting and comparison of two selected covers; [025-modules-r](../025-modules-r/spec.md) and [047-ideals-r](../047-ideals-r/spec.md) where the image is an ideal.
+
+**@1.** [#7](https://github.com/dzackgarza/cas-dsl/issues/7); [module_methods.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/module_methods.sage) and [misc.sage](https://github.com/dzackgarza/research/blob/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/sage_spec/misc.sage). Required closure: Actual finite free extension/epi from selected index, relation kernel, coefficient lifting and comparison of two selected covers; [025-modules-r](../025-modules-r/spec.md) and [047-ideals-r](../047-ideals-r/spec.md) where the image is an ideal.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | For R∈CommutativeRings, S∈Sets and q:R^(S)↠M in Mod_R, the epi augmentation q is a point of FreeCover(R,S). An arrow to q':R^(S)↠N is f:M→N with f∘q=q'. Retain q and its actual codomain. | Modules/TruncatedResolutions.FreeCover, StandardFreeModule and the registered family fam.free_cover_indexed. Require the actual constructor and projections for admitted covers. |
@@ -39,4 +47,4 @@ remain those of the formal owner's definitions.
 
 ## Version 1
 
-Finite free covers over ℤ and the exact polynomial coefficient rings of Modules@1. Compute actual relation submodules, lifts and syzygy presentations. For a fixed finite source and actual free cover all maps are still cover-preserving; use the separate chosen-lift comparison for arbitrary abstract maps.
+Finite free covers over ℤ for the selected integral presentation consumers, and over the polynomial coefficient rings of Modules@2 only on the selected affine relation domains. Compute actual relation submodules, lifts and syzygy presentations. For a fixed finite source and actual free cover all maps are still cover-preserving; use the separate chosen-lift comparison for arbitrary abstract maps.

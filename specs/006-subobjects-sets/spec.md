@@ -6,6 +6,16 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v0.cas). Required closure: Extent/inclusion → predicate and comparison. [001-sets](../001-sets/spec.md)@0; [042-core-subobjects-sets](../042-core-subobjects-sets/spec.md)@0; [043-subsets-point-predicates](../043-subsets-point-predicates/spec.md)@0; [044-subsets-subset-predicates](../044-subsets-subset-predicates/spec.md)@0.
+
+**@1.** [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas), [rx02-complete-core-action.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-complete-core-action.cas). Required closure: Extent/inclusion → predicate and comparison. [001-sets](../001-sets/spec.md)@1/@2; [007-boolean-algebras](../007-boolean-algebras/spec.md)@0.
+
+**@2.** [functions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/functions.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas); [#7](https://github.com/dzackgarza/cas-dsl/issues/7) affine images. Required closure: Extent/inclusion → predicate and comparison. [001-sets](../001-sets/spec.md)@4/@5; [025-modules-r](../025-modules-r/spec.md) for primitive kernel.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.

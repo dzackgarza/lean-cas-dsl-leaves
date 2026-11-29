@@ -1,23 +1,21 @@
-# Arrows Bilin Module implementation research
+# arrows bilin module — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse native map application and construction from [BilinModule](../032-bilin-module/research.md). The current [sage_bilinear_lift.py](../../backends/sage_bilinear_lift.py) exports the four lift outputs; they are registered at the existing input forms associated with this arrow category. Retain the actual object and map outputs, source/target and induced square. The complete declared arrow actions remain to be verified.
+## Version 0
 
-Existing manifest: 4 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/sage_bilinear_lift.py`](../../backends/sage_bilinear_lift.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** RX08 ordinary kernel restriction and RX-LIFT first lift/factor; actual arrow and square action. Requires Modules@0 and BilinModule@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use the selected actual underlying linear map and restriction pairing, module kernel/inclusion, and native coordinate solve for the factor. For a supplied compatible factor return the actual map Y→B′ satisfying both projection equations. Reuse sage_bilinear_lift.py native exact Sage linear-map routines, not its example-specific outputs.
 
-### Version 0
+## Version 1
 
-Reuse actual formed-module maps, not just ambient matrix data.
+**Required use and dependencies.** rx-lift-prescribed-stages.cas and rx-lift-source-comparison.cas: actual two stages, both maps of the cone-source comparison, composition and the unique nonzero second factor. Depends on BilinModule@1, Subobjects(BilinModule)@1 and actual functor action.
 
-### Version 1
+**Selected computation.** Use native compositions, selected pullback/restriction and inverse coordinate maps; value change acts on the actual pairing. The selected factorization h2 is obtained by solving the actual defining inclusion after transport of h1, preserving every intermediate source and map. Use the generic lift-composition equations in the spec, not an extra engine algorithm keyed to test IDs.
 
-Use native module-map composition and exact pairing compatibility for the selected formed morphisms; keep the maps supplied by the actual lifts rather than recalculate a matching example from its shape.
+## Version 2
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+**Required use and dependencies.** #8 formed subobject, orthogonal and quotient maps, including degenerate subobject reduction.
 
-## Mathematical basis of the API
-
-If f preserves b then every vector in ker f pairs to zero in both positions, proving the stated descent and the image/coimage comparison by the module isomorphism theorem. This does not make every form category additive or give it arbitrary categorical kernels/cokernels. The mono-lift and factorization are the selected universal diagrams in FOUNDATIONS §§31 and 57; preserve their domains.
+**Selected computation.** Use existing Sage Extensions formed map/subobject machinery (form_modules.py, lattice_morphisms.py) and Modules@2 quotient descent, retaining the actual relation and resulting pairing. The kernel of a selected underlying linear map and its formed restriction are not an arbitrary categorical kernel of every form category.

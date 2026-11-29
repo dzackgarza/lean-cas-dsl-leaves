@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed); [rx03-complete-automorphism-arrows.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx03-complete-automorphism-arrows.cas). Required closure: Actual group hom → kernel inclusion → subgroup → finite cardinality; [013-groups](../013-groups/spec.md)@0, [040-subobjects-groups](../040-subobjects-groups/spec.md)@0.
+
+**@1.** [#8](https://github.com/dzackgarza/cas-dsl/issues/8) and [original lattice specifications](https://github.com/dzackgarza/research/tree/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/lattice_spec). Required closure: Discriminant action map → kernel, image, comparison and selected lift; [013-groups](../013-groups/spec.md)@1, [040-subobjects-groups](../040-subobjects-groups/spec.md)@1.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,13 +22,16 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For f:G⟶_Groups H, Arrow.mk f∈Ob(Arr(Groups)). For selected arrows f,g, (a,b) is the morphism of arrows satisfying g∘a=b∘f. | Actual Arrow construction and commutative-square maps. |
 | @0 | Kernel:Arr(Groups)⥤Subobjects(Groups), f↦(ker f↪G), actual induced subgroup square on maps; Codomain:Arr(Groups)⥤Groups sends f:G⟶H to H and a square (a,b) to b. | fun.arrows_groups.kernel, meth.group_arrow_kernel, fun.arrows_groups.codomain. Retain inclusion and original arrow. |
-| @0 | For f:G→H compute im f↪H and the epi G↠im f, and coimage G/ker f with actual quotient hom. Return the canonical comparison G/ker f≅im f, [g]↦f(g), both directions. For a commuting square (a,b) from f to g, image map is restriction of b and coimage map is descent of a; include their comparison with the actual kernel maps. | Actual group first isomorphism theorem, image/kernel and normal-quotient data. |
-| @0 | For a group hom f, decide mono/epi/iso on finite table/permutation domains by actual kernel/image; inverse is actual iso data, not a new map from equal orders. For y∈H the fibre f⁻¹(y) is empty off im f; otherwise a coset of ker f with selected representative when requested. Compute and return the actual subset of G and its inclusion. | Actual underlying map fibre and group normal kernel; Sets and Subobjects(Groups) interfaces. |
-| @0 | For selected maps f,g:G→H, compute equalizer {x:f(x)=g(x)}↪G with mediator, and coequalizer H/N where N is normal closure of {f(x)g(x)⁻¹:x∈G}, with quotient/descents. For f:G→H,k:K→H, pullback group is {(x,y):f(x)=k(y)}≤G×K with both projections.  | Ordinary group universal properties. For infinite free presentations use admitted relation descriptions and supplied maps; exhaustive decisions on finite domains. |
+| @1 | For the admitted research group homomorphism compute kernel and image inclusions, normal quotient G/ker f, and its actual comparison to im f, preserving induced square maps. | Research #8 induced discriminant action, stable subgroup; Groups@1. |
+| @1 | For the selected map to a finite discriminant action group, decide and lift a point of its image when required by the prescribed lift procedure; retain the actual preimage fibre and kernel. | Research #8 lattice automorphism lifting; admitted group-map domains. |
 
 ## Version 0
 
 **Formal interface required:** Groups; the registered category of arrows of groups in `Algebra/Subgroups.lean`, actual homomorphism endpoints and commutative squares, `fun.arrows_groups.kernel` and `meth.group_arrow_kernel`. Return the actual subgroup and its inclusion, and the induced kernel map on a square, with its compatibility data.
+
+## Version 1
+
+The homomorphisms induced on finite discriminant modules and supported integral matrix-group actions in #8. Supply kernel/image, normal quotient comparison and specified preimage operations; arbitrary infinite group homomorphism search is not admitted.
 
 ## Implementation and verification
 

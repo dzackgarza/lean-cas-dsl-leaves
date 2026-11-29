@@ -1,23 +1,15 @@
-# Schemes implementation research
+# schemes — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-The declared Spec construction and its contravariant morphism action are mathematical interfaces, not a need for a new scheme ontology. For computational affine operations, reuse existing Sage/Singular or [Macaulay2](https://macaulay2.com/) algebraic-geometry routines over the actual selected coordinate rings; see [ring implementation research](../020-rings/research.md). The existing manifest has no scheme provider. Select the exact native affine computation and returned map only from an actual declared computational obligation; formal placements use the kernel's formal path.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** algebras_schemes.cas: actual Spec placement and its structure arrow, not computation of point sets. Requires CommutativeRings@1/2, Algebras@0.
 
-## Version-specific implementation choices
+**Selected computation.** Lean's actual Spec/Γ and coefficient map supply the affine anti-equivalence action. Native coordinate-ring data from Sage suffice; no separate scheme backend call for the four placement assertions. Preserve actual coefficient and coordinate map when passing to Spec.
 
-### Version 0
+## Version 1
 
-Formal admission when supplied; real declared affine computations use existing algebraic-geometry engines.
+**Required use and dependencies.** #9 original affine_varieties.sage, singular_curves.sage, projective_spaces.sage and later geometric source: actual affine chart equations, closed/basic-open maps, singular loci, dimension, fibre product and residue maps; the remaining nonaffine source requirements also depend on the actual projective, divisor, sheaf and cohomology interfaces.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-### Version 1
-
-Compute in affine coordinate rings using the actual quotient/localization/pushout maps. Reuse polynomial-ideal implementations for the admitted coefficient domains; the contravariant comparison is formal.
-
-## Mathematical basis of the API
-
-For affines, Spec reverses ring arrows and the affine anti-equivalence identifies scheme mapping spaces with the opposite ring mapping objects in the classical realization. Ring quotients give closed immersions; localizations at powers of f give basic open immersions. The coproduct universal property of A⊗_R B gives the displayed fibre-product comparison by reversing arrows. See [Stacks Project, Schemes](https://stacks.math.columbia.edu/tag/01I1), FOUNDATIONS §§30–33 and derived convention 64.16. Only the affine presentation domain is required here; arbitrary scheme points and general nonaffine morphism computation are not implied by a coordinate-ring encoding.
+**Selected computation.** Use the existing Sage Extensions [affine_spec.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/affine_spec.py), [singularities.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/singularities.py) and [relative_proj.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/schemes/relative_proj.py) as the native geometric implementation, with actual coefficient rings and ideal quotient/localization maps. Sage/Singular polynomial ideals and Oscar polynomial subquotients supply required Jacobian/ideal calculations. Macaulay2 is a real alternative for ideals, projective schemes and cohomology, not selected as a new ontology. Use the affine tensor/pushout comparison at Algebras@1 and return actual scheme arrows through the contravariant action. The 17 files in [variety_spec](https://github.com/dzackgarza/research/tree/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/variety_spec) and #9 retain the full source demands: these affine interfaces alone do not specify normalization, resolution, Picard/cohomology, ramification or all projective family calculations. Use their existing mathematical owners and native implementations; no point-counting substitute.

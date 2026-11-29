@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Additive operation role of the selected carrier; [001-sets](../001-sets/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -14,7 +20,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For X∈Ob(Sets), a:X×X⟶X, construct (X,a)∈Ob(AdditiveMagmas). An additive map f:X⟶Y obeys f∘a=b∘(f×f), giving the actual morphism in AdditiveMagmas. Its forget functor sends objects and morphisms to their selected Sets data. | Actual AdditiveMagmas; required finite-table constructor, typed forgetful action and map exposure. |
 | @0 | For A∈Ob(AdditiveMagmas), add_A:U(A)×U(A)⟶U(A). Its selected law is not a multiplicative structure. | Required general additive operation and comparison to existing op.additive_monoids.add on selected restriction. No implicit identification with a multiplicative operation. |
-| @0 | Evaluate a chosen finite binary tree using the selected additive operation, and free additive magma on S by its leaf insertion and unique tree evaluation. For finite additive tables, generate the least add-closed subobject and actual inclusion, finite mapping objects of add-preserving maps, products/equalizers and compatible relation quotients.  | Transport the Magmas@0 constructions by the selected additive-role comparison in FOUNDATIONS 12.2, preserving actual addition, not ring multiplication. |
+| @0 | Evaluate and compose the selected additive binary operation on supplied maps, preserving the actual additive role. | algebra-v0.cas and RX05. |
 
 ## Version 0
 

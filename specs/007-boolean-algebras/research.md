@@ -1,23 +1,15 @@
-# Boolean Algebras implementation research
+# boolean algebras — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use native Sage set algebra on the selected power object. `union`, `intersection`, `difference` and `symmetric_difference` are the tested operations in [Sets engine comparison](../001-sets/research.md#comparative-engine-selection); a complement uses the supplied ambient object. [sage_power_set.py](../../backends/sage_power_set.py) already calls Sage `Subsets`. The Boolean-algebra action and actual selected ambient data must be wired through the declared interface.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** sets-v1 and finite_sets.cas: power object, union/intersection/difference/subset. Requires Sets@1, Subobjects(Sets)@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use Sage native Set union/intersection/difference/symmetric_difference and issubset; complement is the actual ambient minus the subset. Subsets gives power enumeration; no arbitrary finite Boolean-algebra atom algorithm is needed for these power-object consumers. SymPy has symbolic Boolean and set operations but does not add a needed map representation here.
 
-### Version 0
+## Version 1
 
-Sage set operations on the actual power object.
+**Required use and dependencies.** spike finite_sets, functions, ellipses and primitive/root subsets; requires Sets@4, Subobjects@2.
 
-### Version 1
-
-Use Sage finite-subset algebra and SymPy set union/intersection/complement on the admitted symbolic representations, keeping the selected ambient. General Boolean algebra equality outside these forms is not supplied by native symbolic normalization.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-Every nonzero element in a finite Boolean algebra has an atom below it by finiteness. If a is not the join of its atoms, its difference from their join is nonzero and has a further atom below it, contradiction. Distinct atoms have meet zero. This proves the finite representation with both maps. Inverse image preserves Boolean operations by the membership equivalences.
+**Selected computation.** Use the same operations on finite subsets in named ambient domains and SymPy Union/Intersection/Complement/SymmetricDifference for admitted symbolic families. Preserve actual ambient even when the subset happens to be finite. [Sets reference](https://docs.sympy.org/latest/modules/sets.html).

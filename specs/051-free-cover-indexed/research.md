@@ -1,19 +1,15 @@
-# Indexed free covers: native implementation research
+# free cover indexed — implementation research
 
-Reuse Sage/passagemath exact free modules and native linear maps on the actual selected scalar parent, index and coordinates. For finite S, the native linear map with columns a(s) evaluates the free extension on the chosen basis; its native image and the defining map produce the actual epi–mono factorization. For an ideal over the integers, the existing native ideal generators and linear-combination map give the actual free cover. Retain the chosen source, target, cover and inclusion rather than reconstruct a presentation from a cardinal or rank.
+The [category specification](spec.md) states the mathematical API. The decisions below use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use the [module research](../025-modules-r/research.md) and [ideal research](../047-ideals-r/research.md). Native coordinate data implement the actual mathematical map; they are not its definition. The formal comparisons come from Mathlib Finsupp.linearCombination, Finsupp.range_linearCombination and the existing FreeCover construction.
+## Version 0
 
-## Version-specific implementation choices
+**Required use and dependencies.** ideal-generators-v0 free cover recovery, spans and actual generator presentations, spike W05/linear maps. Requires Modules@0, Subobjects@0, Ideals@0.
 
-### Version 0
+**Selected computation.** Native Sage FreeModule(R,n) with selected label/index comparison, hom by generator images, image and actual epi/mono factorization, native kernel and solution lift. Choose finite generator family from actual native image basis/ideal gens, retain the cover and target. For a compatible free lift through a selected epi, use native linear solve/lift of each generator; uniqueness of the descended map, not uniqueness of free lift. Reuse existing Sage Extensions free-cover/presentation implementation (see [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py)), not an independent free-cover algebra.
 
-Use the finite-index exact Sage module/map and ideal routines. The index-to-basis identification, actual image and chosen cover are selected data in the declared interface; arbitrary higher or infinite free-cover computations are not required by this first finite domain.
+## Version 1
 
-### Version 1
+**Required use and dependencies.** #7 module_methods/misc and #9 finite relation presentations: relation kernel, lift and descent, chosen cover of torsion/free and polynomial module.
 
-Reuse the native exact module kernel/image and syzygy operations from Modules@1 and Ideals@1. Smith form is a PID operation, and polynomial module Gröbner operations require a selected monomial/module order.
-
-## Mathematical basis of the API
-
-Projectivity of the free source lifts f q through r. A free map A descends iff it takes ker q into ker r; two lifts descend to the same f iff their difference lands in ker r. This is FOUNDATIONS Theorem 74.3, giving the exact sequence of compatible lift modules. The fibre q⁻¹(y) is a torsor under ker q by subtraction, as in Modules@0. No inverse exists for a general epi cover.
+**Selected computation.** Use Sage Extensions selected cokernel_morphism/projection and free_resolution over integer domain; native FGP_Module hom by actual generator images. On polynomial domains use Oscar sub/quo and preimage/compatible hom from Modules@1. Preserve relation generators and actual selected free maps; free cover need not be a basis. No separate native category engine for indexed parameter fibre.

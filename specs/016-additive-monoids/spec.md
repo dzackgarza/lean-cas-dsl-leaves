@@ -6,6 +6,12 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Zero and repeated addition on [015-additive-semigroups](../015-additive-semigroups/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -15,8 +21,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For X∈Ob(Sets), a:X×X⟶X and z:1⟶X satisfying associativity and both zero laws, construct the actual AddMonCat object. Its arrows preserve addition and zero. For A∈Ob(AdditiveMonoids), n∈ℕ, the pointwise additive monoid A^Fin(n)∈Ob(AdditiveMonoids). | Actual AddMonCat constructor exposure; obj.additive_monoids.vectors. |
 | @0 | For A∈Ob(AdditiveMonoids), add_A:U(A)×U(A)⟶U(A); zero_A:1⟶U(A); forget:AdditiveMonoids⥤Sets and the actual projection to AdditiveSemigroups. | op.additive_monoids.add, fun.additive_monoids.underlying; required zero and actual additive-semigroup projection where absent. |
 | @0 | Finite sums use the declared Sets morphism sumOver_S:U(Y)^X⟶U(Y) at the actual additive commutative refinement Y and finite subset point S. Empty sum is zero_Y:1⟶U(Y). | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
-| @0 | For finite ordered index family in A, its sum uses the selected associative operation and zero. Natural multiples n·a are the constant-family case. The free additive monoid on S is the finite-word object with additive notation, insertion and unique map extending a supplied family.  | Additive-role free monoid comparison, not a free commutative monoid unless commutativity is imposed. |
-| @0 | For finite tables, generated additive submonoids are closures under addition and zero, with actual inclusion; compute additive units (elements with two-sided additive inverse) and their additive group, and solve a+x=b or x+a=b as actual fibres. Homomorphism spaces preserve addition and zero; products/equalizers and congruence quotients retain all maps.  | Monoid constructions under the selected additive role; actual add/zero operations. |
+| @0 | Finite ordered sums and natural multiples use the selected addition and zero. | ring arithmetic; vector and module operations. |
 
 ## Version 0
 

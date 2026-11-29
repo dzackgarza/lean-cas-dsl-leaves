@@ -1,4 +1,52 @@
-# Sets implementation research
+# sets — implementation research
+
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
+
+## Version 0
+
+**Required use and dependencies.** sets-v0.cas and sets-maps-v0.cas: explicit finite subset, cardinal, membership, graph application, both inverse compositions. Co-develop Core(Sets)@0, Arrows(Sets)@0, Subobjects(Sets)@0 and the two predicate-element categories.
+
+**Selected computation.** Sage Set for extensional finite atoms and FiniteSetMaps(A,B).from_dict for a total graph, with actual decoded points (not JSON strings). For non-endomap composition use the actual callable composite in FiniteSetMaps(A,C); same-endpoint maps admit native multiplication with selected action convention. Evaluate both maps in the inverse equations. The [finite-map manual](https://doc.sagemath.org/html/en/reference/sets/sage/sets/finite_set_maps.html) explicitly documents from_dict, domain, codomain and action. Use native set equality/membership, and the existing sage_set_limits.py and sage_power_set.py value/inclusion machinery, correcting representation assumptions as needed.
+
+## Version 1
+
+**Required use and dependencies.** sets-v1.cas, sets.cas and RX02: finite products/coproducts/power objects, actual legs, maps under selected reversal, set algebra. Depends on FiniteSets@0, BooleanAlgebras@0 and Core(Sets)@1.
+
+**Selected computation.** Reuse Sage cartesian_product, cartesian_projection, DisjointUnionEnumeratedSets(Family(...),keepkey=True), Subsets and native Set operations. Construct each actual leg by its projection or tagged injection and map its points using the same finite-map parent. Use FiniteSetMaps, rather than invent a graph algebra. Catlab [categorical algebra](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/) returns general finite limit/colimit cones with legs; its FinSet skeleton requires the selected label bijections and a Julia binding. Choose existing Sage for these product/coproduct/mediator workloads. For a demanded general finite diagram not realized by the existing constructions, use Catlab's diagram limit/colimit API with actual label comparisons rather than implement a new general limit algorithm.
+
+## Version 2
+
+**Required use and dependencies.** sets.cas, finite_sets.cas pullbacks, RX02/RX04, spike/enumeration.cas and session/cardinalities.cas. Depends on FiniteSets@1, Core(Sets)@2, Cardinals@1 and the selected linear order for bounded integer predicates.
+
+**Selected computation.** Use ZZ, QQ, NN, Zmod, IntegerRange and the named parent maps. For finite pullback filter the native cartesian_product by equality of the actual selected graph images, then use its coordinate projections (sage_set_limits.py). For RX04 restrict IntegerRange(-isqrt(B),isqrt(B)+1) for nonnegative B and use the empty extent otherwise; retain the subtype inclusion into ZZ. The square-bound equivalence follows by integer order. Cardinality of a named countable carrier uses its actual declared countability, not any Infinity value as a universal cardinal. List maps apply the supplied function, root/factor multisets keep multiplicities.
+
+## Version 3
+
+**Required use and dependencies.** numbers.cas, fractions.cas, factorization.cas, polynomials.cas, linear_algebra.cas, inverses.cas and spike arithmetic/polynomials/linear-algebra. Requires Rings@0/1, CommutativeRings@0/1, Fields@0, Monoids/Groups@0, Ideals@0, Modules@0 and its arrow/core/subobject interfaces.
+
+**Selected computation.** For integer gcd use ZZ.ideal(family).gen() with nonnegative normalization or the native gcd(family) under the proved ideal comparison. Integer factor returns unit and (factor,exponent) pairs, not support alone. Use PolynomialRing, p.degree(), p(a), p.map_coefficients with the selected coefficient map, p.factor(), F.unit(), F.value(), p.roots(multiplicities=True). Preserve zero-degree bottom and root multiplicities. Use matrix(R,...), det(), trace(), charpoly(), right_kernel(), column_space(), rank(), companion_matrix, and actual module maps for application and span. Rank is the finite cardinal of the image, not a new integer invariant. Return actual vectors/rectangular maps and basis inclusions. Use native sum/prod at the selected algebraic parent; do not iterate arbitrary infinite carriers. See [factorizations](https://doc.sagemath.org/html/en/reference/structure/sage/structure/factorization.html) and [matrix reference](https://doc.sagemath.org/html/en/reference/matrices/index.html). Reuse sage_symbolic.py and sage_presentations.py for existing calls.
+
+## Version 4
+
+**Required use and dependencies.** spike/exact-algebraic.cas, functions.cas, ellipses.cas, composed.cas, several_variables.cas, spike/polynomials.cas and #7 equal even-image/different odd-image example. Depends on Rings@2, Fields@2, CommutativeRings@2, BooleanAlgebras@1, Subobjects(Sets)@2 and selected predicate elements.
+
+**Selected computation.** Use AA and QQbar for exact algebraic values, rational embeddings, conjugation, re/im, abs and sqrt. For approximation use RealIntervalField(p)(AA value), exact rational endpoints via exact_rational(), choose rational in the interval and increase p until the required strict error relation holds. SymPy Range/ImageSet/ConditionSet, polynomial substitution and simplify on the admitted arithmetic-progressions/polynomial families provide symbolic sets; not a generic symbolic equality oracle. E.g. even images of 2n and −2n agree via the actual negation map, odd image differs at zero. Use Sage QQbar roots on the actual selected coefficients; do not normalize all symbolic expressions by strings. Compare SymPy sets [manual](https://docs.sympy.org/latest/modules/sets.html); unlike Sage's enumeration API, SymPy supplies symbolic set representations. Keep these as one exact supported domain interface, not a retry between engines.
+
+## Version 5
+
+**Required use and dependencies.** differentials.cas, calculus.cas and spike/calculus-series.cas I/L cases. Requires actual polynomial module and derivative of Modules@1, its constant kernel subobject, Algebras coefficient structure, and selected convergence refinements.
+
+**Selected computation.** Polynomial derivative and integral on QQ[x] compute the coordinate of d and a primitive; return the actual Kähler differential via its coordinate isomorphism and primitive fibre using the kernel, not an indefinite-integral string. For elementary analytic forms select SymPy diff/integrate/limit and explicit domain admission at the formal owner; these calls can return unevaluated expressions, which are not exact computed answers. Reuse Sage symbolic engine adapters (Maxima/FriCAS/Giac alternatives in archived survey) if the required exact admitted form uses them, but not automatic retries. See [SymPy integrals](https://docs.sympy.org/latest/modules/integrals/integrals.html) and [series](https://docs.sympy.org/latest/modules/series/index.html).
+
+## Version 6
+
+**Required use and dependencies.** series.cas, RX09 and spike/calculus-series.cas E10/Q02; actual successor term family, selected summability, Taylor coefficients and coefficientwise inclusion/truncation. Depends on Rings@3, CommutativeRings@2 and HausdorffTopologicalCommutativeMonoids@0.
+
+**Selected computation.** Sage LazyPowerSeriesRing(R,'t')(callable,valuation=0), coefficient(n), truncate(n) and change_ring are documented [lazy-series calls](https://doc.sagemath.org/html/en/reference/power_series/sage/rings/lazy_series.html). A finite observation in R[[t]]/(t^n) uses those coefficients and the actual quotient map; O(t^n) alone is not an exact series. RX09 support has a single contributing degree per term; compute its coefficient via that declared support, not finite sampling as proof of summability. Exact Taylor coefficients for exp/sin use their admitted derivative/formula; no arbitrary equality of lazy streams.
+
+## Prior comparative investigation
+
+The following is the retained historical comparison from the preceding specification. The concrete decisions for the revised workload versions are above.
 
 ## Engine decision
 
@@ -110,37 +158,3 @@ not a claim of complete symbolic-set decidability or a completed
 kernel–leaf implementation. Establish the full published category
 interfaces and exercise the independent literal mathematics through
 the real checked session as specified in the category milestones.
-
-## Version-specific implementation choices
-
-### Version 0
-
-Use the tested Sage Set, exact string atoms and FiniteSetMaps. Retain the actual selected extent, inclusion and graph maps; native equality of the selected finite maps must compare the whole graph, not their handles.
-
-### Version 1
-
-Use Sage cartesian_product, DisjointUnionEnumeratedSets(keepkey=True), Subsets and finite-set operations; return actual defining maps, including zero-factor products.
-
-### Version 2
-
-Use exact native named Sage parents, FiniteSetMaps and product/filter pullbacks with both actual projections; countable inputs retain their exact domain representation.
-
-### Version 3
-
-Use native integer ideal generation plus its normalized principal-generator selection (or fuse through Sage ZZ.gcd with the declared comparison), factor, is_prime (on positive absolute values for the integer prime-element predicate), PolynomialRing and native degree/evaluation/factor/roots, exact matrix det/trace/rank/charpoly/inverse (native rank is encoded as the finite cardinal of the actual linear-map image; the natural observation uses the declared finite-cardinal comparison) and finite folds of the selected parent. Keep the factorization unit and exponents and both root support and root multiplicities. Translate zero-polynomial degree to WithBot bottom. For maps use actual coordinate representations and Sage native homomorphisms.
-
-### Version 4
-
-Use Sage AA/QQbar for exact algebraic coefficients and roots, and SymPy ImageSet, ConditionSet, Range and finite-set operations for the declared symbolic families. Use existing exact polynomial roots for bounded/root predicates rather than general undecidable symbolic equality. For approximation enclose the actual AA value with RealIntervalField, extract exact rational endpoints using exact_rational(), choose a rational in that enclosure and refine precision until its certified error bound is strictly less than the requested tolerance. Preserve both tolerances and the source. The shared image exercised the enclosure API, exact complex square root and repeated polynomial root multiplicities.
-
-### Version 5
-
-Use Sage polynomial derivative/integral and existing symbolic Sage/SymPy limit, integrate and composition APIs on the admitted function domains. SymPy is the symbolic implementation choice; Sage native polynomial differentiation/integration keeps exact coefficient parents and actual module maps. Build differential/primitive coset outputs with the selected declared coordinate and constants maps; a held symbolic expression is not an exact evaluated result.
-
-### Version 6
-
-Use Sage LazyPowerSeriesRing with actual callable coefficients and the selected scalar parent. Evaluate only demanded coefficients; add_bigoh(n) supplies the native truncation calculation, not the mathematical quotient constructor. Return the actual declared quotient value and map. In the shared image LazyPowerSeriesRing(QQ,"t")(lambda n: QQ(n*n), valuation=0) returned coefficients 0,1,4,9,16 and the expected truncation through degree four.
-
-## Mathematical basis of the API
-
-The ordinary diagram formulas realize the universal properties: compatible tuples are precisely cones on points, and maps out of the quotient of the disjoint union are precisely cocones. For inverse image, f[A]⊆B iff A⊆f⁻¹[B], and f⁻¹[B]⊆A iff B⊆∀_f(A), directly by their quantified definitions. These supply the adjunctions. See FOUNDATIONS §§4,40–46. These are classical operations, not formulas for arbitrary homotopy colimits.

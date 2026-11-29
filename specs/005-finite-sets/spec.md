@@ -6,6 +6,14 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
+## Workload and dependency closure
+
+**@0.** [sets-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v1.cas), [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas), [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed). Required closure: Selected finite products/coproducts and finite-set refinement; [001-sets](../001-sets/spec.md)@1, [003-cardinals](../003-cardinals/spec.md).
+
+**@1.** [rx04-square-bound.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx04-square-bound.cas), [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas). Required closure: Underlying integer bound and selected pullback, then actual finite classifier and FiniteSubsets.admit; [001-sets](../001-sets/spec.md)@2.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -17,11 +25,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Finiteness is the mathematical property Finite X of X∈Ob(Sets); evaluate the selected declared decision and admit the refinement using the actual formal finite structure. | prop.is_finite; source mathematical classification; decision and proof admission distinct. |
 | @0 | For selected finite product/coproduct diagrams in FiniteSets, return their actual finite apex objects and projections/injections in FiniteSets, and the selected mediating arrows. Use the actual inherited/created finite limit data. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
 | @0 | For X finite, select a point of Iso(Fin(n),U(X)) when a finite enumeration is demanded, and retain both maps. The finite function object Y^X and power objects carry their actual finite refinement. Enumerate only through the selected finite structure. | Core(Sets), EnumeratedSets and FintypeCat. |
-| @0 | All finite diagram limits/colimits, images, fibres, equalizers, coequalizers and finite equivalence-relation quotients of Sets@1 have their actual finite lifts, including mediators and forgetful comparison maps. | Finite classifier on ordinary Sets constructions. |
 | @1 | For f:X⟶_FiniteSets Z,g:Y⟶_FiniteSets Z, return the selected pullback cone in FiniteSets and its mediator, with the actual underlying cone and finite data. A bounded-square predicate on ℤ has the registered finite extent and inclusion into ℤ. | `lift.finite_sets.pullbacks`, Limits/Lifts and Foundation/IntegerSquareBounds: selected creates-limits evidence and registered square-bound extent; actual finite output, not enumeration-as-proof. |
 | @1 | FiniteToCountable : FiniteSets⥤CountableSets with the actual carrier and map actions. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
 | @1 | Extend finite admission, graph construction and forgetful actions to the named finite objects and the actual finite limit outputs. | Same declarations. |
-| @1 | Extend these lifts to the named finite algebraic carriers of Sets@2, including actual fibre and image factorizations, and choose finite fibre enumerations only when requested. | Actual finite graph/subobject and countable forgetting. |
+| @1 | For the selected pullback and bounded-square subobjects use their finite extents and actual classifier lifts. | finite_sets.cas; RX04. |
+| @1 | The selected bounded-square extent is the actual finite object of integers satisfying its bound predicate, and its forgetful map compares it with that same extent. | obj.finite_sets.integer_square_bound; forget[clf.sets.finite]; RX04. |
 
 ## Version 0
 

@@ -1,27 +1,27 @@
-# Commutative Rings implementation research
+# commutative rings — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Reuse the exact parents, polynomials and coefficient maps of [ring implementation research](../020-rings/research.md). [sage_presentations.py](../../backends/sage_presentations.py) uses two actual finite-field presentations and `F.hom` for their selected nonidentity comparison; [sage_symbolic.py](../../backends/sage_symbolic.py) has coefficient changes, polynomial factor and root calls. Sage's existing Singular/FLINT-backed routines are the planned candidates for the required polynomial operations. Preserve the actual coefficient embeddings and comparison maps. Verify the declared nonzero/monic domains rather than assuming every polynomial factorization interface is identical.
+## Version 0
 
-Existing manifest: 6 registrations whose input forms are associated with this category in the published contract's catalogue snapshot. Reuse relevant calls in [`backends/sage_presentations.py`](../../backends/sage_presentations.py); the actual accepted declarations, not this snapshot, determine the complete category interface.
+**Required use and dependencies.** integer/rational/residue coefficient maps, RX05/RX06 and #7 integer quotient modules. Depends on Rings@0, Ideals@0.
 
-## Version-specific implementation choices
+**Selected computation.** Sage ZZ, QQ, Zmod, actual ring.hom and canonical_coerce only after selected formal map established. Ideal quotient via actual parent quotient and induced hom; retain the coefficient map used for restriction of scalars. Field property for prime residue uses the actual formal refinement and exact integer primality.
 
-### Version 0
+## Version 1
 
-Exact integer/residue/rational arithmetic, selected coefficient maps.
+**Required use and dependencies.** polynomials, RX07 F9 translation and spike factorization; requires Rings@1 and Fields@1.
 
-### Version 1
+**Selected computation.** Use PolynomialRing, actual AdjoinRoot/quotient parents (Sage R.quotient(p,'a')), hom([image],target) with compatible coefficient map, actual inverse comparison by the specified generator images, p.factor() and roots. Reuse sage_presentations.py; equal field sizes do not determine the map. For integer polynomials factor unit/content separately via native Factorization.
 
-Reuse existing Sage/Singular/FLINT routines and exact domains.
+## Version 2
 
-### Version 2
+**Required use and dependencies.** several_variables, exact algebraic coefficient and series inclusion computations; depends on Rings@2/3, Fields@2.
 
-Use Sage exact AA/QQbar coefficient data and polynomial/multivariate parents, retaining native coefficient homomorphisms. Reuse the Rings@2/3 implementation choices for the actual commutative scalar, power-series and quotient parents.
+**Selected computation.** Use actual Sage multivariate parent and coefficient maps, native total_degree, Krull dimension from the formal polynomial-ring formula for the specified free algebra or the actual ideal dimension computation for later quotients. Reuse exact algebraic coefficient and lazy-series routines. Oscar/Singular are candidates for deeper polynomial ideals (see Ideals@1), not necessary for these basic coefficient and polynomial maps.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+## Version 3
 
-## Mathematical basis of the API
+**Required use and dependencies.** #7 misc.sage/category_examples_spec and #9 localized affine coordinates. Needs actual fraction field/localization and base maps; see lean-categories#102.
 
-The quotient and localization universal properties determine the morphism continuations, not the engine's chosen names for generators. Over a field, polynomial division is unique because any difference q−q′ times nonzero g has degree at least deg g if q≠q′, whereas r′−r has smaller degree. A Gröbner basis is a choice of generating presentation with an order; it is not the ideal itself. See [Stacks Algebra](https://stacks.math.columbia.edu/tag/00AO) and FOUNDATIONS §§49,73–78. For ideal algorithms use existing polynomial ideal software; this specification fixes mathematical results, not an engine benchmark.
+**Selected computation.** Sage ZZ.fraction_field(), Localization of named commutative domains, actual ring.hom and numerator/denominator operations. Use Sage Zp/Qp only for specified finite-precision observations of completions, not an exact arbitrary p-adic equality. For multivariate localized rings with finitely presented modules Oscar provides native subquotients/localizations (Modules@2/Ideals@1). The selected normalization, valuation and residue map remain part of the mathematical question.

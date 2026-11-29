@@ -1,23 +1,15 @@
-# Core Groups implementation research
+# core groups — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use native GAP isomorphisms and automorphism computations, as supported by [GAP reference manual](https://docs.gap-system.org/doc/ref/chap0.html); reuse the actual homomorphism construction and point codecs of [gap_groups.py](../../backends/gap_groups.py). [group implementation research](../013-groups/research.md) describes that shared group-engine basis. Automorphism object, conjugation and map action must retain the actual selected isomorphisms and inverses. The existing manifest does not expose a complete Core(Groups) interface.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** RX03 actual cyclic-quotient automorphisms, conjugation/identity/compositions and selected Aut–units(End) action. Requires Groups@0, Monoids@0.
 
-## Version-specific implementation choices
+**Selected computation.** Reuse GAP AutomorphismGroup and actual group homomorphisms, conjugate by the supplied forward/inverse mapping; preserve generator images. For the cyclic quotient specialization use the selected unit action (gap_groups.py), not automorphism-group order. GAP ch.40 includes automorphism groups and map transport.
 
-### Version 0
+## Version 1
 
-Existing GAP automorphism algorithms and exact residue maps.
+**Required use and dependencies.** #8 original lattice group research: O, subgroup O⁺, discriminant action and conjugation on actual selected group; this interface consumes groups from IntegralLattice@2.
 
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-### Version 1
-
-Reuse GAP actual isomorphisms and automorphism, inner-group and quotient-group operations. Preserve the actual map from G and the quotient comparison.
-
-## Mathematical basis of the API
-
-If e:G≅H is chosen, every e′ differs by e⁻¹e′∈Aut(G), giving the torsor. The conjugation map is a group hom; it fixes every point iff g commutes with every point, so its kernel is Z(G). Inner automorphisms are normal in Aut(G) since α∘c_g∘α⁻¹=c_{α(g)}. The first isomorphism theorem gives the stated quotient comparison; see GAP [group homomorphisms and automorphisms](https://docs.gap-system.org/doc/ref/chap40.html) for existing computational interfaces.
+**Selected computation.** Use GAP group hom, actual matrix-group generators, Image/Kernel/PreImage and selected map action. Do not compute full indefinite orthogonal group via generic finite automorphism enumeration. Use existing sage-extensions lattice group provider and its selected arithmetic algorithms; see lattice research. General group invariant classifications are not imposed by the original finite group examples.

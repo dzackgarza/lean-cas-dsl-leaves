@@ -1,23 +1,15 @@
-# Linear Orders implementation research
+# linear orders — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use Sage's existing finite ordered parents/posets, with the actual supplied order, rather than sorting by an implementation-dependent key. Reuse the [partial-order interface research](../008-partial-orders/research.md) and the native finite-map handling. Verify both ordinary and reverse selected presentations and their maps; the current manifest does not establish a linear-order implementation.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** RX01 ordinary/reverse Fin(5) and carrier equality; requires Sets@1, PartialOrders@0.
 
-## Version-specific implementation choices
+**Selected computation.** Use the explicit selected chain Poset and its dual or actual comparison on integer positions, keeping the label bijection. Sage FinitePoset.is_lequal/is_less_than implements the relation. Reversal of a chosen order is not reversing engine sort order on values.
 
-### Version 0
+## Version 1
 
-Sage finite ordered domains with their actual selected order.
+**Required use and dependencies.** numbers.cas, factorization, spike exact-algebraic bounds and RX04.
 
-### Version 1
-
-Use Sage ZZ, QQ and AA comparison for their admitted exact ordered values, including approximation error-bound checks. Preserve actual order and its selected forgetful action.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-For a finite linear order, the cardinal of each strict lower set increases by one between consecutive points, enumerating 0,…,n−1. It gives the unique order isomorphism to Fin(n). Floor/ceiling uniqueness is immediate from the defining inequalities. These are observations of the actual order structure.
+**Selected computation.** Native ZZ, QQ, AA exact comparisons on their admitted domains, with actual scalar inclusions; see Sets@4 for certified interval bounds. Order properties/forget action are formal; no separate numeric engine.

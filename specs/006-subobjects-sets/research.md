@@ -1,27 +1,21 @@
-# Subobjects Sets implementation research
+# subobjects sets — implementation research
 
-## Native computational implementation
+The [category specification](spec.md) states the mathematical API. The following decisions use the actual successor acceptance source, historical recovery demands and dependent interfaces. For the earlier comparison of installed engines and API sources, see the [archived engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) and [operation-level workload analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md). These are dated research records, not current capability claims. The exact supported domains are the selected ones in the specification.
 
-Use native Sage subsets and finite maps, and retain the selected ambient set and inclusion. [Sets engine comparison](../001-sets/research.md#comparative-engine-selection) establishes the relevant concrete set operations and labeled map interface. For images and predicate-defined subsets, reuse SymPy's [set API](https://docs.sympy.org/latest/modules/sets.html) at the admitted symbolic domains. The subobject's equality and map actions require its actual ambient and inclusion; they are not bare set equality. The subobject-specific interface has not yet been exercised.
+## Version 0
 
-The existing manifest has no registration whose input form is associated with this category in the published catalogue snapshot. Reuse the native computations identified above; establish the category's own complete interface and registrations.
+**Required use and dependencies.** sets-v0/v1 membership, equality, union/intersection: actual subset extent and inclusion. Requires Sets@0/1 and Core(Subobjects)@0.
 
-## Version-specific implementation choices
+**Selected computation.** Reuse Sage Set on decoded values, native intersection/union and the inclusion map from actual extent to ambient; equality/containment compare images in that ambient. No duplicate CAS hierarchy for mono arrows.
 
-### Version 0
+## Version 1
 
-Sage subsets with actual ambient identity and inclusion.
+**Required use and dependencies.** RX02 direct image under reversal and finite pullback; requires Sets@2.
 
-### Version 1
+**Selected computation.** Use native finite maps, Set membership, direct image by application and inverse-image filtering on the actual finite domains; retain the square and restriction map.
 
-Reuse native finite sets and actual maps on named ambient parents, with FiniteSetMaps/direct image and native subset operations; retain the inclusion and ambient.
+## Version 2
 
-### Version 2
+**Required use and dependencies.** functions/ellipses/differentials and spike roots/primitive cosets plus #7 infinite-image equality.
 
-Reuse the symbolic domain representations of Sets@4/5, selected native membership/equality decisions and actual inclusion maps. Never infer infinite-set extensional equality from finite sampling.
-
-The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
-
-## Mathematical basis of the API
-
-A map over X to a mono j exists exactly when the source image is contained in im(j), and is unique by monicity. This proves the meet, join and inclusion comparisons. The total mono-arrow category allows changing the ambient; it is not the fixed-ambient poset. FOUNDATIONS §§4,7,46.
+**Selected computation.** Use selected SymPy symbolic domains in Sets@4 and Sage exact polynomial/module subobjects; the equality of rational spans is not equality of integral images. Actual source predicate and inclusion are retained. No general symbolic subset decision beyond the specified domains.
