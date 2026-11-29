@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** spike finite progressions and calculus normalized primitive singleton.
 
 **Selected computation.** Use actual supplied selected finite progression index/decoder and selected singleton point; native finite Set/map operations preserve that point. Countably infinite progression uses its actual chosen index map. Do not choose a different primitive or ranking just to fit native iteration.
+
+## Choice of native realization
+
+The chosen ranking and unranking must compare to the actual mathematical enumeration, not the arbitrary iteration order of an alternative finite-set library. Reuse the selected labeled map representation and exact declared integer/rational ranking. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-engine-selection); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

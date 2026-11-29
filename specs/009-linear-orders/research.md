@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** numbers.cas, factorization, spike exact-algebraic bounds and RX04.
 
 **Selected computation.** Native ZZ, QQ, AA exact comparisons on their admitted domains, with actual scalar inclusions; see Sets@4 for certified interval bounds. Order properties/forget action are formal; no separate numeric engine.
+
+## Choice of native realization
+
+The finite linear order and its opposite are relations on the same selected carrier; use the actual native finite order and the exact scalar order at its selected parent. The concrete alternative implementations, input domains, native results and selection are compared in [008-partial-orders research](../008-partial-orders/research.md#comparative-selection-finite-relations-not-merely-sorted-labels); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

@@ -7,3 +7,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** algebra-v0 additive zero, RX05, vector zero/addition and spike M12 finite sum. Depends on AdditiveSemigroups@0 and selected scalar/module objects.
 
 **Selected computation.** Use GAP MonoidByMultiplicationTable for finite additive tables via actual role transport, Sage zero() and + for native ring/vector parents, with finite fold at the actual additive parent. Retain the chosen additive zero, including rank-zero vectors.
+
+## Choice of native realization
+
+Unit and repeated addition of the selected table or ring/module carrier are computations on the same native objects, with the actual additive role. The concrete alternative implementations, input domains, native results and selection are compared in [010-magmas research](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

@@ -12,10 +12,14 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** lattices.cas actual integral discriminant/Smith quotient, and polynomial derivative/constant submodule.
 
-**Selected computation.** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For polynomial relation modules use Oscar quo(M,V) with actual projection and submodule data. Compute two directions of the comparison using actual relations, not only invariant factors.
+**Selected computation.** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For the later exact polynomial-coefficient presentations use the existing Sage Extensions quotient and relation maps (Modules@2), not another subquotient representation. Compute two directions of the comparison using actual relations, not only invariant factors.
 
 ## Version 2
 
 **Required use and dependencies.** #7 mixed integral module, canonical torsion-free quotient, coinvariants, actual selected splitting and Tor/Ext homology.
 
 **Selected computation.** Use native Sage Extensions torsion_free_quotient_projection, free_resolution, group-module coinvariants, and actual relation/quotient maps. Choose section of epi only on the stated split domain, using a chosen basis lift; do not identify torsion-free quotient with a chosen submodule. Preserve arbitrary selected quotient maps through later Hom/tensor computations.
+
+## Choice of native realization
+
+Quotient projections and lift fibres act on the original selected relation data. The existing presented-module operations return the actual maps; another normal-form representation would need the same comparison. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

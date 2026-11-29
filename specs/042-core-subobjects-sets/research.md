@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** RX02 actual core two-subset action and named/symbolic domain predicate transport of Sets@4/5.
 
 **Selected computation.** Use the same actual selected native isomorphisms and inverse map, with symbolic subset representations on admitted domains. For #7 even-image comparison use the actual negation map and actual ambient inclusion. Not an arbitrary infinite isomorphism search.
+
+## Choice of native realization
+
+An actual ambient/subobject bijection acts on the same selected extent/predicate via its forward and inverse map. Switching to a new set representation requires those same comparisons. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

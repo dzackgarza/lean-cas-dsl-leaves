@@ -19,3 +19,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** #8 degenerate isotropic line, orthogonal complement, invariant sublattice, quotient and gluing maps.
 
 **Selected computation.** Use Sage Extensions form/lattice subobject operations, adjoint kernels, actual restricted form and isotropic_reduction at selected inclusion. Retain actual inclusion and value parameters; use Modules@2 for integral quotient and relation. Do not collapse degenerate submodule into IntegralLattice.
+
+## Choice of native realization
+
+The restricted formed object retains its actual submodule inclusion and restricted pairing; use the same module/form presentation and comparison, with the specialized lattice operations when that is the admitted domain. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

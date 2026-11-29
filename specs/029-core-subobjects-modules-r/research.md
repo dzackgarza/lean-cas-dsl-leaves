@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** lattice and polynomial constant subobjects, integral index/quotient comparisons in #7.
 
 **Selected computation.** Use actual Sage integer submodule and its quotient, Smith normal form with maps, and the existing module-presentation engine; use index/cardinality of quotient, never an equality inferred from rank. Transport along the actual supplied module iso by restriction and image, with inverse.
+
+## Choice of native realization
+
+Core subobject comparisons consume the selected ambient inclusion and its actual coordinate comparison. A new coordinate or group representation loses that data unless it reproduces the already available comparison. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

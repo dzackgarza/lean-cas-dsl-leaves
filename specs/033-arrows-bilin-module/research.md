@@ -19,3 +19,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** #8 formed subobject, orthogonal and quotient maps, including degenerate subobject reduction.
 
 **Selected computation.** Use existing Sage Extensions formed map/subobject machinery (form_modules.py, lattice_morphisms.py) and Modules@2 quotient descent, retaining the actual relation and resulting pairing. The kernel of a selected underlying linear map and its formed restriction are not an arbitrary categorical kernel of every form category.
+
+## Choice of native realization
+
+The demanded arrow constructions and their induced maps act on the actual module/form data from the selected presentation pipeline, including both source and target maps. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

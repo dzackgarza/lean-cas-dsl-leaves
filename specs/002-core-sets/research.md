@@ -19,3 +19,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** sets.cas and spike/enumeration.cas countable polynomial/vector carriers; RX03 actual automorphism action and declared Aut/End comparisons. Requires Groups/Monoids@0 and named Sets@2/3.
 
 **Selected computation.** Use native parent cardinality plus the actual finite/countable formal interpretation; for supplied automorphisms use their actual forward/inverse maps and compose them by the declared conjugation. FiniteSetMaps(X) supplies actual endomaps and composition. A finite symmetric group supplies invertible maps via its chosen label bijection. No enumeration of infinite End.
+
+## Choice of native realization
+
+The supplied isomorphism is two actual finite maps on the selected labeled sets; the two inverse equations and induced subset images use the same native map and extent representations, not a cardinal-only group representation. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-engine-selection); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

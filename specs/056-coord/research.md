@@ -7,3 +7,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** matrix, companion, rank, RX-LIFT row-map and lattice Gram computations; finite specialization of actual two-frame comparison.
 
 **Selected computation.** Use native Sage matrix/MatrixSpace over selected R, actual rectangular shape and basis comparison. Composition, inversion, det/trace/rank are native observations through the abstract-map comparison. Reuse IndexedCoord@0; FLINT/Symplex exact matrices are plausible numeric kernels but do not remove the need for chosen frames and endpoints.
+
+## Choice of native realization
+
+The finite coordinate specialization has the same two-frame comparison and exact matrix operations; the available alternative exact matrix kernels are compared at Modules. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

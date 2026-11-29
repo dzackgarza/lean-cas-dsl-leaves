@@ -7,3 +7,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** algebra-v0 additive left-zero table; additive route of ring arithmetic.
 
 **Selected computation.** Use Semigroups@0 native table and associativity/refinement with the selected additive role; nonempty ordered sums use actual repeated addition. Preserve the source relation and selected map; no semigroup multiplication from the ring's other role.
+
+## Choice of native realization
+
+The associative additive table uses the selected table operation and its admitted associative refinement, without introducing a semigroup presentation completion. The concrete alternative implementations, input domains, native results and selection are compared in [010-magmas research](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

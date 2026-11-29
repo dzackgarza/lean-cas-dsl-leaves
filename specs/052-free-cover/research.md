@@ -12,4 +12,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** #7 actual presentation matrices, relation maps and compatible free lifts; #9 finite polynomial relations.
 
-**Selected computation.** Reuse IndexedFreeCover@1 actual selected map and relation data, with explicit Fin(n) comparison. Sage Extensions presentation_matrix and selected free_resolution produce maps, Oscar native subquotient morphisms support polynomial domain. No duplicate finite-coordinate implementation.
+**Selected computation.** Reuse IndexedFreeCover@1 actual selected map and relation data, with explicit Fin(n) comparison. Sage Extensions presentation_matrix and selected free_resolution produce maps, The same Sage Extensions presentation and its Singular-backed morphisms supply the admitted exact polynomial domain at Modules@2. No duplicate finite-coordinate implementation.
+
+## Choice of native realization
+
+Finite-index specialization uses the same selected free-cover maps and coordinate comparison. There is no separate matrix-provider decision for the Fin(n) index specialization. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

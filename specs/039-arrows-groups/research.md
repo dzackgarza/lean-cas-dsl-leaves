@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** #8 action on finite discriminant module, image and discriminant kernel, quotient and lifting.
 
 **Selected computation.** GAP Image, Kernel, NaturalHomomorphismByNormalSubgroup, PreImagesRepresentative on the actual supported group map; induced comparison G/ker→im from generator images and its inverse via actual lifts. On integral infinite groups use the existing selected Sage Extensions group-action map and its finite image or admitted algorithms; GAP general kernel requires a suitable presentation/word decomposition (ch.40.3). Retain actual domain and codomain and subgroup restriction.
+
+## Choice of native realization
+
+Kernel/image inclusions, quotient maps and lift representatives are the actual selected group maps. Preserve the GAP/Oscar representation already chosen by the group/action computation. The concrete alternative implementations, input domains, native results and selection are compared in [013-groups research](../013-groups/research.md#comparative-selection-group-objects-maps-and-actions); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

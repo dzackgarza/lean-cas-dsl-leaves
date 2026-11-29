@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** ellipses/functions/spike polynomial-root supports and normalized primitive singleton, #7 equal/different affine images.
 
 **Selected computation.** Use admitted symbolic set equalities and native exact polynomial/module subset comparison; the even-image equality via negation and odd-image separator are source-defined mathematical relations, not equality of printed functions. Preserve actual selected maps and hypotheses. No general symbolic equality decision.
+
+## Choice of native realization
+
+Subset equality is an actual predicate comparison in the common selected ambient, using the same finite-set or admitted symbolic predicate operations. Neither symbolic syntax equality nor matching cardinal supplies it. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

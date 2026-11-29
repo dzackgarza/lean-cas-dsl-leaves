@@ -19,3 +19,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** functions/ellipses/differentials and spike roots/primitive cosets plus #7 infinite-image equality.
 
 **Selected computation.** Use selected SymPy symbolic domains in Sets@4 and Sage exact polynomial/module subobjects; the equality of rational spans is not equality of integral images. Actual source predicate and inclusion are retained. No general symbolic subset decision beyond the specified domains.
+
+## Choice of native realization
+
+The actual subobject retains its inclusion in the same ambient. Concrete finite images use the chosen native maps/sets; symbolic subset operations use the selected predicate domain, not a second ambient representation. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

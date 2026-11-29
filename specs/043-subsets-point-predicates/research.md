@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** functions/ellipses/spike root/support and primitive-fibre predicates and #7 infinite-image membership.
 
 **Selected computation.** Use SymPy contains/substitution on admitted symbolic Range/ImageSet/ConditionSet, Sage exact polynomial root and module subobject membership, with actual domain. Unknown proposition is not false. Reuse selected predicate from Subobjects(Sets)@2.
+
+## Choice of native realization
+
+Membership is a predicate on the selected native extent in the actual ambient; use concrete or symbolic domains according to the original set computation. A general Boolean solver does not remove the set/image/embedding representation requirements. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

@@ -12,10 +12,14 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** differentials constants kernel and integral formed/lattice restrictions; requires Modules@1, Arrows(Mod_R)@1.
 
-**Selected computation.** Use actual polynomial constants inclusion and native Sage free integer submodules (HNF/Smith as needed with transforms). For the polynomial presented domain use Oscar sub(M,V) returning inclusion; never compare integral submodules only by rational spans. Saturation, when required by the later primitive embedding, is the native saturated submodule with actual inclusion and quotient, rather than integer rank alone.
+**Selected computation.** Use actual polynomial constants inclusion and native Sage free integer submodules (HNF/Smith as needed with transforms). The polynomial constants inclusion is a QQ-linear map. For polynomial-coefficient presentations in the later domain use the selected Sage Extensions image and kernel inclusions described in Modules@2; never compare integral submodules only by rational spans. Saturation, when required by the later primitive embedding, is the native saturated submodule with actual inclusion and quotient, rather than integer rank alone.
 
 ## Version 2
 
 **Required use and dependencies.** #7 module_methods: 2Z,3Z, intersection 6Z, generated submodule and actual inclusion; torsion and invariant submodules and coinvariant relation.
 
 **Selected computation.** Reuse Sage Extensions subobject_on(generators), torsion_submodule(), group-module invariants() and coinvariants() at the actual selected presentation. For swap, ker(g-id) gives the invariant line with its inclusion, image(g-id) gives the relation for coinvariants, not the orthogonal anti-invariant object. Use the exact integer maps and their actual quotient (Quotients@2).
+
+## Choice of native realization
+
+The submodule result includes the actual inclusion into its ambient, not just its rank or a matrix with that many columns. Use the selected free/presented image and kernel objects; their normal-form kernels are compared at Modules. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

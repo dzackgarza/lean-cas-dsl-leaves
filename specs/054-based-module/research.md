@@ -7,3 +7,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** Finite-rank specialization of IndexedBasedModule@0 for matrix and lattice basis consumers, including zero rank.
 
 **Selected computation.** Use the same native chosen basis and actual coordinate comparison Fin(n); rank is cardinal of basis index, with explicit finite observation. Reuse IndexedBasedModule, no new engine or frame category implementation.
+
+## Choice of native realization
+
+The finite index specialization consumes the same selected frame, not a separately chosen basis of equal rank. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

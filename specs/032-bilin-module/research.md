@@ -19,3 +19,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 **Required use and dependencies.** #8 isotropic line in U, orthogonal complement, isotropic reduction e^⊥/Ze, swap, actual degenerate formed sublattices and scaling.
 
 **Selected computation.** Reuse Sage Extensions form_modules.py and [lattice_morphisms.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/lattice_morphisms.py) isotropic_reduction, actual adjoint kernel and quotient operations. Scale the actual pairing, form orthogonal sum by block pairings; identity on carrier is not an isometry between scaled forms. The quotient by a relation descends only when the actual pairing vanishes on it in both arguments. Use native integral module/quotient maps from Modules@2; the nondegenerate lattice classifier is a separate question.
+
+## Choice of native realization
+
+The selected bilinear map is implemented by the actual native module maps and basis comparison on both arguments. The restriction, inclusion and descent reuse the native presentation interfaces; the lattice-specific operations remain at IntegralLattice. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

@@ -13,3 +13,7 @@ The [category specification](spec.md) states the mathematical API. The following
 **Required use and dependencies.** spike finite_sets, functions, ellipses and primitive/root subsets; requires Sets@4, Subobjects@2.
 
 **Selected computation.** Use the same operations on finite subsets in named ambient domains and SymPy Union/Intersection/Complement/SymmetricDifference for admitted symbolic families. Preserve actual ambient even when the subset happens to be finite. [Sets reference](https://docs.sympy.org/latest/modules/sets.html).
+
+## Choice of native realization
+
+The Boolean operations of the admitted power objects are the selected native set operations on the same ambient; a general Boolean-function algebra or truth-table backend would not remove any of those actual subset/map computations. The concrete alternative implementations, input domains, native results and selection are compared in [001-sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.

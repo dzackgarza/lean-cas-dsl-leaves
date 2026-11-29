@@ -12,4 +12,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** #7 module_methods/misc and #9 finite relation presentations: relation kernel, lift and descent, chosen cover of torsion/free and polynomial module.
 
-**Selected computation.** Use Sage Extensions selected cokernel_morphism/projection and free_resolution over integer domain; native FGP_Module hom by actual generator images. On polynomial domains use Oscar sub/quo and preimage/compatible hom from Modules@1. Preserve relation generators and actual selected free maps; free cover need not be a basis. No separate native category engine for indexed parameter fibre.
+**Selected computation.** Use Sage Extensions selected cokernel_morphism/projection and free_resolution over integer domain; native FGP_Module hom by actual generator images. For later polynomial-coefficient presentations use the selected free covers and Singular-backed preimage/kernel of Modules@2. Preserve relation generators and actual selected free maps; free cover need not be a basis. No separate native category engine for indexed parameter fibre.
+
+## Choice of native realization
+
+A free-cover point retains its actual augmentation and relation map; the selected presentation/free-resolution operations already supply these data. A different matrix kernel alone cannot replace them. The concrete alternative implementations, input domains, native results and selection are compared in [025-modules-r research](../025-modules-r/research.md#comparative-selection-actual-maps-and-presentations); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.
