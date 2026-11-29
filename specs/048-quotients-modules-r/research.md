@@ -10,7 +10,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 1
 
-**Required use and dependencies.** lattices.cas actual integral discriminant/Smith quotient, and polynomial derivative/constant submodule.
+**Required use and dependencies.** Ordinary finite integral quotient and relation calculus including mixed modules, torsion-free projection and selected free section, and coinvariants. Also original lattice discriminant quotient and the separately admitted ℚ-linear polynomial module quotient.
 
 **Selected computation.** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For the later exact polynomial-coefficient presentations use the existing Sage Extensions quotient and relation maps (Modules@2), not another subquotient representation. Compute two directions of the comparison using actual relations, not only invariant factors.
 
@@ -18,9 +18,9 @@ Use the existing torsion_free_quotient_projection and actual coinvariant quotien
 
 ## Version 2
 
-**Required use and dependencies.** #7 mixed integral module, canonical torsion-free quotient, coinvariants, actual selected splitting and Tor/Ext homology.
+**Required use and dependencies.** Extend to selected exact polynomial coefficient quotient presentations and the later original #7–#9 homological/research continuations. The ordinary integral quotient, coinvariants and free sections are already @1.
 
-**Selected computation.** Use native Sage Extensions torsion_free_quotient_projection, free_resolution, group-module coinvariants, and actual relation/quotient maps. Choose section of epi only on the stated split domain, using a chosen basis lift; do not identify torsion-free quotient with a chosen submodule. Preserve arbitrary selected quotient maps through later Hom/tensor computations.
+**Selected computation.** Use the existing Sage Extensions exact polynomial-presentation quotient and induced-map operations described in Modules@2, including the actual relation maps and lift/descent. The later homology quotient uses actual kernel and image inclusion in the selected complex and its native quotient map. Reuse the ordinary integral torsion-free quotient and chosen splitting introduced at @1; no generic polynomial or derived quotient is inferred from invariant data.
 
 ## Choice of native realization
 

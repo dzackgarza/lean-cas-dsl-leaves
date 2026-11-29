@@ -4,7 +4,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
-**Required use and dependencies.** B0 formed hyperbolic, zero rank and RX08 selected rational ordinary-kernel restrictions, first RX-LIFT. Requires Modules@0, Subobjects(Mod_R)@0 and actual BilWForm@0.
+**Required use and dependencies.** Ordinary finite free field forms: actual pairings, adjoints, radicals, orthogonal sums and complements, quotient descent, restrictions, and the B0, RX08 and first RX-LIFT cases. Depends on actual Modules@0 and BilWForm@0.
 
 **Selected computation.** Use native Sage exact module/linear map operations to restrict a pairing by the actual kernel/submodule inclusion i:K→M. In coordinates pull back each value component by iᵀB_j i; retain actual i and the value W. Use selected coordinate comparison to factor maps through the restriction. Reuse sage_bilinear_lift.py and Sage Extensions form_modules.py. A degenerate restriction is a valid formed object even when it cannot be admitted as a nondegenerate lattice.
 

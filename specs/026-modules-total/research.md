@@ -4,7 +4,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
-**Required use and dependencies.** RX06 named restricted regular module and full cartesian carrier action, spike/modules R01–R03. Depends on Modules@0, Rings/CommutativeRings@0 and actual scalar maps.
+**Required use and dependencies.** RX06/RX10 and elementary scalar change: actual restriction and finite-free extension, both semilinear presentations, unit/counit and actual maps. Depends on Modules@0, Rings/CommutativeRings@0 and selected coefficient homs.
 
 **Selected computation.** For q:Z→Z/n use the actual native Zmod(n) parent and q as the scalar action r·x=q(r)x; do not reinterpret as a free Z-module. The total object/map, cartesian arrow and reindexing comparisons are formal actions on the same native data. Preserve q and the selected module map; native coercion does not determine which scalar map was chosen. Reuse Sage Extensions [base_change.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/base_change.py) and the existing [fibered_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/fibered_modules.py) where their interfaces supply these operations.
 
@@ -12,7 +12,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 1
 
-**Required use and dependencies.** #7 finite presented base change, including Z→F2, Z→Q and stated localizations; needed by lattice scalar extension and #9 relative affine geometry.
+**Required use and dependencies.** Ordinary finite presented integral base change, including ℤ→𝔽₂ and ℤ→ℚ, with actual relation maps and the two adjunction transposes. The specified later localization and derived base changes retain their own admitted coefficient/model comparisons.
 
 **Selected computation.** Use the actual extension-of-scalars implementation in Sage Extensions, acting on chosen relation maps via the actual coefficient hom; over a finite presentation this is extension of both free terms followed by the cokernel. Unit is m↦1⊗m and counit on pure tensors is s⊗n↦sn; retain their actual map actions. For polynomial-coefficient presentations use the same selected presentation maps of Modules@2 on the admitted exact coefficient domain. Preserve the already existing Oscar localization realization where the actual base map uses it. If the source calls for derived extension, use the specified resolution and actual derived tensor, not just the ordinary quotient.
 

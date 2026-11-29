@@ -10,7 +10,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 1
 
-**Required use and dependencies.** differentials I01 derivative kernel, root-lattice discriminant maps and actual integral quotient comparisons.
+**Required use and dependencies.** Ordinary finite integral presentation arrow calculus and short complexes, with actual relation/quotient and comparison maps. Also the independently admitted ℚ-linear polynomial derivative kernel, and the original lattice discriminant maps.
 
 **Selected computation.** Polynomial derivative kernel is the constants inclusion under the selected QQ[x] linearity; use native polynomial derivative/integral for coordinates, with that formal comparison. For integral maps use Sage FGP_Module hom/kernel/image/lift and existing Sage Extensions cokernel_morphism/projection; retain actual relation module and maps. For the polynomial derivative use the actual QQ-linear constants map, not a polynomial-coefficient presentation; those presentations belong to @2.
 
@@ -18,7 +18,7 @@ The complete ordinary integral presentation arrow calculus is introduced here, i
 
 ## Version 2
 
-**Required use and dependencies.** #7 misc.sage Tor/Ext and mixed integral matrix examples, and #9 presented relation maps.
+**Required use and dependencies.** The later admitted polynomial-coefficient relation/arrow operations and original #7/#9 derived Tor/Ext and homology continuations, using the elementary integral short-complex interface at @1.
 
 **Selected computation.** Use actual finite complex differentials from free_resolution(steps) (Sage Extensions [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py)), kernel, image, cokernel and descent. Homology is ker(g)/im(f) with both selected relation and projection maps. For integral and admitted exact polynomial presentations reuse the existing Sage Extensions resolution and actual kernel/quotient calculus, including its Singular-backed syzygy operations (Modules@2). Macaulay2 and Oscar have real native chain-complex/resolution alternatives; the comparison in Modules research explains why not duplicate the existing presentation interface.
 

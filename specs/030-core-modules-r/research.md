@@ -4,13 +4,13 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
-**Required use and dependencies.** linear_algebra.cas, spike/modules, matrix-image rank and ideal fixture: rank, annihilator and actual isomorphism/invariant actions. Depends on Modules@0, Ideals@0, Cardinals@0/1 and Groups/Monoids.
+**Required use and dependencies.** Ordinary finite free module core invariants, including actual Aut/End actions and selected inverse maps; linear_algebra.cas, spike/modules and the ideal-generator fixture. Depends on Modules@0, Ideals@0, Cardinals and Groups/Monoids.
 
 **Selected computation.** Use Sage FreeModule.rank(), native cardinality, native finite residue annihilator via actual scalar-map kernel, rank converted to its finite cardinal. For finite linear map comparisons use native coordinate basis comparison; selected automorphism forward/inverse use actual hom and inverse matrices. End composition is actual linear-map composition, not group multiplication of arbitrary maps.
 
 ## Version 1
 
-**Required use and dependencies.** lattices.cas rank/cardinality of root-lattice free carrier and finite dual quotient, derivative kernel and integral subobjects.
+**Required use and dependencies.** Ordinary finite integral presentation invariants (rank, torsion, cardinality, annihilator, Smith isomorphism) and actual map comparisons; includes the original #7 mixed module and the lattice free/quotient domains, and the separately admitted polynomial module and derivative kernel.
 
 **Selected computation.** Use Sage FGP_Module for actual integer quotient presentation and Sage Extensions [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py) for normalized relation maps and actual annihilator. For free rank use the free basis cardinal; for torsion quotient use the actual rank/cardinal distinction. Do not return determinant as a surrogate ideal or module.
 
@@ -18,7 +18,7 @@ The selected Smith presentation gives the free/torsion comparison and actual iso
 
 ## Version 2
 
-**Required use and dependencies.** #7 mixed integral module invariants and point annihilator; #9 Fitting/rank-locus computations of finite presented modules.
+**Required use and dependencies.** The later polynomial-coefficient presentation invariant and Fitting/rank-locus computations of #9, with original research continuations; the elementary integral invariants and selected isomorphisms are @1.
 
 **Selected computation.** Use native Smith presentation with actual comparison arrows, torsion_free_quotient_projection(), torsion_submodule(), annihilator_of and [fitting_ideal(index)](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py). The source implements Fitting via a selected finite relation matrix; for the selected polynomial presentation retain its actual coefficient ideal in the existing Sage Extensions fitting_ideal computation; see Modules@2 and Ideals@1 for the comparison with Oscar and Macaulay2. Fitting ideal is an ideal-valued result and the rank locus a geometric/subobject construction, not the output of matrix.rank. For iso selection compose the actual two presentation comparisons, not an invariant-list equality. Fitting ideals are required by the selected local-rank consumers, not general module classification.
 

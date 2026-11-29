@@ -4,7 +4,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
-**Required use and dependencies.** RX08 ordinary kernel restriction and RX-LIFT first lift/factor; actual arrow and square action. Requires Modules@0 and BilinModule@0.
+**Required use and dependencies.** Ordinary finite free field formed-arrow calculus: actual restrictions, kernel and image/coimage, induced squares and mediator maps. Includes RX08 and first RX-LIFT; uses Modules@0 and BilinModule@0.
 
 **Selected computation.** Use the selected actual underlying linear map and restriction pairing, module kernel/inclusion, and native coordinate solve for the factor. For a supplied compatible factor return the actual map Y→B′ satisfying both projection equations. Reuse sage_bilinear_lift.py native exact Sage linear-map routines, not its example-specific outputs.
 

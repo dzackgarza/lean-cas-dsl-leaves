@@ -10,7 +10,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 1
 
-**Required use and dependencies.** differentials constants kernel and integral formed/lattice restrictions; requires Modules@1, Arrows(Mod_R)@1.
+**Required use and dependencies.** The ordinary finite integral subobject and relation calculus, including 2ℤ, 3ℤ, intersection 6ℤ, torsion and invariant submodules, coinvariant relation, saturation and chosen splitting. Also the independently admitted ℚ-linear constants submodule and integral form/lattice restrictions.
 
 **Selected computation.** Use actual polynomial constants inclusion and native Sage free integer submodules (HNF/Smith as needed with transforms). The polynomial constants inclusion is a QQ-linear map. For polynomial-coefficient presentations in the later domain use the selected Sage Extensions image and kernel inclusions described in Modules@2; never compare integral submodules only by rational spans. Saturation, when required by the later primitive embedding, is the native saturated submodule with actual inclusion and quotient, rather than integer rank alone.
 
@@ -18,9 +18,9 @@ For every admitted finite integral presentation, reuse the existing torsion_subm
 
 ## Version 2
 
-**Required use and dependencies.** #7 module_methods: 2Z,3Z, intersection 6Z, generated submodule and actual inclusion; torsion and invariant submodules and coinvariant relation.
+**Required use and dependencies.** The later selected polynomial-coefficient submodule/cover extensions and actual original #7–#9 research continuations; ordinary integral subobjects and their chosen splitting are @1.
 
-**Selected computation.** Reuse Sage Extensions subobject_on(generators), torsion_submodule(), group-module invariants() and coinvariants() at the actual selected presentation. For swap, ker(g-id) gives the invariant line with its inclusion, image(g-id) gives the relation for coinvariants, not the orthogonal anti-invariant object. Use the exact integer maps and their actual quotient (Quotients@2).
+**Selected computation.** Use the existing Sage Extensions selected polynomial-presentation submodule and kernel/preimage maps (Modules@2), with actual coefficient cover, relation map and inclusion; its Singular std/lift/modulo/syz routines already supply the native computations on the admitted domain. Extend the same ordinary subobject and map/comap calculus; the integral operations, action kernels and coinvariant relations already use the selected integral pipeline at @1.
 
 ## Choice of native realization
 
