@@ -14,6 +14,8 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
+**Additional source demand (#10).** [Object discovery and selected carrier transport](https://github.com/dzackgarza/cas-dsl/blob/d89b416/tests/category-versions/object-discovery.cas) requires selected residue, finite-product, denumerable-product and transported rankings, including the singleton empty power. This additional consumer is post-baseline.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -27,6 +29,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @1 | For an admitted singleton extent E, with actual singleton evidence, the unique ranking E≅Fin(1) determines its EnumeratedSets object. For an admitted progression with its selected index equivalence, the ranked object uses that equivalence, not the default CAS ordering. | Required named singleton and progression ranking constructions using the existing ranked object declarations; actual singleton/position evidence. |
 | @1 | Extend the same realized-position, index, nth and relation maps and forgetful actions to these chosen rankings. | Same declarations; no arbitrary indexing of an unordered set. |
 | @1 | Use the selected finite progression/singleton ranking and inverse. Do not replace the declared ranking of a given carrier with an arbitrary native enumeration. | spike/finite-sets.cas; spike/calculus-series.cas I06/I10. |
+
+| @1 | For a chosen ranking r:X≅Fin(m), select the ranking of Vec(X,n)≅Fin(m^n) by mixed radix (last coordinate least significant). For a chosen ranking r:X≅ℕ and n>0, select the ranking of Vec(X,n)≅ℕ by increasing total factor rank and lexicographic order within each total. In either case use the selected factor and index maps; n=0 has its unique singleton ranking. The named residue ranking is the actual canonical representatives ZMod(p)≅Fin(p), p>0. | Actual RankingData on the declared set vector object; register the product and residue constructions. |
+| @1 | For E with chosen ranking r:Y≅I and c:X≅Y, form the transported ranking r∘c.forward, with inverse c.inverse∘r⁻¹. Retain both maps and the actual realized-position extent. A positive-rank real module has no such natural-number ranking; the empty power has a singleton ranking even over an uncountable coefficient set. | Existing ranked object constructor with composed equivalence; actual c must be selected. |
 
 ## Version 0
 
