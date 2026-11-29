@@ -5,8 +5,9 @@
 **Required native computations.** Evaluate, compare and compose the actual finite maps
 in a triangle over B. For h:A→B and p:X→B, use the selected pullback of h and p from
 [Sets finite maps, diagrams and quotient descent](../001-sets/research.md#foundational-finite-construction-calculus); retain both projections. Postcomposition uses the existing map composition.
-The transpose of u:X→Y with q u=h p is the actual pullback mediator with components
-p,u. Its inverse composes with the projection to Y. Thus the two maps are inverse by
+For the adjunction take r:X→A and q:Y→B. The transpose of u:X→Y with q u=h r
+is the actual mediator X→A×_B Y with components r,u. Its inverse composes with
+the projection to Y. Thus the two maps are inverse by
 pullback uniqueness; there is no additional numerical adjunction algorithm.
 
 For finite slice limits, the diagram includes B and every structure arrow; the
