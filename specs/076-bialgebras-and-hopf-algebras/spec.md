@@ -1,0 +1,22 @@
+# Bialgebras over a commutative ring
+
+Category family: `Bialg(R)`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
+[Native implementation research](research.md). This is a mathematical family expression, not a claim that a registry identifier already exists. Establish its actual formal construction and registration at the owner.
+
+## Workload and dependency closure
+
+The Sage C.Algebras(R) construction is free linearization, not generic algebra objects. The monoid case genuinely lands in bialgebras. Depends on Monoids/Groups, Modules and AlgAss(R).
+
+## Mathematical API
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | A bialgebra is an associative unital algebra with coassociative counital coalgebra structure Δ:A→A⊗A, ε:A→R that are algebra maps. Maps preserve all four operations. Retain the actual unit, multiplication, comultiplication and counit. Hopf refinement additionally retains antipode satisfying the convolution identities. | FOUNDATIONS Addendum §§12–14; monoidal algebra/coalgebra compatibility, actual Hopf classifier. |
+| @0 | For finite monoid M, R[M]=R^(U(M)) with basis [m], product [m][n]=[mn], Δ[m]=[m]⊗[m], ε[m]=1. A monoid hom f induces R[f] by linear extension [m]↦[f(m)]; retain its map on all four operations. For group G the antipode sends [g]↦[g⁻¹]. | Actual monoid/group-algebra functor (LeanCategories/Algebra/MonoidAlgebra.lean and FOUNDATIONS Addendum); augmentation ideal is kernel of ε. |
+| @0 | Group-like elements of B are the multiplicative monoid {b:Δb=b⊗b, εb=1}. Supply the actual adjunction Hom_Bialg(R[M],B)≃Hom_Mon(M,GpLike(B)) with unit and counit. Recognition of the essential image uses the actual counit comparison, not merely a declared basis. | Original parity FR-072 and FOUNDATIONS monoid-algebra adjunction and recognition; finite presented input domain for explicit map action. |
+
+## Version 0
+
+Finite monoid and group algebras over ℤ, ℚ and admitted finite fields, including selected monoid/group morphisms and coefficient maps. Hopf structure is the admitted refinement on group algebras; no general recognition by basis alone.

@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Associativity refinement of [010-magmas](../010-magmas/spec.md); ordered fold only after admission.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
@@ -22,6 +24,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | The classifier forget functor Semigroups⥤Magmas retains the actual chosen multiplication m_S:U(S)×U(S)⟶U(S) and the underlying morphism. Use that morphism for multiplication. | clf.magmas.associative forget; use Magmas@0, not a second multiplication algorithm. |
 | @0 | On admitted finite tables the property is ∀x,y,z, m(m(x,y),z)=m(x,m(y,z)). The decision is a decision of this proposition, not a new Semigroup object or formal proof. | Registered classifier; computed decision distinct from evidence. |
 | @0 | For a selected associative multiplication the nonempty ordered finite fold is its coherent finite-arity extension. A unit belongs to the monoid refinement. | algebra-v0.cas; RX05 and selected powers/folds. |
+| @0 | For the admitted finite table with its selected associative binary operation, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 
 ## Version 0
 

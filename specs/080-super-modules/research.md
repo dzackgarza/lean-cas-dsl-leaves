@@ -1,0 +1,5 @@
+# Super modules and signed tensor — implementation research
+
+## Version 0
+
+Sage [SuperAlgebras](https://doc.sagemath.org/html/en/reference/categories/sage/categories/super_algebras.html) and [SupercommutativeAlgebras](https://doc.sagemath.org/html/en/reference/categories/sage/categories/supercommutative_algebras.html) supply signed tensor structure on the homogeneous domain. Use native graded basis tensor and the existing Sage Extensions [graded modules](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/modules/graded_modules.py) and [powers](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/modules/powers.py), retaining the actual parity. Macaulay2 exterior algebras and graded modules supply alternative coordinate operations; ordinary tensor operations in FLINT, Sagebrush, Symox, Symplex or Oscar without a grading do not determine the sign. Compose native homogeneous tensor and scalar multiplication according to the selected symmetric monoidal action. In characteristic two -1=1 does not impose that odd squares vanish.

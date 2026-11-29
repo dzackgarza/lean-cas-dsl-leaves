@@ -1,0 +1,26 @@
+# Division rings
+
+Category: `cat.division_rings`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
+[Native implementation research](research.md).
+
+## Workload and dependency closure
+
+Ordinary noncommutative scalar base, left/right action and inverse distinctions. Depends on Rings, Monoids/Groups, two-operation structure.
+
+## Mathematical API
+
+Use the [categorical notation](../README.md#mathematical-api-notation).
+These are the actual ordinary categorical realizations in the stated
+higher mathematical framework. Missing registrations belong to the formal
+owner, not to the backend.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | A division ring is a ring with actual nontriviality and all nonzero elements invertible. Its underlying ring and multiplication/units maps are retained; nonzero element lift gives its unique inverse. Left and right division a,b∈D with b nonzero use a b⁻¹ and b⁻¹ a respectively. | Algebra/Catalogue.divisionRings, actual DivisionRing classifier and unit group, distinct from Fields. |
+| @0 | Ring homs preserve nonzero points and inverse because their kernel is zero (a nonzero element in a proper two-sided ideal would generate one). Preserve the two operation roles and actual multiplication order. | Actual RingCat maps and division property; no commutative refinement inferred. |
+
+## Version 0
+
+ℚ, the admitted prime finite fields, and explicit finite-dimensional noncommutative division algebra presentations only where their selected inverse and operations are admitted. Initially include the quaternion algebra over ℚ with its actual norm/inverse formula and two noncommuting points, as a distinction from commutative fields.

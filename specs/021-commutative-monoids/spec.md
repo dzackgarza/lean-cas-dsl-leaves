@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas), [composed.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/composed.cas), [fractions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/fractions.cas). Required closure: Commutative refinement of [012-monoids](../012-monoids/spec.md); finite product binder and selected factors.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
@@ -22,6 +24,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Use mul_M:U(M)×U(M)⟶U(M), one_M:1⟶U(M), and power_M:U(M)×ℕ⟶U(M) at the actual monoid. For S:1⟶𝒫_fin(X), the Sets binder productOver_S:U(M)^X⟶U(M) has the selected commutative parameter. | op.monoids.mul, op.monoids.one, mor.sets.monoid_power, mor.sets.finite_product and bind.sets.finite_product; selected admitted domains as parent versions extend. |
 | @0 | Use the selected commutative multiplication for finite products with empty unit. | composed.cas; factorization product; actual finite binder. |
 | @0 | In the admitted exact UFD factorization domain, use divisibility and normalized associates in the multiplicative monoid. Integer gcd is the ideal-generated section; the product of the normalized factors with its actual unit recovers the point. | factorization.cas; spike/arithmetic.cas; Ideals@0. |
+| @0 | For the admitted finite table with its selected commutative monoid operations, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 
 ## Version 0
 

@@ -22,3 +22,21 @@ The nonassociative flip in algebra-v0.cas deliberately distinguishes an arbitrar
 | Macaulay2, Singular, PARI, FLINT, Catlab/CAP | Ring/module multiplication, finite-set functions or categorical composition address different domains. Applying one of those native operations to encode the arbitrary table as an associative operation would change the mathematics. The required actual binary table and its refinement are directly supplied by GAP core. |
 
 Select the GAP table constructors and the same actual labeled elements for the Magmas, Semigroups and Monoids computation. For additive-role wrappers use that same table when the selected additive structure is a supplied arbitrary table, and native ring/module addition when forgetting a ring or module. Do not build a general-purpose finite algebra library or require the GAP Semigroups package just to compute these initial operations. See [Groups](../013-groups/research.md#comparative-selection-group-objects-maps-and-actions) for the non-table group computations.
+
+## Basic categorical constructions
+
+These small finite-table domains require actual products, equalizers, subobjects
+and compatible-relation quotients in addition to scalar evaluation. Use the
+selected native finite table and map representation; for a given relation use
+the finite quotient and evaluate the inherited operation on its classes.
+The compatibility equations guarantee independence of representatives.
+For product/equalizer use the actual finite-set limit and lift its inherited
+operation; the projection or inclusion preserves it. For generated closures
+use the native engine's generated submagma/subsemigroup/submonoid operations
+where exposed; on an explicitly finite table the least closed subset is
+the closure under the already selected table operations, including constants.
+This is a composition of existing operations, not a new general congruence
+solver or a new table engine. Compare the GAP table APIs and alternatives in
+[Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
+For an operation inherited from a native ring or module use that parent's
+actual operation and corresponding subobject/quotient machinery.

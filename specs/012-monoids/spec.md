@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas), [composed.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/composed.cas), [fractions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/fractions.cas). Required closure: Unit and powers on [011-semigroups](../011-semigroups/spec.md); unit group output in [013-groups](../013-groups/spec.md).
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
@@ -24,6 +26,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Units:Monoids⥤Groups, M↦the group of units M^× with multiplication and inverse of units, f↦Units.map(f). Retain actual unit values and the Sets inclusion U(Units(M))↪U(M). | fun.monoids.units, meth.units; actual selected unit predicate/object and map of Algebra/Units. The group result has no arbitrary inverse for nonunits. |
 | @0 | Use the selected monoid multiplication and unit for finite ordered products and natural powers, including empty product one. A monoid homomorphism preserves this fold. | ring arithmetic, factorization and powers; coherence of the selected structure. |
 | @0 | The unit lift over x∈U(M) retains the point x and its two-sided inverse. Compute inverse or membership in the admitted unit domain, including selected scalar and square matrix rings; a unit is not merely a nonzero element in a general monoid. | units.rationals.three_inverse (B0); fractions.cas; inverses.cas; groupOfUnits. |
+| @0 | For the admitted finite table with its selected unital associative multiplication, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 
 ## Version 0
 

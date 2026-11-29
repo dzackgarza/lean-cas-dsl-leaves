@@ -180,3 +180,36 @@ The finite-set comparison above remains the basis for @0–2. For @3–4 arithme
 **Decision for @5.** The polynomial primitive fibre is computed by the polynomial antiderivative and its actual constant kernel, not by a transcendental integrator. For the elementary analytic operations already represented by sage_symbolic.py, retain its actual function and endpoint path and use Sage's explicit SymPy algorithm (which also composes with the selected symbolic sets). Maxima, FriCAS and Giac are genuine alternatives through the same native interface; a migration of the symbolic representation or an algorithm cascade is not needed for these prescribed elementary functions. For instance the exact sine integral has the continuous primitive -cos(t), the polynomial primitive is t^3/3, and sinc uses the admitted limit at zero. These are mathematical requirements, not extrapolations to arbitrary expressions, and do not authorize replacing the native operation by hard-coded answers. Nonconvergent sine is outside the admitted convergence domain. No comparative runtime claim is made.
 
 **Decision for @6.** The existing Sage lazy coefficient interface is the one that directly consumes the selected ring and exact callable. RX09's successor terms and the n^2 t^n series require coefficient extraction on demand and the actual map to any finite truncation. The exp and sin Taylor series retain their exact coefficient families. Construct the lazy series via the coefficient callable; do not send a truncated list to another engine and identify it with the full series. Other finite-precision native power-series kernels may compute the observation after the quotient map, not replace the exact object. See HausdorffTopologicalCommutativeMonoids for the summability domain.
+
+## Foundational finite construction calculus
+
+The source requirement here is the basic categorical construction interface itself: Sage
+[CartesianProducts](https://doc.sagemath.org/html/en/reference/categories/sage/categories/cartesian_product.html),
+[Subquotients](https://doc.sagemath.org/html/en/reference/categories/sage/categories/subquotients.html),
+and the original [wide equalizer/coequalizer expectation](https://github.com/dzackgarza/lean-cas-dsl/issues/23).
+It does not wait for a geometry consumer. For finite products use the selected
+native Sage product and projections; for finite coproducts tagged union and its
+injections. For a generic finite diagram use Catlab's actual limit/colimit
+cone APIs ([Categorical algebra](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/)).
+The label-to-FinSet isomorphisms are selected maps; transport every leg
+and mediator back, not just the cardinal. GAP CAP
+[FunctorCategories](https://homalg-project.github.io/CategoricalTowers/FunctorCategories/doc/chap1_mj.html)
+and its finite-set implementation are a genuine competing diagram realization:
+they accept finitely presented categories and functor objects. For this finite
+graph domain Catlab supplies the native list-of-indices functions and actual
+cones directly, rather than requiring a second generic CAP mathematical category
+implementation. For arbitrary existing Sage maps, evaluate and compose those
+maps on their actual carriers. SymPy/Symox symbolic sets, Sagebrush and Symplex
+finite sets, Oscar/GAP groups, Macaulay2 modules, FLINT/PARI arithmetic do not
+by those operations supply the actual generic finite diagram cone with all
+mediators. Their specialized computations remain available at their own
+mathematical owners. The finite-set comparative record above covers their
+concrete set operations.
+
+For a finite equivalence relation already supplied, take its selected coequalizer
+in the same finite diagram machinery, with both projection maps of the relation;
+the projection to the quotient and descent are the defining cocone and universal
+factor. The result is not a host representative chosen by iteration. In the
+ordinary model these constructions have their standard universal property:
+compatible tuples are cones, and identifying each pair joined by a diagram arrow
+gives precisely the relations every cocone must respect.

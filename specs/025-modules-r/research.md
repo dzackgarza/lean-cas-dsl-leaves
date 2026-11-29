@@ -45,3 +45,38 @@ The competing unit is the *entire computation with its dependent results*. In @0
 **Localization boundary.** The exact polynomial coefficient adapter explicitly distinguishes the selected polynomial cover from an ambient fraction field. The existing [sage-julia-bridge prime_localization](https://github.com/dzackgarza/sage-julia-bridge/blob/36393847c8e5f0ef8ddd23a5eba952a14967cdc1/src/sage_julia_bridge/localization.py#L338-L397) returns an Oscar-backed parent and localization map, and has a residue realization through quo/fraction_field or residue_field. Reuse it for those ring/map operations. Kernel and homological computations over arbitrary localized rings are a separate demand: neither that bridge nor the selected exact polynomial kernel proves their full availability. Oscar and Macaulay2 are candidates for those particular operations, with actual relation and coefficient maps required. In particular, no blanket claim of support for all #9 presentations, all derived functors or all unbounded resolutions follows from these documented APIs.
 
 **Decision.** For the required finite free and integral domains retain Sage-family native arithmetic and the existing Sage Extensions actual maps. For the exact polynomial presentation domain at @2 retain Sage Extensions with its existing Singular implementation. A native Oscar or Macaulay2 operation is appropriate where it supplies an additional actually required computation not supplied by that existing interface; the present decision does not require either a Sage-shaped adapter around other engines or a new CAS algebra hierarchy. No throughput ranking is inferred from this source comparison.
+
+## Ordinary module foundation before specialized consumers
+
+Sage's [CombinatorialFreeModule](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/free_module.html)
+has native labeled basis, tensor of modules/elements, Cartesian biproduct
+summand_embedding/summand_projection and module_morphism by basis images;
+its tensor algebra supplies the actual words and homogeneous degree.
+The native Sage finite free modules and the already implemented Sage Extensions
+[presentation operations](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py)
+supply the early integral presentation maps. Move the finite PID Hom/tensor,
+torsion and quotient computations into the ordinary module frontier. They are
+not conditional on a lattice or geometry use.
+
+Oscar's [ModuleHomomorphism](https://docs.oscar-system.org/stable/AbstractAlgebra/module_homomorphism/)
+returns kernel/image together with injections, and its free/PID module API
+supplies genuine native counterparts. Macaulay2's module, coverMap and
+inducedMap, CAP ModulePresentations and SymPy AGCA are likewise real competing
+module interfaces, compared in the preceding source-backed table. Sagebrush,
+Symox, Symplex, FLINT and PARI provide actual matrix computations and transforms
+with the documented restrictions there. Retain the already selected native
+maps for the early ordinary module pipeline, not a second presentation layer.
+Use Sage's actual tensor/exterior/symmetric constructions and Sage Extensions
+powers where applicable; a matrix tensor product is an observation of the
+selected basis comparison, not the module universal map.
+
+For finite free modules over the commutative coefficient rings, the dual
+basis evaluates on its actual basis, and coevaluation sends 1 to the sum
+of e_i⊗e_i*. This proves the two triangle identities by evaluation on basis
+vectors. In a finite diagram of modules, the product of all vertices and
+product of all arrow targets have the difference-of-components map; its
+kernel consists precisely of compatible tuples. Dually the direct sum
+of arrow sources maps into the direct sum of vertices by the two
+incidence maps with opposite signs. Its cokernel is the colimit.
+This uses native biproduct, kernel and cokernel, with no separate general
+diagram algorithm for modules.

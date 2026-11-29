@@ -1,0 +1,5 @@
+# Chain complexes of modules — implementation research
+
+## Version 0
+
+Sage [ChainComplex](https://doc.sagemath.org/html/en/reference/homology/sage/homology/chain_complex.html) and [ChainComplexMorphism](https://doc.sagemath.org/html/en/reference/homology/sage/homology/chain_complex_morphism.html) expose degree matrices, maps, homology and dual operations. Use the existing Sage Extensions [cochain complexes](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/modules/cochain_complexes.py) and selected module kernel/image/quotient maps to retain the actual homology quotient and induced maps. Macaulay2 maps of chain complexes, cones and resolutions, Oscar homological algebra and CAP complexes offer genuine competing native implementations; the existing presentation maps already cover the constituent bounded field/integral operations (see Modules research). Direct exact matrix engines supply coordinate arithmetic, not the derived comparison. The tensor differential squares to zero by cancellation of the mixed terms; bounded finite free resolutions compute the derived tensor on their actual admitted domain.

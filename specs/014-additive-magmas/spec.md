@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Additive operation role of the selected carrier; [001-sets](../001-sets/spec.md).
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
@@ -21,6 +23,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For X∈Ob(Sets), a:X×X⟶X, construct (X,a)∈Ob(AdditiveMagmas). An additive map f:X⟶Y obeys f∘a=b∘(f×f), giving the actual morphism in AdditiveMagmas. Its forget functor sends objects and morphisms to their selected Sets data. | Actual AdditiveMagmas; required finite-table constructor, typed forgetful action and map exposure. |
 | @0 | For A∈Ob(AdditiveMagmas), add_A:U(A)×U(A)⟶U(A). Its selected law is not a multiplicative structure. | Required general additive operation and comparison to existing op.additive_monoids.add on selected restriction. No implicit identification with a multiplicative operation. |
 | @0 | Evaluate and compose the selected additive binary operation on supplied maps, preserving the actual additive role. | algebra-v0.cas and RX05. |
+| @0 | For the admitted finite table with its selected additive binary operation, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 
 ## Version 0
 

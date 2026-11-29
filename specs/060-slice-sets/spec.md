@@ -1,0 +1,27 @@
+# Slices of Sets
+
+Category: `cat.slice_sets`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
+[Native implementation research](research.md).
+
+## Workload and dependency closure
+
+Basic parameterized objects, relative products, fibres and base change. Sets@0/1, Arrows(Sets), Core(Sets), the actual generic constructor and finite universal maps.
+
+## Mathematical API
+
+Use the [categorical notation](../README.md#mathematical-api-notation).
+These are the actual ordinary categorical realizations in the stated
+higher mathematical framework. Missing registrations belong to the formal
+owner, not to the backend.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | For fixed B, an object is p:X→B; a map to q:Y→B is f:X→Y satisfying q f=p. Source, base and structure arrow are retained. The domain projection acts on f by f. Identity and composition are actual triangles. | ctor.slice, cat.slice_sets, fun.slice_sets.forget; Catalogue/Constructors and ConstructorRegistration. |
+| @0 | For h:A→B, pullback h*:Sets/B→Sets/A sends p to A×_B X→A with actual square. Postcomposition h_!:Sets/A→Sets/B sends q to h q; h_!⊣h* by the universal pullback. Supply both actions, unit/counit and transposes. | Existing Over category and selected Sets pullback/mediator; ordinary adjunction to be registered. |
+| @0 | The terminal object is id_B, initial ∅→B, product is pullback over B; compute finite limits as limits of the diagram augmented by the fixed base B and structure arrows, and finite colimits by the underlying colimit with its induced map to B (empty limit is id_B). For b:1→B the fibre is pullback along b. | Slice universal properties. Nonempty connected/other limit shape handled by adjoining the structure-arrow diagram to B, not by an unqualified ordinary limit assertion. |
+
+## Version 0
+
+Finite selected labeled carriers, including the empty carrier wherever the construction admits it; actual maps and universal mediators. General mathematics retains arbitrary base objects and maps.

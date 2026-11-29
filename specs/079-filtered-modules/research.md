@@ -1,0 +1,5 @@
+# Filtered modules — implementation research
+
+## Version 0
+
+Sage [FilteredModulesWithBasis](https://doc.sagemath.org/html/en/reference/categories/sage/categories/filtered_modules_with_basis.html) and [AssociatedGradedAlgebra](https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/associated_graded.html) expose projection(i), to_graded_conversion and from_graded_conversion on the chosen basis domain. Those last maps are not canonical without the selected splitting. Use them when the native basis realizes the actual filtration; for a supplied finite submodule filtration use the existing module quotient maps for each degree. Oscar and Macaulay2 provide graded/presented module and Rees algebra computations, but an arbitrary replacement graded module does not supply the filtration inclusion maps; no separate provider needed for the stated elementary finite filtration. Multiplicative descent follows because replacing a representative by an element of the previous level changes the product by an element of F_{i+j−1}.

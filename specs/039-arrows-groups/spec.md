@@ -8,9 +8,11 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed); [rx03-complete-automorphism-arrows.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx03-complete-automorphism-arrows.cas). Required closure: Actual group hom → kernel inclusion → subgroup → finite cardinality; [013-groups](../013-groups/spec.md)@0, [040-subobjects-groups](../040-subobjects-groups/spec.md)@0.
 
-**@1.** [#8](https://github.com/dzackgarza/cas-dsl/issues/8) and [original lattice specifications](https://github.com/dzackgarza/research/tree/5ca185bcecc4d16a7bd5ac46d57acca6375891c0/computations/scripts/lattice-research/specs/lattice_spec). Required closure: Discriminant action map → kernel, image, comparison and selected lift; [013-groups](../013-groups/spec.md)@1, [040-subobjects-groups](../040-subobjects-groups/spec.md)@1.
+**@1.** [#8](https://github.com/dzackgarza/cas-dsl/issues/8) and [original lattice specifications](https://github.com/dzackgarza/research/tree/889f214f54198fb4e46fce69be1d80a84b062230/computations/scripts/lattice-research/specs/lattice_spec). Required closure: Discriminant action map → kernel, image, comparison and selected lift; [013-groups](../013-groups/spec.md)@1, [040-subobjects-groups](../040-subobjects-groups/spec.md)@1.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
@@ -22,6 +24,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For f:G⟶_Groups H, Arrow.mk f∈Ob(Arr(Groups)). For selected arrows f,g, (a,b) is the morphism of arrows satisfying g∘a=b∘f. | Actual Arrow construction and commutative-square maps. |
 | @0 | Kernel:Arr(Groups)⥤Subobjects(Groups), f↦(ker f↪G), actual induced subgroup square on maps; Codomain:Arr(Groups)⥤Groups sends f:G⟶H to H and a square (a,b) to b. | fun.arrows_groups.kernel, meth.group_arrow_kernel, fun.arrows_groups.codomain. Retain inclusion and original arrow. |
+| @0 | For f:G→H retain the normal kernel, image inclusion and epi to the image, and the comparison G/ker f≅im f with both maps. Fibres of the underlying map are empty off the image and otherwise cosets of the kernel, with chosen lifts when requested. A commuting square induces actual image and kernel maps and the quotient descent. | Group first isomorphism theorem; GAP actual hom maps and selected quotient projection. |
 | @1 | For the admitted research group homomorphism compute kernel and image inclusions, normal quotient G/ker f, and its actual comparison to im f, preserving induced square maps. | Research #8 induced discriminant action, stable subgroup; Groups@1. |
 | @1 | For the selected map to a finite discriminant action group, decide and lift a point of its image when required by the prescribed lift procedure; retain the actual preimage fibre and kernel. | Research #8 lattice automorphism lifting; admitted group-map domains. |
 

@@ -11,3 +11,21 @@ The [category specification](spec.md) states the mathematical API. The following
 ## Choice of native realization
 
 Actual additive group maps of supplied group tables reuse GAP; the scalar and module addition/inverse maps of the admitted additive groups reuse their selected native parents. A permutation group of the same order would not retain the additive carrier comparison. The concrete alternative implementations, input domains, native results and selection are compared in [013-groups research](../013-groups/research.md#comparative-selection-group-objects-maps-and-actions); this category consumes that selected computation, with its actual mathematical maps. No additional engine is selected merely for this category distinction.
+
+## Basic categorical constructions
+
+These small finite-table domains require actual products, equalizers, subobjects
+and compatible-relation quotients in addition to scalar evaluation. Use the
+selected native finite table and map representation; for a given relation use
+the finite quotient and evaluate the inherited operation on its classes.
+The compatibility equations guarantee independence of representatives.
+For product/equalizer use the actual finite-set limit and lift its inherited
+operation; the projection or inclusion preserves it. For generated closures
+use the native engine's generated submagma/subsemigroup/submonoid operations
+where exposed; on an explicitly finite table the least closed subset is
+the closure under the already selected table operations, including constants.
+This is a composition of existing operations, not a new general congruence
+solver or a new table engine. Compare the GAP table APIs and alternatives in
+[Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
+For an operation inherited from a native ring or module use that parent's
+actual operation and corresponding subobject/quotient machinery.

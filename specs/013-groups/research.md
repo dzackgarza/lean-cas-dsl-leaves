@@ -25,3 +25,24 @@ The required unit/cyclic-residue comparison, actual group map and kernel/image/i
 * Macaulay2 and Singular address the polynomial/ring side; PARI supplies finite abelian/number-theoretic group and quadratic-form operations; FLINT supplies modular and matrix arithmetic. Those are useful for particular coefficient or lattice computations, not replacements for the actual selected nonabelian subgroup/action map interface. libsemigroups is relevant to a different generated associative-semigroup workload, and CAP can act on concrete categorical group interfaces without replacing the group algorithms.
 
 For the present @0 use existing GAP native maps with the selected Sage arithmetic parents, through the explicit unit-group and residue comparison. For @1 the arithmetic isometry/stabilizer and orbit algorithms come from the actual lattice realization ([IntegralLattice](../034-integral-lattice/research.md)); its induced finite discriminant maps use the actual GAP/Oscar group homomorphisms already supplied by that realization. Neither a general GAP finite-group enumeration nor an independently chosen isomorphic finite group can compute the required full indefinite arithmetic action.
+
+## Basic free, quotient and action constructions
+
+These are elementary group-category operations before any arithmetic lattice
+research. GAP [free groups](https://docs.gap-system.org/doc/ref/chap37.html),
+[groups](https://docs.gap-system.org/doc/ref/chap39.html) and
+[homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html) supply FreeGroup,
+GroupHomomorphismByImages, Subgroup, NormalClosure, NaturalHomomorphismByNormalSubgroup,
+DirectProduct, Embedding, Projection, Image, Kernel, PreImagesRepresentative,
+Orbit and Stabilizer. Use these on the actual finite groups and free-word
+domain, preserving the native mapping objects. An action is a selected action,
+not just the permutation group it generates. Oscar uses native GAP group
+objects and supplies similar actual maps; reuse the existing GAP adapter for
+the elementary domain, while keeping Oscar-produced groups when their own
+selected computation supplies them. SymPy permutation groups support actual
+finite stabilizer/orbit computations and homomorphisms; they do not eliminate
+the finite free presentation and native quotient maps of the selected pipeline.
+Sagebrush finite field unit groups are useful for that subdomain; they do not
+supply the whole elementary action/normal quotient interface. The other
+arithmetic kernels are compared above. For arbitrary presented groups, the
+formal quotient exists, but no decision of their word problem is promised.

@@ -1,0 +1,26 @@
+# Well-ordered sets
+
+Category: `cat.well_ordered_sets`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
+[Native implementation research](research.md).
+
+## Workload and dependency closure
+
+Ordinary order classifiers and actual order/encoding comparisons. Depends on LinearOrders, Sets, Cardinalities.
+
+## Mathematical API
+
+Use the [categorical notation](../README.md#mathematical-api-notation).
+These are the actual ordinary categorical realizations in the stated
+higher mathematical framework. Missing registrations belong to the formal
+owner, not to the backend.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | A well-ordered set is a linear order with the actual well-order property; morphisms are monotone maps. Forget to linear orders and to Sets, retaining the chosen order and underlying map. | wellOrderedClassifierRealization, wellOrderedToLinearOrder, wellOrderedToSets in Foundation/WellOrderedSetsRegistration.lean. |
+| @0 | For a finite selected well-order use its actual unique order isomorphism to Fin(n) with increasing order; the two maps preserve all inequalities. For ℕ use its actual named order, not an enumeration chosen by a provider. | Order equivalence and actual finite-cardinal comparison; core order-type functor. |
+
+## Version 0
+
+Finite linearly ordered labeled extents and the actual named well-order on ℕ; compare selected order and underlying maps.

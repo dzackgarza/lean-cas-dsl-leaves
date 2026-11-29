@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
 **@0.** [rx01-selected-orders.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx01-selected-orders.cas). Required closure: Selected ordinary/reversed Fin order and actual order-map comparison; [001-sets](../001-sets/spec.md) finite maps.
 
 **@1.** [numbers.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/numbers.cas), [exact-algebraic.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/exact-algebraic.cas). Required closure: Exact scalar comparison on the selected order; [020-rings](../020-rings/spec.md), [023-fields](../023-fields/spec.md).
@@ -23,6 +25,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For X∈Ob(Sets), relation le:X×X⟶Ω with reflexivity, transitivity and antisymmetry, construct the corresponding PartOrd object P. For P,Q∈Ob(PartialOrders), monotone f:U(P)⟶U(Q) denotes the actual morphism P⟶_PartialOrders Q. Forget:PartialOrders⥤Sets. | PartOrd, fun.partial_orders.forget; required constructor/morphism exposure for explicitly supplied relation tables; formal laws. |
 | @0 | For P∈Ob(PartialOrders), le_P:U(P)×U(P)⟶Ω is its selected partial-order relation. | op.partial_orders.le; finite selected relation, not host ordering. |
 | @0 | For a supplied monotone map preserve the selected order relation. For a supplied order isomorphism retain its actual monotone inverse. | RX01; order-forgetful and actual comparison actions. |
+| @0 | On finite P compute bounds of a finite family, the actual least upper/greatest lower bound if it exists, opposite order, inherited subposet, product order and order-preserving map objects. An order isomorphism includes its monotone inverse. | PartOrd, actual IsLUB/IsGLB predicates and finite order structure; Sage poset constructions. |
 | @1 | Extend le_P and forgetful map actions to the partial orders obtained from the selected natural, integer, rational and real-algebraic linear-order domains. | Same declared partial-order comparison; use selected linear-order refinement and actual coefficient maps. |
 
 ## Version 0

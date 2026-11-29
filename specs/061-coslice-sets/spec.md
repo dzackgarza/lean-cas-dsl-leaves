@@ -1,0 +1,27 @@
+# Coslices of Sets
+
+Category: `cat.coslice_sets`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
+[Native implementation research](research.md).
+
+## Workload and dependency closure
+
+Basic pointed objects and universal free/quotient maps with a specified source. Sets@0/1, Arrows(Sets), Core(Sets), the actual generic constructor and finite universal maps.
+
+## Mathematical API
+
+Use the [categorical notation](../README.md#mathematical-api-notation).
+These are the actual ordinary categorical realizations in the stated
+higher mathematical framework. Missing registrations belong to the formal
+owner, not to the backend.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | For fixed B, object i:B→X and morphism f:X→Y to j:B→Y satisfy f i=j. Retain actual source, target and marked map; the carrier projection is X. | ctor.coslice, cat.coslice_sets, Constructors.coslice and ConstructorRegistration. |
+| @0 | For h:A→B, precomposition h*:B/Sets→A/Sets sends j to jh; its left adjoint sends i:A→X to B→B⊔_A X by pushout, with actual cocone, unit/counit and both transposes. | Ordinary Under pushout/precomposition adjunction. |
+| @0 | Initial id_B and terminal B→1; coproduct in the coslice is pushout over B; finite colimits are colimits of diagrams augmented by the marked base, and limits of underlying diagrams with induced structure arrow from B. | Actual coslice limits/colimits; the coproduct is not ordinary disjoint union forgetting the markings. |
+
+## Version 0
+
+Finite selected labeled carriers, including the empty carrier wherever the construction admits it; actual maps and universal mediators. General mathematics retains arbitrary base objects and maps.

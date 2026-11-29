@@ -4,11 +4,75 @@ Each directory owns one category's versioned computational specification and res
 
 ## Selecting a version
 
-Begin with the actual fixed acceptance and planned research consumers, not the complete abstract operation inventory of a category and not the methods of a CAS. Close each workload under the typed inputs, result categories, selected morphism/equivalence data, and subsequent operations on those data. Mathematical definitions remain general; a computational version admits the specific domains needed by that closure. A formal construction or an existing mathematical composite does not imply a new provider port.
+Begin with the **ordinary categorical construction calculus** at the
+elementary mathematical categories. It is a product requirement in its
+own right, not functionality introduced only when an advanced research
+example mentions it. At each category give the actual objects and
+mapping objects, evaluation, identities and composition; the structural
+functors and classifiers; universal constructions, defining maps and
+mediators; subobjects, quotients and subquotients; and the chosen
+realizations and comparisons on its admitted basic domains. Close
+these interfaces under their actual mathematical dependencies.
+Develop a broad graph of working ordinary domains, beginning with
+finite sets and finite diagrams, then elementary algebra, modules and
+their actions and scalar changes. Extend ordinary algebra to grading,
+filtration, tensor/exterior/symmetric powers and complexes before
+advanced geometry, indefinite lattice or specialized research
+algorithms. The category and operation are mathematically general;
+the early computational domain is concrete, not a claim of arbitrary
+algorithmic coverage.
+
+Use the actual fixed acceptance and spike questions as independent
+checks and as further demand. Later research consumers extend the
+working foundation; they do not determine its first set of basic
+constructions. A formal construction or an existing mathematical
+composite does not imply a new provider port.
 
 The [earlier category-scope analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md), [workload routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.md), [spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) and [comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) are existing demand and implementation research. Re-read the actual current sources; the archived V1/V2 and route heuristic are not current category-version assignments. Local specs identify the source workload and mutual dependencies. Local research gives the selected native calls, their actual output representations, relevant alternatives and limitations. The comparative analysis of a shared native computation lives with the category that demands it; dependent categories identify the actual objects and maps they reuse and link to that analysis. For example, the [module comparison](025-modules-r/research.md#comparative-selection-actual-maps-and-presentations) selects the existing Singular-backed Sage Extensions presentation maps rather than a second Oscar implementation for the same polynomial presentation domain, while the [commutative-ring research](022-commutative-rings/research.md#version-3) retains the existing Oscar-backed prime-localization map. These are different mathematical operations, not competing commitments to a universal CAS.
 
-The old full B0 and broad parity scope and research-consumer issues #7–#9 remain due. Do not infer that the original workloads are discharged merely because the APIs include examples. Later domains are introduced by specific consumer and backend research, not by adding all mathematically possible operations to the initial versions.
+The old full B0 and broad parity scope and research-consumer issues #7–#9
+remain required beyond the basic frontiers. Their full source inventory and
+specialized backend analysis do not precede the ordinary categorical
+foundation. Do not spend the initial specification work on e.g. a
+Picard–Fuchs algorithm or an indefinite cusp enumeration when quotient
+maps, tensor mediators or scalar change are still unspecified.
+
+### Native categorical-construction evidence
+
+Sage's actual construction surface is useful evidence of the ordinary
+mathematical machinery to provide. The research programme preserves the
+[17-class Sage 10.9 source census](https://github.com/dzackgarza/research/blob/main/writing/data/sage-source-audit-10.9/sagemath-10.9-functorial-constructions.csv)
+and its source coordinates; the historical count is not a current
+runtime or parity result. The following links locate the corresponding
+basic mathematical operations in the category-local specifications.
+They are not a bijection of Sage categories with Lean categories, or
+an additional dispatch registry.
+
+| Sage construction evidence | Actual mathematical interface and owner |
+| --- | --- |
+| CartesianProducts | Selected diagram limits, projections, pairing and map action: [Sets](001-sets/spec.md#version-1), [Groups](013-groups/spec.md#version-0), [Modules](025-modules-r/spec.md#version-0). |
+| Homsets | Mapping objects and actual composition/evaluation; enrichment at its mathematical owner, e.g. [Sets](001-sets/spec.md#version-0), [Modules](025-modules-r/spec.md#version-0). |
+| IsomorphicObjects | Core and isomorphism fibres with both actions: [Core(Sets)](002-core-sets/spec.md), [Core(Groups)](024-core-groups/spec.md), [Core(Mod_R)](030-core-modules-r/spec.md). |
+| Subobjects | Actual mono arrows and their fixed-ambient fibres: [Sets](006-subobjects-sets/spec.md), [Groups](040-subobjects-groups/spec.md), [Modules](028-subobjects-modules-r/spec.md). |
+| Quotients | Actual epi arrows, projections and descents: [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md), [Groups](013-groups/spec.md). |
+| Subquotients | Selected mono followed by selected epi, with the actual comparison/mediators; [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md). |
+| Realizations, WithRealizations | Chosen object and presentation/equivalence fibres, preserving forward and inverse maps: [Core(Sets)](002-core-sets/spec.md), [FreeCover](051-free-cover-indexed/spec.md), [BasedModule](053-based-module-indexed/spec.md), [Coord](055-coord-indexed/spec.md). Sage's names are presentation evidence; no universal mathematical category called Realizations is assumed. |
+| Algebras | Free linearization on the actual structured source; [associative algebras](075-associative-unital-algebras/spec.md), [monoid/group bialgebras](076-bialgebras-and-hopf-algebras/spec.md). Distinct from the [commutative under-category](035-algebras/spec.md). |
+| TensorProducts | Actual monoidal tensor and universal maps: [Modules](025-modules-r/spec.md), [Bimodules](077-bimodules/spec.md), [Graded](078-graded-modules/spec.md). |
+| DualObjects | Actual contravariant dual on admitted domains and evaluation: [Modules](025-modules-r/spec.md). Do not read a source-level covariant label as a variance theorem. |
+| Graded | [Graded objects](078-graded-modules/spec.md), degree evaluation and actual convolution tensor. |
+| Filtered | [Filtered objects](079-filtered-modules/spec.md), inclusion diagram and associated graded quotient. |
+| Super, SignedTensorProducts | [Parity grading and signed tensor](080-super-modules/spec.md). |
+| Topological | [Selected topology and continuous maps](082-topological-spaces/spec.md). |
+| Metric | [Selected metric and its morphism convention](083-metric-spaces/spec.md). |
+
+The comparison of native implementations lives in each corresponding
+research.md. Reuse the existing Sage-family and GAP computations, the
+native Catlab finite diagram realization where needed, the existing Sage
+Extensions group-action, presentation and graded/power operations, and
+their documented competitors. The remaining source-accounting programme
+covers every observed Sage binding and exact host; the construction table
+does not replace it. It is the foundation to work on now.
 
 ## Mathematical API notation
 
@@ -224,3 +288,35 @@ a provider uses the same native matrix routines.
 | `cat.freemodules` | 0 | [spec](057-free-modules/spec.md) | [research](057-free-modules/research.md) |
 | `cat.finitelygeneratedmodules` | 0 | [spec](058-finitely-generated-modules/spec.md) | [research](058-finitely-generated-modules/research.md) |
 | `cat.finiterankmodules` | 0 | [spec](059-finite-rank-modules/spec.md) | [research](059-finite-rank-modules/research.md) |
+| `cat.slice_sets` | 0 | [spec](060-slice-sets/spec.md) | [research](060-slice-sets/research.md) |
+| `cat.coslice_sets` | 0 | [spec](061-coslice-sets/spec.md) | [research](061-coslice-sets/research.md) |
+| `cat.pointed_sets` | 0 | [spec](062-pointed-sets/spec.md) | [research](062-pointed-sets/research.md) |
+| `cat.core_pointed_sets` | 0 | [spec](063-core-pointed-sets/spec.md) | [research](063-core-pointed-sets/research.md) |
+| `cat.endofunctors_sets` | 0 | [spec](064-endofunctors-sets/spec.md) | [research](064-endofunctors-sets/research.md) |
+| `cat.well_ordered_sets` | 0 | [spec](065-well-ordered-sets/spec.md) | [research](065-well-ordered-sets/research.md) |
+| `cat.core_well_ordered_sets` | 0 | [spec](066-core-well-ordered-sets/spec.md) | [research](066-core-well-ordered-sets/research.md) |
+| `cat.enumerated_monotone_sets` | 0 | [spec](067-enumerated-monotone-sets/spec.md) | [research](067-enumerated-monotone-sets/research.md) |
+| `cat.ordinals` | 0 | [spec](068-ordinals/spec.md) | [research](068-ordinals/research.md) |
+| `cat.magmaswithtwooperations` | 0 | [spec](069-magmas-with-two-operations/spec.md) | [research](069-magmas-with-two-operations/research.md) |
+| `cat.division_rings` | 0 | [spec](070-division-rings/spec.md) | [research](070-division-rings/research.md) |
+| `cat.modules_over_rings_ext` | 0 | [spec](071-modules-over-rings-ext/spec.md) | [research](071-modules-over-rings-ext/research.md) |
+| `cat.torsion_free_modules` | 0 | [spec](072-torsion-free-modules/spec.md) | [research](072-torsion-free-modules/research.md) |
+
+### Basic families requiring catalogue registration
+
+These names are mathematical family expressions, not registry identifiers. The accepted formal definitions and registrations belong to lean-categories. Their ordinary domains are part of the foundational version sequence.
+
+| Mathematical family | Versions | Specification | Research |
+| --- | --- | --- | --- |
+| `Quotients(Sets)` | 0 | [spec](073-quotients-sets/spec.md) | [research](073-quotients-sets/research.md) |
+| `Fun(BG,Sets)` | 0 | [spec](074-group-actions-sets/spec.md) | [research](074-group-actions-sets/research.md) |
+| `AlgAss(R)` | 0 | [spec](075-associative-unital-algebras/spec.md) | [research](075-associative-unital-algebras/research.md) |
+| `Bialg(R)` | 0 | [spec](076-bialgebras-and-hopf-algebras/spec.md) | [research](076-bialgebras-and-hopf-algebras/research.md) |
+| `Bimod(R,S)` | 0 | [spec](077-bimodules/spec.md) | [research](077-bimodules/research.md) |
+| `Graded(Mod_R)` | 0 | [spec](078-graded-modules/spec.md) | [research](078-graded-modules/research.md) |
+| `Filtered(Mod_R)` | 0 | [spec](079-filtered-modules/spec.md) | [research](079-filtered-modules/research.md) |
+| `Super(Mod_R)` | 0 | [spec](080-super-modules/spec.md) | [research](080-super-modules/research.md) |
+| `Ch(Mod_R)` | 0 | [spec](081-complexes-modules/spec.md) | [research](081-complexes-modules/research.md) |
+| `Top` | 0 | [spec](082-topological-spaces/spec.md) | [research](082-topological-spaces/research.md) |
+| `MetricSpaces` | 0 | [spec](083-metric-spaces/spec.md) | [research](083-metric-spaces/research.md) |
+| `Fun(BG,Mod_R)` | 0 | [spec](084-group-modules/spec.md) | [research](084-group-modules/research.md) |

@@ -1,0 +1,5 @@
+# Modules with group action — implementation research
+
+## Version 0
+
+Reuse Sage Extensions [group_modules](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/modules/group_modules/group_modules.py) and [group action functors](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/functors/group_actions.py), including action_of, module_invariants, module_coinvariants, trivial action, restriction and the actual adjunction maps. Native GAP supplies finite group generators/maps and the selected module presentation computes the exact kernels and quotients. GAP and Oscar representation routines, Macaulay2 module computations and CAP diagram algorithms are real alternatives; the existing action and scalar maps eliminate a new representation layer. No semisimplicity assumption: invariants and coinvariants are different constructions, particularly over nonsemisimple coefficient rings. Equivariance gives the restrictions and descents directly.
