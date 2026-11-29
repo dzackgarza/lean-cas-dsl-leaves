@@ -6,6 +6,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
+The [original statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md#catenumerated_sets-enumeratedsets) records the concrete consumers of the mathematical rows, with the full [source statement routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json) and [spike computations](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.json). The old schedule and route-home convention are historical evidence, not the present owner or version rule. Use the actual accepted declaration and its retained map/parameter dependencies in the API below.
+
 **@0.** [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Selected ranking and inverse maps, positions and order; [045-countable-sets](../045-countable-sets/spec.md) and [001-sets](../001-sets/spec.md).
 
 **@1.** [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Actual finite progression/singleton ranking → actual primitive/selection value; [001-sets](../001-sets/spec.md)@4/@5.

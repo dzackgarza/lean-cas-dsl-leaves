@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+The [original statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md#catboolean_algebras-booleanalgebras) records the concrete consumers of the mathematical rows, with the full [source statement routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json) and [spike computations](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.json). The old schedule and route-home convention are historical evidence, not the present owner or version rule. Use the actual accepted declaration and its retained map/parameter dependencies in the API below.
+
 **@0.** [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas). Required closure: Selected power object and actual point/subset predicates in [001-sets](../001-sets/spec.md) and [006-subobjects-sets](../006-subobjects-sets/spec.md).
 
 **@1.** [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [ellipses.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/ellipses.cas). Required closure: Selected power object and actual point/subset predicates in [001-sets](../001-sets/spec.md) and [006-subobjects-sets](../006-subobjects-sets/spec.md).

@@ -8,6 +8,8 @@ Implement the specified category versions through their complete accepted interf
 
 ## Workload and dependency closure
 
+The [original statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md#catcore_subobjects_modules_r) records the concrete consumers of the mathematical rows, with the full [source statement routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json) and [spike computations](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.json). The old schedule and route-home convention are historical evidence, not the present owner or version rule. Use the actual accepted declaration and its retained map/parameter dependencies in the API below.
+
 **@0.** [linear_algebra.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/linear_algebra.cas). Required closure: Actual subobject core comparison → domain rank, quotient index where selected. [028-subobjects-modules-r](../028-subobjects-modules-r/spec.md)@0, [030-core-modules-r](../030-core-modules-r/spec.md) and [003-cardinals](../003-cardinals/spec.md).
 
 **@1.** [lattices.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/lattices.cas), [calculus-series.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/calculus-series.cas). Required closure: Actual subobject core comparison → domain rank, quotient index where selected. [028-subobjects-modules-r](../028-subobjects-modules-r/spec.md)@1, [030-core-modules-r](../030-core-modules-r/spec.md) and [003-cardinals](../003-cardinals/spec.md).

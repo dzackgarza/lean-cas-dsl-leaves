@@ -37,6 +37,42 @@ foundation. Do not spend the initial specification work on e.g. a
 Picard–Fuchs algorithm or an indefinite cusp enumeration when quotient
 maps, tensor mediators or scalar change are still unspecified.
 
+### Deriving an introduction version from required computations
+
+The [original operation-level category scope](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
+is the existing backward derivation of the original fixed and recovered
+spike questions. Use its actual source statements and required maps as
+the starting requirements, not the archived layer ordering. Start from
+a mathematical assertion together with its preceding selected
+definitions and subsequent uses of results. Identify the actual
+mathematical operation, inputs, result category, required morphisms,
+selected lifts and comparison data. Close those requirements under the
+actual parameter, construction and map dependencies; reuse an existing
+formal composite wherever it supplies the result. The first version
+needed by that closure introduces the operation at the corresponding
+concrete domain.
+
+Basic common-CAS functionality is an independent concrete source of
+requirements, in addition to spike recovery. The native construction
+evidence below and the category-local actual source/API references
+establish that additional domain. A category which does not occur in the
+spike is not thereby a prerequisite for spike recovery. Its early
+foundation work co-develops with the actual interfaces it consumes.
+A mathematically possible operation without a required source computation,
+native construction obligation or dependency of one of these is not a
+reason to introduce a computational version. In particular, recovering
+a determinant does not require gluing lattices, and recovering a
+finite group action does not require classifying all arithmetic groups.
+
+The archived ceiling questions distinguish valid mathematical operations
+from limitations of the old evaluator. The existing later requirements
+remain due, including FR-010 and FR-078; their readings and admitted
+concrete computations are specified at the relevant category owner.
+A historical refusal is not by itself a promise of arbitrary algorithms
+on all domains. This keeps the actual spike recovery, basic native
+interoperability and later parity/consumer scope distinct without
+inventing a second mathematical API.
+
 ### Native categorical-construction evidence
 
 Sage's actual construction surface is useful evidence of the ordinary
