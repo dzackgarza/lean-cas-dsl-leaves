@@ -12,6 +12,8 @@ Implement the specified category versions through their complete accepted interf
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
+**Concrete native-source demand.** [test_cardinal_and_ordinal_order_morphisms.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_cardinal_and_ordinal_order_morphisms.sage) and the independent [ordered-cardinals-ordinals-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordered-cardinals-ordinals-v0.cas): Composition and arithmetic of actual order arrows, including absent reverse arrow.
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -21,6 +23,8 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Cardinalities is the category of the preorder (Cardinal,≤). For κ,λ∈Ob(Cardinalities), decide κ≤λ on admitted finite/ℵ₀ inputs. The mathematical hom is the unique κ⟶_Cardinalities λ admitted by κ≤λ. Id and composition use reflexivity/transitivity. A computational decision is distinct from the proof needed to construct that arrow. | Foundation/Cardinality: actual preorder category on Cardinal; cardinalities_hom_iff. Require typed decided comparison where computation is demanded; a true computed Boolean is not itself a proof of an inequality. |
 | @0 | For κ=λ the equality arrow in Disc(Cardinal) maps to the actual inequality arrow by CardinalsToCardinalities. Compare the actual cardinal denotations. | fun.cardinals.to_cardinalities is Cardinals-owned; no duplicate ordering based on wire tags. |
 | @0 | Compare the admitted finite and countable cardinals using the actual cardinal order; preserve the finite-cardinal/natural comparison. | Cardinals@0/@1; actual rank and cardinality comparisons. |
+
+| @0 | Cardinal sum and product act on actual pairs of inequality arrows by monotonicity. On the positive-base domain, exponentiation also acts on pairs of inequalities: for 0<a≤b and c≤d, a^c≤b^d. Use the actual arithmetic and order proofs, retaining the output inequality, not a comparison of tags. | Injections of representatives induce disjoint-union/product injections; for powers, extend along the exponent injection using a chosen element of the nonempty larger base. Independence of the choice follows because the target is thin. |
 
 ## Version 0
 

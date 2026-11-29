@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Basic group action, fixed-point and orbit machinery; these are first-order categorical constructions, not specialized lattice stabilizers. Depends on Groups@0, Sets@1, Subobjects(Groups)@0.
 
+**Concrete native-source demand.** [test_g_sets_torsor_archive.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/groups/test_g_sets_torsor_archive.sage) and the independent [group-actions-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/group-actions-v0.cas): Distinguish regular and trivial action on three points, their equivariant mapping objects, and the actual unique transporter.
+
 ## Mathematical API
 
 | Since | Categorical signature and required domain | Formal interface |

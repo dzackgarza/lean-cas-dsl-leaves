@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Order type is a core invariant, not an unrestricted order-preserving-map invariant. Depends on WellOrderedSets, Ordinals.
 
+**Concrete native-source demand.** [test_ordinals_archive_reconciliation.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_ordinals_archive_reconciliation.sage) and the independent [ordered-cardinals-ordinals-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordered-cardinals-ordinals-v0.cas): Order type distinguishes ordinary ordinal products even when cardinals agree.
+
 ## Mathematical API
 
 Use the [categorical notation](../README.md#mathematical-api-notation).

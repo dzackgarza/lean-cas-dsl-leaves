@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Ordinary order classifiers and actual order/encoding comparisons. Depends on LinearOrders, Sets, Cardinalities.
 
+**Concrete native-source demand.** [test_natural_numbers_and_finite_ordinals.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_natural_numbers_and_finite_ordinals.sage) and the independent [ordered-cardinals-ordinals-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordered-cardinals-ordinals-v0.cas): Finite selected order, order isomorphism to its ordinal and the actual named natural order.
+
 ## Mathematical API
 
 Use the [categorical notation](../README.md#mathematical-api-notation).

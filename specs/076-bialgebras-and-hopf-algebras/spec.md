@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 The Sage C.Algebras(R) construction is free linearization, not generic algebra objects. The monoid case genuinely lands in bialgebras. Depends on Monoids/Groups, Modules and AlgAss(R).
 
+**Concrete native-source demand.** [test_group_algebra_functor_archive.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/algebras/test_group_algebra_functor_archive.sage) and the independent [group-algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/group-algebra-v0.cas): Actual augmentation, group inclusion, norm element, coalgebra and linear extension of an actual group map.
+
 ## Mathematical API
 
 | Since | Categorical signature and required domain | Formal interface |

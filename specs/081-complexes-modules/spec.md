@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Elementary homological machinery follows ordinary module calculus. Depends on GradedModules, Modules@1 and module arrows; no geometric cohomology prerequisites.
 
+**Concrete native-source demand.** [test_cochain_complexes.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_cochain_complexes.sage) and the independent [complexes-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/complexes-v0.cas): Selected cycles, boundaries, quotient and actual cycle-class maps in two different integral complexes.
+
 ## Mathematical API
 
 | Since | Categorical signature and required domain | Formal interface |

@@ -7,6 +7,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
+**Independent mathematical continuation.** [`graded-filtered-v0.cas`](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/graded-filtered-v0.cas) exercises actual selected objects, maps and equations on the stated concrete domain. The native evidence and implementation comparison are in [research.md](research.md).
+
 Basic Sage Super and SignedTensorProducts construction classes; depends on graded modules and tensor algebra.
 
 ## Mathematical API

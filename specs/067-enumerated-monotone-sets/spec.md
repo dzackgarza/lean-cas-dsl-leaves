@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Basic chosen enumeration versus underlying ordered structure. Depends on EnumeratedSets, WellOrderedSets and actual maps.
 
+**Concrete native-source demand.** [test_natural_numbers_and_finite_ordinals.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_natural_numbers_and_finite_ordinals.sage) and the independent [ordered-cardinals-ordinals-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordered-cardinals-ordinals-v0.cas): Use the actual ranking and monotone map, not provider order.
+
 ## Mathematical API
 
 Use the [categorical notation](../README.md#mathematical-api-notation).

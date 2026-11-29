@@ -9,6 +9,8 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 Basic Sage Graded and ModulesWithBasis.Graded construction; tensor algebra and parity refinements depend on it. Depends on Modules and AlgAss(R) co-developed.
 
+**Concrete native-source demand.** [test_graded_modules_archive.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_graded_modules_archive.sage) and the independent [graded-filtered-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/graded-filtered-v0.cas): Distinct homogeneous components and actual degree-preserving maps.
+
 ## Mathematical API
 
 | Since | Categorical signature and required domain | Formal interface |

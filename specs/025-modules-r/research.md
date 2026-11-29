@@ -81,3 +81,5 @@ of arrow sources maps into the direct sum of vertices by the two
 incidence maps with opposite signs. Its cokernel is the colimit.
 This uses native biproduct, kernel and cokernel, with no separate general
 diagram algorithm for modules.
+
+Use the actual degree-d module outputs, including divided powers, from the selected [native powers research](../075-associative-unital-algebras/research.md#version-0). The source-backed quotient relations, invariant comparison and polarization supply the retained maps; the finite free comparison is not a statement about arbitrary torsion modules. This is part of ordinary module machinery, not a prerequisite to early integral scalar arithmetic.
