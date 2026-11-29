@@ -14,6 +14,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Use Sage FGP_Module for actual integer quotient presentation and Sage Extensions [presentation source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/finitely_generated/finitely_presented_modules.py) for normalized relation maps and actual annihilator. For free rank use the free basis cardinal; for torsion quotient use the actual rank/cardinal distinction. Do not return determinant as a surrogate ideal or module.
 
+The selected Smith presentation gives the free/torsion comparison and actual isomorphisms; existing Sage Extensions supplies the torsion and quotient maps and annihilator_of. A chosen isomorphism is obtained by composing the two actual presentation comparisons, not by equating invariant lists. The ordinary mixed integral domain is required here.
+
 ## Version 2
 
 **Required use and dependencies.** #7 mixed integral module invariants and point annihilator; #9 Fitting/rank-locus computations of finite presented modules.

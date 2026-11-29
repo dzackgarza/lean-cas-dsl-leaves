@@ -19,4 +19,4 @@ Basic module scalar parameters, left/right action and tensor coherence; not a re
 
 ## Version 0
 
-Finite free and explicitly presented elementary modules over the admitted scalar rings. Include the regular bimodule over Mat₂(ℚ) and the nonsymmetric ℚ(i) bimodule whose right action is conjugate-twisted. Keep both scalar actions explicit.
+Finite free central bimodules over the admitted commutative rings, and finite-dimensional bimodules over the specified finite-dimensional ℚ-algebras with actual commuting ℚ-linear actions. Relative tensor on the latter uses the actual balanced quotient of the tensor over ℚ. Include the regular bimodule over Mat₂(ℚ) and the nonsymmetric ℚ(i) bimodule whose right action is conjugate-twisted. Keep both scalar actions explicit.

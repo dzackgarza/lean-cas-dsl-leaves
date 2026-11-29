@@ -14,6 +14,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Polynomial derivative kernel is the constants inclusion under the selected QQ[x] linearity; use native polynomial derivative/integral for coordinates, with that formal comparison. For integral maps use Sage FGP_Module hom/kernel/image/lift and existing Sage Extensions cokernel_morphism/projection; retain actual relation module and maps. For the polynomial derivative use the actual QQ-linear constants map, not a polynomial-coefficient presentation; those presentations belong to @2.
 
+The complete ordinary integral presentation arrow calculus is introduced here, including short-complex cycles/boundaries and their quotient; use the actual finite integral relation maps and native lift routines. @2 extends the coefficient/derived domains, not these basic constructions.
+
 ## Version 2
 
 **Required use and dependencies.** #7 misc.sage Tor/Ext and mixed integral matrix examples, and #9 presented relation maps.

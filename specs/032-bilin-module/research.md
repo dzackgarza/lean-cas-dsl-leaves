@@ -8,6 +8,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Use native Sage exact module/linear map operations to restrict a pairing by the actual kernel/submodule inclusion i:K→M. In coordinates pull back each value component by iᵀB_j i; retain actual i and the value W. Use selected coordinate comparison to factor maps through the restriction. Reuse sage_bilinear_lift.py and Sage Extensions form_modules.py. A degenerate restriction is a valid formed object even when it cannot be admitted as a nondegenerate lattice.
 
+For the ordinary finite-free field form, compute the actual curried adjoint from the native linear map on its tensor and selected Hom coordinates; radicals and orthogonal complement are the corresponding actual native kernels, including both handed choices. Orthogonal sum uses the selected direct sum and its component pairings. A form descends through a quotient precisely when the relation submodule lies in both radicals: replacing a representative changes the pairing only by terms with a relation argument. The existing native module, tensor and quotient interfaces supply these maps; no independent lattice algorithm is required. Later integral/isotropic-reduction domains retain their obligations at @2.
+
 ## Version 1
 
 **Required use and dependencies.** RX-LIFT both full continuations, actual ChangeValue_α/baseChange_q, comparison forward/backward and nonzero factor. Requires Arrows(BilinModule)@1 and ordinary module maps.

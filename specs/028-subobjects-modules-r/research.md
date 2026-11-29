@@ -14,6 +14,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Use actual polynomial constants inclusion and native Sage free integer submodules (HNF/Smith as needed with transforms). The polynomial constants inclusion is a QQ-linear map. For polynomial-coefficient presentations in the later domain use the selected Sage Extensions image and kernel inclusions described in Modules@2; never compare integral submodules only by rational spans. Saturation, when required by the later primitive embedding, is the native saturated submodule with actual inclusion and quotient, rather than integer rank alone.
 
+For every admitted finite integral presentation, reuse the existing torsion_submodule, subobject_on, actual image/kernel and relation-lift operations from the [module comparison](../025-modules-r/research.md). Native integer matrix/Smith transformations retain actual inclusions and free-cover maps, not just invariant factors. The finite group invariant submodule uses the supplied action maps (common kernel); coinvariant relations use their images. These operations do not wait for a specialized lattice example.
+
 ## Version 2
 
 **Required use and dependencies.** #7 module_methods: 2Z,3Z, intersection 6Z, generated submodule and actual inclusion; torsion and invariant submodules and coinvariant relation.

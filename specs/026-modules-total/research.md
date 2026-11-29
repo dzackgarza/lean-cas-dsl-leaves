@@ -8,6 +8,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** For q:Z→Z/n use the actual native Zmod(n) parent and q as the scalar action r·x=q(r)x; do not reinterpret as a free Z-module. The total object/map, cartesian arrow and reindexing comparisons are formal actions on the same native data. Preserve q and the selected module map; native coercion does not determine which scalar map was chosen. Reuse Sage Extensions [base_change.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/base_change.py) and the existing [fibered_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/fibered_modules.py) where their interfaces supply these operations.
 
+**Elementary scalar change.** For finite free modules use the existing base-change operation on the selected coefficient hom and basis images, preserving the unit and counit and the actual cartesian/cocartesian presentations. Use [Modules over rings via extension](../071-modules-over-rings-ext/spec.md) for the actual extension category. For non-flat coefficient changes, the ordinary tensor observation does not assert an exact functor.
+
 ## Version 1
 
 **Required use and dependencies.** #7 finite presented base change, including Z→F2, Z→Q and stated localizations; needed by lattice scalar extension and #9 relative affine geometry.

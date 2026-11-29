@@ -14,6 +14,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For the later exact polynomial-coefficient presentations use the existing Sage Extensions quotient and relation maps (Modules@2), not another subquotient representation. Compute two directions of the comparison using actual relations, not only invariant factors.
 
+Use the existing torsion_free_quotient_projection and actual coinvariant quotient in the selected presentation pipeline; retain the actual projection and relation map. For a free quotient, lift its chosen basis along the epi to obtain the selected section. The split comparison follows from the defining section and kernel equations. This is the ordinary finite integral domain; @2 extends the selected coefficient/derived domain.
+
 ## Version 2
 
 **Required use and dependencies.** #7 mixed integral module, canonical torsion-free quotient, coinvariants, actual selected splitting and Tor/Ext homology.

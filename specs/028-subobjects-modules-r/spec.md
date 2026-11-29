@@ -29,8 +29,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For f:M→N, inverse image of T↪N is pullback, direct image of S↪M is im(f∘i_S); give actual squares/factorization and the adjunction on fixed-ambient submodule posets. For S⊆T⊆M return the unique inclusion S→T, and quotient T/S with the actual projection and induced mono into M/S. | Mathlib Submodule.map/comap, quotient and third-isomorphism comparison; actual linear maps. |
 | @0 | For a finite family a:S→U(M), span is im(F_R(S)→M) with free cover and inclusion. For y∈M decide membership via factorization through that inclusion; select coefficients in the fibre of the free cover when asked. Choose a generating cover or (on admitted free domains) a basis framing, retain both maps of any coordinate iso. Linear independence is injectivity of the free extension, spanning is epimorphy, basis iff both. | FOUNDATIONS §§13,73–74; FreeCover/BasedModule comparison and actual span membership. |
 | @1 | Extend mono-arrow objects, span and equality where admitted to the actual polynomial constants and integral submodules and retain the selected inclusions and map actions. | Same mathematical signatures, actual integer relation/inclusion data. Use the separately admitted polynomial/integral presentations, not rationalization. |
-| @1 | Extend sum/intersection, map/comap, inclusion, generating covers and quotients to exact integral and polynomial module presentations. Over a PID, saturation of S in a finite free M is {m:∃r≠0,rm∈S} with actual inclusion and quotient; compute it via fraction-field span intersected with M. Primitive iff M/S torsion-free. Preserve integral submodules rather than comparing only rational spans. | FOUNDATIONS §28.1, §§73–78; PID submodule and saturation constructions. |
-| @2 | For a selected free splitting of the torsion-free quotient, retain the actual section, projection and comparison of the biproduct decomposition; a free part as an embedded submodule is chosen, not canonical. For a supplied subspace complement retain its actual splitting data. | #7 corrected mixed integral module examples; FreeCover/Coord actual maps. |
+| @1 | Extend sum/intersection, map/comap, inclusion, generating covers and quotients to exact integral module presentations. Over ℤ, saturation of S in a finite free M is {m:∃r≠0,rm∈S} with actual inclusion and quotient; compute it via fraction-field span intersected with M. Primitive iff M/S torsion-free. Preserve integral submodules rather than comparing only rational spans. | FOUNDATIONS §28.1, §§73–78; PID submodule and saturation constructions. |
+| @1 | For a selected free splitting of the torsion-free quotient, retain the actual section, projection and comparison of the biproduct decomposition; a free part as an embedded submodule is chosen, not canonical. For a supplied subspace complement retain its actual splitting data. | #7 corrected mixed integral module examples; FreeCover/Coord actual maps. |
+| @2 | Extend generated submodule, sum/intersection, map/comap, quotient relations and selected solution/cover operations to the admitted polynomial coefficient presentations of Modules@2. Retain the actual kernel and inclusion, including the coefficient cover. | Same intrinsic module subobject construction; polynomial relation operations of Modules@2. |
 
 ## Version 0
 
@@ -38,11 +39,11 @@ Finite-dimensional rational subspaces as actual submodules with their inclusion 
 
 ## Version 1
 
-Extend to the selected polynomial constants submodule and exact integral free-module subobjects, including the inclusions and kernel/image maps required by the formed/lattice constructions. Compare actual submodules via their selected inclusions; include the finite presented quotient maps and factorization/mediator actions when demanded. Do not replace an integral submodule with its rational span.
+All selected finite integral presentations and their submodule, torsion, invariant and coinvariant relation constructions with actual inclusions; include sum/intersection, map/comap, saturation in finite free ℤ-modules, membership/lifts, and chosen splitting comparisons. The ℚ-linear constants submodule is admitted with the polynomial-module domain of Modules@1. Compare actual integral submodules, not their rational spans.
 
 ## Version 2
 
-The selected integral submodules in #7, with intersections and their maps, torsion inclusions, invariant/coinvariant and quotient relation comparisons, and chosen free splittings; co-develop Modules@2 and Quotients(Modules)@2.
+Extend to the actual selected polynomial-coefficient presentation submodules and their relation and cover maps, and retain the later #7/#8/#9 continuations at the declared domains. The ordinary finite integral submodule calculus and selected splitting belong to @1.
 
 ## Implementation and verification
 

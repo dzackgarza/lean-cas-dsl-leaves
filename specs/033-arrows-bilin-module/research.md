@@ -8,6 +8,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Selected computation.** Use the selected actual underlying linear map and restriction pairing, module kernel/inclusion, and native coordinate solve for the factor. For a supplied compatible factor return the actual map Y→B′ satisfying both projection equations. Reuse sage_bilinear_lift.py native exact Sage linear-map routines, not its example-specific outputs.
 
+For a fixed-value form-preserving map f, ker f lies in both radicals, since b(x,y)=c(fx,fy). Use native module kernel and image, descend b to M/ker f and restrict c to the image. The actual coimage-to-image isomorphism preserves these pairings by that equality; retain its two maps. This ordinary finite-free field case does not wait for #8.
+
 ## Version 1
 
 **Required use and dependencies.** rx-lift-prescribed-stages.cas and rx-lift-source-comparison.cas: actual two stages, both maps of the cone-source comparison, composition and the unique nonzero second factor. Depends on BilinModule@1, Subobjects(BilinModule)@1 and actual functor action.
