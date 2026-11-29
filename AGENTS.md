@@ -7,6 +7,14 @@ preserves historical design discussion, not a competing authority.
 
 Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and released contract. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
 
+Begin with the ordinary construction domains in the
+[kernel roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md):
+finite diagram and map operations, elementary algebra and module calculus,
+actual quotients/presentations, tensor, actions and scalar change, and the
+basic grading and complex domains. Use the local native comparison before
+selecting a realization. Later specialized research algorithms extend these
+working interfaces rather than determine the first implementation frontier.
+
 A leaf implements one version of a category's declared interface. The purpose
 is to expose existing mathematical software through that interface with
 minimal additional implementation code.
