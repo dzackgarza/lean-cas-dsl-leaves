@@ -3,7 +3,16 @@
 The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
 preserves historical design discussion, not a competing authority.
 
-## Implement a category
+## Specify, plan and implement a category
+
+When specifying a category, derive its API backwards from the actual
+mathematical workloads and common-CAS constructions, closing their
+parameter, map, comparison and result dependencies. Read the
+[existing source research and specification procedure](specs/README.md#deriving-an-introduction-version-from-required-computations).
+Compare every credible native implementation on that concrete domain
+before selecting one; record the actual alternatives and source evidence
+in the category-local research. Keep planning distinct from implementation.
+For provider implementation, consume the published interface independently.
 
 Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and released contract. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
 
