@@ -1,6 +1,6 @@
 # Magmas category implementation
 
-Category: `cat.magmas`.
+Category: `cat.magmas`. **Original source demand:** `cat.magmas`: [reconstructed_extensions_20261024.complete.lift.whole_formed_equation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L22).
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
@@ -22,7 +22,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | For X∈Ob(Sets), m:X×X⟶X, (X,m)∈Ob(Magmas) in the actual total of the binary-operation classifier. For (Y,n), f:X⟶Y satisfying f∘m=n∘(f×f) determines (X,m)⟶_Magmas(Y,n). | clf.sets.binary_operation total category and actual map law; required selected finite-table constructor exposure. |
+| @0 | For X∈Ob(Sets), m:X×X⟶X, (X,m)∈Ob(Magmas) in the actual total of the binary-operation classifier. For (Y,n), f:X⟶Y satisfying f∘m=n∘(f×f) determines (X,m)⟶_Magmas(Y,n). | clf.sets.binary_operation total category and actual map law; required selected finite-table constructor exposure. **Original source demand:** `clf.sets.binary_operation`: [reconstructed_extensions_20261024.complete.lift.whole_formed_equation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L22). |
 | @0 | For M∈Ob(Magmas), its selected binary operation m_M:U(M)×U(M)⟶U(M). The classifier forget functor Magmas⥤Sets acts on M and its actual multiplication-preserving arrows. | Required general magma operation and agreement with selected monoid multiplication; clf.sets.binary_operation classifier-forget object/map action. No associativity or unit required. |
 | @0 | Evaluate a selected binary operation on its actual two inputs; a parenthesized composite is an actual composite of such evaluations. | algebra-v0.cas nonassociativity; FOUNDATIONS 8.1/8.5. |
 | @0 | A magma homomorphism is a supplied map preserving the selected binary operation. Check the finite-table relation when admission requires it; compose and evaluate the actual map. | algebra-v0.cas GroupMap; RX05 actual forgetful map action. |
@@ -36,4 +36,4 @@ Finite supplied operation tables and their actual multiplication, homomorphism a
 
 Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.
 
-The structural forget edge used by the original source routes is forget[clf.sets.binary_operation]; it is the selected classifier projection, not a further native operation or an independent object search.
+The structural forget edge used by the original source routes is forget[clf.sets.binary_operation]; it is the selected classifier projection, not a further native operation or an independent object search. **Original source demand:** `forget[clf.sets.binary_operation]`: [calculus.integral_sine](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/calculus.cas#L14).

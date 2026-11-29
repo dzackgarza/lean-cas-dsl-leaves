@@ -1,6 +1,6 @@
 # Semigroups category implementation
 
-Category: `cat.semigroups`.
+Category: `cat.semigroups`. **Original source demand:** `cat.semigroups`: [reconstructed_extensions_20261024.complete.lift.whole_formed_equation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L22).
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
@@ -22,7 +22,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | For a magma (X,m) with associative m, construct the corresponding object of Semigroups, the total of the associativity classifier. Its maps are actual multiplication-preserving arrows of the underlying magmas. | clf.magmas.associative total category; expose the actual associative finite-table constructor and map if absent. |
+| @0 | For a magma (X,m) with associative m, construct the corresponding object of Semigroups, the total of the associativity classifier. Its maps are actual multiplication-preserving arrows of the underlying magmas. | clf.magmas.associative total category; expose the actual associative finite-table constructor and map if absent. **Original source demand:** `clf.magmas.associative`: [reconstructed_extensions_20261024.complete.lift.whole_formed_equation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L22). |
 | @0 | The classifier forget functor Semigroups⥤Magmas retains the actual chosen multiplication m_S:U(S)×U(S)⟶U(S) and the underlying morphism. Use that morphism for multiplication. | clf.magmas.associative forget; use Magmas@0, not a second multiplication algorithm. |
 | @0 | On admitted finite tables the property is ∀x,y,z, m(m(x,y),z)=m(x,m(y,z)). The decision is a decision of this proposition, not a new Semigroup object or formal proof. | Registered classifier; computed decision distinct from evidence. |
 | @0 | For a selected associative multiplication the nonempty ordered finite fold is its coherent finite-arity extension. A unit belongs to the monoid refinement. | algebra-v0.cas; RX05 and selected powers/folds. |
@@ -36,4 +36,4 @@ Selected associative tables and their operation/fold action; admit associativity
 
 Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.
 
-The structural forget edge used by the original source routes is forget[clf.magmas.associative]; it is the selected classifier projection, not a further native operation or an independent object search.
+The structural forget edge used by the original source routes is forget[clf.magmas.associative]; it is the selected classifier projection, not a further native operation or an independent object search. **Original source demand:** `forget[clf.magmas.associative]`: [calculus.integral_sine](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/calculus.cas#L14).

@@ -1,6 +1,6 @@
 # Linear Orders category implementation
 
-Category: `cat.linear_orders`.
+Category: `cat.linear_orders`. **Original source demand:** `cat.linear_orders`: [reconstructed_extensions_20261024.complete.rx01.ordinary_relation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx01-selected-orders.cas#L12).
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
@@ -22,10 +22,10 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. |
+| @0 | For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order. | obj.linear_orders.fin_ordinary, obj.linear_orders.fin_reverse. **Original source demand:** `obj.linear_orders.fin_ordinary`: [reconstructed_extensions_20261024.complete.rx01.ordinary_cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx01-selected-orders.cas#L6); `obj.linear_orders.fin_reverse`: [reconstructed_extensions_20261024.complete.rx01.ordinary_cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx01-selected-orders.cas#L6). |
 | @0 | For X∈Ob(Sets) with a supplied total partial-order relation, construct the actual LinOrd object L; monotone f:U(L)⟶U(K) determines a morphism L⟶_LinearOrders K. | LinOrd; required general finite relation constructor only on admitted explicit tables. |
-| @0 | For L∈Ob(LinearOrders), le_L,lt_L:U(L)×U(L)⟶Ω. The actual functors LinearOrders⥤PartialOrders and LinearOrders⥤Sets act on the selected objects and monotone maps. | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. |
-| @1 | The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. |
+| @0 | For L∈Ob(LinearOrders), le_L,lt_L:U(L)×U(L)⟶Ω. The actual functors LinearOrders⥤PartialOrders and LinearOrders⥤Sets act on the selected objects and monotone maps. | op.linear_orders.le, op.linear_orders.lt, fun.linear_orders.to_partial_orders, fun.linear_orders.forget; whole selected order and map. **Original source demand:** `fun.linear_orders.forget`: [reconstructed_extensions_20261024.complete.rx01.ordinary_cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx01-selected-orders.cas#L6); `op.linear_orders.le`: [comprehension.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/finite_sets.cas#L49); `op.linear_orders.lt`: [factorization.approximation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/factorization.cas#L22). |
+| @1 | The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points. | obj.linear_orders.naturals, obj.linear_orders.integers, obj.linear_orders.rationals, obj.linear_orders.reals; exact rational/algebraic real comparisons. **Original source demand:** `obj.linear_orders.integers`: [comprehension.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/finite_sets.cas#L49); `obj.linear_orders.naturals`: [C12.1](https://github.com/dzackgarza/lean-cas-dsl/blob/73bfb11/SPEC.md#L93); `obj.linear_orders.reals`: [factorization.approximation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/factorization.cas#L22). |
 
 ## Version 0
 

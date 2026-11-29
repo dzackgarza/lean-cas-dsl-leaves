@@ -1,6 +1,6 @@
 # Finite Sets category implementation
 
-Category: `cat.finite_sets`.
+Category: `cat.finite_sets`. **Original source demand:** `cat.finite_sets`: [refinement.finite_product_card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/category-versions/b0-required-positives.cas#L12).
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
@@ -24,9 +24,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | For n∈ℕ, finiteFin(n)=FintypeCat.of(Fin n)∈Ob(FiniteSets). Admitted finite carrier X with its actual Fintype structure is a FintypeCat object in FiniteSets; its forgetful functor to Sets returns the carrier X and sends a finite-set morphism to its actual function. | obj.finite_sets.fin; clf.sets.finite and its forgetful action; formal finite witness. |
-| @0 | For X,Y∈Ob(FiniteSets) with decidable equality on U(X), and L∈List(U(X)×U(Y)) listing each first coordinate exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with the prescribed function graph. | graph.finite_sets; actual total graph and finite endpoints. |
-| @0 | Finiteness is the mathematical property Finite X of X∈Ob(Sets); evaluate the selected declared decision and admit the refinement using the actual formal finite structure. | prop.is_finite; source mathematical classification; decision and proof admission distinct. |
+| @0 | For n∈ℕ, finiteFin(n)=FintypeCat.of(Fin n)∈Ob(FiniteSets). Admitted finite carrier X with its actual Fintype structure is a FintypeCat object in FiniteSets; its forgetful functor to Sets returns the carrier X and sends a finite-set morphism to its actual function. | obj.finite_sets.fin; clf.sets.finite and its forgetful action; formal finite witness. **Original source demand:** `clf.sets.finite`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59); `obj.finite_sets.fin`: [finite_sets.card.three](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L52). |
+| @0 | For X,Y∈Ob(FiniteSets) with decidable equality on U(X), and L∈List(U(X)×U(Y)) listing each first coordinate exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with the prescribed function graph. | graph.finite_sets; actual total graph and finite endpoints. **Original source demand:** `graph.finite_sets`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59). |
+| @0 | Finiteness is the mathematical property Finite X of X∈Ob(Sets); evaluate the selected declared decision and admit the refinement using the actual formal finite structure. | prop.is_finite; source mathematical classification; decision and proof admission distinct. **Original source demand:** `prop.is_finite`: [reconstructed_extensions_20261024.complete.rx04.ambient_not_finite](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx04-square-bound.cas#L23). |
 | @0 | For selected finite product/coproduct diagrams in FiniteSets, return their actual finite apex objects and projections/injections in FiniteSets, and the selected mediating arrows. Use the actual inherited/created finite limit data. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
 | @0 | For X finite, select a point of Iso(Fin(n),U(X)) when a finite enumeration is demanded, and retain both maps. The finite function object Y^X and power objects carry their actual finite refinement. Enumerate only through the selected finite structure. | Core(Sets), EnumeratedSets and FintypeCat. |
 | @0 | The selected finite structures lift all finite diagram constructions of finite carriers (Sets@1), their legs, images, quotient maps and mediators. An enumeration is a further chosen equivalence with Fin(n), not the finiteness property. | Finiteness is closed under finite products, coproducts, subsets and quotients. Use the actual finite classifiers and their forgetful comparisons. |
@@ -34,7 +34,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @1 | FiniteToCountable : FiniteSets⥤CountableSets with the actual carrier and map actions. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
 | @1 | Extend finite admission, graph construction and forgetful actions to the named finite objects and the actual finite limit outputs. | Same declarations. |
 | @1 | For the selected pullback and bounded-square subobjects use their finite extents and actual classifier lifts. | finite_sets.cas; RX04. |
-| @1 | The selected bounded-square extent is the actual finite object of integers satisfying its bound predicate, and its forgetful map compares it with that same extent. | obj.finite_sets.integer_square_bound; forget[clf.sets.finite]; RX04. |
+| @1 | The selected bounded-square extent is the actual finite object of integers satisfying its bound predicate, and its forgetful map compares it with that same extent. | obj.finite_sets.integer_square_bound; forget[clf.sets.finite]; RX04. **Original source demand:** `forget[clf.sets.finite]`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59); `obj.finite_sets.integer_square_bound`: [reconstructed_extensions_20261024.complete.rx04.cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx04-square-bound.cas#L8). |
 
 ## Version 0
 
