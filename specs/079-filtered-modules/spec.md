@@ -19,4 +19,4 @@ Basic filtration, associated graded, and basis comparison. Depends on Modules, S
 
 ## Version 0
 
-Finite increasing filtrations by selected submodules of finite-dimensional vector spaces and finite free modules with a selected compatible basis; admit ordinary quotient comparisons without assuming a splitting for arbitrary filtrations.
+Finite increasing filtrations by selected submodules of finite-dimensional vector spaces and finite free modules with a selected compatible basis; on finite PID presentations use the already admitted inclusion and quotient domain for nonsplit flags. Admit ordinary quotient comparisons without assuming a splitting for arbitrary filtrations.
