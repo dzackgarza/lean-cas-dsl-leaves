@@ -25,3 +25,7 @@ Use Sage AA/QQbar exact algebraic point representations with the selected real/c
 Use Sage LazyPowerSeriesRing, native coefficient evaluation and finite truncation, and the actual declared quotient by the ideal (t^n), represented by its coefficient data below degree n. Use add_bigoh(n) only to compute the finite coefficients, not as a replacement for exact quotient semantics. Reuse the tested callable-coefficient API in Sets research.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+Characteristic is the generator of an ideal of ℤ, by the unique coefficient map, so the ideal determines the normalization. For a matrix over a commutative ring the finite free determinant is the scalar on its top exterior power, independent of basis; see [Stacks Project, 0FJ9](https://stacks.math.columbia.edu/tag/0FJ9) and FOUNDATIONS §14. The polynomial universal property gives evaluation and coefficient/variable change; for series a₀+a₁t+… with unit a₀, the inverse has b₀=a₀⁻¹ and b_n=−a₀⁻¹Σ_{i=1}^n a_i b_{n−i}, proving uniqueness/existence coefficientwise. Intrinsic linear invariants do not become independent set-level operations merely because an engine receives matrices.

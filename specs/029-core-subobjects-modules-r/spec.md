@@ -13,7 +13,9 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | An actual isomorphism e:S≅T in Subobjects(Mod_R) determines the arrow in its core, retaining both squares. Rank:Core(Subobjects(Mod_R))⥤Cardinals is Domain.core followed by module rank; its object value is an object of Disc(Cardinal), its map value the actual equality arrow. | Actual Core(Subobjects(Mod_R)); fun.subobjects_modules.rank, meth.subobject_dim. |
+| @0 | For actual isomorphism of inclusions i:S↪M and j:T↪N, retain the two commuting isomorphisms e:S≅T and E:M≅N. On a fixed ambient M an isomorphism over id_M exists exactly for equality of submodule images. For an ambient isomorphism E, induced transport is the actual image of E∘i, with inverse transport and comparison; compute rank and ambient/quotient rank via actual domain and quotient functors. | Subobjects(Mod_R)@0 and core of its actual functorial actions. |
 | @1 | Extend rank, selected core isomorphisms and the core of the underlying-subobject functor to the admitted integral/polynomial subobjects. | Same functor, actual coefficient ring and inclusion. Core of fun.subobjects_modules.forget retains the actual core arrow. |
+| @1 | For integral free ambient modules, compare index of full-rank submodule as the cardinal of its actual quotient; for the admitted finite quotient compute its invariant-factor presentation and actual quotient iso. Relative invariants (e.g. saturation defect) use the actual inclusion and ambient, not only the abstract isomorphism type of the domain. | Quotients(Mod_R)@1, Core(Mod_R) rank/annihilator and presentation invariants. |
 
 ## Version 0
 

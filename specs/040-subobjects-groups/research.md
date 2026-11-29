@@ -13,3 +13,11 @@ Existing manifest: 11 registrations whose input forms are associated with this c
 Reuse native GAP subgroups, kernel outputs, Size, IsFinite and IsAbelian through the existing group adapter.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+### Version 1
+
+Reuse GAP subgroup lattice, normalizer, centralizer, conjugacy, normal closure, Sylow, composition series and coset operations with their native actual groups and maps.
+
+## Mathematical basis of the API
+
+Subgroup intersection and generated union are the meet and join by inclusion. Image/preimage adjunction follows from f(H)⊆K iff H⊆f⁻¹(K). If t conjugates H to K, then every transporter element has the form tn with n∈N_G(H), and conversely. Thus transporters are cosets with a chosen point, not groups unless the actual locus contains identity. Sylow existence and the Jordan–Hölder theorem are standard finite-group results; their algorithms and actual subgroup/quotient operations are documented in [GAP ch. 39](https://docs.gap-system.org/doc/ref/chap39.html), especially §§39.3–4,39.7–11,39.17–18. The action and orbit comparisons are those of Groups@0 and FOUNDATIONS §34.

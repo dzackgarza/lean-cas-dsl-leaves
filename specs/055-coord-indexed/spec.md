@@ -1,0 +1,17 @@
+# Indexed coordinatized modules
+
+Category: `cat.coord_indexed`. Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). [Native implementation research](research.md).
+
+## Mathematical API
+
+Use the [higher-categorical API notation](../README.md#mathematical-api-notation). These are selected domain requirements of the existing formal categories, not new kernel types.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | An object is a based module e:F_R(I)≅M; its morphisms are all abstract linear maps M→N, without a basis-preservation condition. Forget is fully faithful onto its essential image, with actual morphism identity; the basis-preserving category maps faithfully into it. | Actual Coord R I and Coord.forget/fromBasedModule in Modules/TruncatedResolutions. |
+| @0 | For f:M→N between selected frames e_M,e_N, the coordinate representative is e_N⁻¹∘f∘e_M; the inverse construction sends a map A of the free sources to e_N∘A∘e_M⁻¹. These are inverse linear mapping-object comparisons. For different index fibres use the actual abstract Hom of Mod_R and this two-frame comparison, not a morphism in a fixed-index Coord fibre. | FOUNDATIONS §74.5 and actual selected free-source isomorphisms. |
+| @0 | Composition and identity of abstract maps agree with composition and identity of the coordinate maps. For a change e′_M,e′_N of frames compute A′=(e′_N⁻¹e_N) A (e_M⁻¹e′_M), retaining both comparison maps. Pull a bilinear pairing through the two tensor factors of its actual frame; Gram transformation for a single basis follows from that map. | FOUNDATIONS §§21,74,78; actual tensor and coordinate comparisons. |
+
+## Version 0
+
+Finite chosen index sets and finite free modules at the scalar domains of Modules@0; extend the same operations to the free locus of its later coefficient domains. Abstract morphisms between different selected free ranks are compared in Mod_R.

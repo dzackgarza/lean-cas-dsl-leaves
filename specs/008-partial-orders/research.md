@@ -17,3 +17,7 @@ Sage finite posets with selected relation and ordering.
 Use exact Sage integer/rational/algebraic order comparisons at the selected linear-order presentations, preserving the morphism and inclusion data. Do not re-sort a selected order.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+In a finite poset every strict inequality is a chain of covers by induction on the number of intermediate points. A linear extension exists by recursively selecting minimal points of the remaining finite poset. These need not be unique; preserve the chosen extension. Extremal bounds are unique by antisymmetry.

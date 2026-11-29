@@ -21,3 +21,7 @@ Reuse existing Sage/Singular/FLINT routines and exact domains.
 Use Sage exact AA/QQbar coefficient data and polynomial/multivariate parents, retaining native coefficient homomorphisms. Reuse the Rings@2/3 implementation choices for the actual commutative scalar, power-series and quotient parents.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+The quotient and localization universal properties determine the morphism continuations, not the engine's chosen names for generators. Over a field, polynomial division is unique because any difference q−q′ times nonzero g has degree at least deg g if q≠q′, whereas r′−r has smaller degree. A Gröbner basis is a choice of generating presentation with an order; it is not the ideal itself. See [Stacks Algebra](https://stacks.math.columbia.edu/tag/00AO) and FOUNDATIONS §§49,73–78. For ideal algorithms use existing polynomial ideal software; this specification fixes mathematical results, not an engine benchmark.

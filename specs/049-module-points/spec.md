@@ -11,7 +11,10 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | Let U:TotalModules⥤Sets be the declared underlying functor. ModulePoints=Elements(U), objects ((R,M),x:1⟶U(R,M)). A morphism over f:(R,M)⟶_TotalModules(S,N) is the actual element-category arrow with U(f)∘x=y. Projection:Elements(U)⥤TotalModules acts on objects and these arrows. | Actual elements construction over total module underlying functor and fun.module_points.projection. Preserve selected point and scalar ring. |
+| @0 | At fixed R, a module point x:*→U(M) corresponds to linear map x̃:R→M, r↦rx. The actual equivalence evaluates at 1 and extends by linearity. A map of module points over f sends x by U(f), equivalently f∘x̃=x̃′ (over a base map q use its semilinear comparison). Compute that equation on the actual selected point and map.  | FOUNDATIONS §13.3,90; actual regular-module corepresentability and elements category. |
+| @0 | Within the fibre over M, zero, addition, negation and scalar action use the actual module operations on its points. For finite family a:S→U(M), assemble its actual linear extension F_R(S)→M via the free-module adjunction, retaining its evaluation on generators. Equality of points in the fibre is equality of the generalized maps, not equality of unrelated module labels. | Mod_R and FreeCover@0; actual point operations, not addition of arbitrary elements-category objects. |
 | @1 | Extend Elements(U) and its projection to selected polynomial/integral/formed carrier points with their actual selected modules and scalar base. | Same elements construction; scalar action remains in Modules, not an independent point operation. |
+| @1 | For actual quotient or subobject points, compute image under inclusion/projection; lift a point through the selected map using its actual fibre, with full solution relation. For formed carrier points preserve the actual form projection; evaluate its pairing using the selected form map, not a separately inferred form.  | Module-arrow fibres and actual formed carrier action. |
 
 ## Version 0
 

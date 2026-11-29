@@ -15,3 +15,7 @@ Use the native implementation and retained interface described above for the sup
 Reuse actual native finite/subset maps and declared inverse comparisons on the supported named and symbolic domains; the selected ambient/inclusion survives every core action.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+With a fixed ambient bijection a, the comparison of subobject domains is forced by monicity of j and exists exactly when the images agree after transport. For finite sets, a bijection carrying one subset to another can be assembled from independent bijections of the subset and its complement, proving the finite choice criterion. FOUNDATIONS 2.5 and 4.1.

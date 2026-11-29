@@ -21,3 +21,7 @@ Reuse native finite sets and actual maps on named ambient parents, with FiniteSe
 Reuse the symbolic domain representations of Sets@4/5, selected native membership/equality decisions and actual inclusion maps. Never infer infinite-set extensional equality from finite sampling.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+A map over X to a mono j exists exactly when the source image is contained in im(j), and is unique by monicity. This proves the meet, join and inclusion comparisons. The total mono-arrow category allows changing the ambient; it is not the fixed-ambient poset. FOUNDATIONS §§4,7,46.

@@ -14,7 +14,10 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | Cardinals=Disc(Cardinal). A finite cardinal literal n denotes the object ⟨(n:Cardinal)⟩, not the natural point n. Equality is equality in this discrete category. For κ,λ∈Ob(Cardinals), require the object operation (κ,λ)↦⟨κ.as ^ λ.as⟩ (the actual Pow Cardinal Cardinal operation) on finite cardinals, and its discrete equality-arrow action. The finite result remains a cardinal. The actual functor Disc(ℕ)→Cardinals sends n to ⟨Cardinal.mk(Fin n)⟩; its image is the full finite-cardinal subcategory. It is an equivalence onto that image, by Nat.cast_injective (using the CharZero instance for Cardinal) and the definition of finite cardinal. The inverse finite observation is a point of ℕ after decoding; it is not defined on infinite cardinals. | lit.cardinals; declared equality; required finite-cardinal comparison and finite restriction of cardinal exponentiation (the actual Pow Cardinal Cardinal instance) with its actual formal signature. |
 | @0 | CardinalsToCardinalities : Disc(Cardinal)⥤Cardinalities, ⟨κ⟩↦κ, and the actual equality arrow maps to the corresponding inequality arrow. | fun.cardinals.to_cardinalities. |
+| @0 | Finite cardinal sum and product are induced by disjoint union and cartesian product of representatives. Finite indexed sums/products include zero and one for the empty family. Exponentiation is induced by function objects. All values remain cardinal objects; use their actual comparisons to finite set constructions. | Mathlib Cardinal addition/multiplication/power and cardinality functor. |
+| @0 | A finite cardinal κ has the Fin(n) representative for the unique natural observation n with card Fin(n)=κ; an isomorphism to a supplied representative X requires a selected point of its enumeration fibre. | Finite-cardinal comparison and Core(Sets). |
 | @1 | The literal ℵ₀ denotes ⟨Cardinal.aleph0⟩∈Ob(Cardinals). Extend actual equality and the preceding functor to this object and finite cardinal objects. | lit.cardinals; do not identify different infinite cardinals by an infinity sentinel. |
+| @1 | For finite and ℵ₀ inputs, sum with an infinite summand is ℵ₀; product with zero is zero, and product with an infinite factor and nonzero other factor is ℵ₀. Extend exponentiation to finite exponents, bases zero/one and countably infinite exponent. For 2≤κ≤ℵ₀, κ^ℵ₀=2^ℵ₀; retain the continuum cardinal expression, not an infinity sentinel. | Mathlib Cardinal arithmetic, exact finite/countable comparisons; no CH-dependent decision. |
 
 ## Version 0
 
@@ -22,7 +25,7 @@ Discrete Cardinal category with finite values, as in Foundation/Cardinality and 
 
 ## Version 1
 
-Extend the literal/data domain to aleph0 and actual equality/comparison on finite or countably infinite cardinals. No arbitrary uncountable arithmetic is implied. A named infinite carrier must supply the actual cardinal rather than a generic infinity tag; the target ordered category is Cardinalities. Finite and countable domains suffice for the named scalar/polynomial/vector workloads.
+Extend the literal/data domain to aleph0, the specified finite/countable arithmetic, the continuum cardinal 2^aleph0 arising from mapping objects, and comparisons within this domain. No arbitrary uncountable arithmetic is implied. A named infinite carrier must supply the actual cardinal rather than a generic infinity tag; the target ordered category is Cardinalities. Finite and countable domains suffice for the named scalar/polynomial/vector workloads.
 
 ## Implementation and verification
 

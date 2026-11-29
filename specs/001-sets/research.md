@@ -140,3 +140,7 @@ Use Sage polynomial derivative/integral and existing symbolic Sage/SymPy limit, 
 ### Version 6
 
 Use Sage LazyPowerSeriesRing with actual callable coefficients and the selected scalar parent. Evaluate only demanded coefficients; add_bigoh(n) supplies the native truncation calculation, not the mathematical quotient constructor. Return the actual declared quotient value and map. In the shared image LazyPowerSeriesRing(QQ,"t")(lambda n: QQ(n*n), valuation=0) returned coefficients 0,1,4,9,16 and the expected truncation through degree four.
+
+## Mathematical basis of the API
+
+The ordinary diagram formulas realize the universal properties: compatible tuples are precisely cones on points, and maps out of the quotient of the disjoint union are precisely cocones. For inverse image, f[A]⊆B iff A⊆f⁻¹[B], and f⁻¹[B]⊆A iff B⊆∀_f(A), directly by their quantified definitions. These supply the adjunctions. See FOUNDATIONS §§4,40–46. These are classical operations, not formulas for arbitrary homotopy colimits.

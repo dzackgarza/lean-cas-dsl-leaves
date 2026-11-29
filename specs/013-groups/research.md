@@ -13,3 +13,11 @@ Existing manifest: 12 registrations whose input forms are associated with this c
 Use native libgap.MagmaByMultiplicationTable on the supplied nonempty finite labeled carrier, with a retained bijection from labels to the table positions; use actual native multiplication, and its associative/identity/inverse APIs only on the admitted domains. The shared image exercised the flip, left-zero and xor tables, including GAP IsAssociative and MultiplicativeNeutralElement. The additive spelling uses the selected additive structure, not an unrelated product. Reuse Sage/GAP native operations on the selected concrete scalar or vector parent and actual homomorphisms. Extend the same native calls along the admitted later parents; preserve operation and map identity. Use accepted formal laws, not backend classification as Lean evidence.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+### Version 1
+
+Reuse GAP native group homomorphisms, presentations, subgroup operations, action homomorphisms and orbits with their actual maps. The finite target relations and actual actions are mathematical input data.
+
+## Mathematical basis of the API
+
+The selected group action is a hom G→Aut_Set(X), as in FOUNDATIONS §34. The orbit comparison [g]↦gx is well-defined on left cosets of Stab(x), injective since gx=hx iff h⁻¹g fixes x, and surjective by definition. Quotient group multiplication descends precisely for a normal subgroup, and a map constant on cosets is exactly a hom killing it. The free-group extension is evaluation of reduced words; relations descend via normal closure. For actual homomorphism algorithms consult [GAP reference ch. 40](https://docs.gap-system.org/doc/ref/chap40.html), and [ch. 41](https://docs.gap-system.org/doc/ref/chap41.html). Finite groups suffice for exhaustive searches; arbitrary finitely presented groups are not a decidable domain.

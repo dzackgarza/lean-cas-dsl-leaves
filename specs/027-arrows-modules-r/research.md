@@ -21,3 +21,7 @@ Exact matrix maps/commutative squares.
 Use actual Sage polynomial linear derivative and constants inclusion with native polynomial coefficient data; use native exact integral matrix kernel/image and normal-form transforms for the admitted finitely presented arrows. Preserve the orientation and actual source/target maps.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+For the square b f=g a, a sends ker f into ker g and b sends im f into im g. Quotient universal properties give the cokernel/coimage maps and their natural comparison. A chain map sends cycles to cycles and boundaries to boundaries, so descends to homology; the quotient is zero iff cycles equal boundaries. Over a field choose a basis of ker f and extend to a basis of M; the images of the extra basis vectors form a basis of im f, proving rank-nullity. See FOUNDATIONS §§54–57. None of these classical observations equates an arrow with its cofiber in the derived category.

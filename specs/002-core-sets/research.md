@@ -21,3 +21,7 @@ Reuse Sage map and permutation implementations and retain actual inverse maps.
 Retain the actual named native parents and their admitted bijections; reuse Sets@2/3 and native cardinality on finite extents. Countability of rational polynomial/vector domains is supplied by the formal mathematical result, not an attempt to enumerate them.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+Two bijections Fin(n)→X differ by the unique permutation e⁻¹e′. Units of End(X) are precisely invertible maps by the two inverse equations. FOUNDATIONS Definitions 2.4–2.5 and 48.2 and the presentation-space addendum identify these choices; use the actual isomorphisms.

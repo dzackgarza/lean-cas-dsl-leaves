@@ -14,6 +14,9 @@ algebras.
 | --- | --- | --- |
 | @0 | For R∈CommutativeRings and n∈ℕ, FreeCover(R,Fin(n)) has objects q:R^(Fin(n))↠M and the actual cover-preserving linear morphisms f. Compare the free source with R^n via the finite-index finite-support equivalence. | Modules/CatalogueRegistration.freeCoverCategory, fam.free_cover, Modules/TruncatedResolutions.FreeCover. |
 | @0 | Use the actual finite-index instance of the indexed free-cover construction and its forgetful action on the selected q and f, with the required comparison between the two family registrations. | See the [indexed free-cover API](../051-free-cover-indexed/spec.md); register the actual specialization/comparison at the mathematical owner rather than repeat the algorithm. |
+| @0 | For n,m∈ℕ and actual covers q:R^n↠M,r:R^m↠N, matrix A∈Mat_{m,n}(R) relative to the selected finite free frames determines a free lift if A(ker q)⊆ker r. Compute its descent f and selected lifts of f, with equality of descendants iff the difference of the matrices has image in ker r. The finite-rank FreeCover object itself still has cover-preserving maps at fixed n, not all these free-lift morphisms.  | FOUNDATIONS 74.3–74.5 and indexed FreeCover interface; Coord in the basis case. |
+| @0 | For q compute relation kernel in its actual finite free source and selected coefficients of a point as a lift along q. For a supplied presentation relation map d:R^k→R^n with im d=ker q, retain the actual augmentation and relation maps; compute the quotient comparison to coker d. Normal forms over the selected PIDs act on these actual free sources and maps.  | FOUNDATIONS §§75–78; actual quotient and chosen free presentation. |
+| @1 | The finite-index comparison realizes the @1 indexed free-cover operations for selected finite n,m and actual relation matrices. | IndexedFreeCover@1 and the actual coordinate comparison. |
 
 ## Version 0
 
@@ -22,3 +25,7 @@ n=0. A selected coordinate vector gives a map on Fin(n); extension
 and image retain the actual q and inclusion. Work jointly with the
 ideal and module image interfaces. The same mathematical cover is
 available through both admitted family presentations.
+
+## Version 1
+
+Finite-rank specialization of IndexedFreeCover@1 over its exact coefficient domains, including actual relation matrices and compatible lifts.

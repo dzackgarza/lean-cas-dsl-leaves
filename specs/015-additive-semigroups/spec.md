@@ -14,6 +14,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | --- | --- | --- |
 | @0 | For a:X×X⟶X associative, construct the corresponding AdditiveSemigroup object. Actual maps in AdditiveSemigroups preserve the chosen addition. | Actual AdditiveSemigroups; required finite-table exposure. |
 | @0 | Forget:AdditiveSemigroups⥤AdditiveMagmas; use the chosen add_A:U(A)×U(A)⟶U(A) through that actual object/map action. | Required actual typed projection and agreement if not registered; reuse AdditiveMagmas@0. No zero or inverses from associativity. |
+| @0 | Nonempty ordered finite sums, positive multiples and the free additive semigroup of nonempty words with its generator map and unique evaluation. For finite additive semigroups compute generated additive subsemigroup, left/right translation maps and their actual images, idempotents and compatible congruence quotients, with the selected additive law.  | Actual additive associative structure; transport Semigroups@0 by its role comparison. |
 
 ## Version 0
 

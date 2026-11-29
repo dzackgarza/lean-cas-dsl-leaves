@@ -17,3 +17,7 @@ Existing Sage integral/rational formed-module and lattice routines, including ac
 Reuse Sage exact matrix dual, kernel and Smith/elementary-divisor computations, with actual basis and relation transforms needed for the dual/discriminant and cokernel maps. The existing root-A cardinality call does not by itself return the quotient or map.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+FOUNDATIONS 15.1–15.6 define forms by tensor pairing; currying gives the two maps and §18.2 gives their kernel/defect sequences. The two-sided component condition for a formed map is exactly its defining square. For the product, the projections and unique componentwise pairing follow from the product universal property in modules. For a cokernel, a map killing f must send any argument in im f to zero, so pairing compatibility forces its value map to kill the cross terms as well as im α. Conversely after quotienting by precisely these relations the pairing descends, proving the universal factorization. The actual formal owner must compare this construction to its existing chosen cokernel; no independent backend form quotient semantics.

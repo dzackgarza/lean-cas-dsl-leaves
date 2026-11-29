@@ -15,3 +15,7 @@ Use the native implementation and retained interface described above for the sup
 Use native finite extensional comparisons and exact symbolic predicates for the selected families; compare the actual admitted ambient and subset representations, not strings or arbitrary point samples.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+For P(A)=(A=S), exactly S lies in its truth extent, giving the singleton comparison. For an ambient bijection, direct image is a bijection of power objects and equality/inclusion are preserved and reflected by it; this proves predicate transport. Equality of subsets is equality of their membership predicates, not of their symbolic descriptions.

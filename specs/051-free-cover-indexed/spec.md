@@ -20,6 +20,10 @@ isomorphism, not an arbitrary reindexing operation of that family.
 | @0 | Forget:FreeCover(R,S)→Mod_R sends q↦M and an actual cover-preserving map to f. | fun.free_cover.forget, FreeCover.forget. |
 | @0 | For a finite family a:S→U(M), extend along the free-module adjunction to R^(S)→M; its image factorization yields q:R^(S)↠I and i:I↪M. The point of FreeCover(R,S) is q, and the actual selected mono is retained through the subobject interface. | Finsupp.linearCombination, Finsupp.range_linearCombination, actual module image/quotient functors. |
 | @0 | For a selected image or finitely generated module, select a finite S and a free-cover point in the corresponding fibre; recover the actual family by evaluating q on the canonical basis. For ideals compose with the selected ideal inclusion. A selected index bijection transports the free cover by the corresponding free-module isomorphism. | Existing free-cover construction and formal image factorization; expose the actual finite-cover choice family and comparison, not a generator-vector type. |
+| @0 | For q:F_R(S)↠M, relation submodule K=ker(q) with actual inclusion; evaluating q at e_s gives the generator family. A point y∈M has representation fibre q⁻¹(y); select coefficients in it and retain its torsor under K. For a map g between actual covers with fixed index S, decide the cover-preservation equation g∘q=q′, and compose actual cover-preserving arrows. | FOUNDATIONS 13.10–13.11,73–74; actual kernel, solution fibre and cover morphism. |
+| @0 | For two covers q:F_R(S)↠M, r:F_R(T)↠N and abstract f:M→N, compatible free lifts form the fibre of descent Comp(q,r)→Hom_R(M,N). Comp is the subobject of Hom_R(F_R(S),F_R(T)) on A(ker q)⊆ker r. Compute descent f from A and, conversely, select A with rA=fq; difference of two lifts factors through ker r. This is a chosen lift comparison, not an identification of FreeCover morphisms with all matrices.  | FOUNDATIONS Theorem 74.3; actual linear extension and quotient descent. |
+| @0 | For admitted free M, choose basis framing e:F_R(T)≅M in the actual BasedModule fibre; its forward and inverse identify generator coordinates of q but do not make q invertible. For different index S,T, evaluate selected reindexing along a bijection by the free functor, retaining its inverse map.  | Actual FreeCover, BasedModule and Coord comparisons; free is property, chosen basis structure. |
+| @1 | For actual polynomial/finite integral covers, extend kernel, solution-fibre and compatible-free-lift operations of @0; return chosen finite relation generators and their comparison to the kernel, not a replacement for the kernel. | FOUNDATIONS §§74–78, actual free-presentation calculus. |
 
 ## Version 0
 
@@ -32,3 +36,7 @@ and the ideal-generation roundtrip. A finite generating cover does
 not assert that the target is free or that the cover is a derived
 equivalence. The general indexed free module and resolution meaning
 remain those of the formal owner's definitions.
+
+## Version 1
+
+Finite free covers over ℤ and the exact polynomial coefficient rings of Modules@1. Compute actual relation submodules, lifts and syzygy presentations. For a fixed finite source and actual free cover all maps are still cover-preserving; use the separate chosen-lift comparison for arbitrary abstract maps.

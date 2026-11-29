@@ -17,3 +17,7 @@ Reuse exact module isomorphisms and rank.
 Reuse exact Sage module invariants and the actual selected isomorphism maps of the integral and polynomial subobjects. Rank follows the declared scalar-ring semantics.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+The core remembers the ambient square. A map over id_M is unique because the target mono is monic; isomorphism over id is exactly equality of the two images. Index is by definition cardinality of the quotient, not rank of the submodule. Over a PID full-rank integral submodules have torsion quotients; finite index over ℤ follows from finite generation and finite residue rings. See FOUNDATIONS §§73–75 and 28.1.

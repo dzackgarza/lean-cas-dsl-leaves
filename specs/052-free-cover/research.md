@@ -9,3 +9,11 @@ Use the [module research](../025-modules-r/research.md) and [ideal research](../
 ### Version 0
 
 Use the finite-index exact Sage module/map and ideal routines. The index-to-basis identification, actual image and chosen cover are selected data in the declared interface; arbitrary higher or infinite free-cover computations are not required by this first finite domain.
+
+### Version 1
+
+Reuse the same native free-cover operations with the selected Fin(n) comparison.
+
+## Mathematical basis of the API
+
+The finite-matrix semantics is the finite-index specialization of the indexed presentation calculus. The kernel-zero case gives a unique matrix only for basis frames, not for a free cover. If im d=ker q, the cokernel universal property gives the actual isomorphism coker d≅M with both directions. See FOUNDATIONS Corollaries 74.4–74.5 and Definition 75.1.

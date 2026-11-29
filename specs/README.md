@@ -125,6 +125,37 @@ native routines and conversions for those denotations. The common
 binding supplies transport, registration, codecs, dispatch and
 lifetime. None is a mathematical operation.
 
+### Scope of a mathematical API
+
+The versioned tables describe the mathematics of each category, not
+just constructors, forgetful functors or operations encountered in the
+archived spike. Include the intrinsic mapping objects and their
+evaluation, the operations of the selected algebraic structure,
+universal constructions and their mediators, property classifiers,
+invariants on the core, and choice-bearing presentation fibres.
+A chosen computational domain restricts a mathematical operation
+without changing its codomain or laws. The table's introduction
+version is binding for the full mathematical interface in that domain;
+the version narrative specifies its concrete input presentations and
+the supported refinements. In particular, a free construction on a
+finite generator family does not require enumerating the generally
+infinite free object, and a formal quotient construction need not
+promise arbitrary word-problem or isomorphism decisions.
+
+The domains of parameter objects and result categories are the actual
+selected domains of their respective specifications. For example, the
+same finite linear-map construction extends from rationals to an
+admitted polynomial coefficient ring with the corresponding module
+and ideal interfaces. A dependency on the latter does not relocate
+the linear-map operation. Compose the declared maps, comparisons and
+universal properties rather than registering redundant ports for
+every combination. When a new output requires a distinct category
+interface, specify that interface at its mathematical owner using
+the actual category, not an untyped value. The seven module property
+and presentation specifications below make this distinction explicit:
+FreeCover, BasedModule and Coord are different categories, even when
+a provider uses the same native matrix routines.
+
 | Category | Versions | Specification | Engine research |
 | --- | --- | --- | --- |
 | `cat.sets` | 0, 1, 2, 3, 4, 5, 6 | [spec](001-sets/spec.md) | [research](001-sets/research.md) |
@@ -139,7 +170,7 @@ lifetime. None is a mathematical operation.
 | `cat.magmas` | 0 | [spec](010-magmas/spec.md) | [research](010-magmas/research.md) |
 | `cat.semigroups` | 0 | [spec](011-semigroups/spec.md) | [research](011-semigroups/research.md) |
 | `cat.monoids` | 0 | [spec](012-monoids/spec.md) | [research](012-monoids/research.md) |
-| `cat.groups` | 0 | [spec](013-groups/spec.md) | [research](013-groups/research.md) |
+| `cat.groups` | 0, 1 | [spec](013-groups/spec.md) | [research](013-groups/research.md) |
 | `cat.additive_magmas` | 0 | [spec](014-additive-magmas/spec.md) | [research](014-additive-magmas/research.md) |
 | `cat.additive_semigroups` | 0 | [spec](015-additive-semigroups/spec.md) | [research](015-additive-semigroups/research.md) |
 | `cat.additive_monoids` | 0 | [spec](016-additive-monoids/spec.md) | [research](016-additive-monoids/research.md) |
@@ -150,7 +181,7 @@ lifetime. None is a mathematical operation.
 | `cat.commutative_monoids` | 0 | [spec](021-commutative-monoids/spec.md) | [research](021-commutative-monoids/research.md) |
 | `cat.commutative_rings` | 0, 1, 2 | [spec](022-commutative-rings/spec.md) | [research](022-commutative-rings/research.md) |
 | `cat.fields` | 0, 1, 2 | [spec](023-fields/spec.md) | [research](023-fields/research.md) |
-| `cat.core_groups` | 0 | [spec](024-core-groups/spec.md) | [research](024-core-groups/research.md) |
+| `cat.core_groups` | 0, 1 | [spec](024-core-groups/spec.md) | [research](024-core-groups/research.md) |
 | `cat.modules_r` | 0, 1 | [spec](025-modules-r/spec.md) | [research](025-modules-r/research.md) |
 | `cat.modules_total` | 0 | [spec](026-modules-total/spec.md) | [research](026-modules-total/research.md) |
 | `cat.arrows_modules_r` | 0, 1 | [spec](027-arrows-modules-r/spec.md) | [research](027-arrows-modules-r/research.md) |
@@ -160,22 +191,29 @@ lifetime. None is a mathematical operation.
 | `cat.bil_wform` | 0, 1 | [spec](031-bil-wform/spec.md) | [research](031-bil-wform/research.md) |
 | `cat.bilin_module` | 0, 1 | [spec](032-bilin-module/spec.md) | [research](032-bilin-module/research.md) |
 | `cat.arrows_bilin_module` | 0, 1 | [spec](033-arrows-bilin-module/spec.md) | [research](033-arrows-bilin-module/research.md) |
-| `cat.integral_lattice` | 0, 1 | [spec](034-integral-lattice/spec.md) | [research](034-integral-lattice/research.md) |
-| `cat.algebras` | 0 | [spec](035-algebras/spec.md) | [research](035-algebras/research.md) |
-| `cat.schemes` | 0 | [spec](036-schemes/spec.md) | [research](036-schemes/research.md) |
-| `cat.schemes_over_ring` | 0 | [spec](037-schemes-over-ring/spec.md) | [research](037-schemes-over-ring/research.md) |
+| `cat.integral_lattice` | 0, 1, 2 | [spec](034-integral-lattice/spec.md) | [research](034-integral-lattice/research.md) |
+| `cat.algebras` | 0, 1 | [spec](035-algebras/spec.md) | [research](035-algebras/research.md) |
+| `cat.schemes` | 0, 1 | [spec](036-schemes/spec.md) | [research](036-schemes/research.md) |
+| `cat.schemes_over_ring` | 0, 1 | [spec](037-schemes-over-ring/spec.md) | [research](037-schemes-over-ring/research.md) |
 | `cat.hausdorff_topological_commutative_monoids` | 0 | [spec](038-hausdorff-topological-commutative-monoids/spec.md) | [research](038-hausdorff-topological-commutative-monoids/research.md) |
 | `cat.arrows_groups` | 0 | [spec](039-arrows-groups/spec.md) | [research](039-arrows-groups/research.md) |
-| `cat.subobjects_groups` | 0 | [spec](040-subobjects-groups/spec.md) | [research](040-subobjects-groups/research.md) |
+| `cat.subobjects_groups` | 0, 1 | [spec](040-subobjects-groups/spec.md) | [research](040-subobjects-groups/research.md) |
 | `cat.arrows_sets` | 0 | [spec](041-arrows-sets/spec.md) | [research](041-arrows-sets/research.md) |
 | `cat.core_subobjects_sets` | 0, 1 | [spec](042-core-subobjects-sets/spec.md) | [research](042-core-subobjects-sets/research.md) |
 | `cat.subsets.point_predicates` | 0, 1 | [spec](043-subsets-point-predicates/spec.md) | [research](043-subsets-point-predicates/research.md) |
 | `cat.subsets.subset_predicates` | 0, 1 | [spec](044-subsets-subset-predicates/spec.md) | [research](044-subsets-subset-predicates/research.md) |
 | `cat.countable_sets` | 0 | [spec](045-countable-sets/spec.md) | [research](045-countable-sets/research.md) |
 | `cat.enumerated_sets` | 0, 1 | [spec](046-enumerated-sets/spec.md) | [research](046-enumerated-sets/research.md) |
-| `cat.ideals_r` | 0 | [spec](047-ideals-r/spec.md) | [research](047-ideals-r/research.md) |
+| `cat.ideals_r` | 0, 1 | [spec](047-ideals-r/spec.md) | [research](047-ideals-r/research.md) |
 | `cat.quotients_modules_r` | 0, 1 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |
 | `cat.module_points` | 0, 1 | [spec](049-module-points/spec.md) | [research](049-module-points/research.md) |
 | `cat.subobjects_bilin_module` | 0, 1 | [spec](050-subobjects-bilin-module/spec.md) | [research](050-subobjects-bilin-module/research.md) |
-| `cat.free_cover_indexed` | 0 | [spec](051-free-cover-indexed/spec.md) | [research](051-free-cover-indexed/research.md) |
-| `cat.free_cover` | 0 | [spec](052-free-cover/spec.md) | [research](052-free-cover/research.md) |
+| `cat.free_cover_indexed` | 0, 1 | [spec](051-free-cover-indexed/spec.md) | [research](051-free-cover-indexed/research.md) |
+| `cat.free_cover` | 0, 1 | [spec](052-free-cover/spec.md) | [research](052-free-cover/research.md) |
+| `cat.based_module_indexed` | 0 | [spec](053-based-module-indexed/spec.md) | [research](053-based-module-indexed/research.md) |
+| `cat.based_module` | 0 | [spec](054-based-module/spec.md) | [research](054-based-module/research.md) |
+| `cat.coord_indexed` | 0 | [spec](055-coord-indexed/spec.md) | [research](055-coord-indexed/research.md) |
+| `cat.coord` | 0 | [spec](056-coord/spec.md) | [research](056-coord/research.md) |
+| `cat.freemodules` | 0 | [spec](057-free-modules/spec.md) | [research](057-free-modules/research.md) |
+| `cat.finitelygeneratedmodules` | 0 | [spec](058-finitely-generated-modules/spec.md) | [research](058-finitely-generated-modules/research.md) |
+| `cat.finiterankmodules` | 0 | [spec](059-finite-rank-modules/spec.md) | [research](059-finite-rank-modules/research.md) |

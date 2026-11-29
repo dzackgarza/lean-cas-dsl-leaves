@@ -15,3 +15,7 @@ Use FiniteSetMaps and the actual supplied ranking and inverse. For the named int
 Use the supplied realized-position and inverse maps on the selected progression and singleton; native finite maps retain the actual selected singleton point. A singleton proof is not inferred from an untrusted native cardinality.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+The two rank/unrank equations give the unique inverse on realized positions; comparing two encodings uses their actual inverses. The mixed-radix map for finite sets is a bijection by quotient/remainder (zero-size cases have empty product carrier when a factor is empty). The chosen countable pairing of two naturals gives the analogous countable comparison. Mathlib Denumerable/Encodable and Foundation/Rankings implement these presentations; no encoding-order preservation follows for an arbitrary map.

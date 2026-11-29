@@ -15,3 +15,7 @@ Use the native implementation and retained interface described above for the sup
 Retain the actual native point in the selected polynomial/integral/formed module and its projection and scalar parent; reuse Modules@1 instead of defining new point arithmetic.
 
 The [archived comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) supplies the prior engine research; reuse its relevant tested native calls, not its historical category ontology or obsolete implementation status. The version domains in spec.md control this implementation.
+
+## Mathematical basis of the API
+
+Evaluation at 1 is inverse to m↦(r↦rm), since R-linear maps satisfy f(r)=rf(1). This is natural in M, proving the generalized-element comparison. The elements-category condition is exactly the commutation of that map; pointwise addition remains an operation in a fixed module, not a monoidal operation on arbitrary pointed modules.
