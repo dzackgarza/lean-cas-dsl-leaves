@@ -2,4 +2,21 @@
 
 ## Version 0
 
-Use the selected finite-set maps and extents from [Sets](../001-sets/research.md#foundational-finite-construction-calculus). The native Sage FiniteSetMaps maps are the actual objects of the ordinary finite-map realization; evaluate and compose them without rebuilding a map algebra. For a general finite diagram the selected Catlab limit/colimit computation returns the actual cone and mediator through the specified labels. CAP FunctorCategories supplies a real alternative finite-diagram representation, compared in the linked research. A symbolic set expression or exact scalar kernel does not supply the actual slice triangle. No separate backend implementation is required for the formal category constructor itself.
+**Required native computations.** Evaluate, compare and compose the actual finite maps
+in a triangle over B. For h:A→B and p:X→B, use the selected pullback of h and p from
+[Sets finite maps, diagrams and quotient descent](../001-sets/research.md#foundational-finite-construction-calculus); retain both projections. Postcomposition uses the existing map composition.
+The transpose of u:X→Y with q u=h p is the actual pullback mediator with components
+p,u. Its inverse composes with the projection to Y. Thus the two maps are inverse by
+pullback uniqueness; there is no additional numerical adjunction algorithm.
+
+For finite slice limits, the diagram includes B and every structure arrow; the
+ordinary limit cone consequently gives its arrow to B. For colimits use the ordinary
+colimit and the mediator induced by the given arrows to B. The empty diagram gives
+id_B and ∅→B, respectively. A fibre is the pullback along the selected point.
+
+**Implementation decision.** Reuse the selected Sage finite maps, product/pullback
+constructions and Catlab finite-diagram cones and mediators; their actual conversions
+and comparative CAP alternative are documented in Sets. A separate slice engine
+would duplicate exactly these computations. Merely calculating a fibre cardinality
+or the size of a pullback does not supply the required triangle. The generic formal
+slice constructor, adjunction and comparisons belong to lean-categories.

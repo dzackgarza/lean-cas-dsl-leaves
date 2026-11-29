@@ -2,4 +2,18 @@
 
 ## Version 0
 
-Use the selected finite-set maps and extents from [Sets](../001-sets/research.md#foundational-finite-construction-calculus). The native Sage FiniteSetMaps maps are the actual objects of the ordinary finite-map realization; evaluate and compose them without rebuilding a map algebra. For a general finite diagram the selected Catlab limit/colimit computation returns the actual cone and mediator through the specified labels. CAP FunctorCategories supplies a real alternative finite-diagram representation, compared in the linked research. A symbolic set expression or exact scalar kernel does not supply the actual slice triangle. No separate backend implementation is required for the formal category constructor itself. For the stabilizer of a finite labeled set, use GAP SymmetricGroup, Stabilizer and the selected actual bijection to its natural action, as in [Groups](../013-groups/research.md).
+Use [Core(Sets)](../002-core-sets/research.md) for the selected actual bijection and inverse,
+and [Pointed sets](../062-pointed-sets/research.md) for the marked triangle. Forgetting a
+pointed isomorphism gives that very bijection, not another permutation of equal size.
+
+**Native stabilizer computation.** Use the finite group-action implementation in
+[Groups](../013-groups/research.md): GAP `SymmetricGroup` and `Stabilizer` on the selected
+label bijection X≅Fin(n), retaining the stabilizer inclusion and its actual action on X.
+The point is transported through the same selected bijection. For e:X≅Y with e(x)=y,
+conjugation g↦e g e⁻¹ carries the stabilizer at x to that at y since
+(e g e⁻¹)(y)=e g(x)=e(x)=y; conjugation by e⁻¹ is its inverse. Use the declared
+composition and inverse and the group's actual homomorphism-by-images interface, with
+both ambient and stabilizer maps. The comparative finite group-action research at
+Groups covers GAP, Oscar and SymPy; reuse the actual existing GAP adapter, rather than
+reimplementing permutation groups inside pointed sets. This is the stabilizer of the
+selected action, not a cardinality-only computation or a new formal definition.
