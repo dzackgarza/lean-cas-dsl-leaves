@@ -18,7 +18,7 @@ owner, not to the backend.
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | A division ring is a ring with actual nontriviality and all nonzero elements invertible. Its underlying ring and multiplication/units maps are retained; nonzero element lift gives its unique inverse. Left and right division a,b∈D with b nonzero use a b⁻¹ and b⁻¹ a respectively. | Algebra/Catalogue.divisionRings, actual DivisionRing classifier and unit group, distinct from Fields. |
+| @0 | A division ring is a ring with actual nontriviality and all nonzero elements invertible. Its underlying ring and multiplication/units maps are retained; nonzero element lift gives its unique inverse. For b≠0, the right quotient a/b is a b⁻¹ (its product on the right by b is a); the left quotient b∖a is b⁻¹ a (its product on the left by b is a). Keep both actual maps and their order. | Algebra/Catalogue.divisionRings, actual DivisionRing classifier and unit group, distinct from Fields. |
 | @0 | Ring homs preserve nonzero points and inverse because their kernel is zero (a nonzero element in a proper two-sided ideal would generate one). Preserve the two operation roles and actual multiplication order. | Actual RingCat maps and division property; no commutative refinement inferred. |
 
 ## Version 0

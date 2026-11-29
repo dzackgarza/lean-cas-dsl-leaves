@@ -106,8 +106,8 @@ an additional dispatch registry.
 
 The comparison of native implementations lives in each corresponding
 research.md. Reuse the existing Sage-family and GAP computations, the
-native Catlab finite diagram realization where needed, the existing Sage
-Extensions group-action, presentation and graded/power operations, and
+existing Sage Extensions selected finite-diagram, group-action, presentation
+and graded/power operations, with the compared native CAP/Catlab diagram alternatives where required, and
 their documented competitors. The remaining source-accounting programme
 covers every observed Sage binding and exact host; the construction table
 does not replace it. It is the foundation to work on now.
