@@ -14,7 +14,7 @@ base and structure arrows. Limits use the compatible maps from the base to obtai
 induced map into the ordinary limit. The empty colimit is id_B and the empty limit
 is B→1. In particular the coslice coproduct is a pushout, not an unmarked disjoint union.
 
-**Implementation decision.** Use the existing Sage finite maps and selected Catlab
+**Implementation decision.** Use the existing Sage finite maps and selected Sage Extensions
 finite-diagram colimits/limits with their defining maps. The comparative native diagram
 research in Sets covers CAP's alternative and the actual label conversions. The coslice
 requires these existing computations rather than a new coslice-specific algorithm or

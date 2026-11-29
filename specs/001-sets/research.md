@@ -12,7 +12,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Required use and dependencies.** sets-v1.cas, sets.cas and RX02: finite products/coproducts/power objects, actual legs, maps under selected reversal, set algebra. Depends on FiniteSets@0, BooleanAlgebras@0 and Core(Sets)@1.
 
-**Selected computation.** Reuse Sage cartesian_product, cartesian_projection, DisjointUnionEnumeratedSets(Family(...),keepkey=True), Subsets and native Set operations. Construct each actual leg by its projection or tagged injection and map its points using the same finite-map parent. Use FiniteSetMaps, rather than invent a graph algebra. Catlab [categorical algebra](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/) returns general finite limit/colimit cones with legs; its FinSet skeleton requires the selected label bijections and a Julia binding. Choose existing Sage for these product/coproduct/mediator workloads. For a demanded general finite diagram not realized by the existing constructions, use Catlab's diagram limit/colimit API with actual label comparisons rather than implement a new general limit algorithm.
+**Selected computation.** Reuse Sage cartesian_product, cartesian_projection, DisjointUnionEnumeratedSets(Family(...),keepkey=True), Subsets and native Set operations. Construct each actual leg by its projection or tagged injection and map its points using the same finite-map parent. Use FiniteSetMaps, rather than invent a graph algebra. Use the existing Sage Extensions selected construction API for diagrams and mediators, with the actual comparisons to the finite-map representations. See the source-based comparison under [Foundational finite construction calculus](#foundational-finite-construction-calculus).
 
 ## Version 2
 
@@ -190,33 +190,14 @@ The finite-set comparison above remains the basis for @0–2. For @3–4 arithme
 
 ## Foundational finite construction calculus
 
-The source requirement here is the basic categorical construction interface itself: Sage
-[CartesianProducts](https://doc.sagemath.org/html/en/reference/categories/sage/categories/cartesian_product.html),
-[Subquotients](https://doc.sagemath.org/html/en/reference/categories/sage/categories/subquotients.html),
-and the original [wide equalizer/coequalizer expectation](https://github.com/dzackgarza/lean-cas-dsl/issues/23).
-It does not wait for a geometry consumer. For finite products use the selected
-native Sage product and projections; for finite coproducts tagged union and its
-injections. For a generic finite diagram use Catlab's actual limit/colimit
-cone APIs ([Categorical algebra](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/)).
-The label-to-FinSet isomorphisms are selected maps; transport every leg
-and mediator back, not just the cardinal. GAP CAP
-[FunctorCategories](https://homalg-project.github.io/CategoricalTowers/FunctorCategories/doc/chap1_mj.html)
-and its finite-set implementation are a genuine competing diagram realization:
-they accept finitely presented categories and functor objects. For this finite
-graph domain Catlab supplies the native list-of-indices functions and actual
-cones directly, rather than requiring a second generic CAP mathematical category
-implementation. For arbitrary existing Sage maps, evaluate and compose those
-maps on their actual carriers. SymPy/Symox symbolic sets, Sagebrush and Symplex
-finite sets, Oscar/GAP groups, Macaulay2 modules, FLINT/PARI arithmetic do not
-by those operations supply the actual generic finite diagram cone with all
-mediators. Their specialized computations remain available at their own
-mathematical owners. The finite-set comparative record above covers their
-concrete set operations.
+The source requirement is the actual finite product, coproduct, equalizer, coequalizer and diagram calculus, not only apex cardinalities. It comes from the original finite diagrams and [Sage construction workload](https://github.com/dzackgarza/lean-cas-dsl/issues/23), and the existing [small diagram test sources](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_limits_and_colimits_of_small_diagrams_of_sets.sage) and [equalizer/coequalizer test sources](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_equalizers_and_coequalizers_of_finite_sets.sage).
 
-For a finite equivalence relation already supplied, take its selected coequalizer
-in the same finite diagram machinery, with both projection maps of the relation;
-the projection to the quotient and descent are the defining cocone and universal
-factor. The result is not a host representative chosen by iteration. In the
-ordinary model these constructions have their standard universal property:
-compatible tuples are cones, and identifying each pair joined by a diagram arrow
-gives precisely the relations every cocone must respect.
+| Candidate | Concrete interface and dependent results |
+| --- | --- |
+| Sage native / passagemath | FiniteSetMaps(A,B).from_dict, products and tagged disjoint unions give actual maps and projections; the category interfaces alone do not supply a general diagram solver. |
+| Sage Extensions | [selected construction API](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/cat.py): pullback_construction(f,g), equalizer_of_family_construction(fs), coequalizer_of_family_construction(fs), Limits(shape).construction(diagram) and the corresponding colimit construction. [Sets implementation](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/sets/set_categories.py) implements selected products, coproducts, equalizers and coequalizers with SelectedLimitConstruction or SelectedColimitConstruction, retaining diagram, cone/cocone and factorizer. [diagram construction implementation](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/products.py) supplies the generic diagram machinery. |
+| GAP CAP | [FinSetsForCAP](https://homalg-project.github.io/FinSetsForCAP/doc/chap1_mj.html) provides FinSet, MapOfFinSets, fiber products, pushouts, projections and injections; [FunctorCategories](https://homalg-project.github.io/CategoricalTowers/FunctorCategories/doc/chap1_mj.html) provides finite-category diagram machinery. Needs explicit label-to-skeleton comparison and transport of every leg. |
+| Julia Catlab | [Categorical algebra](https://algebraicjulia.github.io/Catlab.jl/stable/apis/categorical_algebra/) provides finite diagram limits/colimits and native finite functions. Also needs label comparison and transport of legs and mediators. |
+| SymPy / Symox / Sagebrush / Symplex | Native finite sets and relations support extents and graph operations; the previously inspected interfaces do not supply the selected cone/factorizer protocol. Their arithmetic and symbolic domains remain independent choices. |
+
+**Decision.** Reuse the existing Sage Extensions selected constructions first, not a new finite-diagram implementation or a second engine merely to obtain the same cones. Transfer the selected diagram and its actual map representations, return object(), the actual cone/cocone and the universal factorization; retain the comparison to the public formal construction. Use native CAP or Catlab operations for an actual supported shape missing from that interface, with the explicit finite-set comparison. Neither an apex alone nor a cardinality is the returned limit. For a selected equivalence relation use the coequalizer of its two projections and its descent, not an enumeration-selected representative. The native wide parallel-map routines require a nonempty family; empty diagrams instead use the selected terminal/initial or discrete product/coproduct construction, as dictated by the shape.

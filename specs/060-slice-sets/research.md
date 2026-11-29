@@ -16,7 +16,7 @@ colimit and the mediator induced by the given arrows to B. The empty diagram giv
 id_B and ∅→B, respectively. A fibre is the pullback along the selected point.
 
 **Implementation decision.** Reuse the selected Sage finite maps, product/pullback
-constructions and Catlab finite-diagram cones and mediators; their actual conversions
+constructions and Sage Extensions selected finite-diagram cones and mediators; their actual conversions
 and comparative CAP alternative are documented in Sets. A separate slice engine
 would duplicate exactly these computations. Merely calculating a fibre cardinality
 or the size of a pullback does not supply the required triangle. The generic formal

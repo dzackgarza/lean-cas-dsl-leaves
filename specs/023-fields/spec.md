@@ -47,3 +47,5 @@ The actual real and complex fields (obj.fields.reals/complexes), with supported 
 ## Implementation and verification
 
 Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.
+
+The structural forget edge used by the original source routes is forget[clf.commutative_rings.field]; it is the selected classifier projection, not a further native operation or an independent object search.

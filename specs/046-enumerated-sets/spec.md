@@ -37,3 +37,5 @@ Foundation/Rankings and CatalogueRegistration: ranked_fin, ranked_countable, nat
 Extend the initial ranked finite and named countable domain to the selected progression and singleton extents. A singleton ranking is unique, with actual independent singleton evidence; use the actual realized positions and inverse ranking map. The primitive singleton choices of the rational polynomial workload use this interface.
 
 Use the actual admitted declarations and complete selected outputs. A distinct computational implementation is needed only for demanded computational ports; formal constructors and proof discharge do not require synthetic calls. Co-develop the necessary interfaces with actual object and map outputs consumable through the common kernel.
+
+The structural forget edge used by the original source routes is forget[clf.sets.enumerated]; it is the selected classifier projection, not a further native operation or an independent object search.
