@@ -19,3 +19,13 @@ finite-diagram colimits/limits with their defining maps. The comparative native 
 research in Sets covers CAP's alternative and the actual label conversions. The coslice
 requires these existing computations rather than a new coslice-specific algorithm or
 engine; formal coslice and adjunction declarations belong to lean-categories.
+
+For u:(X,i)→(Y,j) under A the pushout map is the mediator with
+restrictions the selected injection of B and u followed by the injection
+of Y. Agreement on A follows from u i=j; uniqueness implies identity and
+composition. The unit is the injection of X, not a freshly chosen map.
+Use the actual [pushout_construction](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/cat.py#L970-L982);
+the shared selected colimit is sufficient, including the dependent maps.
+The independent test uses a noninjective base map so its pushout
+identifies two marked points. A coproduct of the carriers, or an
+apex reconstructed from its size, cannot satisfy the unit equations.

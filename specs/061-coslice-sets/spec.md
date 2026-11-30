@@ -25,3 +25,9 @@ owner, not to the backend.
 ## Version 0
 
 Finite selected labeled carriers, including the empty carrier wherever the construction admits it; actual maps and universal mediators. General mathematics retains arbitrary base objects and maps.
+Distinct defining arrows on one carrier under the same base are distinct
+selected objects. Retain their actual structure arrows and induced map
+actions, including the selected unit/counit and both inverse transposes.
+The independent [finite base-change acceptance](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/finite-slice-base-change-v0.cas)
+exercises the exact maps at this introduction version, together with
+Sets@1's ordinary finite-diagram interface, not a later relative-geometry API.

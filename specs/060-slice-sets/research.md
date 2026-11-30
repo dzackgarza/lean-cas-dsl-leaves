@@ -21,3 +21,13 @@ and comparative CAP alternative are documented in Sets. A separate slice engine
 would duplicate exactly these computations. Merely calculating a fibre cardinality
 or the size of a pullback does not supply the required triangle. The generic formal
 slice constructor, adjunction and comparisons belong to lean-categories.
+
+For a map u:(X,p)→(Y,q) over B, its pullback action is the
+mediator with first component the projection to A and second component
+u after the projection to X. The commuting triangle gives compatibility;
+uniqueness implies identity and composition, and the counit is the second
+projection. Use the actual [pullback_construction](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/abstract_categories/cat.py#L893-L905).
+The [research several-slices correction](https://github.com/dzackgarza/research/commit/c61988a1f45aece8cc41daca6e1657db32aa2d1f)
+recorded loss of a second arrow on the same carrier. The current contract
+retains each selected arrow explicitly, including when the base is the
+same; do not reproduce the historical carrier/category-keyed cache.
