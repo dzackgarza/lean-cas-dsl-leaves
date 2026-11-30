@@ -29,3 +29,5 @@ solver or a new table engine. Compare the GAP table APIs and alternatives in
 [Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
 For an operation inherited from a native ring or module use that parent's
 actual operation and corresponding subobject/quotient machinery.
+
+The [native free-object comparison](../021-commutative-monoids/research.md) applies to this counterpart by the actual additive/multiplicative equivalence. Reuse the same native word/tree or finite family operations and retain the transported maps and endpoint structures. Do not create a separate additive algorithm or identify the two roles in the catalogue.

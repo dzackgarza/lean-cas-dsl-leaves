@@ -27,8 +27,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Finite sums use the declared Sets morphism sumOver_S:U(Y)^X⟶U(Y) at the actual additive commutative refinement Y and finite subset point S. Empty sum is zero_Y:1⟶U(Y). | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
 | @0 | Finite ordered sums and natural multiples use the selected addition and zero. | ring arithmetic; vector and module operations. |
 | @0 | For the admitted finite table with its selected unital associative addition, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | The selected free object on S and its unit, counit, generator extension, relabeling and quotient comparisons are the actual additive counterpart of the [multiplicative free-object interface](../012-monoids/spec.md#version-0), transported by the Additive/Multiplicative equivalence for the corresponding structure. Addition and zero/negation exist exactly where that structure has them. | Actual equivalence on objects and maps and transported adjunction. |
 
 ## Version 0
+
+Include the additive free construction and the transported defining maps on the same finite generator domains.
 
 The unital associative additive structure supplies ordered finite sums, including empty zero; unordered finite sums use the commutative refinement.
 

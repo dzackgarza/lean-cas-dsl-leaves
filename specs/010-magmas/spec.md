@@ -16,6 +16,8 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
+The independent [free-algebraic-constructions-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/free-algebraic-constructions-v0.cas) exercises the corresponding free, product and quotient domain; the native-source demand and actual implementation comparisons are in [research.md](research.md).
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -27,8 +29,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Evaluate a selected binary operation on its actual two inputs; a parenthesized composite is an actual composite of such evaluations. | algebra-v0.cas nonassociativity; FOUNDATIONS 8.1/8.5. |
 | @0 | A magma homomorphism is a supplied map preserving the selected binary operation. Check the finite-table relation when admission requires it; compose and evaluate the actual map. | algebra-v0.cas GroupMap; RX05 actual forgetful map action. |
 | @0 | For the admitted finite table with its selected binary operation, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | For a finite selected index set S, F_Mag(S) is the free magma on S: the set of finite nonempty binary trees with leaves in S and product grafting. For any selected M, Hom_Mag(F_Mag(S),M) ≃ Hom_Sets(S,U(M)); the unit includes a single leaf, and the transpose evaluates the tree by the actual selected operation. A map S→T induces relabeling, and the counit evaluates trees whose labels are points of U(M). Retain these maps, including their equations on generators. Empty S gives the empty magma in the ordinary realization admitting empty magmas. | The free binary-tree presentation and its actual adjunction; expose the selected existing formal free construction or define it by the binary-tree inductive type and structural recursion. [GAP FreeMagma and external representation](https://docs.gap-system.org/doc/ref/chap36.html). |
 
 ## Version 0
+
+Include the specified free object on a finite selected generator index and its defining generator, evaluation and map actions. These are native basic construction domains, not enumeration of an infinite object.
 
 Finite supplied operation tables and their actual multiplication, homomorphism and map action; use the same operation along the declared forgetful comparison. A nonassociative table stays nonassociative (algebra-v0.cas).
 

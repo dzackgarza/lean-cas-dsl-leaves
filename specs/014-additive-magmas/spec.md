@@ -24,8 +24,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For A∈Ob(AdditiveMagmas), add_A:U(A)×U(A)⟶U(A). Its selected law is not a multiplicative structure. | Required general additive operation and comparison to existing op.additive_monoids.add on selected restriction. No implicit identification with a multiplicative operation. |
 | @0 | Evaluate and compose the selected additive binary operation on supplied maps, preserving the actual additive role. | algebra-v0.cas and RX05. |
 | @0 | For the admitted finite table with its selected additive binary operation, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | The selected free object on S and its unit, counit, generator extension, relabeling and quotient comparisons are the actual additive counterpart of the [multiplicative free-object interface](../010-magmas/spec.md#version-0), transported by the Additive/Multiplicative equivalence for the corresponding structure. Addition and zero/negation exist exactly where that structure has them. | Actual equivalence on objects and maps and transported adjunction. |
 
 ## Version 0
+
+Include the additive free construction and the transported defining maps on the same finite generator domains.
 
 The selected additive binary operation has two arguments; longer expressions require their specified tree or admitted associative refinement.
 

@@ -16,6 +16,8 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
+The independent [free-algebraic-constructions-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/free-algebraic-constructions-v0.cas) exercises the corresponding free, product and quotient domain; the native-source demand and actual implementation comparisons are in [research.md](research.md).
+
 ## Mathematical API
 
 See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
@@ -29,8 +31,11 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | Use the selected monoid multiplication and unit for finite ordered products and natural powers, including empty product one. A monoid homomorphism preserves this fold. | ring arithmetic, factorization and powers; coherence of the selected structure. |
 | @0 | The unit lift over x∈U(M) retains the point x and its two-sided inverse. Compute inverse or membership in the admitted unit domain, including selected scalar and square matrix rings; a unit is not merely a nonzero element in a general monoid. | units.rationals.three_inverse (B0); fractions.cas; inverses.cas; groupOfUnits. |
 | @0 | For the admitted finite table with its selected unital associative multiplication, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | For finite S, F_Mon(S) is the free monoid with carrier List(S), concatenation and empty word. Hom_Mon(F_Mon(S),M) ≃ Hom_Sets(S,U(M)) by generator restriction and ordered product including the empty product. Retain the unit, counit and relabeling map; the inclusion of nonempty words is the free-semigroup comparison, not a unit-preserving map from a semigroup with a fabricated unit. F_Mon(∅) is the trivial monoid. | Actual FreeMonoid and universal lift, with List(S) realization; [GAP FreeMonoid](https://docs.gap-system.org/doc/ref/chap51.html). |
 
 ## Version 0
+
+Include the specified free object on a finite selected generator index and its defining generator, evaluation and map actions. These are native basic construction domains, not enumeration of an infinite object.
 
 Selected finite tables and exact scalar monoids, actual multiplication, unit, natural powers, unit groups and homomorphism action. The square-matrix unit domain is admitted together with the actual inverse operation.
 
