@@ -12,9 +12,9 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 **Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
 
-**@0.** [sets-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v1.cas), [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas), [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed). Required closure: Selected finite products/coproducts and finite-set refinement; [001-sets](../001-sets/spec.md)@1, [003-cardinals](../003-cardinals/spec.md).
+**@0.** [sets-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v1.cas), [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas), [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed). Required closure: Selected finite products/coproducts, created finite pullbacks with actual legs and mediators, and finite-set refinement; [001-sets](../001-sets/spec.md)@1, [003-cardinals](../003-cardinals/spec.md).
 
-**@1.** [rx04-square-bound.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx04-square-bound.cas), [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas). Required closure: Underlying integer bound and selected pullback, then actual finite classifier and FiniteSubsets.admit; [001-sets](../001-sets/spec.md)@2.
+**@1.** [rx04-square-bound.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx04-square-bound.cas), [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas). Required closure: Underlying integer bound, then actual finite classifier and FiniteSubsets.admit; [001-sets](../001-sets/spec.md)@2.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
@@ -30,19 +30,19 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For selected finite product/coproduct diagrams in FiniteSets, return their actual finite apex objects and projections/injections in FiniteSets, and the selected mediating arrows. Use the actual inherited/created finite limit data. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
 | @0 | For X finite, select a point of Iso(Fin(n),U(X)) when a finite enumeration is demanded, and retain both maps. The finite function object Y^X and power objects carry their actual finite refinement. Enumerate only through the selected finite structure. | Core(Sets), EnumeratedSets and FintypeCat. |
 | @0 | The selected finite structures lift all finite diagram constructions of finite carriers (Sets@1), their legs, images, quotient maps and mediators. An enumeration is a further chosen equivalence with Fin(n), not the finiteness property. | Finiteness is closed under finite products, coproducts, subsets and quotients. Use the actual finite classifiers and their forgetful comparisons. |
-| @1 | For f:X⟶_FiniteSets Z,g:Y⟶_FiniteSets Z, return the selected pullback cone in FiniteSets and its mediator, with the actual underlying cone and finite data. A bounded-square predicate on ℤ has the registered finite extent and inclusion into ℤ. | `lift.finite_sets.pullbacks`, Limits/Lifts and Foundation/IntegerSquareBounds: selected creates-limits evidence and registered square-bound extent; actual finite output, not enumeration-as-proof. |
+| @0 | For f:X⟶_FiniteSets Z,g:Y⟶_FiniteSets Z, return the selected pullback cone in FiniteSets and its mediator, with the actual underlying cone and finite data. | `lift.finite_sets.pullbacks`, Limits/Lifts: selected creates-limits evidence, actual finite output, not enumeration-as-proof. |
 | @1 | FiniteToCountable : FiniteSets⥤CountableSets with the actual carrier and map actions. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
 | @1 | Extend finite admission, graph construction and forgetful actions to the named finite objects and the actual finite limit outputs. | Same declarations. |
-| @1 | For the selected pullback and bounded-square subobjects use their finite extents and actual classifier lifts. | finite_sets.cas; RX04. |
+| @1 | For the selected bounded-square subobjects use their finite extents and actual classifier lifts. | finite_sets.cas; RX04. |
 | @1 | The selected bounded-square extent is the actual finite object of integers satisfying its bound predicate, and its forgetful map compares it with that same extent. | obj.finite_sets.integer_square_bound; forget[clf.sets.finite]; RX04. **Original source demand:** `forget[clf.sets.finite]`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59); `obj.finite_sets.integer_square_bound`: [reconstructed_extensions_20261024.complete.rx04.cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx04-square-bound.cas#L8). |
 
 ## Version 0
 
-Finite labeled extents of Sets@0/1, including empty extents, Fin(n) and finite products/coproducts, with selected finite witness. Use clf.sets.finite, its classifier forget, prop.is_finite, obj.finite_sets.fin and graph.finite_sets in Foundation/FiniteObjects and Finiteness. The finite graph data are the actual function, not an enumeration-dependent index function.
+Finite labeled extents of Sets@0/1, including empty extents, Fin(n), finite products/coproducts and created pullbacks with actual legs and mediators, with selected finite witness. Execute both original pullback assertions and the created-cone continuations in finite-diagrams-v1.cas. Use clf.sets.finite, its classifier forget, prop.is_finite, obj.finite_sets.fin and graph.finite_sets in Foundation/FiniteObjects and Finiteness. The finite graph data are the actual function, not an enumeration-dependent index function.
 
 ## Version 1
 
-Extend to finite named domains and selected finite limit constructions of Sets@2, in particular pullbacks of finite graphs, with actual legs and selected mediators, and the registered integer square-bound extent with its finite witness and actual forgetting. The classifier uses mathematical evidence, not the success of a native enumeration.
+Extend to finite named domains and their selected constructions from Sets@2, and the registered integer square-bound extent with its finite witness and actual forgetting. The classifier uses mathematical evidence, not the success of a native enumeration.
 
 ## Implementation and verification
 

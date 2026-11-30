@@ -4,15 +4,15 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 0
 
-**Required use and dependencies.** sets-v1.cas and B0 refinement.finite_product_card: finite classifiers, finite graphs and finite products. Depends on Sets@0/1.
+**Required use and dependencies.** sets-v1.cas and B0 refinement.finite_product_card: finite classifiers, finite graphs, finite products and the original sets.cas finite pullback. Depends on Sets@0/1.
 
-**Selected computation.** Reuse Sage FiniteEnumeratedSet on already distinct labeled points, Set and FiniteSetMaps; selected enumeration is a separate choice. Use native finite product/coproduct extent and the admitted actual Finite witness, not iteration as proof.
+**Selected computation.** Reuse Sage FiniteEnumeratedSet on already distinct labeled points, Set and FiniteSetMaps; selected enumeration is a separate choice. Use native finite product/coproduct extent and the admitted actual Finite witness, not iteration as proof. Apply the selected forgetful functor to the actual cospan, invoke the Sets@1 native selected construction and create the finite cone via the accepted comparison. Keep source and image diagrams and both projections, not a fresh Fin(n) inferred from its cardinal.
 
 ## Version 1
 
-**Required use and dependencies.** RX04 square-bound admission and finite_sets.limit.pullback.card: actual finite extent and map through the classifier. Requires Sets@2 and LinearOrders@1.
+**Required use and dependencies.** RX04 square-bound admission: actual finite integer extent and map through the classifier. Requires Sets@2 and LinearOrders@1.
 
-**Selected computation.** Reuse the actual finite graph pullback and bounded IntegerRange construction of Sets@2, retain the legs and underlying subobject rather than reconstruct from the cardinal. FiniteToCountable is a formal action on that same object/map.
+**Selected computation.** Reuse the bounded IntegerRange construction of Sets@2 and retain the underlying subobject and finite witness rather than reconstruct from the cardinal. FiniteToCountable is a formal action on that same object/map.
 
 ## Choice of native realization
 
