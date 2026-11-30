@@ -14,6 +14,8 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 **@1.** [rx07-f9-transport.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx07-f9-transport.cas), [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed). Required closure: Two actual quotient presentations, coefficient and generator maps and inverse comparison; [022-commutative-rings](../022-commutative-rings/spec.md)@1.
 
+**@1 (rational quadratic presentation).** The selected ℚ(i) in [ordinary-structured-algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/42f28ff/tests/category-versions/ordinary-structured-algebra-v0.cas) supplies the independent handedness control for Bimod(R,S)@0. It needs exact field arithmetic and its actual conjugation map, not the real/complex embedding domain of @2.
+
 **@2.** [exact-algebraic.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/exact-algebraic.cas), [factorization.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/factorization.cas). Required closure: Actual algebraic point embeddings and branches; [001-sets](../001-sets/spec.md)@4, [020-rings](../020-rings/spec.md)@2.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
@@ -29,6 +31,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For a selected nonzero field point use the actual unit lift and evaluate division/inversion through it; field homomorphisms preserve those operations. | fractions.cas; B0 rational unit inverse; RX05. |
 | @1 | The selected F9x and F9y field refinements of the two actual quotient rings, with their admitted isomorphism in Fields and both actual directions. Constants and generator actions follow the actual underlying ring maps. | clf.commutative_rings.field and cmp.f9.translation; comparison belongs to CommutativeRings, field evidence is actual. |
 | @1 | For the selected monic irreducible polynomial quotient presentations retain the structure map, generator class and actual coefficient representation. The two F9 presentations are compared by the specified generator substitution with its inverse; apply both maps to the complete coefficient and generator data. | RX07; B0 proposed presentations.f9.*; actual registered quotient-comparison cell. |
+| @1 | For the selected rational quadratic presentation K=ℚ[t]/(t²+1), retain its coefficient inclusion, generator i and conjugation automorphism σ with σ(i)=−i, σ²=id. Use the exact field operations and actual selected field map on the quotient. | The monic polynomial t²+1 has no rational root since a rational square is nonnegative; hence it is irreducible of degree two. Substitution t↦−t preserves the relation and is involutive. Establish these typed field declarations at the formal owner. |
 | @2 | ℝ,ℂ as actual field objects; extend selected arithmetic, unit inversion/division and actual field maps to exact algebraic points in their carriers. | obj.fields.reals, obj.fields.complexes; selected coefficient/inclusion maps and same ring/units interfaces. |
 | @2 | For admitted exact real/complex algebraic points use algebraic coefficient presentations and their actual selected embeddings. Conjugation and the other operations are defined on the actual target; a square root has its declared branch/choice and comparison. | spike/exact-algebraic.cas; Sets@4. |
 
@@ -38,7 +41,7 @@ The rational field and prime-residue fields with actual primality evidence (Fiel
 
 ## Version 1
 
-The selected distinct finite-field presentations F9x and F9y, actual generator images and nonidentity comparison maps, including both inverse compositions and coefficient compatibility. Use the existing registered presentation declarations; do not identify two fields or their generators solely by order.
+The selected distinct finite-field presentations F9x and F9y, actual generator images and nonidentity comparison maps, including both inverse compositions and coefficient compatibility. Use the existing registered presentation declarations; do not identify two fields or their generators solely by order. Include the finite-dimensional rational quadratic presentation ℚ(i) and its actual conjugation for the early handed-module workload. Do not require general algebraic embeddings or the full real/complex arithmetic of @2.
 
 ## Version 2
 

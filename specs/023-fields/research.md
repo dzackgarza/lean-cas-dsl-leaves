@@ -14,6 +14,8 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Selected computation.** Select Sage finite field/quotient parent for the actual polynomial presentation; use explicit generator image hom to other parent and actual inverse, preserving coefficients. GAP GF(p^d) and Oscar finite fields offer field arithmetic, but replacing chosen quotient with engine canonical field requires additional explicit comparisons. Reuse sage_presentations.py.
 
+The selected rational quadratic field is an independent concrete @1 domain. The [Sage number-field API](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/number_field/number_field.html#sage.rings.number_field.number_field.NumberField_generic.complex_conjugation) documents `QuadraticField(-1, "i").complex_conjugation()` returning an endomorphism sending the actual generator to its negative; use that native parent, generator, coefficient map and endomorphism. This is simpler than selecting an algebraic-closure root and reconstructing a field map from point conjugation. Other exact number-field packages (PARI, Nemo) are viable if the selected field and actual automorphism survive the boundary; the Sage implementation directly supplies both and composes with the already selected rational module operations. No general number-field or algebraic-closure solver is required.
+
 ## Version 2
 
 **Required use and dependencies.** spike exact-algebraic and polynomial complex roots/factorization.

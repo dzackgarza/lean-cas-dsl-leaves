@@ -9,7 +9,7 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 **Independent mathematical continuation.** [`ordinary-structured-algebra-v0.cas`](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordinary-structured-algebra-v0.cas) exercises actual selected objects, maps and equations on the stated concrete domain. The native evidence and implementation comparison are in [research.md](research.md).
 
-Basic module scalar parameters, left/right action and tensor coherence; not a research-specific operation. Depends on Rings, DivisionRings, Modules and actual scalar-change categories.
+Basic module scalar parameters, left/right action and tensor coherence; not a research-specific operation. Depends on the actual ring, ordinary module and scalar-map interfaces for the selected domains. Matrix-ring balancing needs rational finite free modules, not all integral or polynomial presentations. The separate twisted rational quadratic field control uses Fields@1; it does not depend on the real/complex embedding domain of Fields@2.
 
 ## Mathematical API
 
@@ -21,4 +21,4 @@ Basic module scalar parameters, left/right action and tensor coherence; not a re
 
 ## Version 0
 
-Finite free central bimodules over the admitted commutative rings, and finite-dimensional bimodules over the specified finite-dimensional ℚ-algebras with actual commuting ℚ-linear actions. Relative tensor on the latter uses the actual balanced quotient of the tensor over ℚ. Include the regular bimodule over Mat₂(ℚ) and the nonsymmetric ℚ(i) bimodule whose right action is conjugate-twisted. Keep both scalar actions explicit.
+Finite free central bimodules over the admitted commutative rings, and finite-dimensional bimodules over the specified finite-dimensional ℚ-algebras with actual commuting ℚ-linear actions. Relative tensor on the latter uses the actual balanced quotient of the tensor over ℚ. Include the regular bimodule over Mat₂(ℚ) and the nonsymmetric ℚ(i) bimodule whose right action is conjugate-twisted. Keep both scalar actions explicit. For the regular matrix example retain the chosen balanced projection and both unit comparison maps; the induced action on compatible factor maps must factor through the very same selected source and target tensors and preserve composition. In the twisted field example retain the actual conjugation σ as the right-action parameter, not an inferred action on an equal carrier. Use the independent kernel fixture's balancing, map composition, inverse and handedness controls; no separate category-specific relative tensor evaluator or carrier-based identification of actions.
