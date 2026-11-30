@@ -7,7 +7,7 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
-Ordinary base change is a first-class category operation, not a geometric feature. Depends on Modules@0/1 and ModulesTotal@0.
+Ordinary base change is a first-class category operation, not a geometric feature. For the first finite-free interface use Modules@0 and ModulesTotal@0; co-develop the admitted presented inputs with Modules@1 and ModulesTotal@1. The elementary map-extension regression is [scalar-change-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/scalar-change-v0.cas), independent of the later presented and coextension workloads.
 
 **Concrete native-source demand.** [test_scalar_change_between_z_and_q.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_scalar_change_between_z_and_q.sage) and the independent [scalar-change-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/scalar-change-v1.cas): Actual extension/restriction unit and counit and the retained coefficient arrow.
 
