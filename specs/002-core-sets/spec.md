@@ -45,7 +45,7 @@ Finite objects, selected finite subsets and their direct-image action under actu
 
 ## Version 2
 
-Named countable carriers, polynomial and finite-dimensional vector spaces over the selected countable fields, finite algebraic parents, and actual cardinality actions required by their declared interfaces. Reuse the named presentations of Sets@2/3 and subsequent exact domains when admitted; return countably infinite cardinal only where the mathematical domain warrants it. Do not require general isomorphism search on arbitrary sets.
+Named countable carriers, polynomial and finite-dimensional vector spaces over the selected countable fields, finite algebraic parents, and actual cardinality actions required by their declared interfaces. Reuse the named presentations of Sets@2/3 and subsequent exact domains when admitted; return countably infinite cardinal only where the mathematical domain warrants it. Do not require general isomorphism search on arbitrary sets. The named countable cardinal action, including the mixed-product and empty-factor cases in mixed-products-v2.cas, co-develops with Sets@2 and Cardinals@1. Aut/End and polynomial/vector continuations have their own actual dependencies; their later computations are not prerequisites for these cardinal observations.
 
 ## Implementation and verification
 

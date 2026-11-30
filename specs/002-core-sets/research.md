@@ -16,7 +16,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 2
 
-**Required use and dependencies.** sets.cas and spike/enumeration.cas countable polynomial/vector carriers; RX03 actual automorphism action and declared Aut/End comparisons. Requires Groups/Monoids@0 and named Sets@2/3.
+**Required use and dependencies.** sets.cas and spike/enumeration.cas countable polynomial/vector carriers; RX03 actual automorphism action and declared Aut/End comparisons. The named cardinal action requires Sets@2 and Cardinals@1; the Aut/End comparison requires Groups/Monoids@0 and the polynomial/vector domains require Sets@3. Develop the named cardinal action first with the actual product and its declared cardinal arithmetic, without constructing a ranking or an End/Aut object.
 
 **Selected computation.** Use native parent cardinality plus the actual finite/countable formal interpretation; for supplied automorphisms use their actual forward/inverse maps and compose them by the declared conjugation. FiniteSetMaps(X) supplies actual endomaps and composition. A finite symmetric group supplies invertible maps via its chosen label bijection. No enumeration of infinite End.
 
