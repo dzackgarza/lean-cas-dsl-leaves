@@ -12,7 +12,7 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 **Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
 
-**@0.** [sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-maps-v0.cas). Required closure: Both supplied inverse maps and cardinality action; [001-sets](../001-sets/spec.md)@0 and [003-cardinals](../003-cardinals/spec.md)@0.
+**@0.** [sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-maps-v0.cas). Required closure: Both supplied inverse maps and cardinality action, including distinct composable isomorphisms with the same endpoints, their selected inverse maps and reverse-order inverse composition; [001-sets](../001-sets/spec.md)@0 and [003-cardinals](../003-cardinals/spec.md)@0.
 
 **@1.** [rx02-complete-core-action.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-complete-core-action.cas), [rx02-two-subsets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-two-subsets.cas). Required closure: Actual Fin reversal → TwoSubsets functor map and inverse → compositions; [001-sets](../001-sets/spec.md)@1/@2.
 
@@ -26,7 +26,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | For X,Y∈Ob(Sets) and an actual isomorphism e:X≅Y, CoreHom.mk(e) : X⟶_Core(Sets)Y. Its forward arrow f:X⟶Y and inverse g:Y⟶X satisfy g∘f=id_X, f∘g=id_Y. Composition uses those maps. | mor.core_sets.specified_iso; actual CoreHom and Iso components, with both inverse laws. |
+| @0 | For X,Y∈Ob(Sets) and an actual isomorphism e:X≅Y, CoreHom.mk(e) : X⟶_Core(Sets)Y. Its forward arrow f:X⟶Y and inverse g:Y⟶X satisfy g∘f=id_X, f∘g=id_Y. For composable selected isomorphisms e:X≅Y and d:Y≅Z, composition retains d∘e and e⁻¹∘d⁻¹; equal endpoints do not identify distinct maps. | mor.core_sets.specified_iso; actual CoreHom and Iso components, with both inverse laws. |
 | @0 | card : Core(Sets) ⥤ Cardinals=Disc(Cardinal); card(X)=⟨Cardinal.mk X⟩ ∈ Ob(Cardinals). For e:X≅Y, card(e):card(X)⟶_Cardinals card(Y), the arrow of equality of the two cardinals. | fun.sets.cardinality, meth.cardinality; retain exact cardinal object and the actual discrete arrow. **Original source demand:** `fun.sets.cardinality`: [composed.root_count](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/composed.cas#L9). |
 | @0 | For supplied maps e:X→Y and d:Y→X with inverse laws, retain the actual isomorphism. When a finite ranking is requested, use the declared chosen ranking and its inverse; no exhaustive bijection search is required. | sets-maps-v0.cas; EnumeratedSets; RX02. |
 | @0 | Iso(X,Y) is the mapping object in the core. For finite X,Y compute nonemptiness from equal cardinality and select an actual bijection using the selected rankings when demanded. If e is chosen, left Aut(Y) and right Aut(X) act by post- and precomposition; compute the actual unique displacement by e′e⁻¹ or e⁻¹e′ respectively. | Core and automorphism mapping objects; original parity FR-066. The two actions are distinct even on finite sets. |
@@ -37,7 +37,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
-Explicit finite labeled carriers with supplied mutually inverse maps, including identities and composites. ConstructorRegistration supplies Core(Sets); Foundation/Cardinality supplies fun.sets.cardinality: Core(Sets) -> Cardinals. Use the actual finite native extent and its bijections, producing exact finite cardinal values. Co-develop Sets@0 and Cardinals@0. No isomorphism is synthesized from equal cardinalities.
+Explicit finite labeled carriers with supplied mutually inverse maps, including identities and composites. ConstructorRegistration supplies Core(Sets); Foundation/Cardinality supplies fun.sets.cardinality: Core(Sets) -> Cardinals. Use the actual finite native extent and its bijections, producing exact finite cardinal values. Co-develop Sets@0 and Cardinals@0. No isomorphism is synthesized from equal cardinalities. Admit an inverse only at the actual reversed endpoints with both inverse laws; do not choose another isomorphism with the same endpoints.
 
 ## Version 1
 
