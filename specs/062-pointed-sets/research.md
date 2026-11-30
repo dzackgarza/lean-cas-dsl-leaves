@@ -18,3 +18,12 @@ for those computations are compared there. No new pointed-set arithmetic backend
 or stand-alone wedge/cokernel algorithm is needed. A nonempty labeled carrier alone
 is not a pointed set: the selected point must survive every operation. An empty
 carrier admits no point from 1.
+
+The existing formal [Elements(id_Sets) realization](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Catalogue/Semantics/Algebra/Automorphisms.lean#L326-L331)
+and its projection give the mathematical owner; the equivalence to the terminal
+coslice sends (X,x) to x:1→X, with identical triangles on maps. Products,
+wedges, kernels and cokernels use the selected generic diagrams and their
+mediators, including the induced marked point. No Core or group backend is
+needed until the downstream stabilizer calculation. A carrier-keyed point
+cache or separate pointed quotient solver would discard or duplicate the
+very structure the construction is meant to preserve.
