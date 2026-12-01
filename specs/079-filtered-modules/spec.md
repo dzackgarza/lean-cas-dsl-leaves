@@ -9,16 +9,25 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 **Independent mathematical continuation.** [`graded-filtered-v0.cas`](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/graded-filtered-v0.cas) exercises actual selected objects, maps and equations on the stated concrete domain. The native evidence and implementation comparison are in [research.md](research.md).
 
-Basic filtration, associated graded, and basis comparison. Depends on Modules, Subobjects/Quotients(Mod_R), GradedModules.
+Basic filtration, associated graded, and basis comparison. Co-develop Modules@0–1, Subobjects/Quotients(Mod_R)@0–1 and Graded(Mod_R)@0, including its presented integral pieces.
 
 ## Mathematical API
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | A filtration on M is an increasing selected family F_i↪M with actual structure maps F_i→F_j for i≤j. Morphisms preserve the filtration, with actual induced maps. Retain the filtration as a diagram, not a degree label on arbitrary points. | Actual filtered objects in the ordinary module category; use the higher diagram when its coherence is required. |
-| @0 | Associated graded at integer i is F_i/F_{i−1} with projection and induced map; the graded object is the family of these quotients. A chosen splitting or compatible homogeneous basis gives a comparison of the underlying direct sum with M, not a canonical comparison for every filtration. | Actual quotient and GradedObject construction; original Sage Filtered construction. |
+| @0 | A filtration on M is an increasing selected family F_i↪M with actual structure maps F_i→F_j for i≤j. A morphism f:M→N has the actual restrictions f_i:F_i→G_i with j_G,i f_i = f j_F,i, and they commute with transition inclusions. Admit exactly when these factorizations exist. A finite supplied flag is indexed by integers with zero below and the ambient module above its exhaustive last term; fill omitted internal degrees by the preceding term. Retain the filtration as a diagram, not a degree label on arbitrary points. | Actual filtered objects in the ordinary module category; use the higher diagram when its coherence is required. |
+| @0 | Associated graded at integer i is the cokernel of the actual inclusion F_{i−1}→F_i, with projection q_i:F_i→Q_i. The graded object is the family of these selected quotients, including torsion pieces. The induced component bar(f)_i is the unique map Q_i→Q′_i with bar(f)_i q_i = q′_i f_i. Identity and composition follow by uniqueness of descent; retain the full graded arrow and use its degree-evaluation action, not a reconstructed invariant. A chosen splitting or compatible homogeneous basis gives a comparison of the underlying direct sum with M, not a canonical comparison for every filtration. | Actual quotient and GradedObject construction; original Sage Filtered construction. |
 | @0 | For filtered algebra with F_iF_j⊆F_{i+j}, multiplication descends to gr(A)_i⊗gr(A)_j→gr(A)_{i+j}; unit in degree zero on the stated nonnegative filtration. For admitted finite filtered tensors retain convolution filtration and actual comparison maps. | Actual filtration multiplicativity and quotient descent; no general filtered-algebra recognition from basis labels. |
 
 ## Version 0
 
-Finite increasing filtrations by selected submodules of finite-dimensional vector spaces and finite free modules with a selected compatible basis; on finite PID presentations use the already admitted inclusion and quotient domain for nonsplit flags. Admit ordinary quotient comparisons without assuming a splitting for arbitrary filtrations.
+Finite exhaustive increasing filtrations by selected submodules of
+finite-dimensional vector spaces and finitely presented integral modules,
+including finite free ambients without compatible bases and nonsplit
+flags. Use the actual ordinary inclusion and quotient interfaces; a
+selected split-frame comparison is only available when supplied and
+admitted. In particular 2ℤ⊂ℤ and 4ℤ⊂ℤ have degree-one quotients ℤ/2
+and ℤ/4. Doubling is filtered from the former to the latter, and the
+identity is filtered in the reverse direction but not in the forward
+direction. Their induced degree-one maps and composites are required
+by graded-filtered-v0.cas; reject the forward carrier identity.
