@@ -7,7 +7,7 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
-Elementary homological machinery follows ordinary module calculus. Depends on GradedModules, Modules@1 and module arrows; no geometric cohomology prerequisites.
+Elementary homological machinery follows ordinary module calculus. Co-develop the bounded finite grading, Modules@0–1 and their actual arrow, subobject and quotient interfaces. Degreewise finite-free scalar extension uses ModulesTotal@0; integral presented terms use Modules@1 and their @1 map/quotient domains. Neither needs geometric cohomology or the later polynomial-presentation algorithms.
 
 **Concrete native-source demand.** [test_cochain_complexes.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_cochain_complexes.sage) and the independent [complexes-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/complexes-v0.cas): Selected cycles, boundaries, quotient and actual cycle-class maps in two different integral complexes.
 
@@ -16,9 +16,13 @@ Elementary homological machinery follows ordinary module calculus. Depends on Gr
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | Objects have terms C_n and differential d_n:C_n→C_{n−1} with d²=0. Maps are degreewise commuting maps; chain homotopies are degree-one maps h with f−g=dh+hd. Compute actual identity, composition, direct sum and shift, preserving the differential sign. | Mathlib ChainComplex/CochainComplex; LeanCategories/Modules/ChainComplexModel.lean. |
-| @0 | Compute cycles ker(d_n), boundaries im(d_{n+1}), inclusion of boundaries into cycles, actual quotient H_n, and induced maps by restriction and descent. Exactness is equality of these subobjects. | Arrows/Quotients(Mod_R); actual homology functor. |
+| @0 | Compute cycles ker(d_n), boundaries im(d_{n+1}), inclusion of boundaries into cycles, actual quotient H_n, and induced maps by restriction and descent between the selected source and target homology constructions. Preserve the quotient equation, identities, composition, and equality on homotopic maps. Exactness is equality of these subobjects. | Arrows/Quotients(Mod_R); actual homology functor. |
 | @0 | Bounded finite free tensor complex has degree n the direct sum over i+j=n and differential d⊗id+(-1)^i id⊗d on degree i. Mapping cone is the actual cofiber model with defining maps; derive Tor/Ext using chosen free resolutions, tensor/Hom and homology. | FOUNDATIONS stable enhancement and relative tensor; ChainComplexModel/StableEnhancement; explicit sign and indexing comparisons. |
 
 ## Version 0
 
-Bounded complexes of finite free modules over ℤ and admitted exact fields; finite integral presentation resolutions and their actual maps. Ordinary cochain comparison by index reversal; derived object retains its selected model and comparison.
+Bounded complexes of finite free modules over ℤ and admitted exact fields, and bounded complexes of finitely presented ℤ-modules (including nonfree terms, not only their resolutions). Include the selected finite integral free resolutions and their actual augmentation maps. Admit all differential and chain-map equations on the finite generators of the actual source terms; omitted degrees are zero. Admit a cycle by its kernel membership, not by a chosen representative of a quotient. Ordinary cochain comparison by index reversal retains degree and sign conventions.
+
+On finite free terms, extend scalars degreewise along the admitted coefficient map, applying the actual extension functor to every differential and component map. Preserve the selected extended terms, differentials and comparison maps. Do not compute homology first and extend the resulting modules instead. Use a bounded projective/flat model with an actual comparison to the resolved object when claiming a derived extension; ordinary extension of an arbitrary nonfree complex has no such guarantee.
+
+The independent fixture exercises nonfree integral terms, distinct cochain maps and their induced quotient maps, composition, a supplied homotopy and non-flat degreewise extension. Reject a noncommuting component family, a nonzero differential composite, and a noncycle at mathematical admission. Reuse the native module restriction and quotient descent rather than a separate homology-map evaluator or a reconstruction of a new equal-looking quotient.
