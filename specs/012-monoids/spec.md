@@ -37,7 +37,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 Include the specified free object on a finite selected generator index and its defining generator, evaluation and map actions. These are native basic construction domains, not enumeration of an infinite object.
 
-Selected finite tables and exact scalar monoids, actual multiplication, unit, natural powers, unit groups and homomorphism action. The square-matrix unit domain is admitted together with the actual inverse operation.
+Selected finite tables and exact scalar monoids, including the finite integer localizations of CommutativeRings@0, actual multiplication, unit, natural powers, unit groups and homomorphism action. The square-matrix unit domain is admitted together with the actual inverse operation.
 
 ## Implementation and verification
 
