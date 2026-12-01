@@ -87,3 +87,19 @@ and normalization projection, not the frame as the identity of the
 quotient or the primitive-span constructor on arbitrary relations.
 The literal nonprimitive formed quotient and exact native integer
 probe are in [BilinModule research](../032-bilin-module/research.md#version-2).
+
+
+For nonmaximal glue, use the existing native ambient dual and inclusion
+maps followed by the selected discriminant projection, factor through
+H^⊥ and descend modulo H using the ordinary quotient API. The
+[formal kernel/range results](https://github.com/dzackgarza/lean-categories/blob/583c73c73f2e9b585c50d2b65944aa9a031133cc/LeanCategories/Lattices/Valued/OverlatticeDiscriminant.lean)
+are not yet the actual quotient isomorphism; establish that map and its
+inverse at the formal owner. The [independent nonmaximal control and native
+probe](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/research.md#nonmaximal-glue-and-selected-discriminant-action)
+show why comparing only orders or maximal glue is insufficient. The existing
+Sage gluing result returns the inclusion with the native ambient frame;
+no new lattice basis algorithm is necessary. Restrict the supplied rational
+extension to the selected pullback only after checking the actual subgroup
+action. Preserve the same embeddings when descending the isometry; reuse
+the native linear and quotient map composition, not a separate glue-action
+registry.

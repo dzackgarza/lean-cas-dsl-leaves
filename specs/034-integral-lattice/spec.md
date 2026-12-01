@@ -58,8 +58,13 @@ discriminant comparison. For L with Gram diag(2,2), the class of
 (e+f)/2 generates a bilinear-isotropic order-two subgroup but has
 quadratic value 1 mod 2ℤ. Reject it as even glue, before invoking an
 engine constructor that might admit the resulting odd integral lattice.
-These tests are on the selected subgroup and actual maps, not merely the
-order of the quotient. Later orbit/cusp/group-action interfaces need the precise source-level admissions and native map-returning procedures described in the local research; this table does not assert that all such algorithms have been selected.
+Also execute the [nonmaximal-glue and selected action control](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/dsl.md#selected-overlattice-discriminant-comparison)
+on U(2)⊥U(2), using the selected nonzero discriminant comparison and its
+inverse. For an isometry stabilizing H the actual restrictions and the
+descended discriminant action commute with that comparison; a map moving H
+cannot be admitted as a self-map of the selected overlattice. Do not require
+an arithmetic stabilizer solver for a supplied isometry. These tests are on
+the selected subgroup and actual maps, not merely the order of the quotient. Later orbit/cusp/group-action interfaces need the precise source-level admissions and native map-returning procedures described in the local research; this table does not assert that all such algorithms have been selected.
 
 ## Implementation and verification
 
