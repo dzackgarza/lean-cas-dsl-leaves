@@ -40,6 +40,12 @@ Actual variable-value bilinear forms over Q and Z on the selected finite-dimensi
 ## Version 1
 
 Extend to the admitted integral root-lattice forms, metric dual and discriminant, actual to_dual and to_discriminant maps, and cokernel with its projection and mediating map. Use obj.bil_wform.metric_dual/discriminant/cokernel, mor.bil_wform.to_metric_dual/to_discriminant/cokernel_projection/cokernel_desc and the declared cokernel port. Include actual selected quotient/subobject and invariant maps, not merely determinant or cardinality. The required dual/nondegeneracy and integral hypotheses come from the formal declarations.
+Execute the [selected formed-cokernel control](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/formed-cokernel-v1.cas)
+with both component projections and two distinct factors. For negative A₂
+use the formal Gram G and the comparison of native dual coordinates with
+the actual rational submodule G⁻¹ℤ². For the ordinary mixed-term control
+the carrier quotient is ℤ and value quotient is zero; a componentwise
+cokernel that leaves the value module ℤ is wrong.
 
 ## Implementation and verification
 
