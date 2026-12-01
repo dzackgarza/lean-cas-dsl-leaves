@@ -34,6 +34,8 @@ The selected scheme over Spec(R) from an actual R-algebra of the preceding versi
 
 ## Version 1
 
+In the affine subcategory over Spec R, transport the actual algebra structure arrows, not just the selected coordinate algebra or base label. An arrow over Spec R must satisfy its commuting triangle; the carrier identity between distinct structure maps is invalid. Base change along Spec(q):Spec S→Spec R acts contravariantly on the corresponding algebra pushout maps: for f:A→B over R, S⊗f:S⊗A→S⊗B induces Spec(S⊗B)→Spec(S⊗A), compatible with both selected projections. The generic slice adjunction is postcomposition left adjoint to pullback, not a new geometry-specific adjunction. Execute the kernel’s affine-fibre-maps-v1.cas (distinct structure maps, nonreduced fibre, two distinct mediators, induced endomorphism) and reject noncommuting-affine-triangle.cas. For a fibre over a supplied prime use its actual residue-field arrow and retain the resulting scheme, even when nonreduced.
+
 Relative affine presentations over the admitted exact rings, including base change, sections given by compatible algebra maps, fibres over supplied points, relative products and the actual open/closed comparisons. No general point search is required on arbitrary schemes.
 
 ## Implementation and verification

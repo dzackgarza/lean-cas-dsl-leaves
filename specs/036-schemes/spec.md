@@ -31,7 +31,7 @@ The declared affine Spec constructions of the selected polynomial/commutative ri
 
 ## Version 1
 
-Finite affine presentations with specified exact coefficient rings, finitely generated ideals, and finitely many localization denominators. Closed/basic open immersions, fibre products, dimension and actual residue maps at supplied primes use the corresponding commutative-ring operations. For rational points require a supplied compatible ring morphism, not an algorithm deciding rational-point existence for arbitrary varieties.
+Finite affine presentations with specified exact coefficient rings, finitely generated ideals, and finitely many localization denominators. Closed/basic open immersions, fibre products, dimension and actual residue maps at supplied primes use the corresponding commutative-ring operations. For rational points require a supplied compatible ring morphism, not an algorithm deciding rational-point existence for arbitrary varieties. Distinguish a prime of A (a point of the underlying topological space), a K-valued point Spec K→Spec A given by A→K, and a categorical point Spec ℤ→Spec A. The residue-field point at a supplied prime is the actual A→κ(p), not an arbitrary rational point. For Spec(f) induced by f:A→B, the underlying point map is contraction of primes, not extension. Preserve nilpotents in classical fibre products: the selected pushout at Algebras@1 yields the scheme structure, including its actual projections and pullback factor. The relative control affine-fibre-maps-v1.cas is specified at the kernel owner; no point enumeration or separately reconstructed reduced locus is a substitute.
 
 ## Implementation and verification
 
