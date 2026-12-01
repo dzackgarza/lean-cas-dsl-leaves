@@ -50,3 +50,19 @@ removed a redundant abelian-specific factor wrapper. These are evidence
 for reusing the existing selected tensor constructions, not evidence
 that the previous implementation supplied super symmetry. Keep the
 same map ownership while supplying the parity signs at the actual owner.
+
+The direct predecessor's September decisions are especially relevant:
+[5c7d47b](https://github.com/dzackgarza/research/commit/5c7d47b866d26cfe4409e491d1489b71b2477f7c)
+made parity a selected homomorphism of the grading monoid and refused a
+supercommutative refinement without parity;
+[8ec20b9](https://github.com/dzackgarza/research/commit/8ec20b945a1477d34a6ba9af8b80936a47e4e252)
+separately recorded the owner's alternating-graded-algebra terminology
+(Bourbaki, Algebra III §4.9). Both commits explicitly marked their old
+implementation unverified. The distinction is mathematically necessary:
+over ℤ/2, the group algebra on the order-two group, with identity in
+degree zero and the nonidentity basis unit u in degree one, satisfies
+signed commutativity (ordinary commutativity in characteristic two), but
+u²=1. This rules out automatically adding the alternating property to
+all supercommutative algebras. The present typed interface uses a selected
+parity map, not the old Sage axiom hierarchy or another algebra class for
+each conjunction of laws.
