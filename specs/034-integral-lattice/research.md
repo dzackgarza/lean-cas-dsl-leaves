@@ -73,3 +73,17 @@ The elementary lattice cases and the original research consumers require differe
 | Magma and other standalone CASs | The original research includes Magma-style arithmetic lattice algorithms, and the existing indefinite port reuses concrete algorithms rather than inventing a lattice classifier. [Magma handbook](https://magma.maths.usyd.edu.au/magma/handbook/) is a relevant source for definite lattices, forms and groups. Its existence is not evidence of an available licensed provider with all the selected comparison maps in this project. Macaulay2, Singular, Catlab and CAP address other geometric or categorical constructions; their matrix/presentation algorithms do not replace the specialized arithmetic lattice algorithms. |
 
 **Decision by required operation.** For @0/1 retain the actual existing Sage-family lattice/submodule/quotient constructions, preserving the discriminant projection and pairing convention. For @2 select the existing Sage Extensions operations and their already integrated native Sage, Oscar/Hecke/GAP and indefinite-port implementations on the domains for which they are defined. This is not a single global "indefinite backend" selection. For finite-form group and primitive-embedding computations the actual Oscar adapter has specific native algorithms; keep those. For arithmetic orbit calculations the actual subgroup, action, stabilizer and representative conditions of #8 determine the algorithm; a finite discriminant group cannot replace the full arithmetic group without the appropriate image/kernel and orbit comparison. The source also identifies performance comparisons owed for a spinor-genus regime; do not claim those comparisons have been made. This decision is about reusing the concrete already implemented map pipeline, not measured speed or completeness of every #8 domain.
+
+
+The primitive-reduction domain reuses the existing
+[IsotropicReductions projection and inclusion](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/lattices.py#L12939-L13150).
+Its native projection composes the actual presentation quotient with the
+selected normalization. The historical [frame regression](https://github.com/dzackgarza/research/commit/6c806990c32a4939ed89b54f882e32e176c0c60a)
+permits changing lifts by a relation without changing the reduced
+mathematics. The [hyperbolic splitting change](https://github.com/dzackgarza/research/commit/642cab124c69408d90a197034a9270d679f7400a)
+requires an even ambient and divisibility one; U(2) shows why this cannot
+be a prerequisite for primitive reduction. Reuse the native quotient
+and normalization projection, not the frame as the identity of the
+quotient or the primitive-span constructor on arbitrary relations.
+The literal nonprimitive formed quotient and exact native integer
+probe are in [BilinModule research](../032-bilin-module/research.md#version-2).

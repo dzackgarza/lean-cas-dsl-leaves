@@ -39,4 +39,4 @@ Use the actual admitted declarations and complete selected outputs. A distinct c
 
 ## Version 2
 
-The #8 actual restricted forms, including degenerate isotropic lines, invariant sublattice and orthogonal complement, and their induced quotient and comparison maps. Use the underlying module inclusion and the selected form.
+The #8 actual restricted forms, including degenerate isotropic lines, invariant sublattice and orthogonal complement, and their induced quotient and comparison maps. Use the underlying module inclusion and the selected form. In isotropic-quotient-v2.cas the perpendicular of ℤe and of 2ℤe is the same submodule of U(2)⊥⟨2⟩, but the actual relation inclusions through it differ. Retain each supplied relation, its mono factor and the fixed-value quotient; no saturation as a side effect of computing the orthogonal kernel.

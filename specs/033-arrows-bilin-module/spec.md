@@ -46,7 +46,7 @@ Actual arrow actions for BilinModule@1 change-value/base-change and full compose
 
 ## Version 2
 
-The #8 formed restriction, quotient/orthogonal maps and their actual comparison/lift data, including degenerate subobjects used in cusp reductions.
+The #8 formed restriction, quotient/orthogonal maps and their actual comparison/lift data, including degenerate subobjects used in cusp reductions. In [isotropic-quotient-v2.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/isotropic-quotient-v2.cas), retain the factor of the given relation through the actual orthogonal inclusion, the fixed-value projection and the compatible-map descent. The two selected quotients need not be isomorphic even when their perpendiculars are.
 
 ## Implementation and verification
 
