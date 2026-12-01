@@ -13,3 +13,42 @@ The native `_finite_action_endomorphism_family` uses identity and the selected g
 The pinned `_InvariantsFunctor._apply_morphism` lifts the image of an actual fixed generator along its inclusion. In contrast `_CoinvariantsFunctor._apply_morphism` takes a source quotient generator label and calls `morphism.domain().module_generator(label)`; this is only valid when that label actually selects a compatible representative of that quotient generator. A normalized quotient need not have the same generator indexing or coordinates as its ambient module. Replace any such label-based reconstruction in the chosen call path by the actual selected quotient lift/descent (or the existing generic coequalizer factor); the map is independent of the representative by equivariance. Native trivial-action fast paths return the underlying coefficient module: retain the actual identity comparison, inclusion and projection rather than manufacture a new quotient or require pointer equality across selected constructions. In particular, the native `_CoinvariantsTrivialAdjunction._counit_component` currently checks object identity; use the selected universal comparison when the public result is a different presentation. Do not add a second invariant/coinvariant engine.
 
 The historical [September constructor repair](https://github.com/dzackgarza/research/commit/358070603096713226b108b21cbd9745f620034e) and [failed integral permutation regression](https://github.com/dzackgarza/research/commit/bc76d278786545e319b212936ceee79d3767a7e5) establish the failure mechanisms, not current native runtime success. The kernel's independent permutation and presented-module examples distinguish actual coefficient ownership, nonsemisimple quotient arithmetic and induced map actions; they are required execution evidence.
+
+
+**Tensor and coefficient transport.** The maintained
+[group_scalar_change.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/functors/group_scalar_change.py)
+already implements the pointwise lift: restriction along the group inclusion,
+GObjects.transport of the ordinary scalar extension/restriction functor,
+then linearization, for both objects and arrows. Its unit and counit lift the
+actual underlying adjunction arrows. The corresponding
+[native source regression](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/tests/groups/test_actual_group_algebra_modules.sage)
+checks sign/trivial collapse in characteristic two. Reuse this composition
+on admitted presentations, including selected source/target comparisons.
+Do not infer that extension preserves the equalizer defining invariants.
+
+The maintained ordinary
+[module morphism tensor_product_map](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/modules/module_morphisms/module_morphisms.py)
+explicitly accepts selected source and target tensors. Apply it to each
+pair of action maps on the same tensor and to equivariant arrows; for
+integral presented terms use the existing ordinary tensor quotient and
+descent rather than a Kronecker matrix on unrelated generators.
+Native Sage [CombinatorialFreeModule tensor_constructor](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/free_module.html)
+also supplies the pure-tensor map in the finite-free case. GAP's
+finite-field representation routines alone cannot preserve the integral
+sign line or the nonflat comparison; OSCAR's presented module machinery
+remains an alternative as above. The existing Sage Extensions selection
+already supplies the ordinary tensor maps and group-module transport;
+no separate representation tensor or scalar extension algorithm is needed.
+
+For the independent control, the tensor of two sign actions has positive
+sign by bilinearity, and the tensor of sign with trivial has negative sign.
+The diagonal action is a group homomorphism by functoriality of the
+ordinary tensor map, and f⊗h intertwines the two actions by the same
+functoriality. Pointwise extension preserves identity and composition,
+hence actions and equivariance; naturality of its ordinary unit and
+counit gives equivariant components. Over ℤ the fixed line of negation
+is zero; over 𝔽₂ the extended negation is identity and its fixed module
+is the whole line. The factor from the extension of the old fixed
+module to the new one is therefore not surjective. The universal factor
+is computed through the existing selected equalizer, not by assuming
+flatness or introducing new invariant arithmetic.
