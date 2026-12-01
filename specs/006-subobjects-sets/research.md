@@ -18,7 +18,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Required use and dependencies.** functions/ellipses/differentials and spike roots/primitive cosets plus #7 infinite-image equality.
 
-**Selected computation.** Use selected SymPy symbolic domains in Sets@4 and Sage exact polynomial/module subobjects; the equality of rational spans is not equality of integral images. Actual source predicate and inclusion are retained. No general symbolic subset decision beyond the specified domains.
+**Selected computation.** Use selected SymPy symbolic domains in Sets@4 and Sage exact polynomial/module subobjects; the equality of rational spans is not equality of integral images. Actual source predicate and inclusion are retained. The exact affine integer image/preimage and containment calculation is the existing integer congruence specialization in [Sets research](../001-sets/research.md#comparative-selection-symbolic-sets-calculus-and-series); use those same native integer calls rather than relying on undecided ImageSet inclusion or separate symbolic predicate implementations. No general symbolic subset decision beyond the specified domains.
 
 ## Choice of native realization
 

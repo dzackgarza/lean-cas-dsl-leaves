@@ -33,6 +33,6 @@ Foundation/Subsets; elements category of the subset-predicate functor and fun.su
 
 ## Version 1
 
-The selected extensional equality predicates on named and admitted symbolic subobjects of Subobjects(Sets)@1/2. Use actual ambient inclusions and the declared finite/image/progression/primitive-coset decision domains; do not compare symbolic print forms as mathematics.
+The selected extensional equality predicates on named and admitted symbolic subobjects of Subobjects(Sets)@1/2. Use actual ambient inclusions and the declared finite/image/progression/primitive-coset decision domains; The two-sided integer coset, singleton and empty cases require exact inclusion in both directions and equality; do not compare symbolic print forms as mathematics.
 
 Use the actual admitted declarations and complete selected outputs. A distinct computational implementation is needed only for demanded computational ports; formal constructors and proof discharge do not require synthetic calls. Co-develop the necessary interfaces with actual object and map outputs consumable through the common kernel.

@@ -31,6 +31,6 @@ Foundation/Subsets; elements category of the point-predicate functor and fun.sub
 
 ## Version 1
 
-Membership of the explicit named and admitted symbolic subobjects of Subobjects(Sets)@1/2, at their actual ambient points. Retain the predicate and selected inputs; use declared native decisions for finite, progression, bounded, root-support and included number-domain cases. Unknown is a distinct outcome, not false.
+Membership of the explicit named and admitted symbolic subobjects of Subobjects(Sets)@1/2, at their actual ambient points. Retain the predicate and selected inputs; use declared native decisions for finite, progression, bounded, root-support and included number-domain cases. For the integer affine-image domain decide membership exactly by the native congruence or singleton/empty predicate; unknown is a distinct outcome, not false.
 
 Use the actual admitted declarations and complete selected outputs. A distinct computational implementation is needed only for demanded computational ports; formal constructors and proof discharge do not require synthetic calls. Co-develop the necessary interfaces with actual object and map outputs consumable through the common kernel.
