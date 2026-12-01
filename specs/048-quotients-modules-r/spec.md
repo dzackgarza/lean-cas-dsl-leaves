@@ -32,7 +32,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
-Modules/Operations: quotient category; fun.arrows_modules.cokernel, fun.arrows_modules.coimage, fun.quotients_modules.projection and codomain. Start with finite-dimensional rational modules and selected exact quotient presentations; co-develop with module arrows/subobjects. Retain actual projection, source, codomain and induced maps.
+Modules/Operations: quotient category; fun.arrows_modules.cokernel, fun.arrows_modules.coimage, fun.quotients_modules.projection and codomain. Start with finite-dimensional rational modules and the named integer residue quotients ℤ↠ℤ/n, including n=1, with the actual rank-one cover and its mediator for a supplied generator (see [CyclicModules@0](../085-cyclic-modules/spec.md)); co-develop with module arrows/subobjects. Retain actual projection, source, codomain and induced maps.
 
 ## Version 1
 
