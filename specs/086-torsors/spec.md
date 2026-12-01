@@ -16,4 +16,4 @@ Category family: `Torsors(G)`. Mathematical owner: [lean-categories](https://git
 
 ## Version 0
 
-Finite explicitly admitted groups and nonempty finite labeled free transitive actions. Compute the selected regular action, its torsor refinement, equivariant maps and the actual comparison in both directions. No general group action search or implicit basepoint choice.
+Finite explicitly admitted groups and nonempty finite labeled free transitive actions. Compute the selected regular action, its torsor refinement, equivariant maps and the actual comparison in both directions. No general group action search or implicit basepoint choice. The property requires the actual action comparison to be invertible, not simply transitivity. Reject the restricted regular C₂ action along C₄→C₂: its stabilizer at each point is {0,2}, and each transporter fibre has two elements. The empty action is not a torsor even though its action comparison is an isomorphism of empty sets. Preserve the original regular C₃ acceptance and use the restricted-action control at Fun(BG,Sets)@0.
