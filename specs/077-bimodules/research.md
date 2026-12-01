@@ -13,3 +13,30 @@ with outer actions descending by commutation. Reuse the selected
 Sage tensor and relation maps; this is not a claim of a native general
 noncommutative bimodule tensor solver. The regular Mat₂(ℚ) bimodule
 and the conjugate-twisted ℚ(i) right action fit this finite domain. For the induced map use the native linear tensor action followed by the selected target projection and descend through the selected source quotient; the required factor exists because compatible factor maps carry every generating balancing relation to a balancing relation. Uniqueness follows from surjectivity of the quotient map. Thus composition and identity follow from the same mediator, without reconstructing an equal-looking quotient or implementing a parallel abelian-specific tensor functor. The historical [relative tensor refactor](https://github.com/dzackgarza/sage-categories/commit/56e0c055050ad643369cc43c37c3cf7d1cad3074) and [map-action regression](https://github.com/dzackgarza/sage-categories/commit/a945ac24e7cc9e81802f3695a2a416307738621c) motivate this boundary. Use the selected [quadratic-field map](../023-fields/research.md#version-1) to compute the twisted action, not elementwise guesswork or a second scalar type.
+
+
+The selected twisted case requires the rational, not K-central, tensor.
+For σ(j)=−j, the map (x,y)↦xσ(y) is balanced and respects both
+outer actions into the regular module; its inverse is z↦z⊗1.
+Ordinary multiplication into the twisted module respects the outer
+actions but not balancing, and the carrier identity into the regular
+module respects the left action but not the right. This distinguishes
+the individual admission obligations independently of rank or carrier.
+The actual factor is the generic quotient mediator, not a second tensor
+routine. See the kernel's independent proof and literal continuation.
+
+A native Sage probe on the basis (1,j) used `K.hom([-j],K)`,
+`V=QQ^4`, the span of the eight basis-triple relations, and
+`V.quotient_abstract(W)`. The relation span and quotient both have
+dimension two; the native factor matrix in basis
+(1⊗1,1⊗j,j⊗1,j⊗j) has rows (1,0),(0,−1),(0,1),(1,0).
+Its left kernel is precisely W. The selected projection identifies
+j⊗1 with −1⊗j, not 1⊗j, and projection after native lift is identity.
+This directly checks the required computational primitives, not DSL
+delivery. Sage documents the [quotient and its maps](https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_module.html#sage.modules.free_module.FreeModule_generic.quotient_abstract)
+and [explicit field automorphism](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/number_field/galois_group.html).
+The earlier alternatives do not remove the need for the actual selected
+middle-action relation; the rational Sage quotient already supplies the
+required linear algebra and map reconstruction without a new engine
+or a hand-written elimination algorithm. Extend the existing ordinary
+module realization rather than reusing the historical separate map cache.
