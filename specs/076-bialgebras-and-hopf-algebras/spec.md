@@ -21,4 +21,19 @@ The Sage C.Algebras(R) construction is free linearization, not generic algebra o
 
 ## Version 0
 
-Finite monoid and group algebras over ℤ, ℚ and admitted finite fields, including selected monoid/group morphisms and coefficient maps. Hopf structure is the admitted refinement on group algebras; no general recognition by basis alone.
+Finite monoid and group algebras over ℤ, ℚ and admitted finite fields, including selected monoid/group morphisms and coefficient maps. Use the
+actual coefficient inclusion r↦r[1_M]. Linear extension of f sums coefficients
+over each target-label fibre, including noninjective f. Keep the actual tensor
+codomain and its map action, so coalgebra preservation means
+Δ_B F(f)=(F(f)⊗F(f))Δ_A and ε_B F(f)=ε_A, with the selected tensor comparisons.
+The group-like submonoid of a selected monoid algebra retains its inclusion,
+unit, counit and actual map on group-likes; both transposes are the generic
+adjunction compositions, not a second evaluator. The finite domain includes
+the two-element monoid with an absorbing idempotent distinct from the unit.
+Its basis point is group-like but not a unit; do not admit an antipode there.
+Hopf structure is the admitted refinement on group algebras; no general
+recognition by basis alone. Execute the independent
+[monoid-algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/monoid-algebra-v0.cas)
+alongside the existing group-algebra fixture. Use actual finite Monoids@0 and
+ordinary finite free Modules@0 tensor/map interfaces, not advanced Hopf
+recognition or all later module presentations.
