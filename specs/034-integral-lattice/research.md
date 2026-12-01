@@ -48,7 +48,14 @@ identifies L_H#/L_H with H^⊥/H and preserves the descended form
 class of (e+f)/2 has norm 1: it has zero bilinear self-pairing
 modulo ℤ but nonzero quadratic value modulo 2ℤ; adjoining it
 gives an odd lattice. Neither an order-two subgroup nor its zero
-bilinear restriction proves evenness. No parity condition may be
+bilinear restriction proves evenness. A native Sage probe on these exact
+inputs confirmed that `T(vector(QQ,[1/2,0])).q()` is zero for
+U(2), and `IntegralLatticeGluing([U],[[x]],return_embeddings=True)`
+returns Gram [[0,1],[1,0]] and embedding matrix diag(2,1).
+On diag(2,2), `D(vector(QQ,[1/2,1/2])).q()` is 1, yet the same
+native gluing call succeeds with a basis containing (e+f)/2.
+Thus native successful construction is demonstrably insufficient for
+admission as an even overlattice. No parity condition may be
 recovered from self-pairing modulo ℤ alone.
 
 ## Comparative selection: lattice computations and actual embedding data
