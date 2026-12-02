@@ -51,6 +51,7 @@ elements with ring endomorphisms.
 | @1 | For the actual finite generated ideals required by the polynomial quotient and affine-locus consumers, compute sum, intersection, product and the admitted colon via their actual operations and return ideal inclusion/quotient maps. | Original affine_varieties.sage, singular_curves.sage, category_examples_spec.sage; #9 Jacobian/saturation and #7 ideal operations. |
 | @1 | For the selected polynomial presentations, extend ideal generation, equality/inclusion, coefficient membership/lift and the relation kernel. | #9 affine coordinate-ring and Jacobian ideal comparisons; actual FreeCover and Modules dependencies. |
 | @1 | For selected monomial order on R=K[x_s], choose a finite Gröbner generating family of I with its actual image and cover comparison to the supplied ideal. A reduced Gröbner basis over a field is normalized for that order. Reduce p∈R to its unique normal form with respect to that basis; equality in R/I is equality of these normal forms. Return the actual quotient point and selected representative separately. For an elimination order and chosen variable subset, compute contraction to the smaller polynomial ring using its actual inclusion. | Gröbner basis theorem and elimination theorem, actual quotient and ideal.comap; [Stacks Algebra](https://stacks.math.columbia.edu/tag/00AO). |
+| @1 | Extend the @0 ideal comap to the selected maps between exact field polynomial rings, including polynomial substitutions, not only variable-subset inclusions. Return the ideal in the actual source and retain the supplied map; for a prime target ideal its contraction is prime. | `idealComapFunctor` and `primeIdealComapFunctor`; selected prime-localization consumer of CommutativeRings@3. |
 | @1 | For a selected univariate field polynomial ideal retain its monic normalized generator; for admitted multivariate ideals the computational demand is membership/equality and the actual finite quotient, localization or Jacobian/saturation calculation. Primary decomposition, arbitrary prime testing and arbitrary zero-dimensional classification have no fixed introduction version merely from their standard definitions. | #9 affine-variety source and specified singularity/coordinate-ring requirements; actual generated-ideal and quotient comparisons. |
 
 ## Version 0
@@ -79,7 +80,7 @@ section across all PIDs is implied.
 
 ## Version 1
 
-The exact polynomial ideals of #9 and the selected polynomial presentations: membership/equality, quotient, generating relations, Gröbner reduction with selected order, actual maps used by affine equations, Jacobian and elimination/saturation constructions. A choice of generators does not change the ideal. No unsupported general primary decomposition promise.
+The exact polynomial ideals of #9 and the selected polynomial presentations: membership/equality, quotient, generating relations, Gröbner reduction with selected order, actual maps used by affine equations, polynomial-map ideal contraction for the selected localizations, Jacobian and elimination/saturation constructions. A choice of generators does not change the ideal. No unsupported general primary decomposition promise.
 
 ## Implementation and verification
 
