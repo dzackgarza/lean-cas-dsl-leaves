@@ -9,3 +9,54 @@ Reuse Sage Extensions [topological_spaces](https://github.com/dzackgarza/sage-ex
 **Admission and map-bearing constructions.** The pinned native source has `_FiniteTopologyData._verify_topology_axioms`, `TopologicalSpaceMor._preimages_of_opens_are_open` and `ContinuousMap.validate_continuity`. In particular `_element_constructor_(datum, check=False)` does not by itself check arbitrary maps: use `check=True` or an independently established continuity judgment, never `_from_continuous_set_map` on unproved caller data. Use that latter route only for a mathematical theorem such as a universal factor of the final topology. Preserve the native label comparison (`unstructured_set`, `point.index()` in the exact finite realization); the native carrier and topological points are not interchangeable by host equality.
 
 The historical [coequalizer implementation and point/owner repairs](https://github.com/dzackgarza/research/commit/b9e9b68a6dbbd5aa51c28a07a562a41d980e6695) and [coproduct implementation](https://github.com/dzackgarza/research/commit/5a2112781256af89dbc59e4d6bc2ffc25866dae3) identify the failure of reconstructing a map from the wrong ambient or joining competing Mor owners. Reuse the actual existing final-topology route, not that owner-join architecture. Compare [Mathlib TopCat limits](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Basic.html) for the mathematical interface; Mathlib's formal construction alone does not supply the finite computational leaf. On a finite carrier, binary closure and the empty/whole conditions imply arbitrary-union and finite-intersection closure because the family of distinct subsets is finite. For a final topology on a selected set quotient q, a map h out of the quotient is continuous iff h∘q is continuous, by inverse-image composition; the set quotient's uniqueness proves uniqueness in Top. For a finite product the projection preimages generate the topology, and a pairing is continuous precisely when its components are continuous. Use these facts for the actual diagram maps, with the same finite set primitives.
+
+
+### Initial topology and native repair
+
+The [native subspace introduction](https://github.com/dzackgarza/sage-extensions/commit/c57d020d8a09e922ae8f8a99a19cf4c5b5f36fe8)
+claims that the largest subset of the ambient with a given inverse image
+can be tested for openness. This is false: for T={0,1,2} with opens
+∅,{0},{0,1},T and j:Fin(2)→T given by 0↦1,1↦0, the actual traces
+are ∅,{1},{0,1}. The largest extension of the empty trace is {2},
+not open, and the largest extension of {1} is {0,2}, also not open.
+The native `TopologicalSpaces.subspace` at
+[dbd1b7a](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/src/sage_extensions/categories/topological_spaces.py)
+therefore rejects this valid restriction: the installed Sage probe on
+the same chain (with the order-preserving inclusion of the first two
+points) returned only the whole subset as open and raised ValueError
+because the empty set was missing. The probe used the supplied
+mathematically continuous arrow to isolate subspace from the separate
+checked-continuity failure below. Its two original
+tests used an outside point that could be freely adjoined to the opens, or
+a one-point subspace; neither discriminates this case. Its docstring's
+claim that preimages of ambient opens are determined by openness of the
+image is also false. Delete the maximal-extension and combinations search;
+use the distinct preimages of the actual finite ambient opens, transported
+along the existing native label comparison. Retain j and the actual
+continuous inclusion, even when labels are reversed. The family of
+preimages is a topology because inverse image preserves unions,
+intersections, empty and whole. For a supplied continuous h into T
+with underlying factor k through j, every open j⁻¹(V) pulls back along k
+to h⁻¹(V), hence k is continuous. Injectivity of j proves uniqueness.
+
+A native checked-continuity probe on the three-point chain at the above
+revision instead reaches an abstract ranking_map through
+_FiniteTopologyData.open_subsets → power_set().condition_set → iteration.
+Repair this at the finite topology owner: its stored open family already
+provides a finite enumeration; return those native subset objects with
+their carrier comparison, not a filtered traversal of the entire power
+object. This also avoids exponential scanning of all subsets when only
+a few opens are supplied. Do not turn off checked continuity to evade
+this failure. Test the failing native paths before fixing them; the
+kernel's independent acceptance checks the resulting selected maps.
+
+Mathlib [TopologicalSpace.induced](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Induced.html)
+gives the formal initial-topology interface; use its actual selected
+comparison rather than encoding a new topology-specific kernel calculus.
+The native coproduct already uses the generic set coproduct and final
+topology. Its two summand restrictions characterize the fold; the
+disjoint union of the three-open and two-open two-point spaces has
+3·2=6 opens. Discrete and indiscrete adjunction transposes retain the
+actual supplied set map, with their continuous carrier identities;
+the triangle and naturality equations follow from the corresponding
+underlying set equalities and faithfulness of the forgetful functor.
