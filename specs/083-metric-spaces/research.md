@@ -18,7 +18,7 @@ domain check all the metric axioms and all nonexpansive inequalities; no
 graph distance algorithm (which may replace a supplied table by its
 shortest-path closure). The discrete topology theorem supplies the actual
 Top@0 result and the underlying map comparison without enumerating balls
-to rediscover the topology.
+to rediscover the topology. Restrict by ordinary set-map precomposition on both inputs; use the selected mono factor for a map with image contained in the subspace. Since its composite with the inclusion is the given nonexpansive map, the induced distance inequality holds automatically. Use exact scalar equality over the same finite pair domain for embedding and the existing set surjectivity predicate for isometry; no separate distance engine or group search is needed. The nonempty native maximum has no empty default: use the selected singleton and zero-distance map for the terminal metric, with the unique set factor from the specified source. Mathlib’s [MetricSpace.isometry_induced](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Isometry.html) and Isometry.lipschitzWith establish the induced-distance and map properties. The induced-topology comparison retains the same selected inclusion, not a new labeling.
 
 [Sage AA](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/qqbar.html)
 supports exact real algebraic arithmetic and comparisons. The existing Fields
