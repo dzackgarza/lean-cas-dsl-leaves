@@ -12,7 +12,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Required use and dependencies.** RX02: actual fin reversal presentation, both directions, TwoSubsets image map, composition and identities. Depends on Sets@1/2 and Subobjects(Sets)@1.
 
-**Selected computation.** Use Subsets(S,2), FiniteSetMaps and the actual direct-image map A↦Set(e(x) for x in A). Existing sage_fin_rev.py and sage_power_set.py supply the relevant reversal and cardinal computations. Retain the chosen isomorphism, not merely its cardinal.
+**Selected computation.** Use Subsets(S,2), FiniteSetMaps and the actual direct-image map A↦Set(e(x) for x in A). Existing sage_fin_rev.py and sage_power_set.py supply the relevant reversal and cardinal computations. Retain the chosen isomorphism, not merely its cardinal. For finite Aut, reuse the selected GAP permutation groups and generator-image homomorphisms of [Groups](../013-groups/research.md) and the actual label comparisons in [pointed-core research](../063-core-pointed-sets/research.md). Transport a permutation along e by conjugation in the labeled carriers, not by identifying equal-order symmetric groups. The finite Aut action is needed for the stabilizer ambient cell at this version; End and the units comparison remain @2.
 
 ## Version 2
 
