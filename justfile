@@ -1,8 +1,10 @@
 [doc("List available recipes.")]
+[private]
 default:
     @just --list
 
 [doc("Check manifest JSON, backend compilation, and leaf-boundary hygiene.")]
+[private]
 test:
     python3 -m json.tool leaves.json > /dev/null
     python3 -m py_compile backends/*.py
@@ -15,9 +17,11 @@ test-commit: test
 test-push: test
 
 [doc("Run CI quality gate.")]
+[private]
 test-ci: test
 
 [doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
 setup-openmath-os:
     #!/usr/bin/env bash
     set -euo pipefail
