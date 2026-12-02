@@ -19,6 +19,27 @@ graph distance algorithm (which may replace a supplied table by its
 shortest-path closure). The discrete topology theorem supplies the actual
 Top@0 result and the underlying map comparison without enumerating balls
 to rediscover the topology. Restrict by ordinary set-map precomposition on both inputs; use the selected mono factor for a map with image contained in the subspace. Since its composite with the inclusion is the given nonexpansive map, the induced distance inequality holds automatically. Use exact scalar equality over the same finite pair domain for embedding and the existing set surjectivity predicate for isometry; no separate distance engine or group search is needed. The nonempty native maximum has no empty default: use the selected singleton and zero-distance map for the terminal metric, with the unique set factor from the specified source. Mathlib’s [MetricSpace.isometry_induced](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Isometry.html) and Isometry.lipschitzWith establish the induced-distance and map properties. The induced-topology comparison retains the same selected inclusion, not a new labeling.
+For finite equalizers and pullbacks reuse the [Sets@1 diagram and mediator
+implementation](../001-sets/research.md#foundational-finite-construction-calculus)
+and the metric restriction above (on the selected max-product for a pullback).
+A set mediator of nonexpansive cone legs is automatically nonexpansive:
+the restricted distance equals the distance of its image under the
+inclusion; in the pullback it is the maximum of the two component distances,
+each bounded by the source distance. This argument covers the empty subset.
+Require the cone equations and retain the actual inclusion, projections and
+factor. Native Sage's max-product and the existing finite set graph
+operations already supply these computations; there is no new metric
+limit algorithm to select. The maintained [equalizer tests](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/tests/sets/test_equalizers_and_coequalizers_of_finite_sets.sage)
+and [selected pullback tests](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/tests/categories/test_selected_pullbacks_and_pushouts.sage)
+give the actual native cone and factor calls. A Sage 11.0.beta5 probe
+using these calls verified the equalizer image {0,2}, empty equalizer,
+the relabeled equalizer factor composite, the four actual pullback pairs and
+both mediator projections; AA verified the restricted distance 3 and
+max(3,√2)=3. This is native capability evidence, not released DSL
+execution. The discriminating kernel acceptance compares the
+relabeled restriction with the equalizer by both mediators and evaluates
+the pulled-back distance on the actual two points returned by its cone
+factor; a cardinality-only result cannot satisfy it.
 
 [Sage AA](https://doc.sagemath.org/html/en/reference/number_fields/sage/rings/qqbar.html)
 supports exact real algebraic arithmetic and comparisons. The existing Fields
