@@ -61,3 +61,39 @@ Retain GAP's existing map representation across these admitted constructions, wi
 ### Selected free generator correspondence
 
 The historical [Sage Extensions #407](https://github.com/dzackgarza/sage-extensions/issues/407) exposed the mismatch between index labels and actual generator points in the map constructor. The [native free-group functor](https://github.com/dzackgarza/sage-extensions/blob/6c2f8f9e394f6a777594d525731d27e7414f7302/src/sage_extensions/categories/functors/free_groups.py) gives the correct mathematical action through the target's generator map. The selected GAP implementation must retain the unit's correspondence between the supplied finite set and the actual native free generators. Given a label map, obtain its images through the target unit, then pass the source generators and their respective images to GroupHomomorphismByImages; the same operation constructs a transpose into a selected finite group. Read the actual native generator sequence rather than inferring it from printed names. The existing backends/gap_groups.py already uses this GAP map constructor for admitted finite groups; extend its native mapping path to finite-rank free sources. Compare homomorphisms by their images of the complete retained generator family (word induction proves uniqueness). No new word-reduction implementation or public enumeration choice is needed. Do not infer the unit from a cardinal or reconstruct the homomorphism from matching endpoints. The independent kernel's free-map continuation checks this obligation, not the native spelling of a generator.
+
+### Group coequalizer and native quotient descent
+
+The October [selected subgroup generator fix](https://github.com/dzackgarza/research/commit/ea6b20a118012aa0f938e42a53034a819acb2ab9)
+and [descended map regression](https://github.com/dzackgarza/research/commit/176bb0843a3e0d92196e7a67e8124390de653ce1)
+require the source's actual generating family, not a newly selected group
+resolution. Compute f(a)g(a)⁻¹ using the actual native maps; for finite B,
+GAP Subgroup, NormalClosure and NaturalHomomorphismByNormalSubgroup
+([group operations](https://docs.gap-system.org/doc/ref/chap39.html),
+[homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html))
+supply the normal subgroup and projection. Retain Image(q) as the
+surjective codomain, with its actual inclusion/corestriction if the
+native range differs. For the rank-one free relation use the same
+normal-closure and natural-homomorphism operation on the native free
+group ([finitely presented groups](https://docs.gap-system.org/doc/ref/chap47.html)).
+Use GroupHomomorphismByImages on images under q of the actual target
+generating family, with the corresponding images under the supplied h,
+to build the descended map after checking coequalization. The projected
+family generates Image(q) because q is surjective. This gives the
+unique factor without enumeration of the free source. For arbitrary
+finite presentations, this construction does not promise decidable
+equality or termination of all subsequent computations.
+
+A rack GAP probe on S₃ with H=⟨(1,2)⟩ returned subgroup size 2,
+normal closure size 6 and quotient size 1. On FreeGroup("x"),
+NaturalHomomorphismByNormalSubgroup(F,NormalClosure(F,Subgroup(F,[x^2])))
+returned a size-2 image, killed x², and GroupHomomorphismByImages
+constructed a map taking the projected generator to the generator of C₂.
+These are direct native API observations, not public DSL acceptance.
+The existing GAP/Sage provider is the appropriate implementation;
+no new quotient or word engine is justified. Oscar's group quotient
+maps are GAP-backed alternatives on a selected Oscar representation;
+SymPy's finite-presentation machinery alone does not remove the need
+for the finite permutation group maps and the actual selected quotient
+projection. The integral-module quotient is a valid alternative for
+abelian groups only, not for general Groups.
