@@ -4,7 +4,7 @@ Category: `cat.core_sets`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
-Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
+Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the contract generated from the accepted mathematical declarations under [MTH001](../../CONTRIBUTING.md) (co-developed for the initial joint release, released thereafter). Each version extends the previous version's supported domain.
 
 ## Workload and dependency closure
 
@@ -12,7 +12,7 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 **Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
 
-**@0.** [sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-maps-v0.cas). Required closure: Both supplied inverse maps and cardinality action, including distinct composable isomorphisms with the same endpoints, their selected inverse maps and reverse-order inverse composition; [001-sets](../001-sets/spec.md)@0 and [003-cardinals](../003-cardinals/spec.md)@0.
+**@0.** [sets-maps-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-maps-v0.cas). Required closure: Both supplied inverse maps and cardinality action, including distinct parallel isomorphisms with the same endpoints and equal cardinal images, selected inverse maps and reverse-order inverse composition. Reject both a wrong-endpoint inverse and correctly typed bijections that are not mutual inverses; use the initial controls in [frontier A](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md#a-finite-mathematical-interface); [001-sets](../001-sets/spec.md)@0 and [003-cardinals](../003-cardinals/spec.md)@0.
 
 **@1.** Finite Aut and its conjugation, label comparison and empty-carrier case are required by the pointed-core frontier; co-develop Groups@0. [rx02-complete-core-action.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-complete-core-action.cas), [rx02-two-subsets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx02-two-subsets.cas). Required closure: Actual Fin reversal → TwoSubsets functor map and inverse → compositions; [001-sets](../001-sets/spec.md)@1/@2.
 

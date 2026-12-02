@@ -15,7 +15,7 @@ The kernel remains independent of every leaf's implementation.
 ## Adding a leaf
 
 Choose an existing mathematical implementation of the accepted category
-interface. Import its native API and the released contract binding, connect
+interface. Import its native API and the contract binding, following the [release order](CONTRIBUTING.md), connect
 the declared operations to the corresponding engine calls, and register the
 category implementation in [leaves.json](leaves.json). Use the binding for
 the data conversions, invocation and lifetime machinery it supplies. Retain
@@ -27,7 +27,7 @@ and implementation interfaces. Select that category's feature when working
 on it. The public interface is independent of the leaf's language.
 
 Develop category versions alongside the common Lean kernel. Exercise their
-actual registered ports and complete results against the released interface.
+actual registered ports and complete results against the typed interface under that release order.
 The kernel consumer owns independent mathematical acceptance.
 
 See [AGENTS.md](AGENTS.md) for the implementation procedure and

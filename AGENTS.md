@@ -12,9 +12,9 @@ parameter, map, comparison and result dependencies. Read the
 Compare every credible native implementation on that concrete domain
 before selecting one; record the actual alternatives and source evidence
 in the category-local research. Keep planning distinct from implementation.
-For provider implementation, consume the published interface independently.
+For provider implementation, follow the independent interface and initial joint release requirements in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and released contract. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
+Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and contract under MTH001. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
 
 Begin with the ordinary construction domains in the
 [kernel roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md):
@@ -30,7 +30,7 @@ minimal additional implementation code.
 
 1. Read the actual accepted category and parameter declarations and the supported input/output domains in the category's spec. Identify the existing native routines and actual selected maps that realize that interface. The category version describes a mathematical computational domain, not an engine or a serial implementation stage.
 2. Develop the needed neighboring interfaces together (including input, parameter and result categories). For example, a module annihilator uses the actual scalar ring and ideal-valued result; an ordinary finite subset uses the selected ambient and its inclusion. Purely formal target interfaces do not require artificial executable leaves.
-3. Import the engine and the released binding in its natural language. Reuse native objects and existing adapters/codecs, bind the actual declared ports and register the supported category version. Keep actual results, maps and parameters available to later computations through the common interface.
+3. Import the engine and the contract binding in its natural language (MTH001). Reuse native objects and existing adapters/codecs, bind the actual declared ports and register the supported category version. Keep actual results, maps and parameters available to later computations through the common interface.
 4. Exercise all declared supported computations and result fields, including subsequent map uses. The independent literal acceptance is owned by the common kernel. Grow the broad concrete category graph and deepen its versions with the actual mathematical consumers.
 
 Use the selected category's own research to wire the native operations. If
