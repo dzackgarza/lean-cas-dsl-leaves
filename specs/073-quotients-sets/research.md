@@ -35,9 +35,15 @@ ordered subset of Y, and both factors to/from j and their compositions
 were verified. The native order is private representation data; no
 public ranking or extra choice is required. This uses the already
 supplied finite labeled ambient inventory, not a requirement that
-a mathematical finite set have a selected enumeration. For a labeled
-ambient whose native parent lacks an enumeration, transport through
-the supplied finite native inventory and retain its label comparison.
+a mathematical finite set have a selected enumeration. For a finite presentation without native enumeration, use the supplied
+source and target inventories to select private finite ordinal models and
+actual bijections to the labels. Conjugate f along these bijections; for
+a supplied mono j conjugate it using the inventory of its domain and the
+same target comparison, then admit it through Sets().Mono, obtaining the
+native SetInjection. Apply the native image and factor procedures on
+those models and transport every result along the actual comparisons,
+including the new image inclusion. No label order is part of the public
+contract. The computation is not licensed for undecided membership.
 
 The finite kernel pair has cardinal ten. Use its existing coequalizer
 and its factor through the selected corestriction; the bijectivity
@@ -48,7 +54,37 @@ Mono construction and the identity factor into that mono returned
 both inverse equations (checked on the coimage and on the surjective
 corestriction). Reuse the native mono factor or inverse-on-image with
 the selected endpoints, not a separate inverse algorithm.
-Compose the two existing arrow squares for a subquotient map; neither
+Retain both actual walking-span diagrams and their natural transformation
+with the common middle component and both naturality equations. Neither
 Sage's Subquotients interface nor the quotient result alone supplies
 the middle and ambient maps. This is Sets@1 plus the ordinary finite
 arrow calculus, not a second quotient or subquotient engine.
+
+Reproduction at Sage Extensions `dbd1b7af` (run the following body with
+`sage -c`):
+
+```python
+from sage_extensions.all import *
+S = Sets(); X, Y, J = Sets.Δ[3], Sets.Δ[2], Sets.Δ[1]
+f = S.Mor(X,Y)(lambda x: Y([1,1,2,1][int(x)]))
+j = S.Mono(J,Y)(lambda x: Y([2,1][int(x)]))
+bad = S.Mono(J,Y)(lambda x: Y(int(x)))
+raw = f.image(); I = S.condition_set(Y, lambda y: raw.is_parent_of(y))
+i = I.inclusion(); e = f.factor_through(i)
+k = f.factor_through(j); a = i.factor_through(j); b = j.factor_through(i)
+assert all(j(k(x)) == f(x) and i(e(x)) == f(x) for x in X)
+assert all(a(b(x)) == x for x in J) and all(b(a(x)) == x for x in I)
+assert f.factor_through_or_none(bad) is None
+K = S.pullback_construction(f,f); shape = K.diagram().domain()
+p,r = K.structure_morphism(shape(0)), K.structure_morphism(shape(1))
+C = S.coequalizer_construction(p,r); shape = C.diagram().domain()
+q = C.costructure_morphism(shape.target())
+c = C.factor(C.diagram().Cocones().cocone(I, lambda v: e*p if v is shape.source() else e)).apex_map()
+assert c.is_injective() is True and c.is_surjective() is True
+m = S.Mono(C.object(),I)(lambda x: c(x)); hi = S.Mor(I,I).identity().factor_through(m)
+assert all(c(q(x)) == e(x) and c(hi(e(x))) == e(x) for x in X)
+assert all(hi(c(x)) == x for x in C.object())
+print('image labels', [int(i(x)) for x in I], 'factor', [int(k(x)) for x in X], 'kernel pair', K.object().cardinality(), 'coimage', C.object().cardinality(), 'invalid factor', f.factor_through_or_none(bad), 'both inverses verified')
+```
+
+Output: `image labels [1, 2] factor [1, 1, 0, 1] kernel pair 10 coimage 2 invalid factor None both inverses verified`.
