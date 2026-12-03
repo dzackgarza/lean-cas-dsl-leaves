@@ -27,3 +27,42 @@ mediators, including the induced marked point. No Core or group backend is
 needed until the downstream stabilizer calculation. A carrier-keyed point
 cache or separate pointed quotient solver would discard or duplicate the
 very structure the construction is meant to preserve.
+
+
+For a finite pointed diagram with carrier diagram D, the marked singleton
+gives a cone over D. The universal map from that singleton into the selected
+set limit is the induced mark; every pointed cone factors uniquely by the
+set limit, and the factor preserves the mark by uniqueness of the singleton
+mediator. For colimits use the diagram with the common singleton adjoined
+as a new initial vertex mapping by each actual mark. Pointed cocones with
+target (Y,y) are precisely cocones of this augmented diagram whose singleton
+component is y. The set colimit thus carries the actual singleton leg and
+its unique descended factors preserve the mark. For a nonempty connected
+shape the diagram arrows already identify the marks; for the empty diagram
+the augmented diagram consists solely of the singleton, and for a disconnected
+shape a bare set colimit need not identify its different component marks.
+These are instances of Mathlib
+[Limits.Elements](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Elements.html)
+and [Limits.Over](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Over.html).
+A pointed coequalizer of parallel nonzero maps must not be implemented as
+a cokernel: it identifies the paired values of the two maps, not their
+images with the mark. Retain the actual quotient projection, with its
+composite with the selected target mark. The pointed pushout and pullback
+retain the same selected carrier legs and induced mark and mediators
+described above.
+
+A Sage 11.0.beta5 probe using the existing
+[Sage Extensions equalizer/coequalizer](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/tests/sets/test_equalizers_and_coequalizers_of_finite_sets.sage)
+and [pullback/pushout](https://github.com/dzackgarza/sage-extensions/blob/dbd1b7af9486211d45f6a5170c2fb7a796b20067/tests/categories/test_selected_pullbacks_and_pushouts.sage)
+APIs on f=(0,1,3), g=(1,2,3) verified both mark triangles, the two
+coequalizer classes, descended map and inverse comparison, both pullback
+projections of the actual mediator, and the five pushout classes and two
+mediator restrictions. Use these selected constructions and the actual
+diagram vertex maps (native indexing differs from the public cospan/span
+order); do not infer a leg from its endpoint, which is the same on both
+sides of this span. This is native capability evidence; the checked public
+pointed construction and formal comparison remain to be delivered. No
+different CAS solver is required: the existing finite set comparison
+covers the needed computations, and the terminal coslice supplies the
+only extra mark data. Do not enumerate unrelated maps or add a second
+pointed construction interface.
