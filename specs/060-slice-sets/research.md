@@ -31,3 +31,5 @@ The [research several-slices correction](https://github.com/dzackgarza/research/
 recorded loss of a second arrow on the same carrier. The current contract
 retains each selected arrow explicitly, including when the base is the
 same; do not reproduce the historical carrier/category-keyed cache.
+
+The formal [Over/Under creation interfaces](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Over.html) prove that the forgetful functor from a slice creates colimits. The selected carrier coequalizer and its mediator into the base therefore supply the complete relative result: uniqueness of descent proves its relative triangle. Reuse the existing native `coequalizer_construction` and `factor` of Sets, not a separate relative quotient algorithm. An identity triangle on the target need not coequalize the selected pair. The same actual selected base B is an input to the empty limit (identity of B); the empty colimit has the unique map from the empty carrier.

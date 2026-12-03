@@ -29,3 +29,5 @@ the shared selected colimit is sufficient, including the dependent maps.
 The independent test uses a noninjective base map so its pushout
 identifies two marked points. A coproduct of the carriers, or an
 apex reconstructed from its size, cannot satisfy the unit equations.
+
+The formal [Over/Under creation interfaces](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Over.html) prove that the forgetful functor from a coslice creates limits. The selected carrier equalizer and its mediator from the base supply the complete relative result: uniqueness of the lift proves its relative triangle. Reuse the existing native `equalizer_construction` and `factor` of Sets, not a separate relative subobject algorithm. An identity triangle on the source need not equalize the selected pair. The selected base B is an input to the empty colimit (identity of B); the empty limit has the unique map to the singleton.

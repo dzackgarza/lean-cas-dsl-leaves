@@ -28,6 +28,11 @@ Finite selected labeled carriers, including the empty carrier wherever the const
 Distinct defining arrows on one carrier under the same base are distinct
 selected objects. Retain their actual structure arrows and induced map
 actions, including the selected unit/counit and both inverse transposes.
+The finite equalizer uses the actual ordinary carrier inclusion with the
+unique lift of the selected marking; its factor must be a commuting
+triangle and equalize the parallel arrows. The nullary product and
+coproduct have carriers a singleton and B, respectively, and retain the
+unique map from B and the identity of B.
 The independent [finite base-change acceptance](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/finite-slice-base-change-v0.cas)
 exercises the exact maps at this introduction version, together with
 Sets@1's ordinary finite-diagram interface, not a later relative-geometry API.
