@@ -10,7 +10,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 1
 
-**Required use and dependencies.** sets.cas, session/cardinalities.cas, spike/enumeration N26, countable polynomial/vector sets and original uncountable-cardinal requirement. Depends on actual CountableSets@0 and Sets@2/3.
+**Required use and dependencies.** sets.cas, session/cardinalities.cas, spike/enumeration N26, countable polynomial/vector sets and original uncountable-cardinal requirement. Named scalar and product observations use CountableSets@0 and Sets@2; polynomial/module observations use CountableSets@1 and the corresponding Sets@3 and module interfaces. No dependency on CountableSets@1 for the earlier scalar observations.
 
 **Selected computation.** Carry the formal ℵ₀ and 2^ℵ₀ objects and apply their declared exact cardinal arithmetic/comparisons for the admitted expressions. Sage Infinity is insufficient to distinguish these cardinals. The finite-cardinal inverse is used only after finiteness; no arbitrary infinite-cardinal arithmetic library is assumed.
 

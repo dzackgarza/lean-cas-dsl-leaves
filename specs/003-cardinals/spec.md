@@ -12,7 +12,7 @@ The [original statement-to-operation derivation](https://github.com/dzackgarza/l
 
 **@0.** [sets-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v0.cas), [finite-sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/finite-sets.cas), [ideal-generators-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/ideal-generators-v0.cas). Required closure: Finite set cardinality, finite powers and exact comparison with natural points, including rank; [002-core-sets](../002-core-sets/spec.md) and [030-core-modules-r](../030-core-modules-r/spec.md).
 
-**@1.** [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas), [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Named countability and empty-product cases; [045-countable-sets](../045-countable-sets/spec.md).
+**@1.** [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas), [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Named countability and empty-product cases; [045-countable-sets](../045-countable-sets/spec.md)@0. The polynomial/module observations consume its @1 domain only when those carriers are admitted; no new cardinal arithmetic or later dependency for named scalar observations.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 

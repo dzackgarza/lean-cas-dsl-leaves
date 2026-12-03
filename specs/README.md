@@ -311,7 +311,7 @@ a provider uses the same native matrix routines.
 | `cat.core_subobjects_sets` | 0, 1 | [spec](042-core-subobjects-sets/spec.md) | [research](042-core-subobjects-sets/research.md) |
 | `cat.subsets.point_predicates` | 0, 1 | [spec](043-subsets-point-predicates/spec.md) | [research](043-subsets-point-predicates/research.md) |
 | `cat.subsets.subset_predicates` | 0, 1 | [spec](044-subsets-subset-predicates/spec.md) | [research](044-subsets-subset-predicates/research.md) |
-| `cat.countable_sets` | 0 | [spec](045-countable-sets/spec.md) | [research](045-countable-sets/research.md) |
+| `cat.countable_sets` | 0, 1 | [spec](045-countable-sets/spec.md) | [research](045-countable-sets/research.md) |
 | `cat.enumerated_sets` | 0, 1 | [spec](046-enumerated-sets/spec.md) | [research](046-enumerated-sets/research.md) |
 | `cat.ideals_r` | 0, 1 | [spec](047-ideals-r/spec.md) | [research](047-ideals-r/research.md) |
 | `cat.quotients_modules_r` | 0, 1, 2 | [spec](048-quotients-modules-r/spec.md) | [research](048-quotients-modules-r/research.md) |

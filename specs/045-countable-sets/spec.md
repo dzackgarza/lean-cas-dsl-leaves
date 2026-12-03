@@ -6,7 +6,9 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
-**@0.** [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas), [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: Countability evidence for named objects and actual cardinal observation; [001-sets](../001-sets/spec.md)@2, [003-cardinals](../003-cardinals/spec.md)@1.
+**@0.** [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas), [enumeration.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/spike/enumeration.cas). Required closure: the [finite classifier-action control](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/countable-actions-v0.cas) uses Sets@0/1 (maps/product respectively), FiniteSets@0, the finite part of EnumeratedSets@0 and Cardinals@0. Extend to the named finite and countably infinite carriers and their finite powers/products in Sets@2 and Cardinals@1 without selecting a ranking.
+
+**@1.** The polynomial and actual finite-dimensional module carrier continuations of N26 and B0 use Sets@3 and the corresponding ordinary scalar/module interfaces; the cardinal target remains Cardinals@0/1. The original N26 finite and named-power observations are still due at @0.
 
 The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
@@ -17,11 +19,16 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | For X∈Ob(Sets) with Countable X, the admitted CountableSets object retains X and its actual countability evidence. Its forget functor to Sets returns X and the actual underlying map. | clf.sets.countable and classifier forget; actual countability hypothesis. |
-| @0 | FiniteSets⥤CountableSets and EnumeratedSets⥤CountableSets are the declared source-owned functors on objects and maps; no chosen enumeration follows from Countable X. | fun.sets.finite_to_countable, fun.sets.enumerated_to_countable, whose actions belong to their respective source categories. Countability supplies no chosen enumeration. |
+| @0 | FiniteSets⥤CountableSets and EnumeratedSets⥤CountableSets are the declared source-owned functors on objects and maps; no chosen enumeration follows from Countable X. On every supported pair of endpoints the Hom is the full underlying function Hom, including constant and noninjective maps; the inclusion into Sets is fully faithful. Compose and compare the actual functions. | fun.sets.finite_to_countable, fun.sets.enumerated_to_countable, whose actions belong to their respective source categories. Countability supplies no chosen enumeration. |
 | @0 | Cardinality uses Core(Sets)⥤Disc(Cardinal) on the actual forgotten carrier, returning an object of Cardinals. | meth.cardinality via declared underlying action. |
 | @0 | Distinguish the known finite and countably infinite named carriers using their actual cardinal comparison; chosen countable presentations are separate from countability evidence. | sets.cas; spike/enumeration.cas N26. |
-| @0 | For the named polynomial and finite-dimensional vector domains use the actual finite/countable cardinal comparison. In particular a zero-dimensional vector module is a singleton and positive-dimensional ℚ-vector space is countably infinite. | spike/enumeration.cas N26; formed.card.* B0. |
+| @0 | A finite product of admitted countable carriers is countable, including empty factors and the nullary product. Refine the actual selected set product and forget its actual legs and mediators, without choosing an encoding. Finite powers of ℚ have cardinal 1 at exponent zero and ℵ₀ at positive finite exponent. | Existing countable classifier, countability of finite products and selected set constructions; no independent product algorithm. |
+| @1 | Extend to ℚ[x] and the specified countable coefficient polynomial carriers and actual finite-dimensional modules over countable scalars. Use the admitted native polynomial carrier and the selected module-to-carrier comparison; the zero module is a singleton and a positive-dimensional ℚ-vector space is countably infinite. | spike/enumeration.cas N26; formed.card.* B0; actual Countable instances and cardinal comparison. |
 
 ## Version 0
 
-Known countable named carriers used in sets.cas and spike/enumeration.cas, with the actual finite or countable cardinal and declared countability. A selected ranking belongs to EnumeratedSets; no arbitrary countable enumeration algorithm is assumed.
+Finite labeled carriers and all their supplied finite graph maps come first; check the two source functors and the forgetful comparison on a noninjective composite, and both forgotten mediator equations of the selected finite product. The named ℕ, ℤ, ℚ and finite residue carriers, and their admitted finite products, extend this same interface at Sets@2; exercise mixed-products-v2.cas and the named-power portions of N26. No later polynomial or module computation gates these actions.
+
+## Version 1
+
+Execute the polynomial and actual module-carrier cases of N26 and B0. Countability is a property, not a selected encoder, not a test for infinity and not a native representation. In the later real-scalar domain reject countable refinement of ℝ while admitting the rank-zero real carrier through its actual singleton comparison; the original #10 ranking and inspection obligations remain separate.
