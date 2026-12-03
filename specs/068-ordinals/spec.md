@@ -7,7 +7,7 @@ Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categor
 
 ## Workload and dependency closure
 
-Ordinals occur as actual indexing objects for diagrams and selected orders. Depends on Cardinalities and the well-order comparisons.
+Ordinals occur as actual indexing objects for diagrams and selected orders. Depends on Cardinalities@0 and Cardinals@0/@1 for the admitted finite and ℵ₀ results, and co-develops the finite/named well-order comparisons of WellOrderedSets@0 and Core(WellOrderedSets)@0. The finite part does not depend on the named infinite domains.
 
 **Concrete native-source demand.** [test_ordinals_archive_reconciliation.sage](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/sets/test_ordinals_archive_reconciliation.sage) and the independent [ordered-cardinals-ordinals-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/ordered-cardinals-ordinals-v0.cas): Ordinary versus natural ordinal products, powers and their actual cardinality comparisons.
 
