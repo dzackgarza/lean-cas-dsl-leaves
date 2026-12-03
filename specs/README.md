@@ -330,7 +330,7 @@ a provider uses the same native matrix routines.
 | `cat.coslice_sets` | 0 | [spec](061-coslice-sets/spec.md) | [research](061-coslice-sets/research.md) |
 | `cat.pointed_sets` | 0 | [spec](062-pointed-sets/spec.md) | [research](062-pointed-sets/research.md) |
 | `cat.core_pointed_sets` | 0 | [spec](063-core-pointed-sets/spec.md) | [research](063-core-pointed-sets/research.md) |
-| `cat.endofunctors_sets` | 0 | [spec](064-endofunctors-sets/spec.md) | [research](064-endofunctors-sets/research.md) |
+| `cat.endofunctors_sets` | 0–1 | [spec](064-endofunctors-sets/spec.md) | [research](064-endofunctors-sets/research.md) |
 | `cat.well_ordered_sets` | 0 | [spec](065-well-ordered-sets/spec.md) | [research](065-well-ordered-sets/research.md) |
 | `cat.core_well_ordered_sets` | 0 | [spec](066-core-well-ordered-sets/spec.md) | [research](066-core-well-ordered-sets/research.md) |
 | `cat.enumerated_monotone_sets` | 0 | [spec](067-enumerated-monotone-sets/spec.md) | [research](067-enumerated-monotone-sets/research.md) |
