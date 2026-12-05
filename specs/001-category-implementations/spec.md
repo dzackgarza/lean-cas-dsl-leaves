@@ -3,13 +3,13 @@
 **Feature Branch**: `001-category-implementations` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV25); the
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the
 [kernel constitution][KC] v5.0.0; the [contract constitution][RC] and the released contract
 feature [`001-released-contract-v2`][CS].
 
 **Input**: what every category implementation of this repository shares — the move to protocol 2
 and the generated interface of the released contract `cas-computation/2`, the common engine
-bridge and the container interpreter, the survey record format, the logs and timing records, the
+bridge and the container interpreter, the survey record format, the logs, the
 public-only test through a protocol peer, the removal or justification of hand-rolled code — and
 the list of category specs 002 to 034, one for each category that a computation needs, which
 together move the 115 existing registrations of `leaves.json`.
@@ -158,9 +158,6 @@ package in their place is admitted, and each specimen's failure reaches its dist
 - **FR-029 — Logs.** Each backend MUST log to standard error each request (id, operation,
   input form), each engine routine with its elapsed time, each request to the kernel and each
   reply status. Each test run MUST write `tests/logs/<UTC>-<revision>.log` (LV22).
-- **FR-030 — Timing records.** Each test and each computation MUST have a record in
-  `tests/timing/records.jsonl` with run, revision, environment, input, engine start-up, setup,
-  construction and nested work (LV23).
 - **FR-031 — One engine installation.** Every backend MUST run under `/sage/.venv/bin/python3`
   of the research container. `backends/engine_python.py`, the variables `CAS_SAGE_PYTHON` and
   `CAS_GAP_PYTHON`, the modular passagemath entrypoints and the workspace interpreter search
@@ -200,7 +197,7 @@ package in their place is admitted, and each specimen's failure reaches its dist
   category implementation (LV1).
 - **Routine table**: the engine routine of each port, published in the plan and in replies.
 - **Scenario**: a file of frames that `cas-peer` sends and expects in a tier 1 test.
-- **Timing record**, **run log**: the durable outputs of a test run.
+- **Run log**: the durable output of a test run.
 
 ## Success Criteria *(mandatory)*
 
@@ -214,7 +211,7 @@ package in their place is admitted, and each specimen's failure reaches its dist
 - **SC-003**: `git grep -n "engine_python\|CAS_SAGE_PYTHON\|CAS_GAP_PYTHON\|all__sagemath"`
   over `backends/` and `leaves.json` returns nothing.
 - **SC-004**: Tier 1 of one category implementation runs in under five minutes in the research
-  container after `just setup`, and writes one log and one timing record per test.
+  container after `just setup`, and writes one log per test.
 - **SC-005**: The registrations classed hand-rolled, partial or lookup in the category plans are
   zero, or each has an LV6 justification in its plan.
 - **SC-006**: Each port has a row in the routine table, and each reply of a tier 1 test carries

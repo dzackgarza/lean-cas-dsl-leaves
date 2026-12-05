@@ -26,21 +26,6 @@ The shape is the contract's (contract FR-004): exactly the root arrays `backends
 `tests/logs/<UTC>-<revision>.log`: the pytest report and the standard error of each backend that
 the run started, in order. Committed.
 
-## Timing record
-
-One JSON object per line in `tests/timing/records.jsonl`. Committed.
-
-| Field | Content |
-| --- | --- |
-| `run` | UTC start time and a run id shared by the records of one run |
-| `revision` | `git rev-parse HEAD` and the dirty flag |
-| `environment` | container image digest, SageMath version, Python version, contract tag |
-| `kind` | `test` or `computation` |
-| `id` | the pytest node id, or the request id with its `op` and `input` |
-| `input` | the scenario path and its SHA-256 |
-| `engine_startup_s`, `setup_s`, `construction_s`, `request_s`, `total_s` | measured seconds; `request_s` and `construction_s` come from the backend's per-request log line |
-| `outcome` | `passed`, `failed`, or the reply status of a computation |
-
 ## Backend log line
 
 One line on standard error per handled request:

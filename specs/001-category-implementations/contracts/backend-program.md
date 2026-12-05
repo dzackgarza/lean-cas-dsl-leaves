@@ -31,7 +31,7 @@ contract's `cas-computation/2` ([protocol-2][P]); this file adds no frame and no
 - An unsupported presentation: `status:"unsupported"` with the exact `op`. An engine failure:
   `status:"error"` with `kind` and `message`. A decision that the engine cannot establish:
   the decision packet `none` (contract FR-011, FR-012; LV11).
-- A lazy field is an export token with its captures (contract FR-007; LV25).
+- A lazy field is an export token with its captures (contract FR-007; LV9).
 
 ## Asking the kernel
 

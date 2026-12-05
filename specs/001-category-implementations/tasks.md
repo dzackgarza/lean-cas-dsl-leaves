@@ -56,7 +56,7 @@ Format: `- [ ] ID [P?] [Story] description`.
 - [ ] T004 Write `backends/engine.py` (FR-026, FR-029, FR-031; contract backend-program): engine
   import once before the ready frame and exit before it when an engine is absent; the ready
   features with `routine-observations/1`; the handler table of a program; the per-request log
-  line and timing of [data-model.md](data-model.md); the routine-observation helper; the
+  line of [data-model.md](data-model.md); the routine-observation helper; the
   suspension helper that returns `NoImplementation` to the handler; the `juliacall` variables of
   R2. Write the programs `tests/programs/empty.py` (no ports) and `tests/programs/absent_engine.py`
   (requires an uninstalled module) on `backends/engine.py`, and their scenarios
@@ -70,17 +70,17 @@ Format: `- [ ] ID [P?] [Story] description`.
   /sage/.venv/bin/python3 -m tests.programs.absent_engine` reports the exit of the program before
   the ready frame. **After**: T003; contract T003.
   **Kernel**: T202 ("Implement Sets Spec V1"), the first version of the feature order.
-- [ ] T005 Write the tier 1 harness (FR-029, FR-030; LV17, LV18; research R10, R11):
-  `tests/conftest.py` (run log, timing records), `tests/harness.py` (starts a program under
+- [ ] T005 Write the tier 1 harness (FR-029; LV17, LV18; research R10, R11):
+  `tests/conftest.py` (run log), `tests/harness.py` (starts a program under
   `/sage/.venv/bin/python3` with `.deps` on `PYTHONPATH`, runs `cas-peer run`), the recipes
   `test`, `test-category SLUG CASES` (the scenarios `tests/scenarios/<SLUG>-<CASES>-*.json` of
   `tests/test_<SLUG>.py`; all scenarios of `<SLUG>` when CASES is absent) and `test-push` in
   `justfile`, and `tests/test_engine.py`, which runs the engine scenarios of T004 through the
   harness. **Files**: `tests/conftest.py`, `tests/harness.py`, `tests/test_engine.py`,
-  `tests/logs/`, `tests/timing/records.jsonl`, `justfile`.
+  `tests/logs/`, `justfile`.
   **Acceptance**: `just test-category engine` shows a negotiation with the five features and an
   exit before the ready frame for the absent engine, and `just test-category engine empty` runs
-  only `tests/scenarios/engine-empty.json`; the run writes one log and one timing record per test;
+  only `tests/scenarios/engine-empty.json`; the run writes one log per test;
   it finishes in under five minutes (SC-004). **After**: T004.
   **Kernel**: T202 ("Implement Sets Spec V1"), the first version of the feature order.
 - [ ] T006 Rewrite `leaves.json` in the protocol-2 form with no v1 backend (research R4;
@@ -150,13 +150,13 @@ and their tasks "Spec V<n> complete" close SC-001 for each version.
 
 - [ ] T009 [US1] Run the public-only check of the quickstart (SC-007) on `backends/sets.py`.
   **Files**: `specs/001-category-implementations/quickstart.md` where a command differs;
-  `tests/logs/`, `tests/timing/records.jsonl`. **Acceptance**: every command passes in a container
-  with no lean-cas-dsl checkout mounted; the log and records are committed. **After**: 003 "Spec V1 complete".
+  `tests/logs/`. **Acceptance**: every command passes in a container
+  with no lean-cas-dsl checkout mounted; the log is committed. **After**: 003 "Spec V1 complete".
   **Kernel**: T202 ("Implement Sets Spec V1").
 - [ ] T035 Move the SDK dependency to `v2.0.1` (FR-026; contract FR-022): `pyproject.toml`,
   `uv.lock`, the tag check of `just setup`; run `just test`. **Files**: `pyproject.toml`,
-  `uv.lock`, `justfile`, `tests/logs/`, `tests/timing/records.jsonl`. **Acceptance**: tier 1 of
-  every program passes on `v2.0.1`; the log and records are committed. **After**: 034 "Spec V1 complete"
+  `uv.lock`, `justfile`, `tests/logs/`. **Acceptance**: tier 1 of
+  every program passes on `v2.0.1`; the log is committed. **After**: 034 "Spec V1 complete"
   (the last V1 version of the feature order); contract T020. **Kernel**: T105.
 
 ## Phase 4: User Story 2 and closing
@@ -164,7 +164,7 @@ and their tasks "Spec V<n> complete" close SC-001 for each version.
 - [ ] T044 Trash `backends/engine_python.py` and `backends/wire.py`, and remove the
   `CAS_SAGE_PYTHON`, `CAS_GAP_PYTHON` and modular-entrypoint paragraphs of `README.md` and
   `AGENTS.md` (FR-031). **Files**: `backends/engine_python.py`, `backends/wire.py`, `README.md`,
-  `AGENTS.md`, `tests/logs/`, `tests/timing/records.jsonl`. **Acceptance**: `git ls-files
+  `AGENTS.md`, `tests/logs/`. **Acceptance**: `git ls-files
   backends/engine_python.py backends/wire.py`, the `git grep` of SC-003 and `git grep -n
   'CAS_SAGE_PYTHON\|CAS_GAP_PYTHON' README.md AGENTS.md` return nothing, and `just test` passes in
   the research container; the move tasks of the category specs give SC-002 and SC-005.
@@ -177,11 +177,11 @@ and their tasks "Spec V<n> complete" close SC-001 for each version.
   `tests/scenarios/specimens-*.json`. **Acceptance**: `just test-category specimens` shows no
   implementation for `missing`, a well-framed reply for `wrong`, `malformed` for `malformed` and
   `unavailable` for `unavailable`. **After**: T044. **Kernel**: T108.
-- [ ] T062 Write the timing triage table of LV24 from `tests/timing/records.jsonl` into
-  [research.md](research.md), and do the optimization that it selects. **Files**: `research.md`,
-  `tests/logs/`, `tests/timing/records.jsonl` and the programs that the table selects.
+- [ ] T062 Write the timing triage table of LV24 from the elapsed times of the run logs in
+  `tests/logs/` into [research.md](research.md), and do the optimization that it selects.
+  **Files**: `research.md`, `tests/logs/` and the programs that the table selects.
   **Acceptance**: after the optimization, `just test` passes in the research container, the table
-  has every LV24 column, and the records of that run give the remaining measured cost of each
+  has every LV24 column, and the run log of that run gives the remaining measured cost of each
   optimization row. **After**: T061. **Kernel**: T103.
 
 ## Dependencies

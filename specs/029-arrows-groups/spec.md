@@ -3,7 +3,7 @@
 **Feature Branch**: `029-arrows-groups` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV25); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
 
 **Input**: the category implementation of `cat.arrows_groups` against the released contract `cas-computation/2`, in version V2, with the rows, versions and existing registrations of the programme roadmap (001 research R15, R16).
 
@@ -73,7 +73,7 @@ The edge cases of 001 apply. This category adds:
 
 - **SC-001** (V2): each of the 2 requirements FR-001 and FR-002 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
 - **SC-002** (V2): the 2 registrations of FR-003 are served by `backends/arrows_groups.py` on protocol 2, and no v1 program serves any of them.
-- **SC-003** (V2): tier 1 of `arrows_groups` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-003** (V2): tier 1 of `arrows_groups` runs in under five minutes in the research container and writes one log per test.
 - **SC-004** (V2): kernel T264 ("Implement Arrows of groups Spec V2") consumes the version with no kernel-side evaluation of a row of this version.
 
 ## Assumptions

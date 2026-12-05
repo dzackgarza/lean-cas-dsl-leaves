@@ -70,7 +70,7 @@ no engine supplies recorded as a survey gap.
 
 **TST001 — Real process, real peer (LV18).** Defective: the commit tier checks only that
 `leaves.json` parses and that the programs compile. Replacement: tier 1 drives each backend
-through `cas-peer` scenarios on the real engine and writes its log and timing records.
+through `cas-peer` scenarios on the real engine and writes its log.
 
 **TST002 — Engineering checks are not correctness evidence (LV2).** Defective: a report counts
 successful replies of a leaf as progress towards acceptance. Replacement: the report names the

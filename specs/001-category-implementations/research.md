@@ -37,7 +37,7 @@ implementation of `cat.<id>` is the module `backends/<slug>.py` and its program
 category is the unit of responsibility (LV3) and of a spec (FR-038); a tier 1 test of one category
 starts one program (LV16); a module imports another category module only where its plan declares
 the code dependency (LV8, second option). C23 requires no process per category; the engine
-start-up of each process is a measured cost for the timing triage (LV24, LV25), and grouping
+start-up of each process is a measured cost for the timing triage (LV24), and grouping
 several category modules in one process is a remedy that the triage may select after
 functionality.
 
@@ -82,12 +82,10 @@ runs `lake build cas-peer` there; it fails when the checkout is at another revis
 calls that binary. Sources: contract FR-020 (`lake exe cas-peer`); one checkout per repository
 (`~/gitclones/<repo>`, seen as `/repos/<repo>` in the container).
 
-**R10. Logs and timing records.** Decision: `tests/conftest.py` writes
-`tests/logs/<UTC>-<revision>.log` with the pytest report and each backend's standard error, and
-appends one JSON line per test and one per handled request to `tests/timing/records.jsonl`
-([data-model.md](data-model.md), "Timing record"). Each backend writes one standard-error line
-per request with its elapsed time and routine (contract FR-023 format for the SDK lines).
-Sources: LV22, LV23; contract plan (`tests/conftest.py` writes logs and records).
+**R10. Logs.** Decision: `tests/conftest.py` writes
+`tests/logs/<UTC>-<revision>.log` with the pytest report and each backend's standard error. Each
+backend writes one standard-error line per request with its elapsed time and routine (contract
+FR-023 format for the SDK lines). Sources: LV22; contract plan (`tests/conftest.py` writes logs).
 
 **R11. Where tier 1 runs.** Decision: `just test` and `just test-category` run inside the
 research container; `test-push` runs `just test` there through the host launcher of the shared

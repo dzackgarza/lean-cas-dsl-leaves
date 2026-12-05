@@ -3,7 +3,7 @@
 **Feature Branch**: `019-modules-r` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV25); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
 
 **Input**: the category implementation of `cat.modules_r` against the released contract `cas-computation/2`, in versions V1 and V2, with the rows, versions and existing registrations of the programme roadmap (001 research R15, R16).
 
@@ -102,10 +102,10 @@ The edge cases of 001 apply. This category adds:
 
 - **SC-001** (V1): each of the 11 requirements FR-001 to FR-011 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
 - **SC-002** (V1): the 2 registrations of FR-012 are served by `backends/modules_r.py` on protocol 2, and no v1 program serves any of them.
-- **SC-003** (V1): tier 1 of `modules_r` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-003** (V1): tier 1 of `modules_r` runs in under five minutes in the research container and writes one log per test.
 - **SC-004** (V1): kernel T224 ("Implement Modules Spec V1") consumes the version with no kernel-side evaluation of a row of this version.
 - **SC-005** (V2): each of the 1 requirements FR-013 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
-- **SC-006** (V2): tier 1 of `modules_r` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-006** (V2): tier 1 of `modules_r` runs in under five minutes in the research container and writes one log per test.
 - **SC-007** (V2): kernel T259 ("Implement Modules Spec V2") consumes the version with no kernel-side evaluation of a row of this version.
 
 ## Assumptions

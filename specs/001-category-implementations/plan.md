@@ -8,8 +8,8 @@
 
 Build what every category implementation shares: the declared SDK and Julia dependencies, the
 engine bridge `backends/engine.py` under the one interpreter of the research container, the tier 1
-harness that drives each real backend through the contract's protocol peer with durable logs and
-timing records, and the protocol-2 manifest. Then the 33 category specs (002 to 034) implement
+harness that drives each real backend through the contract's protocol peer with durable logs,
+and the protocol-2 manifest. Then the 33 category specs (002 to 034) implement
 their categories, one module and program for each, as glue over the engines of the research
 container, against the released contract `cas-computation/2` and its generated category
 interface; they move the 115 existing registrations, replace their hand-rolled and lookup answers
@@ -26,14 +26,14 @@ for the backends; Julia 1.12.7 through `juliacall` 0.9.36 for Catlab.jl.
 (`cypari2`), Singular 4.4.1, Maxima 5.49.0; SymPy 1.14.0; Catlab.jl 0.17.7. Macaulay2 and
 Oscar.jl with Hecke enter with the first V3 row that needs them (table "Categories with no
 spec").
-**Storage**: committed files only: `leaves.json`, `tests/logs/`, `tests/timing/records.jsonl`.
+**Storage**: committed files only: `leaves.json`, `tests/logs/`.
 **Testing**: `just test` (tier 1, `uv run --frozen pytest tests`) after `just setup`; one
 category with `just test-category NAME`; the cases of one task with `just test-category NAME CASES`; `just test-commit` (manifest and compilation) at commit.
 **Target Platform**: the research container `ghcr.io/dzackgarza/sage:develop` (LV21).
 **Project Type**: provider package: a manifest and backend programs.
 **Performance Goals**: tier 1 of one category under five minutes (SC-004).
 **Constraints**: permitted inputs only (LV14); a computation that no engine provides is the known
-method with its cited reference (LV6); no field computed that no request demands (LV25).
+method with its cited reference (LV6).
 **Scale/Scope**: 33 category specs (257 V1 rows, of which 14 follow a lean-categories task that declares their catalogue row;
 25 V2 rows), 115 moved registrations, one backend program for each category implementation.
 
@@ -51,7 +51,7 @@ method with its cited reference (LV6); no field computed that no request demands
 | LV12 | Each moved registration has a decision in the plan of its category spec (FR-027, FR-039). |
 | LV13 | The feature order of [tasks.md](tasks.md#feature-order) follows the structural order, after F; each version names its kernel task. |
 | LV16, LV21 | One interpreter; `pyproject.toml`, `uv.lock`, `Project.toml`, `Manifest.toml`; `lakefile.toml` deleted; each category module imports only the engines and the category modules that its plan declares. |
-| LV17–LV23 | `tests/conftest.py` writes logs and timing records; scenarios drive real processes. |
+| LV17–LV22 | `tests/conftest.py` writes logs; scenarios drive real processes. |
 | Governance (work order) | No task waits: each input is a named task that the workstream of the consumer does first, in its repository and role; the 14 rows that the catalogue lacks follow lean-categories 001 T065–T078, and the undeclared forms follow contract T021. |
 
 Gate result: pass. No violation needs a justification.
@@ -84,11 +84,11 @@ Project.toml, Manifest.toml    Julia project: Catlab.jl 0.17.7
 justfile                       setup, test-commit, test, test-category, test-push
 backends/engine.py             shared start-up, logging, timing, routine observations, serve()
 backends/<slug>.py             one category implementation and its program (table "Category specs")
-tests/conftest.py              run log and timing records (LV22, LV23)
+tests/conftest.py              run log (LV22)
 tests/harness.py               starts a backend under /sage/.venv/bin/python3 and runs cas-peer
 tests/test_<slug>.py           tier 1 of one category implementation
 tests/scenarios/<slug>-*.json
-tests/logs/, tests/timing/records.jsonl
+tests/logs/
 specimens/{missing,wrong,malformed,unavailable}/   deliberately bad v2 packages
 ```
 
@@ -196,7 +196,7 @@ spec names its cases: the scenarios `tests/scenarios/<slug>-<CASES>-*.json`, whi
    retains them;
 4. one unsupported presentation: `status:"unsupported"` with the exact `op`;
 5. for a program that suspends: the continuation after a `noImplementation` slot;
-6. one log file and one timing record per test.
+6. one log file per test.
 
 No test asserts a mathematical value (LV18).
 

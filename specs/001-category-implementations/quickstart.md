@@ -12,8 +12,7 @@ All commands run inside the research container (`ghcr.io/dzackgarza/sage:develop
 
 ## Ordinary loop
 
-- `just test-category sets`: tier 1 of `backends/sets.py`; writes one log under `tests/logs/`
-  and one timing record per test and per handled request to `tests/timing/records.jsonl`.
+- `just test-category sets`: tier 1 of `backends/sets.py`; writes one log under `tests/logs/`.
 - `just test-commit`: manifest and compilation check, run by the commit hook.
 
 ## Milestone run
@@ -37,5 +36,4 @@ All commands run inside the research container (`ghcr.io/dzackgarza/sage:develop
 
 In a container started from the image with only `/repos/lean-cas-dsl-leaves` and
 `/repos/lean-cas-dsl-leaf-contracts` mounted, so that no lean-cas-dsl checkout is visible, run
-Setup and `just test-category sets`. Every command passes; the run log and the timing records
-are committed.
+Setup and `just test-category sets`. Every command passes; the run log is committed.

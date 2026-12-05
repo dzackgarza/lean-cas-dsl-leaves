@@ -9,7 +9,7 @@
 
 # Ground everything in INTENT.md (read before anything else)
 
-The [constitution](.specify/memory/constitution.md) (articles LV1 to LV25) governs this
+The [constitution](.specify/memory/constitution.md) (articles LV1 to LV24) governs this
 repository under the kernel constitution of lean-cas-dsl. Where this file conflicts with it, this
 file is corrected. Work order is the [feature order](specs/001-category-implementations/tasks.md#feature-order)
 of the shared feature `specs/001-category-implementations/`; each category implementation has its

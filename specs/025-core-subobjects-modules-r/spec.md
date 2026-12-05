@@ -3,7 +3,7 @@
 **Feature Branch**: `025-core-subobjects-modules-r` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV25); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
 
 **Input**: the category implementation of `cat.core_subobjects_modules_r` against the released contract `cas-computation/2`, in version V1, with the rows, versions and existing registrations of the programme roadmap (001 research R15, R16).
 
@@ -68,7 +68,7 @@ The edge cases of 001 apply. This category adds:
 ### Measurable Outcomes
 
 - **SC-001** (V1): each of the 1 requirements FR-001 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
-- **SC-002** (V1): tier 1 of `core_subobjects_modules_r` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-002** (V1): tier 1 of `core_subobjects_modules_r` runs in under five minutes in the research container and writes one log per test.
 - **SC-003** (V1): kernel T242 ("Implement Core of submodules Spec V1") consumes the version with no kernel-side evaluation of a row of this version.
 
 ## Assumptions

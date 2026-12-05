@@ -10,7 +10,7 @@ The [kernel constitution][K] (lean-cas-dsl, v5.0.0) governs the whole programme.
 [contract constitution][RC] governs the released interface that a leaf implements. This file
 states the obligations of those two constitutions that bind a leaf, and the rules of this
 repository's own governing documents (`AGENTS.md`, `README.md`, `INTENT.md`). Article
-identifiers `LV1` to `LV25` are stable. A kernel article is cited as `K:C<n>`, a contract
+identifiers `LV1` to `LV24` are stable. A kernel article is cited as `K:C<n>`, a contract
 article as `RC<n>`, a requirement of the kernel feature as `kernel FR-0nn` and a requirement of
 the contract feature as `contract FR-0nn`.
 
@@ -302,27 +302,12 @@ Each backend writes detailed logs to standard error, the diagnostic channel of t
 that it calls, with its elapsed time; each request that it sends to the kernel; and the reply
 status. Each test run writes a durable log under `tests/logs/`, kept in the repository (K:C24).
 
-### LV23. Timing history
-
-Each test and each computation has a timing record that includes setup (engine start-up),
-fixtures, construction and nested work. Each record carries its run, revision, environment and
-input. A test run appends its records to `tests/timing/records.jsonl`, kept in the repository
-(K:C24; kernel FR-043).
-
 ### LV24. Timing triage
 
 Optimization is selected from a triage table of measured costs: operation, cost per call,
 multiplying factors, aggregate cost, priority, proposed remedy and remaining measured cost. The
 aggregate is the cost per call times the calls, examples, fixtures, repetitions and other actual
 multipliers. Optimization follows functionality (K:C21, K:C24).
-
-### LV25. Construction cost
-
-Construction of a mathematical object is close to instant. An object constructor request
-computes no field that no request has demanded; a lazy field is an export that computes when it
-is invoked (K:C7, K:C8, K:C24; contract FR-007). Only an explicit eager flag that the interface
-declares requests eager computation. Engine start-up happens once for each backend process,
-before its ready frame; timing triage applies when it dominates a computation.
 
 ## Ownership and Inputs
 
@@ -331,7 +316,7 @@ before its ready frame; timing triage applies when it dominates a computation.
 | lean-categories | All mathematics and the catalogue |
 | lean-cas-dsl-leaf-contracts | Manifest shape, port protocol, failure strata, SDK, generated `api/` interface, protocol peer |
 | lean-cas-dsl | Selection, preparation, dispatch, admission, retention; the acceptance suite; the computational milestones and their attainment |
-| This repository | Category implementations: `leaves.json`, `backends/`, their tests, logs and timing records, the survey records, `specimens/` |
+| This repository | Category implementations: `leaves.json`, `backends/`, their tests and logs, the survey records, `specimens/` |
 
 Changes here are leaf work (K: authorship roles). A leaf never changes the contract, the kernel or
 lean-categories to fit itself (`AGENTS.md`, "Authors").
@@ -366,7 +351,7 @@ repository. A change of order is a committed edit of the task list that states i
 Work records, diagnostics and evidence go to the owning GitHub issue, not to a repository file
 (K: "Authority and scope"). The checklist of the V1 category tasks is lean-cas-dsl#93.
 
-**Version**: 3.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-27
+**Version**: 4.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-12-05
 
 [K]: https://github.com/dzackgarza/lean-cas-dsl/blob/main/.specify/memory/constitution.md
 [RC]: https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/.specify/memory/constitution.md

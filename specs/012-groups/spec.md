@@ -3,7 +3,7 @@
 **Feature Branch**: `012-groups` (work is committed on `main`)
 **Created**: 2026-11-25
 **Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV25); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
+**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
 
 **Input**: the category implementation of `cat.groups` against the released contract `cas-computation/2`, in versions V1 and V2, with the rows, versions and existing registrations of the programme roadmap (001 research R15, R16).
 
@@ -111,11 +111,11 @@ The edge cases of 001 apply. This category adds:
 
 - **SC-001** (V1): each of the 10 requirements FR-001 to FR-010 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
 - **SC-002** (V1): the 6 registrations of FR-011 are served by `backends/groups.py` on protocol 2, and no v1 program serves any of them.
-- **SC-003** (V1): tier 1 of `groups` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-003** (V1): tier 1 of `groups` runs in under five minutes in the research container and writes one log per test.
 - **SC-004** (V1): kernel T215 ("Implement Groups Spec V1") consumes the version with no kernel-side evaluation of a row of this version.
 - **SC-005** (V2): each of the 8 requirements FR-012 to FR-019 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
 - **SC-006** (V2): the 6 registrations of FR-020 are served by `backends/groups.py` on protocol 2, and no v1 program serves any of them.
-- **SC-007** (V2): tier 1 of `groups` runs in under five minutes in the research container and writes one log and one timing record per test.
+- **SC-007** (V2): tier 1 of `groups` runs in under five minutes in the research container and writes one log per test.
 - **SC-008** (V2): kernel T256 ("Implement Groups Spec V2") consumes the version with no kernel-side evaluation of a row of this version.
 
 ## Assumptions
