@@ -1,0 +1,43 @@
+# Commutative Monoids category implementation
+
+Category: `cat.commutative_monoids`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
+
+Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
+
+## Workload and dependency closure
+
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas), [composed.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/composed.cas), [fractions.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/fractions.cas). Required closure: Commutative refinement of [012-monoids](../012-monoids/spec.md); finite product binder and selected factors.
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
+The independent [free-algebraic-constructions-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/free-algebraic-constructions-v0.cas) exercises the corresponding free, product and quotient domain; the native-source demand and actual implementation comparisons are in [research.md](research.md).
+
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | For a commutative monoid structure on a selected M, the corresponding actual CommutativeMonoids object and its functor to Monoids on objects and arrows. | Actual commutative monoid structure, fun.commutative_monoids.monoid. |
+| @0 | Use mul_M:U(M)×U(M)⟶U(M), one_M:1⟶U(M), and power_M:U(M)×ℕ⟶U(M) at the actual monoid. For S:1⟶𝒫_fin(X), the Sets binder productOver_S:U(M)^X⟶U(M) has the selected commutative parameter. | op.monoids.mul, op.monoids.one, mor.sets.monoid_power, mor.sets.finite_product and bind.sets.finite_product; selected admitted domains as parent versions extend. |
+| @0 | Use the selected commutative multiplication for finite products with empty unit. | composed.cas; factorization product; actual finite binder. |
+| @0 | In the admitted exact UFD factorization domain, use divisibility and normalized associates in the multiplicative monoid. Integer gcd is the ideal-generated section; the product of the normalized factors with its actual unit recovers the point. | factorization.cas; spike/arithmetic.cas; Ideals@0. |
+| @0 | For the admitted finite table with its selected commutative monoid operations, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | For an admitted unique-factorization commutative cancellative monoid with zero (cancellation away from zero) and normalization, the associate-class poset has order [a]≤[b] iff a divides b. For a finite family use the meet in this poset and the selected normalization section. In a UFD the nonzero meet has the minimum prime multiplicities of the nonzero members; zero members impose no restriction, and the all-zero or empty meet is the top class [0]. This is the intrinsic divisibility gcd. Apply its polynomial specialization at Sets@3 and the principal-ideal generator comparison only on the Bézout domain. | Historical X11 and original integer gcd; actual Mathlib Associates and normalized GCDMonoid. For nonzero members the divisibility inequalities are coordinatewise inequalities of prime multiplicities, which proves the meet characterization. |
+| @0 | The free commutative monoid on a finite S is Multiset(S), with multiset addition interpreted multiplicatively, empty multiset as unit. The quotient F_Mon(S)→F_CMon(S) forgets word order, retaining multiplicities. Its universal extension to a commutative monoid is the finite commutative product on the occurrence family. The actual unit, counit and generator relabeling maps give the free/forgetful adjunction. | Actual FreeCommMonoid/Multiset comparison and commutative quotient; [Sage free commutative monoid](https://doc.sagemath.org/html/en/reference/monoids/sage/monoids/free_abelian_monoid.html). |
+
+## Version 0
+
+Include the specified free object on a finite selected generator index and its defining generator, evaluation and map actions. These are native basic construction domains, not enumeration of an infinite object.
+
+The selected commutative coherence supplies the operation on arbitrary finite unordered index families; in the ordinary realization associativity, one and commutativity give the comparison between all finite enumerations.
+
+The selected commutative multiplicative monoids of integers, rationals, residue rings and admitted polynomial/field parents as those parent versions become available. Use fun.commutative_monoids.monoid and fun.commutative_rings.multiplicative_commutative_monoid. Preserve actual multiplication, unit, commutativity evidence and map actions; finite products use the declared finite-product binder at the supplied structure. Do not apply this commutative structure to general square matrix multiplication.
+
+## Implementation and verification
+
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

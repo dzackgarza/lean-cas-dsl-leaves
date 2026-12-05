@@ -1,105 +1,49 @@
-# Feature Specification: Finite Sets category implementation (`cat.finite_sets`)
+# Finite Sets category implementation
 
-**Feature Branch**: `005-finite-sets` (work is committed on `main`)
-**Created**: 2026-11-25
-**Status**: Planned
-**Governing text**: [constitution](../../.specify/memory/constitution.md) (LV1–LV24); the shared feature [001](../001-category-implementations/spec.md) (FR-026 to FR-036, FR-038, FR-039).
+Category: `cat.finite_sets`. **Original source demand:** `cat.finite_sets`: [refinement.finite_product_card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/category-versions/b0-required-positives.cas#L12).
 
-**Input**: the category implementation of `cat.finite_sets` against the released contract `cas-computation/2`, in versions V1 and V2, with the rows, versions and existing registrations of the programme roadmap (001 research R15, R16).
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
 
-This document is an input of a leaf author (LV14). It names catalogue rows, engines and routines, this repository's registrations and the IDs of the tasks that consume the work. It holds no acceptance statement and no expected answer.
+Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
 
-## The category
+## Workload and dependency closure
 
-- **Catalogue ID**: `cat.finite_sets`.
-- **Object**: a finite type (catalogue: "Finite types").
-- **Morphism**: a function between finite types.
-- **Engine**: the engines of the [plan](plan.md#technical-context), with the routine of each row in its routine table.
+The [original statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md#catfinite_sets-finitesets) records the concrete consumers of the mathematical rows, with the full [source statement routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json) and [spike computations](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.json). The old schedule and route-home convention are historical evidence, not the present owner or version rule. Use the actual accepted declaration and its retained map/parameter dependencies in the API below.
 
-## Versions
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
 
-| Version | Content | Rows | Registrations that move |
-| --- | --- | ---: | ---: |
-| V1 | every computation of the spike and every statement that the kernel V1 definition requires computed | 3 | 0 |
-| V2 | the remaining full-B0 statements of lean-cas-dsl #19 | 2 | 2 |
+**@0.** [sets-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/sets-v1.cas), [finite_sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/finite_sets.cas), [fixed B0 positives](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/tests/acceptance/b0-required-positives.cas.proposed). Required closure: Selected finite products/coproducts, created finite pullbacks with actual legs and mediators, and finite-set refinement; [001-sets](../001-sets/spec.md)@1, [003-cardinals](../003-cardinals/spec.md).
 
-**V3.** The rows whose home is `cat.finite_sets` join V3 by the membership rule of [001](../001-category-implementations/spec.md#the-category-specs) when kernel tasks T140 to T147 produce the classified statements of lean-cas-dsl #20, #21 and #23.
+**@1.** [rx04-square-bound.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx04-square-bound.cas), [sets.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/sets.cas). Required closure: Underlying integer bound, then actual finite classifier and FiniteSubsets.admit; [001-sets](../001-sets/spec.md)@2.
 
-## User Scenarios & Testing *(mandatory)*
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
 
-### User Story 1 — V1: the computations of the spike and of kernel V1 (Priority: P1)
+## Mathematical API
 
-A researcher refines a finite set of integers, such as $\{n \in \mathbb{Z} \mid n^2 \le b\}$, to a finite set, reads it back as a set, and reads the graph of a map between finite sets.
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
 
-**Why this priority**: the categories that follow this one in the structural order consume it, and the kernel's computational milestone of this version needs a computed result through it (LV13; K:C23).
-
-**Independent Test**: `just test-category finite_sets` starts `backends/finite_sets.py` under `/sage/.venv/bin/python3` and drives it with `cas-peer` scenarios that the generated interface of `cat.finite_sets` builds (001 plan, "Tests of each program"). The acceptance suite of lean-cas-dsl judges the computed results in kernel T204 ("Implement Finite sets Spec V1"); this repository does not hold it (LV2).
-
-**Acceptance Scenarios**:
-
-1. **Given** the generated interface of `cat.finite_sets`, **When** the backend receives a request at a port of V1, **Then** it calls the routine of the plan's routine table, names it in its routine observations and replies at the generated result layout.
-2. **Given** a request that carries selected endpoints, parameters, cones or earlier outputs, **When** the backend replies, **Then** the reply retains those data where the result layout retains them, and no recomputed substitute (LV4).
-3. **Given** a functor morphism request with two image endpoints, **When** the backend replies, **Then** the arrow has exactly those endpoints (contract FR-018).
-4. **Given** a request whose input presentation the implementation does not support, **When** the backend replies, **Then** the reply is `status:"unsupported"` with the exact `op`, and no substitute value is sent (LV11).
-
----
-
-### User Story 2 — V2: the full-B0 computations (Priority: P2)
-
-A researcher builds $\mathrm{Fin}\,n$ as a finite set, composes maps of finite sets and asks the size and the finiteness of a finite set.
-
-**Why this priority**: the full-B0 statements of lean-cas-dsl #19 that pass through this category need these rows (LV13).
-
-**Independent Test**: `just test-category finite_sets` starts `backends/finite_sets.py` under `/sage/.venv/bin/python3` and drives it with `cas-peer` scenarios that the generated interface of `cat.finite_sets` builds (001 plan, "Tests of each program"). The acceptance suite of lean-cas-dsl judges the computed results in kernel T255 ("Implement Finite sets Spec V2"); this repository does not hold it (LV2).
-
-**Acceptance Scenarios**:
-
-1. **Given** the generated interface of `cat.finite_sets`, **When** the backend receives a request at a port of V2, **Then** it calls the routine of the plan's routine table, names it in its routine observations and replies at the generated result layout.
-2. **Given** a request that carries selected endpoints, parameters, cones or earlier outputs, **When** the backend replies, **Then** the reply retains those data where the result layout retains them, and no recomputed substitute (LV4).
-3. **Given** an existing registration of V2, **When** the kernel sends its request in protocol 2, **Then** `backends/finite_sets.py` answers it with the routine of its decision, and no v1 program serves it.
-4. **Given** a request whose input presentation the implementation does not support, **When** the backend replies, **Then** the reply is `status:"unsupported"` with the exact `op`, and no substitute value is sent (LV11).
-
----
-
-### Edge Cases
-
-The edge cases of 001 apply. This category adds:
-
-| Situation | Required behaviour | Source |
+| Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| A request whose rows need a declaration that lean-categories does not have | No port answers it; the declaration is a lean-categories task before the consumer | LV1, LV14 |
+| @0 | For n∈ℕ, finiteFin(n)=FintypeCat.of(Fin n)∈Ob(FiniteSets). Admitted finite carrier X with its actual Fintype structure is a FintypeCat object in FiniteSets; its forgetful functor to Sets returns the carrier X and sends a finite-set morphism to its actual function. | obj.finite_sets.fin; clf.sets.finite and its forgetful action; formal finite witness. **Original source demand:** `clf.sets.finite`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59); `obj.finite_sets.fin`: [finite_sets.card.three](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L52). |
+| @0 | For X,Y∈Ob(FiniteSets) with decidable equality on U(X), and L∈List(U(X)×U(Y)) listing each first coordinate exactly once, graph.finite_sets denotes f:X⟶_FiniteSets Y with the prescribed function graph. | graph.finite_sets; actual total graph and finite endpoints. **Original source demand:** `graph.finite_sets`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59). |
+| @0 | Finiteness is the mathematical property Finite X of X∈Ob(Sets); evaluate the selected declared decision and admit the refinement using the actual formal finite structure. | prop.is_finite; source mathematical classification; decision and proof admission distinct. **Original source demand:** `prop.is_finite`: [reconstructed_extensions_20261024.complete.rx04.ambient_not_finite](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx04-square-bound.cas#L23). |
+| @0 | For selected finite product/coproduct diagrams in FiniteSets, return their actual finite apex objects and projections/injections in FiniteSets, and the selected mediating arrows. Use the actual inherited/created finite limit data. | Selected created/inherited constructions; no duplicate generic set arithmetic. |
+| @0 | For X finite, select a point of Iso(Fin(n),U(X)) when a finite enumeration is demanded, and retain both maps. The finite function object Y^X and power objects carry their actual finite refinement. Enumerate only through the selected finite structure. | Core(Sets), EnumeratedSets and FintypeCat. |
+| @0 | The selected finite structures lift all finite diagram constructions of finite carriers (Sets@1), their legs, images, quotient maps and mediators. An enumeration is a further chosen equivalence with Fin(n), not the finiteness property. | Finiteness is closed under finite products, coproducts, subsets and quotients. Use the actual finite classifiers and their forgetful comparisons. |
+| @0 | For f:X⟶_FiniteSets Z,g:Y⟶_FiniteSets Z, return the selected pullback cone in FiniteSets and its mediator, with the actual underlying cone and finite data. | `lift.finite_sets.pullbacks`, Limits/Lifts: selected creates-limits evidence, actual finite output, not enumeration-as-proof. |
+| @0 | FiniteToCountable : FiniteSets⥤CountableSets with the actual carrier and map actions. | fun.sets.finite_to_countable; actual finite witness supplies the countability property. |
+| @1 | Extend finite admission, graph construction and forgetful actions to the named finite objects and the actual finite limit outputs. | Same declarations. |
+| @1 | For the selected bounded-square subobjects use their finite extents and actual classifier lifts. | finite_sets.cas; RX04. |
+| @1 | The selected bounded-square extent is the actual finite object of integers satisfying its bound predicate, and its forgetful map compares it with that same extent. | obj.finite_sets.integer_square_bound; forget[clf.sets.finite]; RX04. **Original source demand:** `forget[clf.sets.finite]`: [finite_sets.limit.pullback.card](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/sets.cas#L59); `obj.finite_sets.integer_square_bound`: [reconstructed_extensions_20261024.complete.rx04.cardinality](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx04-square-bound.cas#L8). |
 
-## Requirements *(mandatory)*
+## Version 0
 
-### Functional Requirements — V1
+Finite labeled extents of Sets@0/1, including empty extents, Fin(n), finite products/coproducts and created pullbacks with actual legs and mediators, with selected finite witness. Execute both original pullback assertions and the created-cone continuations in finite-diagrams-v1.cas. Use clf.sets.finite, its classifier forget, prop.is_finite, obj.finite_sets.fin and graph.finite_sets in Foundation/FiniteObjects and Finiteness. The finite graph data are the actual function, not an enumeration-dependent index function. Co-develop the finite part of CountableSets@0 and the existing FiniteToCountable functor on these same carriers and maps; named finite carriers extend this action at @1.
 
-- **FR-001 — `forget[clf.sets.finite]`** (classifier forget, V1). The implementation MUST realize the object action through a public constructor of the target category and the morphism action at the two image endpoints that the request supplies (K:C23; contract FR-018). Inputs before it: lean-categories 001 T033 (#197).
-- **FR-002 — `obj.finite_sets.integer_square_bound`** (object constructor, V1). Catalogue: For `r : ℕ`, the finite-set object with the same carrier `{n : ℤ // n ^ 2 ≤ (r : ℤ) ^ 2}` as `extent r`, equipped with finiteness from `squareBound_finite`. The implementation MUST construct the object from the request at the generated layout, with the complete interface that its category declares. Inputs before it: lean-categories 001 T033 (#197).
-- **FR-003 — `graph.finite_sets`** (operation, V1). Catalogue: The map of finite sets `X → Y` with graph `l`, which lists each element of `X` exactly once. The implementation MUST compute the operation at its actual domain and reply at the generated result layout. It takes over from the kernel: the list of the elements of a finite carrier.
+## Version 1
 
-### Functional Requirements — V2
+Extend to finite named domains and their selected constructions from Sets@2, and the registered integer square-bound extent with its finite witness and actual forgetting. The classifier uses mathematical evidence, not the success of a native enumeration.
 
-- **FR-004 — `cat.finite_sets`** (category structure, V2). Catalogue: Finite types. The implementation MUST realize the identities, the composition and the application of the morphisms of the category at the generated layout.
-- **FR-005 — `obj.finite_sets.fin`** (object constructor, V2). Catalogue: `Fin n` as a finite set. The implementation MUST construct the object from the request at the generated layout, with the complete interface that its category declares.
-- **FR-006 — Existing registrations of V2** (2). The implementation MUST move the 2 registrations of `leaves.json` at `8b181d7` that the plan's table "Registrations that move" lists for V2 into `backends/finite_sets.py` on protocol 2 and the generated interface (LV12; 001 FR-026), with the decision of each row in that table: a hand-rolled, partial or lookup answer is replaced by an engine routine, a leaf-held datum is deleted, and a kept routine moves with its registration.
+## Implementation and verification
 
-### Key Entities
-
-- **Category implementation of `cat.finite_sets`**: the module `backends/finite_sets.py`, its lowering table, its routine table and its ports (001 data model, "Category implementation").
-- **Survey record**: the section "Survey record" of [research.md](research.md) (LV7).
-
-## Success Criteria *(mandatory)*
-
-### Measurable Outcomes
-
-- **SC-001** (V1): each of the 3 requirements FR-001 to FR-003 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
-- **SC-002** (V1): tier 1 of `finite_sets` runs in under five minutes in the research container and writes one log per test.
-- **SC-003** (V1): kernel T204 ("Implement Finite sets Spec V1") consumes the version with no kernel-side evaluation of a row of this version.
-- **SC-004** (V2): each of the 2 requirements FR-004 and FR-005 is met: each row has a registered port whose tier 1 scenario passes, or an LV7 gap record of mathematically new work with its searches.
-- **SC-005** (V2): the 2 registrations of FR-006 are served by `backends/finite_sets.py` on protocol 2, and no v1 program serves any of them.
-- **SC-006** (V2): tier 1 of `finite_sets` runs in under five minutes in the research container and writes one log per test.
-- **SC-007** (V2): kernel T255 ("Implement Finite sets Spec V2") consumes the version with no kernel-side evaluation of a row of this version.
-
-## Assumptions
-
-- The assumptions of the shared feature [001](../001-category-implementations/spec.md#assumptions) apply.
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

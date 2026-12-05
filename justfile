@@ -1,17 +1,33 @@
-# The leaves are a manifest (`leaves.json`) and Python backend programs; they ship no Lean.
-# These tiers check only that the manifest is JSON and the programs compile.
-
-# List available recipes.
+[doc("List available recipes.")]
+[private]
 default:
     @just --list
 
-# Check the manifest and the backend programs.
-test-commit:
+[doc("Check manifest JSON, backend compilation, and leaf-boundary hygiene.")]
+[private]
+test:
     python3 -m json.tool leaves.json > /dev/null
     python3 -m py_compile backends/*.py
+    ! grep -rn 'CasElaborator\|tests/acceptance' backends/ --include='*.py'
 
-# Same as the commit tier.
-test-push: test-commit
+[private]
+test-commit: test
 
-# Same as the commit tier.
-test-ci: test-commit
+[private]
+test-push: test
+
+[doc("Run CI quality gate.")]
+[private]
+test-ci: test
+
+[doc("Install or refresh the OpenMath OS worker tools.")]
+[private]
+setup-openmath-os:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ ! -e "$HOME/ai/.git" ]]; then
+        git clone --depth 1 --single-branch --branch main https://github.com/dzackgarza/ai.git "$HOME/ai"
+    else
+        git -C "$HOME/ai" pull --ff-only
+    fi
+    REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os

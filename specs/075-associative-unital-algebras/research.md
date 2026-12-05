@@ -1,0 +1,62 @@
+# Associative unital algebras over a commutative ring — implementation research
+
+## Version 0
+
+Use Sage [TensorAlgebra](https://doc.sagemath.org/html/en/reference/algebras/sage/algebras/tensor_algebra.html) and CombinatorialFreeModule for the actual free-word basis and tensor maps, and the existing Sage Extensions [powers implementation](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/powers.py) for tensor, symmetric, exterior powers with their selected maps and presented-module relations. Sage's native free_algebra and ExteriorAlgebra provide actual word and exterior computations. Oscar/AbstractAlgebra and Singular supply noncommutative polynomial/free algebra and exact coefficient arithmetic on their supported domains; Macaulay2 has exterior algebras and graded presentations. SymPy/Symox symbolic noncommutative expressions and Symplex's exact polynomial arithmetic do not alone provide the selected universal module maps. GAP native associative algebras and group algebras are serious alternatives for finite tables. The existing Sage basis/powers and actual module maps are selected to avoid a second representation. Do not require commutativity of the tensor algebra or treat the exterior algebra's graded-commutativity as ordinary commutativity.
+
+**Actual source-backed operations.** [module free-algebra interface](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/pure/modules.py) implements tensor_algebra(), symmetric_algebra(), exterior_algebra(), tensor_power(d), symmetric_power(d), and exterior_power(d). [power constructions](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/powers.py) supplies actual selected source/degree and quotient presentations; [induced power maps](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/module_morphisms/module_morphisms.py) supplies symmetric_power(d) and exterior_power(d) on module arrows. Use the native selected generators, inclusions, quotient and induced maps, not independent coordinate formulas. The demand is the [tensor/symmetric adjunction source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/algebras/test_tensor_symmetric_adjunctions.sage) and [power-source workload](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_powers.sage), including T²(ℤ²) of rank 4, Sym² of rank 3, Λ² of rank 1, Λ³ zero, and actual functorial maps. These ranks follow from the word, ordered monomial and increasing-subset bases respectively. Sage Extensions directly supplies the required dependent maps; ordinary polynomial/word arithmetic in alternative CASs is useful only with the same universal structure.
+
+**Divided powers are an existing ordinary construction.** The full native [powers source](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/tests/modules/test_powers.sage) includes divided_power_module, divided_power_element, divided_power_product, tensor_power_permutation, divided_power_invariant_inclusion and tensor_power_polarization in [pure/modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/pure/modules.py), and the actual divided_power(d) map action in [module_morphisms.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/module_morphisms/module_morphisms.py). The earlier selection omitted these operations even though the same engine implements them. Use the actual universal divided-power algebra and functor already packaged in [formal Basic.lean](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Modules/DividedPowers/Basic.lean); see [Chambert-Loir–de Frutos-Fernández](https://arxiv.org/abs/2512.05750) for the polynomial-law definition and [Stacks 07H4](https://stacks.math.columbia.edu/tag/07H4) for the free divided-power monomials. Macaulay2's [SchurFunctors dividedPower](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/SchurFunctors/html/_divided__Power.html) constructs the degree-d divided power of a free module and computes the corresponding map of free modules from a supplied matrix; [divMult](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/SchurFunctors/html/_div__Mult.html) supplies multiplication. This is a genuine competing implementation of the free domain including induced maps. Its documented free-module interface does not establish the required nonflat cyclic quotient, where replacing divided powers by symmetric tensors is wrong. On the common free domain, compare its selected basis and degree with the source's actual gamma monomials and maps. On the integral cyclic domain the maintained Sage Extensions power implementation has the required presentation-specific relation construction. Select that common native interface for the currently demanded domains, because it already retains the actual source, degree, quotient relations and both functor maps, and composes with the selected integral presentations. A Macaulay2-produced free module can use its native SchurFunctors map instead through the same interface and an actual basis comparison.
+
+For a rank-two free module the degree-d divided-power monomials γ_i(x)γ_(d−i)(y), 0≤i≤d, form the standard basis. In the selected free basis, map each monomial to the sum of distinct words with i copies of x and d−i copies of y in the tensor power; the invariants are freely generated by those orbit sums. Polarization sends a word to the corresponding divided monomial multiplied by i!(d−i)!. The two composites are d! on divided powers and Σσ on tensors, summing over S_d: each distinct word occurs with exactly i!(d−i)! permutations. Do not invert d! over ℤ. For the cyclic quotient M=ℤ/2, the single degree-d generator γ_d(x) has relations 2^k binom(d,k)γ_d(x)=0 for 1≤k≤d: the divided-power ideal generated by γ_k(2x)=2^kγ_k(x) imposes precisely these homogeneous products. The gcds in degrees 2,3,4 are 4,2,8, respectively. Thus Γ²(ℤ/2) has four points while Sym²(ℤ/2) has two; the free invariant comparison cannot be extended as an isomorphism on this nonflat module. The independent [module-powers-v1.cas](https://github.com/dzackgarza/cas-dsl/blob/main/tests/category-versions/module-powers-v1.cas) checks these actual domains and map equations. General presented modules are not included solely by this cyclic example.
+
+### Selected symmetric-algebra quotient and transport
+
+The maintained [framed free algebra implementation](https://github.com/dzackgarza/sage-extensions/blob/576a2f3f/src/sage_extensions/categories/algebras/framed_free_algebras.py) constructs the polynomial algebra on the actual free cover, converts relation vectors to linear polynomials, and calls quotient_by_relations with the generating module retained. The October research repairs [9ecbe6f0e5](https://github.com/dzackgarza/research/commit/9ecbe6f0e5232bba75ac347606bf764c23d63377) and [0472384310](https://github.com/dzackgarza/research/commit/047238431087f0c34d6e1c424bc8745428b3ec7f) distinguish private quotient engines from the selected cover and an unframed presentation from a selected basis. Reuse that native quotient and its map machinery, not the historical cache implementation. Sage's [univariate quotient](https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_quotient_ring.html) requires a unit leading coefficient; the existing one-variable multivariate Singular-backed route handles nonmonic relations over ℤ. A native Sage probe constructed A=ℤ[y]/(4y), B=ℤ[y]/(2y) with PolynomialRing(ZZ,1,"y",implementation="singular"), quotient(ideal(...)), and A.hom([b],B), A.hom([B(0)],B); verified 4a=0, 2a≠0, 2b=0, b²≠0, and distinct images of a². A second native probe verified B.hom([2*a],A), the two composites on the generators, its zero square image, the unital zero-generator extension and Q.hom([a],A) killing 4y but not 2y. These are native map and quotient checks, not new DSL delivery. Use the existing degree-piece power implementation and the universal algebra-map extension on selected generators; verify the selected degree-one comparison and both maps in the public controls. Macaulay2's polynomial quotient arithmetic and Singular's ideals can supply the same private quotient, but do not replace the already retained native cover/degree maps. No separate torsion polynomial evaluator is needed.
+
+Indeed, for M=coker(K→F), the tensor algebra adjunction restricted to commutative targets gives Sym(M)≅Sym(F)/(im K): maps from the latter to B are exactly the linear maps F→U(B) annihilating K, hence exactly maps M→U(B). This proves the projection/factor property and its degree-one comparison, since the ideal's degree-one part is precisely im K. For ℤ/n, Sym(M)=ℤ[x]/(nx); positive degree d has generator x^d of order exactly n, while degree zero is ℤ. Reduction sends a↦b, and the inclusion sends b↦2a, so b²↦4a²=0 although b↦2a≠0. Their composite on the order-four algebra sends a↦2a and a²↦0, whereas reduction after inclusion sends b↦0. These distinguish induced maps from coincident rank/cardinality and from linear scaling of the degree-two piece by two. The extension of the zero linear map is unital (not the zero ring map). A linear map ℤ/2→U(ℤ) taking 1 to 1 is impossible since 2≠0.
+
+### Cyclic divided-square maps and homogeneous points
+
+The same divided-ideal presentation gives Γ²(ℤ/n) generated by γ₂(x)
+with precisely the relations 2n γ₂(x)=0 and n² γ₂(x)=0. For n=2,4
+their gcd is 4,8 respectively. For reduction r:ℤ/4→ℤ/2 and inclusion
+i:ℤ/2→ℤ/4, sending x↦y and y↦2x, naturality of γ₂ and its
+homogeneity give Γ²(r)(γ₂(x))=γ₂(y) and Γ²(i)(γ₂(y))=4γ₂(x).
+Hence the two composites are multiplication by four and zero on the
+respective cyclic degree modules; the inclusion is nonzero (unlike
+Sym²(i)). The generator product γ₁(y)²=2γ₂(y) is nonzero. The
+universal point γ₂(y) has order four, so the proposed linear map
+ℤ/2→Γ²(ℤ/2) carrying y to this point cannot exist.
+
+The [August divided-ideal correction](https://github.com/dzackgarza/research/commit/d085c42515702ac2676bcb35a0f8534aac7edb47)
+and [November native generator-map repair](https://github.com/dzackgarza/sage-extensions/commit/324feeb5472583a513871b098297b73c0129d4ec)
+distinguish the actual quotient from symmetric powers and the linear
+map on that quotient from a quadratic lift. The latter repair routes
+generator-image dictionaries to the linear constructor before
+interpreting iterable data as quadratic lifts. Use the existing
+divided_power_module, divided_power_element, divided_power_product
+and arrow.divided_power interfaces, retaining selected endpoints
+and their relation maps. Never invert two to recover a divided
+square, nor use an ordinary linear constructor to admit γ₂ itself.
+The free-domain Macaulay2 SchurFunctors routines compared above
+do not establish this cyclic quotient action.
+
+A native probe of sage-extensions at dbd1b7af9486211d45f6a5170c2fb7a796b20067
+constructed the actual cyclic module presentations as cokernels of
+multiplication by 2 and 4 on ZZ.free_module(1), using
+Modules(ZZ).Mor(L,L)({0:n*v}).cokernel(). The native divided_power_module(2)
+returned invariant factors 4 and 8. On the actual module maps with
+generator images 2*y and x, arrow.divided_power(2) gave the respective
+images 4γ₂(y) and γ₂(x), with both composite images and the nonzero
+product divided_power_product(1,u,1,u)=2γ₂(x) verified. The corresponding
+quotient-ring carrier presented directly as a module instead failed
+at powers.py:_presented_degree_power's call to module.is_zero(), which
+is absent on that native parent. Use the actual selected finite module
+presentation and its comparison with the input cyclic module, not
+that quotient-ring carrier as a substitute for the module interface.
+If the admitted input itself exposes the broken native presentation
+interface, repair the missing zero predicate at the native owner;
+do not catch the failure and silently change the selected object.
+These probes establish native capability on the selected presentations,
+not public DSL delivery.

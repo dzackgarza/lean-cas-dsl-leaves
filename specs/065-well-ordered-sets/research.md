@@ -1,0 +1,7 @@
+# Well-ordered sets — implementation research
+
+## Version 0
+
+Use the selected [Sage labeled finite poset and exact order](../008-partial-orders/research.md) for finite extents; the unique increasing order comparison with Fin(n) is the sorted-by-selected-order map and its inverse. Native exact natural arithmetic realizes the named ℕ order. GAP Digraphs, Oscar posets and Macaulay2 Posets are alternatives for finite order structures; they offer no additional operation in this domain beyond the selected order relation and map. No arbitrary well-foundedness decision or host iteration order is used.
+
+**Concrete native binding.** Sage [FinitePoset](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) has linear_extension() and the selected relation. For a finite total order this extension is unique: for distinct x,y the total relation forces their relative placement. Use its list to construct both labeled comparison maps via FiniteSetMaps; validate the actual supplied monotone maps through the [finite-poset category](https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_posets.html) is_poset_morphism(f,codomain) and is_poset_isomorphism. This realizes the finite order comparison of RX01 and the well-order/ordinal interface. GAP Digraphs graph isomorphisms and Macaulay2 Posets are alternatives for finite relations but require conversion to the same selected order and map. The native exact named ℕ order is already present.

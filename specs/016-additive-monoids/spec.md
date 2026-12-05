@@ -1,0 +1,44 @@
+# Additive Monoids category implementation
+
+Category: `cat.additive_monoids`.
+
+Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
+
+Implement the specified category versions through their complete accepted interfaces and return the actual declared objects, maps, parameters and dependent results. Obtain their precise typed signatures and admitted forms from the released contract generated from the accepted mathematical declarations. Each version extends the previous version's supported domain.
+
+## Workload and dependency closure
+
+The [original statement-to-operation derivation](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md#catadditive_monoids) records the concrete consumers of the mathematical rows, with the full [source statement routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.json) and [spike computations](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.json). The old schedule and route-home convention are historical evidence, not the present owner or version rule. Use the actual accepted declaration and its retained map/parameter dependencies in the API below.
+
+**Basic categorical foundation.** The ordinary constructions in the API table at each selected early domain are required independently of particular downstream research examples. Implement their actual universal maps and actions as part of the same category version.
+
+**@0.** [algebra-v0.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/category-versions/algebra-v0.cas), [rx05-carrier-diamond.cas](https://github.com/dzackgarza/cas-dsl/blob/c07672b/tests/acceptance/extensions/rx05-carrier-diamond.cas). Required closure: Zero and repeated addition on [015-additive-semigroups](../015-additive-semigroups/spec.md).
+
+The listed consumer calls and their defining-map continuations determine the supported computational domain. The general mathematical signatures below remain intrinsic; formal constructions or already selected composites require no extra native operation. The later research and parity obligations remain in the main plan.
+
+## Mathematical API
+
+See [API notation and common categorical operations](../README.md#mathematical-api-notation). Each tag introduces the indicated objects, morphisms or functor actions at the stated supported domain, or extends an earlier mathematical signature. Points, structured objects and arrows use their actual selected categories as defined in the shared notation. The declaration column identifies the existing formal interface or the mathematical declaration that must be added.
+
+| Since | Categorical signature and required domain | Formal interface |
+| --- | --- | --- |
+| @0 | For X∈Ob(Sets), a:X×X⟶X and z:1⟶X satisfying associativity and both zero laws, construct the actual AddMonCat object. Its arrows preserve addition and zero. For A∈Ob(AdditiveMonoids), n∈ℕ, the pointwise additive monoid A^Fin(n)∈Ob(AdditiveMonoids). | Actual AddMonCat constructor exposure; obj.additive_monoids.vectors. **Original source demand:** `obj.additive_monoids.vectors`: [M12.1](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L2002). |
+| @0 | For A∈Ob(AdditiveMonoids), add_A:U(A)×U(A)⟶U(A); zero_A:1⟶U(A); forget:AdditiveMonoids⥤Sets and the actual projection to AdditiveSemigroups. | op.additive_monoids.add, fun.additive_monoids.underlying; required zero and actual additive-semigroup projection where absent. **Original source demand:** `fun.additive_monoids.underlying`: [reconstructed_extensions_20261024.complete.lift.formed_arrow_action](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L14); `op.additive_monoids.add`: [M12.1](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L2002). |
+| @0 | Finite sums use the declared Sets morphism sumOver_S:U(Y)^X⟶U(Y) at the actual additive commutative refinement Y and finite subset point S. Empty sum is zero_Y:1⟶U(Y). | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
+| @0 | Finite ordered sums and natural multiples use the selected addition and zero. | ring arithmetic; vector and module operations. |
+| @0 | For the admitted finite table with its selected unital associative addition, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | The selected free object on S and its unit, counit, generator extension, relabeling and quotient comparisons are the actual additive counterpart of the [multiplicative free-object interface](../012-monoids/spec.md#version-0), transported by the Additive/Multiplicative equivalence for the corresponding structure. Addition and zero/negation exist exactly where that structure has them. | Actual equivalence on objects and maps and transported adjunction. |
+
+## Version 0
+
+Include the additive free construction and the transported defining maps on the same finite generator domains.
+
+The unital associative additive structure supplies ordered finite sums, including empty zero; unordered finite sums use the commutative refinement.
+
+Concrete additive natural, integer, rational, finite residue and finite-dimensional rational vector parents, as well as the supplied associative finite additive tables with zero. Use op.additive_monoids.add, fun.additive_monoids.underlying and obj.additive_monoids.vectors. Retain actual additive operation and zero; establish the registered nullary zero and actual semigroup/magma projections if needed by the selected domains. Finite sums use the actual identity and additive structure through the declared binder; no product of vectors is inferred.
+
+The finite-table constructors admit the actual total operation map, with the applicable formal laws, chosen identity and inverse maps. Homomorphism inputs carry their actual domain, codomain and operation-preservation evidence.
+
+## Implementation and verification
+
+Use the accepted typed declarations at the stated domains. Bind the actual computational ports to the native APIs in research.md, retaining complete outputs and selected maps. Formal-only obligations use their declared formal path. Independent literal mathematics and continuations belong to the common kernel.

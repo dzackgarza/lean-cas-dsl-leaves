@@ -1,0 +1,9 @@
+# Enumerated sets with monotone maps — implementation research
+
+## Version 0
+
+Use the selected native ranking and maps of [EnumeratedSets](../046-enumerated-sets/research.md); check monotonicity on the actual finite comparison, not the engine labels. The induced order is obtained by the ranking. No extra CAS for the wide subcategory. Sage rank/unrank is a selected enumeration only when it agrees with the declared mathematical comparison.
+
+For an actual finite selected rank map r:X≅Fin(n), compare r_Y∘f∘r_X⁻¹ on the native finite chain using is_poset_morphism. Retain that same conjugated map and both ranking comparisons; do not sort X independently of its input ranking. This uses the [WellOrderedSets native binding](../065-well-ordered-sets/research.md) with the existing selected EnumeratedSets rank/unrank. No separate search of monotone maps is required.
+
+The formal [EnumeratedMonotone.lean](https://github.com/dzackgarza/lean-categories/blob/main/LeanCategories/Foundation/EnumeratedMonotone.lean) proves multiplicativity of the monotone property, its wide-subcategory inclusion, both actions and their natural comparison to Sets. Its `inducedLinearOrder_rankedEnumeratedSet` requires the order-reflecting encoding of the index; the canonical Fin(n) encoding has that property. For the reversed ranking of Fin(3), use r(0)=2, r(1)=1, r(2)=0. The map to increasing Fin(2) with labels 0↦1,1↦0,2↦0 has conjugate ranks (0,0,1) and is monotone although not rank-preserving. Its composite with r has graph (0,0,1) in increasing source labels, distinguishing the actual functorial action from label sorting. The reversal on increasing Fin(3) itself violates 0≤2. This is a direct order check, not an enumeration search. The [Sage finite poset API](https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html) and existing rank comparisons suffice; the prior native selection remains unchanged.
