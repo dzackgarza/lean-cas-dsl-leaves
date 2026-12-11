@@ -1,0 +1,8 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "lean-cas-dsl-leaves",
+  "title": "CAS computational leaves architecture",
+  "metadata": {
+    "description": "Source-derived semantic architecture at d6917c522bec6891d055cbc07401836c00b7af5b"
+  }
+}

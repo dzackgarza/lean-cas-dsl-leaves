@@ -1,5 +1,7 @@
 # Computational leaves of cas-dsl
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
 This repository implements categories for the [categorical CAS kernel](https://github.com/dzackgarza/cas-dsl).
 A leaf is a computational implementation of a category or parameterized
 category family, not an operation or an engine. An executable may supply

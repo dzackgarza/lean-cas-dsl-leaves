@@ -1,0 +1,3598 @@
+{
+  "_stage": "computed",
+  "projectId": "lean-cas-dsl-leaves",
+  "project": {
+    "id": "lean-cas-dsl-leaves",
+    "title": "CAS computational leaves architecture",
+    "metadata": {
+      "description": "Source-derived semantic architecture at d6917c522bec6891d055cbc07401836c00b7af5b"
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "generated": {
+        "color": "blue"
+      },
+      "legacy": {
+        "color": "ruby"
+      },
+      "owned": {
+        "color": "orange"
+      },
+      "test": {
+        "color": "indigo"
+      },
+      "upstream": {
+        "color": "pink"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "application": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      },
+      "datastore": {
+        "style": {
+          "shape": "cylinder"
+        }
+      },
+      "externalProcess": {
+        "style": {}
+      },
+      "externalService": {
+        "style": {}
+      },
+      "actor": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "entrypoints",
+      "evidence",
+      "ownership",
+      "sourcePaths",
+      "sourceRevision",
+      "state"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourcePaths": [
+          "leaves.json",
+          "backends/sage_backend.py",
+          "backends/engine_python.py"
+        ],
+        "ownership": "Repository-owned adapters and wire helpers delegate the service loop/protocol to the external leaf-contract binding and mathematics to Sage/GAP. The tree also includes deliberately failing backend specimens and category specifications. The manifest is inspected as executable configuration; feature prose is not treated as implementation.",
+        "sourceRevision": "d6917c522bec6891d055cbc07401836c00b7af5b"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/leaves.json",
+          "title": "leaves.json"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/engine_python.py",
+          "title": "backends/engine_python.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Python; SageMath; libgap; JSON",
+      "description": {
+        "txt": "Provides executable Python adapters that register named computational operations over SageMath and GAP objects. leaves.json associates input forms and operations with backend command lines; each backend imports the shared cas_port binding, translates the selected wire data into native objects, calls its engine and encodes the result."
+      },
+      "title": "CAS computational leaves",
+      "kind": "repository",
+      "id": "project"
+    },
+    "contract": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Python import and serve() call",
+      "description": {
+        "txt": "Owns the protocol server and point-invocation/value helper implementations imported by backend scripts. Its compatibility must be established by the actual deployed contract revision, not inferred from the import name."
+      },
+      "title": "External cas_port binding",
+      "kind": "library",
+      "id": "contract"
+    },
+    "sage": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Python APIs in Sage-capable interpreter",
+      "description": {
+        "txt": "Owns native parents, symbolic/polynomial algorithms, set constructions, permutations, matrix invariants and module computations."
+      },
+      "title": "SageMath engine",
+      "kind": "library",
+      "id": "sage"
+    },
+    "gap": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Sage libgap Python interface",
+      "description": {
+        "txt": "Owns group/domain constructors, homomorphisms and group computations used by GAP adapters."
+      },
+      "title": "GAP through libgap",
+      "kind": "library",
+      "id": "gap"
+    },
+    "project.registry": {
+      "metadata": {
+        "sourcePaths": "leaves.json",
+        "state": "The tracked manifest is the persistent registration configuration.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/leaves.json",
+          "title": "leaves.json"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "JSON manifest",
+      "description": {
+        "txt": "Names each backend executable/argv and associates released operation/input addresses with a backend. This is configuration consumed by an external caller, not a local routing daemon."
+      },
+      "title": "Backend and operation registrations",
+      "kind": "subsystem",
+      "id": "project.registry"
+    },
+    "project.bootstrap": {
+      "metadata": {
+        "sourcePaths": "backends/engine_python.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/engine_python.py",
+          "title": "backends/engine_python.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "importlib; os.execve; environment guard",
+      "description": {
+        "txt": "Attempts the requested Sage module imports; when unavailable, performs one guarded execve into /sage/.venv/bin/python3 if present and executable. Otherwise emits a diagnostic and exits. The compatibility environment-variable argument is not used to select an interpreter."
+      },
+      "title": "Engine import and process replacement",
+      "kind": "subsystem",
+      "id": "project.bootstrap"
+    },
+    "project.wire": {
+      "metadata": {
+        "sourcePaths": "backends/wire.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/wire.py",
+          "title": "backends/wire.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Python dictionaries/lists; canonical JSON keys",
+      "description": {
+        "txt": "Reads constructor descriptors, natural numeral parameters, retained carrier wrappers, explicit finite inventories and finite/typed graphs. Checks duplicate/domain/image framing and emits cardinal, optional-decision and finite-data constructors. These checks enforce data shape rather than mathematical laws."
+      },
+      "title": "Structural data and finite graph codecs",
+      "kind": "subsystem",
+      "id": "project.wire"
+    },
+    "project.carriers": {
+      "metadata": {
+        "sourcePaths": [
+          "backends/sage_backend.py",
+          "backends/gap_backend.py",
+          "backends/sage_set_limits.py"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_backend.py",
+          "title": "backends/gap_backend.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage and GAP adapters",
+      "description": {
+        "txt": "Groups the backend processes that adapt carrier cardinality/finiteness, powersets, products/coproducts/pullbacks, and reversal maps. Each remains an independently registered process."
+      },
+      "title": "Named carriers and finite constructions",
+      "kind": "subsystem",
+      "id": "project.carriers"
+    },
+    "project.groups": {
+      "metadata": {
+        "sourcePaths": "backends/gap_groups.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+          "title": "backends/gap_groups.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "libgap native groups and homomorphisms",
+      "description": {
+        "txt": "Decodes supported group/ring/unit descriptors and homomorphisms, calls libgap group constructors and native size/finiteness/abelianness/kernel methods, and encodes finite subgroup inventories and inclusion graphs. Infinite kernels retain a structural inclusion descriptor."
+      },
+      "title": "GAP groups and kernels",
+      "kind": "subsystem",
+      "id": "project.groups"
+    },
+    "project.modules": {
+      "metadata": {
+        "sourcePaths": [
+          "backends/sage_modules.py",
+          "backends/sage_discriminant.py"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+          "title": "backends/sage_modules.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_discriminant.py",
+          "title": "backends/sage_discriminant.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage FreeModule; quotient spaces; CartanMatrix; elementary_divisors",
+      "description": {
+        "txt": "Maps supported free modules/quotients to Sage parents for rank/cardinality. Uses Cartan matrices and native elementary divisors for the registered A-lattice discriminant operations, returning the declared cokernel/projection packet."
+      },
+      "title": "Module and discriminant adapters",
+      "kind": "subsystem",
+      "id": "project.modules"
+    },
+    "project.presentations": {
+      "metadata": {
+        "sourcePaths": "backends/sage_presentations.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+          "title": "backends/sage_presentations.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage PolynomialRing; quotient; hom",
+      "description": {
+        "txt": "Decodes the supported polynomial-quotient presentations, elements and complete arrow endpoints; constructs the specified quotient-ring homomorphism; retains the selected generator translation and encodes coordinates of computed results. Also exposes native cardinality/finiteness for these parents."
+      },
+      "title": "Selected finite-field presentation maps",
+      "kind": "subsystem",
+      "id": "project.presentations"
+    },
+    "project.bilinear": {
+      "metadata": {
+        "sourcePaths": "backends/sage_bilinear_lift.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+          "title": "backends/sage_bilinear_lift.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage FiniteSetMaps; Cartesian products",
+      "description": {
+        "txt": "Reads the actual supplied form and base-inclusion graph, calls Sage finite-set maps on the included points, and returns the four registered object/hom/forward/backward fields with explicit inventories and typed maps."
+      },
+      "title": "Bilinear restriction result fields",
+      "kind": "subsystem",
+      "id": "project.bilinear"
+    },
+    "project.symbolic": {
+      "metadata": {
+        "sourcePaths": "backends/sage_symbolic.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage symbolic ring and polynomial APIs",
+      "description": {
+        "txt": "Contains several independently meaningful responsibilities in sage_symbolic.py: native-parent decoding, symbolic result encoding, operation dispatch and binder execution."
+      },
+      "title": "Symbolic, polynomial and calculus adapter",
+      "kind": "subsystem",
+      "id": "project.symbolic"
+    },
+    "project.engineering": {
+      "metadata": {
+        "sourcePaths": [
+          "justfile",
+          ".github/workflows/ci.yml",
+          "specimens/malformed/backend.py"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/justfile",
+          "title": "justfile"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/.github/workflows/ci.yml",
+          "title": ".github/workflows/ci.yml"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/specimens/malformed/backend.py",
+          "title": "specimens/malformed/backend.py"
+        }
+      ],
+      "tags": [
+        "test",
+        "build"
+      ],
+      "technology": "Python compiler; JSON validator; GitHub Actions",
+      "description": {
+        "txt": "Carries alternate malformed/missing/unavailable/wrong leaf manifests and executable fixtures. Just/CI validate the production manifest, compile Python source and check that leaf code does not import kernel/acceptance internals; the setup recipe delegates external OpenMath installation."
+      },
+      "title": "Failure specimens and source checks",
+      "kind": "subsystem",
+      "id": "project.engineering"
+    },
+    "project.carriers.named": {
+      "metadata": {
+        "sourcePaths": [
+          "backends/sage_backend.py",
+          "backends/gap_backend.py"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py"
+        },
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_backend.py",
+          "title": "backends/gap_backend.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage Parent methods; libgap Size/IsFinite",
+      "description": {
+        "txt": "Maps named sets to Sage parents and modular rings/modules to libgap domains; calls native cardinality/finiteness methods and handles supplied finite inventories."
+      },
+      "title": "Named Sage and GAP carriers",
+      "kind": "subsystem",
+      "id": "project.carriers.named"
+    },
+    "project.carriers.powers": {
+      "metadata": {
+        "sourcePaths": "backends/sage_power_set.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+          "title": "backends/sage_power_set.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage Subsets and finite set parents",
+      "description": {
+        "txt": "Decodes nested powerset descriptors and supplied finite carriers, checks native finiteness before constructing Subsets, and calls its cardinality method."
+      },
+      "title": "Finite powerset adapter",
+      "kind": "subsystem",
+      "id": "project.carriers.powers"
+    },
+    "project.carriers.limits": {
+      "metadata": {
+        "sourcePaths": "backends/sage_set_limits.py",
+        "state": "PROJECTIONS is process-local state mapping issued opaque projection tokens to coordinates.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage cartesian_product; DisjointUnionEnumeratedSets",
+      "description": {
+        "txt": "Builds finite Cartesian products and disjoint unions with encoded legs; filters finite product pairs for pullbacks. Infinite product outputs retain projection tokens in PROJECTIONS, and later apply invocations select a coordinate through the stored token."
+      },
+      "title": "Set limits, coproducts and retained projections",
+      "kind": "subsystem",
+      "id": "project.carriers.limits"
+    },
+    "project.carriers.reversal": {
+      "metadata": {
+        "sourcePaths": "backends/sage_fin_rev.py",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+          "title": "backends/sage_fin_rev.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage Permutation",
+      "description": {
+        "txt": "Uses Sage Permutation for the selected Fin reversal; accepts a complete point invocation or graph and emits encoded point/graph results with zero/one-based conversion."
+      },
+      "title": "Finite reversal map adapter",
+      "kind": "subsystem",
+      "id": "project.carriers.reversal"
+    },
+    "project.symbolic.codec": {
+      "metadata": {
+        "sourcePaths": "backends/sage_symbolic.py",
+        "entrypoints": [
+          "parent",
+          "arithmetic",
+          "point",
+          "apply_map",
+          "symbolic_data",
+          "polynomial_data"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage SR/AA/QQbar; polynomial parents",
+      "description": {
+        "txt": "Interprets number-system/ring descriptors, arithmetic and named maps into Sage parents/elements; encodes symbolic expressions, polynomial coefficients/monomials, algebraic values and retained element descriptors back into wire constructors."
+      },
+      "title": "Symbolic input and result lowering",
+      "kind": "subsystem",
+      "id": "project.symbolic.codec"
+    },
+    "project.symbolic.operations": {
+      "metadata": {
+        "sourcePaths": "backends/sage_symbolic.py",
+        "entrypoints": [
+          "invoke",
+          "scalar",
+          "degree",
+          "factors",
+          "roots",
+          "span"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage native scalar, polynomial and linear-algebra routines",
+      "description": {
+        "txt": "Registers handlers for complex projections/conjugation/absolute value, square root, polynomial degree/derivative/differential/change-ring/factors/roots, companion matrices, total degree, prime factorization, equality and span. invoke preserves the selected invocation context while applying native routines."
+      },
+      "title": "Polynomial, scalar and span operations",
+      "kind": "subsystem",
+      "id": "project.symbolic.operations"
+    },
+    "project.symbolic.binders": {
+      "metadata": {
+        "sourcePaths": "backends/sage_symbolic.py",
+        "entrypoints": [
+          "binder",
+          "integral",
+          "real_limit",
+          "infinite_limit"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Sage integral/limit",
+      "description": {
+        "txt": "Builds the symbolic function and variable from the selected binder request and calls Sage integral or limit routines; encodes the result through the same symbolic codec."
+      },
+      "title": "Calculus binder adapter",
+      "kind": "subsystem",
+      "id": "project.symbolic.binders"
+    }
+  },
+  "relations": {
+    "6m4c7v": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_backend.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.carriers.named"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "6m4c7v",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "ipp3sx": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_backend.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.carriers.named"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "ipp3sx",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "1yykzcw": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_backend.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.carriers.named"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1yykzcw",
+      "title": "Calls native computational routines"
+    },
+    "dckndv": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+          "title": "backends/sage_backend.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_backend.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.carriers.named"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "dckndv",
+      "title": "Decodes or encodes structural values"
+    },
+    "i50hyw": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+          "title": "backends/sage_power_set.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_power_set.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.carriers.powers"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "i50hyw",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "eri9gi": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+          "title": "backends/sage_power_set.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_power_set.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.carriers.powers"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "eri9gi",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "1e7iz6g": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+          "title": "backends/sage_power_set.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_power_set.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.carriers.powers"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1e7iz6g",
+      "title": "Calls native computational routines"
+    },
+    "ruyqxn": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+          "title": "backends/sage_power_set.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_power_set.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.carriers.powers"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "ruyqxn",
+      "title": "Decodes or encodes structural values"
+    },
+    "pjws5l": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_set_limits.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.carriers.limits"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "pjws5l",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "1ogkdf7": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_set_limits.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.carriers.limits"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "1ogkdf7",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "1jof3km": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_set_limits.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.carriers.limits"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1jof3km",
+      "title": "Calls native computational routines"
+    },
+    "c6u3v9": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+          "title": "backends/sage_set_limits.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_set_limits.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.carriers.limits"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "c6u3v9",
+      "title": "Decodes or encodes structural values"
+    },
+    "16hv1ab": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+          "title": "backends/sage_fin_rev.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_fin_rev.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.carriers.reversal"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "16hv1ab",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "1ej8i2h": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+          "title": "backends/sage_fin_rev.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_fin_rev.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.carriers.reversal"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "1ej8i2h",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "1rq7sk4": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+          "title": "backends/sage_fin_rev.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_fin_rev.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.carriers.reversal"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1rq7sk4",
+      "title": "Calls native computational routines"
+    },
+    "1n705jr": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+          "title": "backends/sage_fin_rev.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_fin_rev.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.carriers.reversal"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "1n705jr",
+      "title": "Decodes or encodes structural values"
+    },
+    "86xxc3": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+          "title": "backends/gap_groups.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/gap_groups.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.groups"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "86xxc3",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "1ocdazd": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+          "title": "backends/gap_groups.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/gap_groups.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.groups"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "1ocdazd",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "156ox7i": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+          "title": "backends/gap_groups.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/gap_groups.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.groups"
+      },
+      "target": {
+        "model": "gap"
+      },
+      "id": "156ox7i",
+      "title": "Calls native computational routines"
+    },
+    "12rtfwb": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+          "title": "backends/gap_groups.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/gap_groups.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.groups"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "12rtfwb",
+      "title": "Decodes or encodes structural values"
+    },
+    "to5pdu": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+          "title": "backends/sage_modules.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_modules.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.modules"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "to5pdu",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "97m048": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+          "title": "backends/sage_modules.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_modules.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.modules"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "97m048",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "px6fax": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+          "title": "backends/sage_modules.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_modules.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.modules"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "px6fax",
+      "title": "Calls native computational routines"
+    },
+    "1af2r5m": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+          "title": "backends/sage_modules.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_modules.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.modules"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "1af2r5m",
+      "title": "Decodes or encodes structural values"
+    },
+    "15s4r9e": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+          "title": "backends/sage_presentations.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_presentations.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.presentations"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "15s4r9e",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "b127vc": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+          "title": "backends/sage_presentations.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_presentations.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.presentations"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "b127vc",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "1nktt9u": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+          "title": "backends/sage_presentations.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_presentations.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.presentations"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1nktt9u",
+      "title": "Calls native computational routines"
+    },
+    "1ubk8oh": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+          "title": "backends/sage_presentations.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_presentations.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.presentations"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "1ubk8oh",
+      "title": "Decodes or encodes structural values"
+    },
+    "19k9gqi": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+          "title": "backends/sage_bilinear_lift.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_bilinear_lift.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.bilinear"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "19k9gqi",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "hfcm9s": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+          "title": "backends/sage_bilinear_lift.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_bilinear_lift.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.bilinear"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "hfcm9s",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "17nhi11": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+          "title": "backends/sage_bilinear_lift.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_bilinear_lift.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.bilinear"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "17nhi11",
+      "title": "Calls native computational routines"
+    },
+    "1losi1y": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+          "title": "backends/sage_bilinear_lift.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_bilinear_lift.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.bilinear"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "1losi1y",
+      "title": "Decodes or encodes structural values"
+    },
+    "1ca4d3g": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:require_engine"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:require_engine"
+      },
+      "technology": "Python import; optional execve",
+      "source": {
+        "model": "project.symbolic.operations"
+      },
+      "target": {
+        "model": "project.bootstrap"
+      },
+      "id": "1ca4d3g",
+      "title": "Loads the required Sage-capable interpreter"
+    },
+    "zvvrq": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:serve"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:serve"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.symbolic.operations"
+      },
+      "target": {
+        "model": "contract"
+      },
+      "id": "zvvrq",
+      "title": "Registers handlers with shared protocol service"
+    },
+    "n3jbuj": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py"
+      },
+      "technology": "Python engine API",
+      "source": {
+        "model": "project.symbolic.operations"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "n3jbuj",
+      "title": "Calls native computational routines"
+    },
+    "1tzigl4": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:wire imports"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:wire imports"
+      },
+      "technology": "Python helpers",
+      "source": {
+        "model": "project.symbolic.operations"
+      },
+      "target": {
+        "model": "project.wire"
+      },
+      "id": "1tzigl4",
+      "title": "Decodes or encodes structural values"
+    },
+    "fum4us": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_backend.py",
+          "title": "backends/gap_backend.py:domain/op_cardinality/op_is_finite"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/gap_backend.py:domain/op_cardinality/op_is_finite"
+      },
+      "technology": "libgap",
+      "source": {
+        "model": "project.carriers.named"
+      },
+      "target": {
+        "model": "gap"
+      },
+      "id": "fum4us",
+      "title": "Uses GAP for modular carrier operations"
+    },
+    "mk3pxu": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:invoke"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:invoke"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.symbolic.operations"
+      },
+      "target": {
+        "model": "project.symbolic.codec"
+      },
+      "id": "mk3pxu",
+      "title": "Converts selected inputs and native results"
+    },
+    "qoxmaa": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:binder"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:binder"
+      },
+      "technology": "Python call",
+      "source": {
+        "model": "project.symbolic.binders"
+      },
+      "target": {
+        "model": "project.symbolic.codec"
+      },
+      "id": "qoxmaa",
+      "title": "Decodes function and encodes symbolic output"
+    },
+    "1pp86c4": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+          "title": "backends/sage_symbolic.py:integral/real_limit/infinite_limit"
+        }
+      ],
+      "metadata": {
+        "evidence": "backends/sage_symbolic.py:integral/real_limit/infinite_limit"
+      },
+      "technology": "Sage API",
+      "source": {
+        "model": "project.symbolic.binders"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1pp86c4",
+      "title": "Computes the selected integral or limit"
+    },
+    "1hp9lub": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/justfile",
+          "title": "justfile:test"
+        }
+      ],
+      "metadata": {
+        "evidence": "justfile:test"
+      },
+      "technology": "python3 -m json.tool",
+      "source": {
+        "model": "project.engineering"
+      },
+      "target": {
+        "model": "project.registry"
+      },
+      "id": "1hp9lub",
+      "title": "Validates registration JSON"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Repository and external boundaries",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1wijhm5",
+          "parent": null,
+          "source": "project",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "ipp3sx",
+            "eri9gi",
+            "1ogkdf7",
+            "1ej8i2h",
+            "1ocdazd",
+            "97m048",
+            "b127vc",
+            "hfcm9s",
+            "zvvrq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "6bbwkv",
+          "parent": null,
+          "source": "project",
+          "target": "sage",
+          "label": "[...]",
+          "relations": [
+            "1yykzcw",
+            "1e7iz6g",
+            "1jof3km",
+            "1rq7sk4",
+            "px6fax",
+            "1nktt9u",
+            "17nhi11",
+            "n3jbuj",
+            "1pp86c4"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1qm20sp",
+          "parent": null,
+          "source": "project",
+          "target": "gap",
+          "label": "[...]",
+          "relations": [
+            "156ox7i",
+            "fum4us"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1wijhm5",
+            "6bbwkv",
+            "1qm20sp"
+          ],
+          "title": "CAS computational leaves",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Provides executable Python adapters that register named computational operations over SageMath and GAP objects. leaves.json associates input forms and operations with backend command lines; each backend imports the shared cas_port binding, translates the selected wire data into native objects, calls its engine and encodes the result."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "leaves.json",
+              "backends/sage_backend.py",
+              "backends/engine_python.py"
+            ],
+            "ownership": "Repository-owned adapters and wire helpers delegate the service loop/protocol to the external leaf-contract binding and mathematics to Sage/GAP. The tree also includes deliberately failing backend specimens and category specifications. The manifest is inspected as executable configuration; feature prose is not treated as implementation.",
+            "sourceRevision": "d6917c522bec6891d055cbc07401836c00b7af5b"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/leaves.json",
+              "title": "leaves.json"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+              "title": "backends/sage_backend.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/engine_python.py",
+              "title": "backends/engine_python.py"
+            }
+          ],
+          "technology": "Python; SageMath; libgap; JSON",
+          "kind": "repository",
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "contract",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1wijhm5"
+          ],
+          "outEdges": [],
+          "title": "External cas_port binding",
+          "modelRef": "contract",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the protocol server and point-invocation/value helper implementations imported by backend scripts. Its compatibility must be established by the actual deployed contract revision, not inferred from the import name."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python import and serve() call",
+          "kind": "library"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "6bbwkv"
+          ],
+          "outEdges": [],
+          "title": "SageMath engine",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns native parents, symbolic/polynomial algorithms, set constructions, permutations, matrix invariants and module computations."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python APIs in Sage-capable interpreter",
+          "kind": "library"
+        },
+        {
+          "id": "gap",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1qm20sp"
+          ],
+          "outEdges": [],
+          "title": "GAP through libgap",
+          "modelRef": "gap",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns group/domain constructors, homomorphisms and group computations used by GAP adapters."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Sage libgap Python interface",
+          "kind": "library"
+        }
+      ],
+      "hash": "eTy-zFpe5j8wrsMwfKoSK6FQ2kdz9uQRUYNXX-AKT2Q"
+    },
+    "subsystems": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Major subsystems",
+      "id": "subsystems",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "itggrb",
+          "parent": null,
+          "source": "project.carriers",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "6m4c7v",
+            "i50hyw",
+            "pjws5l",
+            "16hv1ab"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "19fhv8s",
+          "parent": null,
+          "source": "project.carriers",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "dckndv",
+            "ruyqxn",
+            "c6u3v9",
+            "1n705jr"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "10ibk44",
+          "parent": null,
+          "source": "project.groups",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "86xxc3"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "1vrpeq7",
+          "parent": null,
+          "source": "project.groups",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "12rtfwb"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "19j1wa9",
+          "parent": null,
+          "source": "project.modules",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "to5pdu"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "nybj9m",
+          "parent": null,
+          "source": "project.modules",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1af2r5m"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "8376gt",
+          "parent": null,
+          "source": "project.presentations",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "15s4r9e"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "1cb5nnq",
+          "parent": null,
+          "source": "project.presentations",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1ubk8oh"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "1tfo7am",
+          "parent": null,
+          "source": "project.bilinear",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "19k9gqi"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "1hljgad",
+          "parent": null,
+          "source": "project.bilinear",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1losi1y"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "f8wses",
+          "parent": null,
+          "source": "project.symbolic",
+          "target": "project.bootstrap",
+          "label": "Loads the required Sage-capable interpreter",
+          "relations": [
+            "1ca4d3g"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python import; optional execve"
+        },
+        {
+          "id": "1pg0vpr",
+          "parent": null,
+          "source": "project.symbolic",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1tzigl4"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "1vhvv7q",
+          "parent": null,
+          "source": "project.engineering",
+          "target": "project.registry",
+          "label": "Validates registration JSON",
+          "relations": [
+            "1hp9lub"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "python3 -m json.tool"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.carriers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "itggrb",
+            "19fhv8s"
+          ],
+          "title": "Named carriers and finite constructions",
+          "modelRef": "project.carriers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Groups the backend processes that adapt carrier cardinality/finiteness, powersets, products/coproducts/pullbacks, and reversal maps. Each remains an independently registered process."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "backends/sage_backend.py",
+              "backends/gap_backend.py",
+              "backends/sage_set_limits.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+              "title": "backends/sage_backend.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_backend.py",
+              "title": "backends/gap_backend.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+              "title": "backends/sage_set_limits.py"
+            }
+          ],
+          "technology": "Sage and GAP adapters",
+          "kind": "subsystem",
+          "navigateTo": "carrier_flow"
+        },
+        {
+          "id": "project.groups",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "10ibk44",
+            "1vrpeq7"
+          ],
+          "title": "GAP groups and kernels",
+          "modelRef": "project.groups",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Decodes supported group/ring/unit descriptors and homomorphisms, calls libgap group constructors and native size/finiteness/abelianness/kernel methods, and encodes finite subgroup inventories and inclusion graphs. Infinite kernels retain a structural inclusion descriptor."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/gap_groups.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+              "title": "backends/gap_groups.py"
+            }
+          ],
+          "technology": "libgap native groups and homomorphisms",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.modules",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "19j1wa9",
+            "nybj9m"
+          ],
+          "title": "Module and discriminant adapters",
+          "modelRef": "project.modules",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Maps supported free modules/quotients to Sage parents for rank/cardinality. Uses Cartan matrices and native elementary divisors for the registered A-lattice discriminant operations, returning the declared cokernel/projection packet."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "backends/sage_modules.py",
+              "backends/sage_discriminant.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+              "title": "backends/sage_modules.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_discriminant.py",
+              "title": "backends/sage_discriminant.py"
+            }
+          ],
+          "technology": "Sage FreeModule; quotient spaces; CartanMatrix; elementary_divisors",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.presentations",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "8376gt",
+            "1cb5nnq"
+          ],
+          "title": "Selected finite-field presentation maps",
+          "modelRef": "project.presentations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Decodes the supported polynomial-quotient presentations, elements and complete arrow endpoints; constructs the specified quotient-ring homomorphism; retains the selected generator translation and encodes coordinates of computed results. Also exposes native cardinality/finiteness for these parents."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_presentations.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+              "title": "backends/sage_presentations.py"
+            }
+          ],
+          "technology": "Sage PolynomialRing; quotient; hom",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.bilinear",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1tfo7am",
+            "1hljgad"
+          ],
+          "title": "Bilinear restriction result fields",
+          "modelRef": "project.bilinear",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads the actual supplied form and base-inclusion graph, calls Sage finite-set maps on the included points, and returns the four registered object/hom/forward/backward fields with explicit inventories and typed maps."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_bilinear_lift.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+              "title": "backends/sage_bilinear_lift.py"
+            }
+          ],
+          "technology": "Sage FiniteSetMaps; Cartesian products",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "f8wses",
+            "1pg0vpr"
+          ],
+          "title": "Symbolic, polynomial and calculus adapter",
+          "modelRef": "project.symbolic",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Contains several independently meaningful responsibilities in sage_symbolic.py: native-parent decoding, symbolic result encoding, operation dispatch and binder execution."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_symbolic.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+              "title": "backends/sage_symbolic.py"
+            }
+          ],
+          "technology": "Sage symbolic ring and polynomial APIs",
+          "kind": "subsystem",
+          "navigateTo": "symbolic_flow"
+        },
+        {
+          "id": "project.engineering",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1vhvv7q"
+          ],
+          "title": "Failure specimens and source checks",
+          "modelRef": "project.engineering",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Carries alternate malformed/missing/unavailable/wrong leaf manifests and executable fixtures. Just/CI validate the production manifest, compile Python source and check that leaf code does not import kernel/acceptance internals; the setup recipe delegates external OpenMath installation."
+          },
+          "tags": [
+            "test",
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "justfile",
+              ".github/workflows/ci.yml",
+              "specimens/malformed/backend.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/justfile",
+              "title": "justfile"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/.github/workflows/ci.yml",
+              "title": ".github/workflows/ci.yml"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/specimens/malformed/backend.py",
+              "title": "specimens/malformed/backend.py"
+            }
+          ],
+          "technology": "Python compiler; JSON validator; GitHub Actions",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.bootstrap",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "itggrb",
+            "10ibk44",
+            "19j1wa9",
+            "8376gt",
+            "1tfo7am",
+            "f8wses"
+          ],
+          "outEdges": [],
+          "title": "Engine import and process replacement",
+          "modelRef": "project.bootstrap",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Attempts the requested Sage module imports; when unavailable, performs one guarded execve into /sage/.venv/bin/python3 if present and executable. Otherwise emits a diagnostic and exits. The compatibility environment-variable argument is not used to select an interpreter."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/engine_python.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/engine_python.py",
+              "title": "backends/engine_python.py"
+            }
+          ],
+          "technology": "importlib; os.execve; environment guard",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.wire",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "19fhv8s",
+            "1vrpeq7",
+            "nybj9m",
+            "1cb5nnq",
+            "1hljgad",
+            "1pg0vpr"
+          ],
+          "outEdges": [],
+          "title": "Structural data and finite graph codecs",
+          "modelRef": "project.wire",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads constructor descriptors, natural numeral parameters, retained carrier wrappers, explicit finite inventories and finite/typed graphs. Checks duplicate/domain/image framing and emits cardinal, optional-decision and finite-data constructors. These checks enforce data shape rather than mathematical laws."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/wire.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/wire.py",
+              "title": "backends/wire.py"
+            }
+          ],
+          "technology": "Python dictionaries/lists; canonical JSON keys",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.registry",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1vhvv7q"
+          ],
+          "outEdges": [],
+          "title": "Backend and operation registrations",
+          "modelRef": "project.registry",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Names each backend executable/argv and associates released operation/input addresses with a backend. This is configuration consumed by an external caller, not a local routing daemon."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "leaves.json",
+            "state": "The tracked manifest is the persistent registration configuration.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/leaves.json",
+              "title": "leaves.json"
+            }
+          ],
+          "technology": "JSON manifest",
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "6RHBKA_siKR70RA8idqz8h_smArWRt9Zo4X9XOH9EmM"
+    },
+    "carrier_flow": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.carriers",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Carrier computations and protocol delegation",
+      "id": "carrier_flow",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1sf2blt",
+          "parent": null,
+          "source": "project.carriers.named",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "dckndv"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "15zurou",
+          "parent": null,
+          "source": "project.carriers.powers",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "ruyqxn"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "j8hd9g",
+          "parent": null,
+          "source": "project.carriers.limits",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "c6u3v9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "145zvu2",
+          "parent": null,
+          "source": "project.carriers.reversal",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1n705jr"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "de4l7l",
+          "parent": null,
+          "source": "project.carriers.named",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "ipp3sx"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "1r3syha",
+          "parent": null,
+          "source": "project.carriers.powers",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "eri9gi"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "1bttg04",
+          "parent": null,
+          "source": "project.carriers.limits",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "1ogkdf7"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "1ff2nnu",
+          "parent": null,
+          "source": "project.carriers.reversal",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "1ej8i2h"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "bhb31f",
+          "parent": null,
+          "source": "project.carriers.named",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "1yykzcw"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "1g89xak",
+          "parent": null,
+          "source": "project.carriers.powers",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "1e7iz6g"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "172hjt2",
+          "parent": null,
+          "source": "project.carriers.limits",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "1jof3km"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "6pm2yw",
+          "parent": null,
+          "source": "project.carriers.reversal",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "1rq7sk4"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "feye11",
+          "parent": null,
+          "source": "project.carriers.named",
+          "target": "gap",
+          "label": "Uses GAP for modular carrier operations",
+          "relations": [
+            "fum4us"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "libgap"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.carriers.named",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1sf2blt",
+            "de4l7l",
+            "bhb31f",
+            "feye11"
+          ],
+          "title": "Named Sage and GAP carriers",
+          "modelRef": "project.carriers.named",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Maps named sets to Sage parents and modular rings/modules to libgap domains; calls native cardinality/finiteness methods and handles supplied finite inventories."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "backends/sage_backend.py",
+              "backends/gap_backend.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+              "title": "backends/sage_backend.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_backend.py",
+              "title": "backends/gap_backend.py"
+            }
+          ],
+          "technology": "Sage Parent methods; libgap Size/IsFinite",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.carriers.powers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "15zurou",
+            "1r3syha",
+            "1g89xak"
+          ],
+          "title": "Finite powerset adapter",
+          "modelRef": "project.carriers.powers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Decodes nested powerset descriptors and supplied finite carriers, checks native finiteness before constructing Subsets, and calls its cardinality method."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_power_set.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_power_set.py",
+              "title": "backends/sage_power_set.py"
+            }
+          ],
+          "technology": "Sage Subsets and finite set parents",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.carriers.limits",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "j8hd9g",
+            "1bttg04",
+            "172hjt2"
+          ],
+          "title": "Set limits, coproducts and retained projections",
+          "modelRef": "project.carriers.limits",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds finite Cartesian products and disjoint unions with encoded legs; filters finite product pairs for pullbacks. Infinite product outputs retain projection tokens in PROJECTIONS, and later apply invocations select a coordinate through the stored token."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_set_limits.py",
+            "state": "PROJECTIONS is process-local state mapping issued opaque projection tokens to coordinates.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_set_limits.py",
+              "title": "backends/sage_set_limits.py"
+            }
+          ],
+          "technology": "Sage cartesian_product; DisjointUnionEnumeratedSets",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.carriers.reversal",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "145zvu2",
+            "1ff2nnu",
+            "6pm2yw"
+          ],
+          "title": "Finite reversal map adapter",
+          "modelRef": "project.carriers.reversal",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Uses Sage Permutation for the selected Fin reversal; accepts a complete point invocation or graph and emits encoded point/graph results with zero/one-based conversion."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_fin_rev.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_fin_rev.py",
+              "title": "backends/sage_fin_rev.py"
+            }
+          ],
+          "technology": "Sage Permutation",
+          "kind": "subsystem"
+        },
+        {
+          "id": "gap",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "feye11"
+          ],
+          "outEdges": [],
+          "title": "GAP through libgap",
+          "modelRef": "gap",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns group/domain constructors, homomorphisms and group computations used by GAP adapters."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Sage libgap Python interface",
+          "kind": "library"
+        },
+        {
+          "id": "project.wire",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1sf2blt",
+            "15zurou",
+            "j8hd9g",
+            "145zvu2"
+          ],
+          "outEdges": [],
+          "title": "Structural data and finite graph codecs",
+          "modelRef": "project.wire",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads constructor descriptors, natural numeral parameters, retained carrier wrappers, explicit finite inventories and finite/typed graphs. Checks duplicate/domain/image framing and emits cardinal, optional-decision and finite-data constructors. These checks enforce data shape rather than mathematical laws."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/wire.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/wire.py",
+              "title": "backends/wire.py"
+            }
+          ],
+          "technology": "Python dictionaries/lists; canonical JSON keys",
+          "kind": "subsystem"
+        },
+        {
+          "id": "contract",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "de4l7l",
+            "1r3syha",
+            "1bttg04",
+            "1ff2nnu"
+          ],
+          "outEdges": [],
+          "title": "External cas_port binding",
+          "modelRef": "contract",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the protocol server and point-invocation/value helper implementations imported by backend scripts. Its compatibility must be established by the actual deployed contract revision, not inferred from the import name."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python import and serve() call",
+          "kind": "library"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "bhb31f",
+            "1g89xak",
+            "172hjt2",
+            "6pm2yw"
+          ],
+          "outEdges": [],
+          "title": "SageMath engine",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns native parents, symbolic/polynomial algorithms, set constructions, permutations, matrix invariants and module computations."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python APIs in Sage-capable interpreter",
+          "kind": "library"
+        }
+      ],
+      "hash": "j3jAvuvGHm7UkgZ48AnR99sI2bKonvvGOMYDcVFbgjU"
+    },
+    "algebra_flow": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Group, module and presentation adapters",
+      "id": "algebra_flow",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1vrpeq7",
+          "parent": "project",
+          "source": "project.groups",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "12rtfwb"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "nybj9m",
+          "parent": "project",
+          "source": "project.modules",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1af2r5m"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "1cb5nnq",
+          "parent": "project",
+          "source": "project.presentations",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1ubk8oh"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "1hljgad",
+          "parent": "project",
+          "source": "project.bilinear",
+          "target": "project.wire",
+          "label": "Decodes or encodes structural values",
+          "relations": [
+            "1losi1y"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python helpers"
+        },
+        {
+          "id": "wi8ar3",
+          "parent": null,
+          "source": "project.groups",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "1ocdazd"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "my01ey",
+          "parent": null,
+          "source": "project.modules",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "97m048"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "18cgpk6",
+          "parent": null,
+          "source": "project.presentations",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "b127vc"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "udvtqt",
+          "parent": null,
+          "source": "project.bilinear",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "hfcm9s"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "seasmg",
+          "parent": null,
+          "source": "project.modules",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "px6fax"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "ywnkbo",
+          "parent": null,
+          "source": "project.presentations",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "1nktt9u"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "1etbj13",
+          "parent": null,
+          "source": "project.bilinear",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "17nhi11"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "1pckmyz",
+          "parent": null,
+          "source": "project.groups",
+          "target": "gap",
+          "label": "Calls native computational routines",
+          "relations": [
+            "156ox7i"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.groups",
+            "project.modules",
+            "project.presentations",
+            "project.bilinear",
+            "project.wire"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "wi8ar3",
+            "my01ey",
+            "18cgpk6",
+            "udvtqt",
+            "seasmg",
+            "ywnkbo",
+            "1etbj13",
+            "1pckmyz"
+          ],
+          "title": "CAS computational leaves",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Provides executable Python adapters that register named computational operations over SageMath and GAP objects. leaves.json associates input forms and operations with backend command lines; each backend imports the shared cas_port binding, translates the selected wire data into native objects, calls its engine and encodes the result."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "leaves.json",
+              "backends/sage_backend.py",
+              "backends/engine_python.py"
+            ],
+            "ownership": "Repository-owned adapters and wire helpers delegate the service loop/protocol to the external leaf-contract binding and mathematics to Sage/GAP. The tree also includes deliberately failing backend specimens and category specifications. The manifest is inspected as executable configuration; feature prose is not treated as implementation.",
+            "sourceRevision": "d6917c522bec6891d055cbc07401836c00b7af5b"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/leaves.json",
+              "title": "leaves.json"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_backend.py",
+              "title": "backends/sage_backend.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/engine_python.py",
+              "title": "backends/engine_python.py"
+            }
+          ],
+          "technology": "Python; SageMath; libgap; JSON",
+          "kind": "repository",
+          "depth": 1,
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "project.groups",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1vrpeq7",
+            "wi8ar3",
+            "1pckmyz"
+          ],
+          "title": "GAP groups and kernels",
+          "modelRef": "project.groups",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Decodes supported group/ring/unit descriptors and homomorphisms, calls libgap group constructors and native size/finiteness/abelianness/kernel methods, and encodes finite subgroup inventories and inclusion graphs. Infinite kernels retain a structural inclusion descriptor."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/gap_groups.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/gap_groups.py",
+              "title": "backends/gap_groups.py"
+            }
+          ],
+          "technology": "libgap native groups and homomorphisms",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.modules",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "nybj9m",
+            "my01ey",
+            "seasmg"
+          ],
+          "title": "Module and discriminant adapters",
+          "modelRef": "project.modules",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Maps supported free modules/quotients to Sage parents for rank/cardinality. Uses Cartan matrices and native elementary divisors for the registered A-lattice discriminant operations, returning the declared cokernel/projection packet."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "backends/sage_modules.py",
+              "backends/sage_discriminant.py"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_modules.py",
+              "title": "backends/sage_modules.py"
+            },
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_discriminant.py",
+              "title": "backends/sage_discriminant.py"
+            }
+          ],
+          "technology": "Sage FreeModule; quotient spaces; CartanMatrix; elementary_divisors",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.presentations",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1cb5nnq",
+            "18cgpk6",
+            "ywnkbo"
+          ],
+          "title": "Selected finite-field presentation maps",
+          "modelRef": "project.presentations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Decodes the supported polynomial-quotient presentations, elements and complete arrow endpoints; constructs the specified quotient-ring homomorphism; retains the selected generator translation and encodes coordinates of computed results. Also exposes native cardinality/finiteness for these parents."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_presentations.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_presentations.py",
+              "title": "backends/sage_presentations.py"
+            }
+          ],
+          "technology": "Sage PolynomialRing; quotient; hom",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.bilinear",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1hljgad",
+            "udvtqt",
+            "1etbj13"
+          ],
+          "title": "Bilinear restriction result fields",
+          "modelRef": "project.bilinear",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads the actual supplied form and base-inclusion graph, calls Sage finite-set maps on the included points, and returns the four registered object/hom/forward/backward fields with explicit inventories and typed maps."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_bilinear_lift.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_bilinear_lift.py",
+              "title": "backends/sage_bilinear_lift.py"
+            }
+          ],
+          "technology": "Sage FiniteSetMaps; Cartesian products",
+          "kind": "subsystem"
+        },
+        {
+          "id": "gap",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1pckmyz"
+          ],
+          "outEdges": [],
+          "title": "GAP through libgap",
+          "modelRef": "gap",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns group/domain constructors, homomorphisms and group computations used by GAP adapters."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Sage libgap Python interface",
+          "kind": "library"
+        },
+        {
+          "id": "project.wire",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1vrpeq7",
+            "nybj9m",
+            "1cb5nnq",
+            "1hljgad"
+          ],
+          "outEdges": [],
+          "title": "Structural data and finite graph codecs",
+          "modelRef": "project.wire",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Reads constructor descriptors, natural numeral parameters, retained carrier wrappers, explicit finite inventories and finite/typed graphs. Checks duplicate/domain/image framing and emits cardinal, optional-decision and finite-data constructors. These checks enforce data shape rather than mathematical laws."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/wire.py",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/wire.py",
+              "title": "backends/wire.py"
+            }
+          ],
+          "technology": "Python dictionaries/lists; canonical JSON keys",
+          "kind": "subsystem"
+        },
+        {
+          "id": "contract",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "wi8ar3",
+            "my01ey",
+            "18cgpk6",
+            "udvtqt"
+          ],
+          "outEdges": [],
+          "title": "External cas_port binding",
+          "modelRef": "contract",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the protocol server and point-invocation/value helper implementations imported by backend scripts. Its compatibility must be established by the actual deployed contract revision, not inferred from the import name."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python import and serve() call",
+          "kind": "library"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "seasmg",
+            "ywnkbo",
+            "1etbj13"
+          ],
+          "outEdges": [],
+          "title": "SageMath engine",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns native parents, symbolic/polynomial algorithms, set constructions, permutations, matrix invariants and module computations."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python APIs in Sage-capable interpreter",
+          "kind": "library"
+        }
+      ],
+      "hash": "Zr1k8kY1ZycMLd87JZ5Duzo5oVvuSUNXMIufnbsYNwk"
+    },
+    "symbolic_flow": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.symbolic",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Responsibilities inside the symbolic adapter",
+      "id": "symbolic_flow",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "v6gjdu",
+          "parent": null,
+          "source": "project.symbolic.operations",
+          "target": "project.symbolic.codec",
+          "label": "Converts selected inputs and native results",
+          "relations": [
+            "mk3pxu"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "1lme8bl",
+          "parent": null,
+          "source": "project.symbolic.binders",
+          "target": "project.symbolic.codec",
+          "label": "Decodes function and encodes symbolic output",
+          "relations": [
+            "qoxmaa"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "19ulnaf",
+          "parent": null,
+          "source": "project.symbolic.operations",
+          "target": "contract",
+          "label": "Registers handlers with shared protocol service",
+          "relations": [
+            "zvvrq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python call"
+        },
+        {
+          "id": "nc899h",
+          "parent": null,
+          "source": "project.symbolic.operations",
+          "target": "sage",
+          "label": "Calls native computational routines",
+          "relations": [
+            "n3jbuj"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Python engine API"
+        },
+        {
+          "id": "10kw5ie",
+          "parent": null,
+          "source": "project.symbolic.binders",
+          "target": "sage",
+          "label": "Computes the selected integral or limit",
+          "relations": [
+            "1pp86c4"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Sage API"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.symbolic.operations",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "v6gjdu",
+            "19ulnaf",
+            "nc899h"
+          ],
+          "title": "Polynomial, scalar and span operations",
+          "modelRef": "project.symbolic.operations",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Registers handlers for complex projections/conjugation/absolute value, square root, polynomial degree/derivative/differential/change-ring/factors/roots, companion matrices, total degree, prime factorization, equality and span. invoke preserves the selected invocation context while applying native routines."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_symbolic.py",
+            "entrypoints": [
+              "invoke",
+              "scalar",
+              "degree",
+              "factors",
+              "roots",
+              "span"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+              "title": "backends/sage_symbolic.py"
+            }
+          ],
+          "technology": "Sage native scalar, polynomial and linear-algebra routines",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.binders",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1lme8bl",
+            "10kw5ie"
+          ],
+          "title": "Calculus binder adapter",
+          "modelRef": "project.symbolic.binders",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds the symbolic function and variable from the selected binder request and calls Sage integral or limit routines; encodes the result through the same symbolic codec."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_symbolic.py",
+            "entrypoints": [
+              "binder",
+              "integral",
+              "real_limit",
+              "infinite_limit"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+              "title": "backends/sage_symbolic.py"
+            }
+          ],
+          "technology": "Sage integral/limit",
+          "kind": "subsystem"
+        },
+        {
+          "id": "contract",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "19ulnaf"
+          ],
+          "outEdges": [],
+          "title": "External cas_port binding",
+          "modelRef": "contract",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the protocol server and point-invocation/value helper implementations imported by backend scripts. Its compatibility must be established by the actual deployed contract revision, not inferred from the import name."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python import and serve() call",
+          "kind": "library"
+        },
+        {
+          "id": "project.symbolic.codec",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "v6gjdu",
+            "1lme8bl"
+          ],
+          "outEdges": [],
+          "title": "Symbolic input and result lowering",
+          "modelRef": "project.symbolic.codec",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Interprets number-system/ring descriptors, arithmetic and named maps into Sage parents/elements; encodes symbolic expressions, polynomial coefficients/monomials, algebraic values and retained element descriptors back into wire constructors."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": "backends/sage_symbolic.py",
+            "entrypoints": [
+              "parent",
+              "arithmetic",
+              "point",
+              "apply_map",
+              "symbolic_data",
+              "polynomial_data"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/d6917c522bec6891d055cbc07401836c00b7af5b/backends/sage_symbolic.py",
+              "title": "backends/sage_symbolic.py"
+            }
+          ],
+          "technology": "Sage SR/AA/QQbar; polynomial parents",
+          "kind": "subsystem"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "nc899h",
+            "10kw5ie"
+          ],
+          "outEdges": [],
+          "title": "SageMath engine",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns native parents, symbolic/polynomial algorithms, set constructions, permutations, matrix invariants and module computations."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Python APIs in Sage-capable interpreter",
+          "kind": "library"
+        }
+      ],
+      "hash": "gI0JTUYgMU5r--_uYTvGt0eRgoniA-NmfHFrEdkmlps"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}
