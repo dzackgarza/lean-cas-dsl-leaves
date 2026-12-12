@@ -19,7 +19,7 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 **Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps`.
 
-For arbitrary total finite f:X→Y and g:Y→Z built through the public graph API, invoke id_X, f and g∘f on actual public points and check (g∘f)(x)=g(f(x)) with the exact X,Y,Z endpoints. Include X=∅ and a native-produced finite object with no retained DSL initializer. A selected isomorphism must satisfy both inverse equations; a wrong domain of equal cardinality must reject. The fixed coslice and generic Arrow public projections must return their actual q/u and square component maps.
+For arbitrary total finite f:X→Y and g:Y→Z built through the public graph API, invoke id_X, f and g∘f on actual public points and check (g∘f)(x)=g(f(x)) with the exact X,Y,Z endpoints. Include X=∅ and a native-produced finite object with no retained DSL initializer. A selected isomorphism must satisfy both inverse equations; a wrong domain of equal cardinality must reject. The generic Arrow public projections must return their actual square component maps. The fixed-coslice boundary and selected-sum fixture are checked in T002 after its sum/cotupling primitives exist.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
 **Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
@@ -43,13 +43,6 @@ For arbitrary total finite f:X→Y and g:Y→Z built through the public graph AP
   Record the independent source's fixed revision as the prerequisite; the
   separate leaf implementer must not receive its protected contents, fixtures
   or expectations and works only from the public mathematical/native inputs.
-  Include actual q:{0,1}→X arrows and commuting maps for the fixed coslice
-  route-comparison control. Its object/arrow/projection API uses these public
-  finite arrows and formal T007/T008; no new coslice-specific primitive solver
-  or full category-version completion is introduced.
-  Its separating control is assembled through initial public calls:
-  K=S(1,1), i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1)
-  and e=[q,q∘i0]. Bind no precomputed fixture or hidden enumeration port.
   Bind already generic parameterized arrow-domain and square-component
   accessors wherever initial checked bodies need them; later formal T010's
   FinPointed instance must run from this same initial primitive closure.
@@ -82,7 +75,19 @@ For actual public a:X→Z,b:Y→Z, call [a,b]:S(X,Y)→Z and subsequently evalua
   free-pointing or diagonal forwarding port is introduced. **Consumer:**
   cas-dsl T165/T167.
   Repeated parameterized construction calls preserve actual checked endpoints
-  by the formal public comparisons, including across the second representation.
+  by the formal public comparisons on this initial representation. T004 owns
+  the corresponding cross-representation checks after these providers exist;
+  its later completion is not this task's prerequisite.
+  Include actual q:{0,1}→X arrows and commuting maps for the fixed coslice
+  route-comparison control. Its object/arrow/projection API uses these public
+  finite arrows and formal T007/T008; no new coslice-specific primitive solver
+  or full category-version completion is introduced.
+  Its separating control is assembled through initial public calls:
+  K=S(1,1), i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1)
+  and e=[q,q∘i0]. Bind no precomputed fixture or hidden enumeration port.
+  Bind and check this fixed finite coslice boundary here, after the required
+  sum/cotupling primitives are usable. Its route-family comparison remains
+  cas-dsl T166's common-consumer acceptance after T003's pointed constructors.
 
 ### Unit 3: T003
 
