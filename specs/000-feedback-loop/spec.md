@@ -1,7 +1,7 @@
 # Feature Specification: Development feedback loop for the computational leaves
 
 **Feature directory**: `specs/000-feedback-loop`
-**Implementation**: [concrete tasks](tasks.md); T001/T002/T004 supply focused invocation, hooks and current-core CI before cas-dsl T172. T003 retains the complete shared timing/CI obligation under its producer dependencies and does not block the core.
+**Implementation**: the [receiving tasks](tasks.md) must assign T001/T002/T004 to focused invocation, hooks and current-core CI before cas-dsl T172. T001 consumes the actual QC T009 selected-core timing/publication release before the first real core checks. T003 retains complete all-profile followthrough using that same route; its unrelated profiles do not block the core. These are required implementations, not evidence of completed task rows.
 **Status**: Baseline specification of the existing loop and its unmet requirements
 **Governing authority**: the [cas-dsl kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) (§VII, *Simplicity and fast feedback serve mathematical correctness*) governs this repository; [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) record that this repository has no constitution of its own. The ecosystem-wide five-layer workflow is owned by [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16). This spec states how that workflow applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`.
 
@@ -51,13 +51,47 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
 - **FR-004** `test-commit` MUST check only the staged index and `test-push` only the outgoing committed refs, using the shared hook input/base contract in `ai-review-ci`, and both MUST stay within their tier budgets; neither may run a full engine suite, an install or an engine build. *Current state: not met — both run the working-tree gate. They are cheap, so the budget part is met.*
 - **FR-005** Preparation (engine installation, the OpenMath OS worker tools via `setup-openmath-os`, contract binding installation) MUST stay in private preparation recipes and MUST NOT run inside a focused or hook check. *Current state: met — `setup-openmath-os` is separate and private.*
 - **FR-006** The CI gate MUST report what it establishes, and MUST NOT be described anywhere as evidence of computational correctness. *Current state: partially met (see US3).*
-- **FR-007** Timing history for the focused selector and the hook gates MUST be recorded where the ecosystem's timing-history decision places it; that location is unresolved across repositories ([dzackgarza/ai#84](https://github.com/dzackgarza/ai/issues/84)). *Current state: not met.*
+- **FR-007** From the first actual feedback execution, use the shared
+  [AI feature000](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/spec.md) timing contract and
+  [QC feature000 T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md) complete selected-core release.
+  T001 consumes the exact producer revisions before initial setup/checks;
+  T009 requires AI T001 and QC T001/T002/T003/T006/T008, implemented separately
+  against existing native fixtures, without waiting for these leaves.
+  Capture actual Python/Sage/libgap preparation, tests, fixtures, primitive and
+  constructor/map calls, returned-map continuations, nested public services
+  and hook/CI work with run/parent/child, revision/dirty-input, environment,
+  operation/input, duration and outcome. Preserve native statuses and existing
+  bounds; preparation remains outside focused/hooks. Reuse the shared recorder,
+  never a local timing system. Normal authorized publication carries finalized
+  history in `records/timing/` at a finite evidence cut; later hook events remain
+  durable pending for the next publication. The recorder never commits/pushes,
+  fabricates nested events or reruns work to publish them. A fresh checkout
+  must retain those records after ignored captures/CI artifacts are unavailable.
+  Raw transport logs remain separate. T003 consumes QC T010 and AI T002–T003's
+  complete all-profile handoff through the same route, preserving first-core
+  coverage. [ai#84](https://github.com/dzackgarza/ai/issues/84) is source history,
+  not an unresolved location choice or a substitute for implemented producers.
+  *Current state: not met; the old shared local hook/pytest timers do not prove
+  revision-correlated, constituent, repository-carried history.*
 
 ### Key Entities
 
 - **Leaf**: an implementation of a category/version; a backend program may implement several leaves and each registration names a port.
 - **Focused case**: one exact admitted request to one registered port of one leaf.
 - **Tier**: edit, commit, push, CI, review, as tabled in cas-dsl#16 §3.
+
+## Timing triage
+
+For any observed timing problem, first measure and retain the shared
+[runbook's](https://github.com/dzackgarza/ai/blob/7c57ecc7b8669ebaa945657e5e60df0f0761d3fb/spec-kit/workflows/README.md) triage burndown table before optimizing. Record the
+operation, cost per call, every actual multiplicative factor, aggregate cost,
+priority, proposed remedy and remaining measured cost. Price calls, examples,
+fixtures, repetitions and nested work using their real multiplicities.
+Consider both small costs that compound and individually large costs; choose
+the remedy from this table and update its measured remainder afterward.
+A focused-bound violation is not the only timing problem covered. Use the
+shared timing records already required by FR-007 and preserve mathematical
+acceptance; this adds neither a separate recorder nor an invented runtime target.
 
 ## Success Criteria
 
@@ -73,4 +107,7 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
 
 - Focused selector design and shared runner: [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
 - Sage interpreter selection used by any engine-backed check: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10).
-- Timing-history location: [dzackgarza/ai#84](https://github.com/dzackgarza/ai/issues/84).
+- Shared timing implementation and publication: [AI feature000](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/spec.md)
+  and [QC feature000](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md), with the actual receiving releases in
+  FR-007. The former [ai#84](https://github.com/dzackgarza/ai/issues/84) conflict
+  remains provenance; it is not permission to omit first-run history.

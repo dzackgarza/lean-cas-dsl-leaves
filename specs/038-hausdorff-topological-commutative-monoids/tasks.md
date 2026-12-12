@@ -1,0 +1,102 @@
+# Tasks: Hausdorff Topological Commutative Monoids category implementation
+
+**Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
+[shared task rules](../README.md#implementation-task-rules), this category's
+[specification](spec.md) and [native research](research.md). Formal and contract
+work uses separate implementers at the exact receiving tasks below.
+
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
+these tasks. Reuse valid code; a wholly formal/derived interface needs no
+fabricated native port. Each version owes every API row through that version
+on that port's declared admitted inputs, plus the per-port extensions
+explicitly required by the version, not only the operations named below.
+
+## Version tasks
+
+The exact case selectors below are implementation outputs of the assigned
+units, run through feature000 T001's existing public focused-selector route
+against the actual registered backend. They are ordinary repository tests;
+they add no runner or protected mathematical answer source. The native author
+chooses admitted inputs independently and checks the public defining equations
+and types. The complete linked version remains binding beyond each named
+defining-family check. A test file or selector alone is not evidence of a pass.
+
+## Version 0
+
+**Domain:** The actual additive Hausdorff topological monoids of the admitted real/complex scalar and formal power-series domains. Use fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid and obj.hausdorff_topological_monoids.power_series (Algebra/Series). Summable families carry their actual index object and independent summability evidence. The complete [Version 0](spec.md#version-0) and
+[mathematical API](spec.md#mathematical-api) are binding. Preserve every earlier
+port on its declared admitted inputs and extend that port only where this
+version explicitly requires it; new carriers do not enlarge every port's domain.
+
+**Parent integration:** [cas-dsl T049](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+`cat.hausdorff_topological_commutative_monoids@0`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T401/T402/T403](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+Its separate constructor/input task is [T401](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
+map/action task is [T402](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
+[T403](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+[the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
+
+
+### Unit 1: T001
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py::test_constructor_contract`.
+
+Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For commutative R, PowerSeries R with its declared t-adic additive topology is the actual HausdorffTopologicalCommutativeMonoids object. The functor to AdditiveCommutativeMonoids acts on it and the actual declared maps.
+
+- [ ] T001 Bind the native constructors and primitive computations for
+  `cat.hausdorff_topological_commutative_monoids@0`, including `obj.hausdorff_topological_monoids.power_series`, `obj.sets.summable_families`, `bind.sets.real_series`, `bind.sets.complex_series`, `bind.sets.power_series_sum`, on each port's complete declared
+  Version 0 input domain. Preserve previous admitted inputs and implement
+  every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
+  exact category registrations; derived compositions require no extra port.
+  **Native work:** Use native Sage LazyPowerSeriesRing with callable coefficient; for the selected locally finite coefficient family the actual sum is constructed from coefficient sums and then truncated by the actual quotient map. SymPy sum/series provides closed-form analytic expressions on admitted real/complex summability domains. Neither a finite prefix nor success of a numerical convergence test constitutes a point of the summable-family subtype.
+  **After:** cas-dsl T172 and formal constructor/input child [T401](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **Commit check:** `just test-commit`, plus the real focused public invocation
+  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  required primitive returns its complete typed result,
+  with the actual parameters, objects and selected maps required by the API.
+
+### Unit 2: T002
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py::test_arrow_contract`.
+
+Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For commutative R, PowerSeries R with its declared t-adic additive topology is the actual HausdorffTopologicalCommutativeMonoids object. The functor to AdditiveCommutativeMonoids acts on it and the actual declared maps.
+
+- [ ] T002 Connect the arrow actions and public continuations for
+  `cat.hausdorff_topological_commutative_monoids@0`, including `fun.hausdorff_topological_commutative_monoids.additive_commutative_monoid`. Use source public API results as
+  target-constructor inputs, with actual endpoints, defining maps, mediators
+  and both comparison maps wherever [Version 0](spec.md#version-0) requires
+  them. **After:** T001 and formal map/action child [T402](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **Commit check:** `just test-commit` and focused real invocation of the
+  returned maps through feature 000 T001. **Acceptance:** identities,
+  nonidentity maps, composition and the complete
+  declared continuations work on their specified input domains; the specification's invalid
+  nearby inputs remain invalid. A scalar invariant does not replace a map.
+
+### Unit 3: T003
+
+Paths: leaves.json, README.md, specs/038-hausdorff-topological-commutative-monoids/tasks.md, :(glob)records/timing/**, tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_038_hausdorff_topological_commutative_monoids_v0.py::test_version_contract`.
+
+Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+- [ ] T003 Publish and integrate the complete `cat.hausdorff_topological_commutative_monoids@0`.
+  **After:** T001, T002, the exact formal law/release child
+  [T403](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  above for this domain. Run real public-protocol wiring checks and supply the compatible
+  revision to the separate cas-dsl implementer of T049.
+  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  test-push` and the complete owner-local public Version 0 conformance.
+  **Acceptance:** publish the compatible revision only after every required
+  native public constructor, operation, result field and continuing-map
+  obligation has passed on its declared domain. This native release does not
+  wait on its CAS consumer. The separate consumer then pins this revision and
+  completes the unchanged original T049 protected acceptance;
+  neither that parent nor the global category version is complete from the
+  native release alone.
+  Provider code uses no protected acceptance fixtures or expected answers;
+  missing required computations are repaired at their owner before closure.
