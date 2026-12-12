@@ -17,17 +17,23 @@ The finite multiplicative folds and selected polynomial divisibility use the sam
 These small finite-table domains require actual products, equalizers, subobjects
 and compatible-relation quotients in addition to scalar evaluation. Use the
 selected native finite table and map representation; for a given relation use
-the finite quotient and evaluate the inherited operation on its classes.
+the finite quotient and evaluate the operation descended from the source's public operation on its classes.
 The compatibility equations guarantee independence of representatives.
-For product/equalizer use the actual finite-set limit and lift its inherited
-operation; the projection or inclusion preserves it. For generated closures
+For product/equalizer use the actual selected finite-set cone. Define the
+product operation componentwise from each factor's public operation and the
+cone's projections/pairing; restrict the operation along the equalizer
+inclusion. The admitted structure equations make the projection or inclusion
+operation-preserving. These are public parameterized construction APIs, not
+projections recovered from an arbitrary carrier or its initialization history. For generated closures
 use the native engine's generated submagma/subsemigroup/submonoid operations
 where exposed; on an explicitly finite table the least closed subset is
 the closure under the already selected table operations, including constants.
 This is a composition of existing operations, not a new general congruence
 solver or a new table engine. Compare the GAP table APIs and alternatives in
 [Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
-For an operation inherited from a native ring or module use that parent's
-actual operation and corresponding subobject/quotient machinery.
+For an operation obtained from a ring or module by the declared public
+forgetful API, bind that selected native parent's actual operation and
+corresponding subobject/quotient machinery. Native class placement supplies
+no additional mathematical operation or source-domain guarantee.
 
 The native [Sage FreeAbelianMonoid](https://doc.sagemath.org/html/en/reference/monoids/sage/monoids/free_abelian_monoid.html) retains exponent coordinates on its actual generators. A generator-family map sends an exponent vector to the product of the selected images with those exponents. These are precisely the multiplicities of the finite multiset, and the unit and functor equations follow from commutativity. GAP's ordinary FreeMonoid retains order, so using only that word multiplication without the actual commutative comparison would be incorrect; its native word quotient can instead impose pairwise commutators. For the admitted finite free commutative domain choose Sage's native exponent presentation, avoiding general relation rewriting and retaining the comparison from words. It uses the existing selected finite index and coefficient/monoid maps, not a new formal type of exponents.

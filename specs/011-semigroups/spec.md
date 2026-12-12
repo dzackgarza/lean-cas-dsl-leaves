@@ -1,5 +1,14 @@
 # Semigroups category implementation
 
+[Concrete implementation tasks](tasks.md) decompose every version below into
+native construction, arrow/continuation and complete-version publication work.
+Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
+bounded computational restriction and does not establish this version's completion.
+Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
+no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
+
+
 Category: `cat.semigroups`. **Original source demand:** `cat.semigroups`: [reconstructed_extensions_20261024.complete.lift.whole_formed_equation](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L22).
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
@@ -28,7 +37,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | The classifier forget functor Semigroups⥤Magmas retains the actual chosen multiplication m_S:U(S)×U(S)⟶U(S) and the underlying morphism. Use that morphism for multiplication. | clf.magmas.associative forget; use Magmas@0, not a second multiplication algorithm. |
 | @0 | On admitted finite tables the property is ∀x,y,z, m(m(x,y),z)=m(x,m(y,z)). The decision is a decision of this proposition, not a new Semigroup object or formal proof. | Registered classifier; computed decision distinct from evidence. |
 | @0 | For a selected associative multiplication the nonempty ordered finite fold is its coherent finite-arity extension. A unit belongs to the monoid refinement. | algebra-v0.cas; RX05 and selected powers/folds. |
-| @0 | For the admitted finite table with its selected associative binary operation, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | For the admitted finite table with its selected associative binary operation, compute actual finite product and equalizer with operations obtained from the factors' public operations (componentwise for products and restricted along the equalizer inclusion), together with their projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 | @0 | For finite S, the free semigroup F_Sg(S) has carrier the nonempty finite words in S with concatenation. Its adjunction Hom_Sg(F_Sg(S),M) ≃ Hom_Sets(S,U(M)) uses singleton-word inclusion and the unique nonempty ordered product extension. The map on a generator function relabels words. The comparison from the free magma on S forgets parentheses and is its associative quotient. For S empty the free semigroup is empty in the realization allowing empty semigroups. | Actual free-semigroup adjunction and associative quotient; [GAP FreeSemigroup](https://docs.gap-system.org/doc/ref/chap51.html). |
 
 ## Version 0

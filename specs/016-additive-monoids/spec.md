@@ -1,5 +1,14 @@
 # Additive Monoids category implementation
 
+[Concrete implementation tasks](tasks.md) decompose every version below into
+native construction, arrow/continuation and complete-version publication work.
+Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
+bounded computational restriction and does not establish this version's completion.
+Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
+no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
+
+
 Category: `cat.additive_monoids`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).
@@ -26,7 +35,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For A∈Ob(AdditiveMonoids), add_A:U(A)×U(A)⟶U(A); zero_A:1⟶U(A); forget:AdditiveMonoids⥤Sets and the actual projection to AdditiveSemigroups. | op.additive_monoids.add, fun.additive_monoids.underlying; required zero and actual additive-semigroup projection where absent. **Original source demand:** `fun.additive_monoids.underlying`: [reconstructed_extensions_20261024.complete.lift.formed_arrow_action](https://github.com/dzackgarza/cas-dsl/blob/327c1fd/tests/acceptance/extensions/rx-lift-prescribed-stages.cas#L14); `op.additive_monoids.add`: [M12.1](https://github.com/dzackgarza/lean-cas-dsl/blob/32e6872/tests/test_e2e.py#L2002). |
 | @0 | Finite sums use the declared Sets morphism sumOver_S:U(Y)^X⟶U(Y) at the actual additive commutative refinement Y and finite subset point S. Empty sum is zero_Y:1⟶U(Y). | bind.sets.finite_sum at its declared AdditiveCommutativeMonoids parameter. |
 | @0 | Finite ordered sums and natural multiples use the selected addition and zero. | ring arithmetic; vector and module operations. |
-| @0 | For the admitted finite table with its selected unital associative addition, compute actual finite product and equalizer with inherited operation, projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
+| @0 | For the admitted finite table with its selected unital associative addition, compute actual finite product and equalizer with operations obtained from the factors' public operations (componentwise for products and restricted along the equalizer inclusion), together with their projections/inclusion and mediators. A morphism is a point of the mapping object of all operation-preserving maps; on finite tables decide the defining equations on the complete domain. Generated subobjects are least subsets closed under the selected operations (including the nullary operations when present). For a compatible equivalence relation form the quotient with descended operations and universal map; retain the actual projection. | Ordinary algebraic structures and operation-preserving maps; Sage CartesianProducts/Subobjects/Quotients and the actual formal universal construction, with the additive/multiplicative role kept distinct. |
 | @0 | The selected free object on S and its unit, counit, generator extension, relabeling and quotient comparisons are the actual additive counterpart of the [multiplicative free-object interface](../012-monoids/spec.md#version-0), transported by the Additive/Multiplicative equivalence for the corresponding structure. Addition and zero/negation exist exactly where that structure has them. | Actual equivalence on objects and maps and transported adjunction. |
 
 ## Version 0

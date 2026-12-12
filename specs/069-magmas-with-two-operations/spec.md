@@ -1,5 +1,14 @@
 # Magmas with two operations
 
+[Concrete implementation tasks](tasks.md) decompose every version below into
+native construction, arrow/continuation and complete-version publication work.
+Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
+bounded computational restriction and does not establish this version's completion.
+Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
+no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
+
+
 Category: `cat.magmaswithtwooperations`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories).
@@ -25,4 +34,4 @@ owner, not to the backend.
 
 ## Version 0
 
-Selected small finite operation tables and the two actual operations inherited from the named elementary rings; no assumption of associativity, unit, distributivity or commutativity unless admitted.
+Selected small finite operation tables and the two actual operations obtained by composing the named elementary rings' public additive and multiplicative APIs; no assumption of associativity, unit, distributivity or commutativity unless admitted.

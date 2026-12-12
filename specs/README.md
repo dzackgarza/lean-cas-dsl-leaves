@@ -1,8 +1,23 @@
 # Category implementation specifications
 
+`089-core-transport-witnesses` owns the finite mechanism demonstration; it is not a new mathematical category or a replacement for the complete category versions.
+
 Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
 
 ## Selecting a version
+
+The first scheduled implementation is [089-core-transport-witnesses](089-core-transport-witnesses/spec.md)
+with its [tasks](089-core-transport-witnesses/tasks.md). It proves the common
+mechanism using a deliberately bounded native domain. Complete the core gate
+[cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before implementing the full
+category versions below. Each of the 88 category directories has a tasks.md
+decomposition of every version, with the separate receiving implementer,
+mathematical dependencies, constructor/primitive task, arrow/continuation task
+and complete-version publication task. The version's whole original API remains
+binding. Skeleton execution never closes a full-version task.
+
+The following broad construction order applies **after that core gate**.
+
 
 Begin with the **ordinary categorical construction calculus** at the
 elementary mathematical categories. It is a product requirement in its
@@ -358,3 +373,132 @@ These names are mathematical family expressions, not registry identifiers. The a
 | `Top` | 0 | [spec](082-topological-spaces/spec.md) | [research](082-topological-spaces/research.md) |
 | `MetricSpaces` | 0 | [spec](083-metric-spaces/spec.md) | [research](083-metric-spaces/research.md) |
 | `Fun(BG,Mod_R)` | 0 | [spec](084-group-modules/spec.md) | [research](084-group-modules/research.md) |
+
+## Implementation task rules
+
+These rules apply to every category tasks.md. A separate native implementer
+owns the local tasks; separate mathematical and contract implementers own
+external dependencies. Their exact task IDs and source revisions are required,
+not only a request or a cas-dsl-side description. The formal owner matrix
+states every version's constructor-input, arrow-action and law/release scope;
+a checked earlier task does not establish a later, wider computational domain.
+
+Consume the published core contract (feature 002 T006), then the existing
+feature 001 T014/T015 exporter and binding for newly accepted signatures.
+Where one of feature 001 T021's value forms is needed, complete that form and
+its named mathematical prerequisite before releasing a port that uses it.
+No category-specific codec, ancestry lookup, saved initializer, provenance
+cache or transport packet fills an absent source API. Public selected objects,
+points and maps are ordinary typed results. A wholly formal or derived
+interface introduces no artificial provider; use its existing primitive path.
+
+Every version includes all earlier signatures on the full new domain.
+Neighboring mathematical interfaces can co-develop compatible candidates;
+finish their actually used prerequisites, not unrelated entire libraries.
+Native construction, arrow action and publication are separate implementation
+children of that complete obligation. Do not mark a full version complete
+from a skeleton, one example, an invariant alone, or an inventory of gaps.
+The cas-dsl consumer owns independent mathematical expectations and executes
+the full version and its returned-map continuations; the native implementer
+neither reads protected expectations nor imports their fixtures.
+
+## Concrete owner task index
+
+Each version has three implementation children: native constructors/primitives,
+arrow actions and public continuations, then complete-version publication.
+The linked files contain the exact domains and parent/formal task IDs. All
+full-version work waits for the core gate; feature 089 is the sole minimal
+native witness exception. Feature 000 T001/T002/T004 supply its focused
+invocation, staged/outgoing hooks and current-core CI; independent feedback
+engineering is not delayed by the substantive mathematics gate.
+
+| Category specification | Implementation tasks | Versions |
+| --- | --- | --- |
+| [Sets category implementation](001-sets/spec.md) | [tasks](001-sets/tasks.md) | @0, @1, @2, @3, @4, @5, @6 |
+| [Core Sets category implementation](002-core-sets/spec.md) | [tasks](002-core-sets/tasks.md) | @0, @1, @2 |
+| [Cardinals category implementation](003-cardinals/spec.md) | [tasks](003-cardinals/tasks.md) | @0, @1 |
+| [Cardinalities category implementation](004-cardinalities/spec.md) | [tasks](004-cardinalities/tasks.md) | @0 |
+| [Finite Sets category implementation](005-finite-sets/spec.md) | [tasks](005-finite-sets/tasks.md) | @0, @1 |
+| [Subobjects Sets category implementation](006-subobjects-sets/spec.md) | [tasks](006-subobjects-sets/tasks.md) | @0, @1, @2 |
+| [Boolean Algebras category implementation](007-boolean-algebras/spec.md) | [tasks](007-boolean-algebras/tasks.md) | @0, @1 |
+| [Partial Orders category implementation](008-partial-orders/spec.md) | [tasks](008-partial-orders/tasks.md) | @0, @1 |
+| [Linear Orders category implementation](009-linear-orders/spec.md) | [tasks](009-linear-orders/tasks.md) | @0, @1 |
+| [Magmas category implementation](010-magmas/spec.md) | [tasks](010-magmas/tasks.md) | @0 |
+| [Semigroups category implementation](011-semigroups/spec.md) | [tasks](011-semigroups/tasks.md) | @0 |
+| [Monoids category implementation](012-monoids/spec.md) | [tasks](012-monoids/tasks.md) | @0 |
+| [Groups category implementation](013-groups/spec.md) | [tasks](013-groups/tasks.md) | @0, @1 |
+| [Additive Magmas category implementation](014-additive-magmas/spec.md) | [tasks](014-additive-magmas/tasks.md) | @0 |
+| [Additive Semigroups category implementation](015-additive-semigroups/spec.md) | [tasks](015-additive-semigroups/tasks.md) | @0 |
+| [Additive Monoids category implementation](016-additive-monoids/spec.md) | [tasks](016-additive-monoids/tasks.md) | @0 |
+| [Additive Groups category implementation](017-additive-groups/spec.md) | [tasks](017-additive-groups/tasks.md) | @0 |
+| [Additive Commutative Monoids category implementation](018-additive-commutative-monoids/spec.md) | [tasks](018-additive-commutative-monoids/tasks.md) | @0 |
+| [Semirings category implementation](019-semirings/spec.md) | [tasks](019-semirings/tasks.md) | @0 |
+| [Rings category implementation](020-rings/spec.md) | [tasks](020-rings/tasks.md) | @0, @1, @2, @3 |
+| [Commutative Monoids category implementation](021-commutative-monoids/spec.md) | [tasks](021-commutative-monoids/tasks.md) | @0 |
+| [Commutative Rings category implementation](022-commutative-rings/spec.md) | [tasks](022-commutative-rings/tasks.md) | @0, @1, @2, @3 |
+| [Fields category implementation](023-fields/spec.md) | [tasks](023-fields/tasks.md) | @0, @1, @2 |
+| [Core Groups category implementation](024-core-groups/spec.md) | [tasks](024-core-groups/tasks.md) | @0, @1 |
+| [Modules R category implementation](025-modules-r/spec.md) | [tasks](025-modules-r/tasks.md) | @0, @1, @2 |
+| [Modules Total category implementation](026-modules-total/spec.md) | [tasks](026-modules-total/tasks.md) | @0, @1 |
+| [Arrows Modules R category implementation](027-arrows-modules-r/spec.md) | [tasks](027-arrows-modules-r/tasks.md) | @0, @1, @2 |
+| [Subobjects Modules R category implementation](028-subobjects-modules-r/spec.md) | [tasks](028-subobjects-modules-r/tasks.md) | @0, @1, @2 |
+| [Core Subobjects Modules R category implementation](029-core-subobjects-modules-r/spec.md) | [tasks](029-core-subobjects-modules-r/tasks.md) | @0, @1 |
+| [Core Modules R category implementation](030-core-modules-r/spec.md) | [tasks](030-core-modules-r/tasks.md) | @0, @1, @2 |
+| [Bil Wform category implementation](031-bil-wform/spec.md) | [tasks](031-bil-wform/tasks.md) | @0, @1 |
+| [Bilin Module category implementation](032-bilin-module/spec.md) | [tasks](032-bilin-module/tasks.md) | @0, @1, @2 |
+| [Arrows Bilin Module category implementation](033-arrows-bilin-module/spec.md) | [tasks](033-arrows-bilin-module/tasks.md) | @0, @1, @2 |
+| [Integral Lattice category implementation](034-integral-lattice/spec.md) | [tasks](034-integral-lattice/tasks.md) | @0, @1, @2 |
+| [Algebras category implementation](035-algebras/spec.md) | [tasks](035-algebras/tasks.md) | @0, @1 |
+| [Schemes category implementation](036-schemes/spec.md) | [tasks](036-schemes/tasks.md) | @0, @1 |
+| [Schemes Over Ring category implementation](037-schemes-over-ring/spec.md) | [tasks](037-schemes-over-ring/tasks.md) | @0, @1 |
+| [Hausdorff Topological Commutative Monoids category implementation](038-hausdorff-topological-commutative-monoids/spec.md) | [tasks](038-hausdorff-topological-commutative-monoids/tasks.md) | @0 |
+| [Arrows Groups category implementation](039-arrows-groups/spec.md) | [tasks](039-arrows-groups/tasks.md) | @0, @1 |
+| [Subobjects Groups category implementation](040-subobjects-groups/spec.md) | [tasks](040-subobjects-groups/tasks.md) | @0, @1 |
+| [Arrows of sets category interface](041-arrows-sets/spec.md) | [tasks](041-arrows-sets/tasks.md) | @0 |
+| [Core of subobjects of sets category interface](042-core-subobjects-sets/spec.md) | [tasks](042-core-subobjects-sets/tasks.md) | @0, @1 |
+| [Point predicates of subobjects category interface](043-subsets-point-predicates/spec.md) | [tasks](043-subsets-point-predicates/tasks.md) | @0, @1 |
+| [Subset predicates of subobjects category interface](044-subsets-subset-predicates/spec.md) | [tasks](044-subsets-subset-predicates/tasks.md) | @0, @1 |
+| [Countable sets category interface](045-countable-sets/spec.md) | [tasks](045-countable-sets/tasks.md) | @0, @1 |
+| [Enumerated sets category interface](046-enumerated-sets/spec.md) | [tasks](046-enumerated-sets/tasks.md) | @0, @1 |
+| [Ideals of a fixed commutative ring](047-ideals-r/spec.md) | [tasks](047-ideals-r/tasks.md) | @0, @1 |
+| [Quotients of fixed-ring modules category interface](048-quotients-modules-r/spec.md) | [tasks](048-quotients-modules-r/tasks.md) | @0, @1, @2 |
+| [Module points category interface](049-module-points/spec.md) | [tasks](049-module-points/tasks.md) | @0, @1 |
+| [Subobjects of bilinear modules category interface](050-subobjects-bilin-module/spec.md) | [tasks](050-subobjects-bilin-module/tasks.md) | @0, @1, @2 |
+| [Indexed free covers](051-free-cover-indexed/spec.md) | [tasks](051-free-cover-indexed/tasks.md) | @0, @1 |
+| [Finite-rank free covers](052-free-cover/spec.md) | [tasks](052-free-cover/tasks.md) | @0, @1 |
+| [Indexed based modules](053-based-module-indexed/spec.md) | [tasks](053-based-module-indexed/tasks.md) | @0 |
+| [Finite-rank based modules](054-based-module/spec.md) | [tasks](054-based-module/tasks.md) | @0 |
+| [Indexed coordinatized modules](055-coord-indexed/spec.md) | [tasks](055-coord-indexed/tasks.md) | @0 |
+| [Finite-rank coordinatized modules](056-coord/spec.md) | [tasks](056-coord/tasks.md) | @0 |
+| [Free-module property category](057-free-modules/spec.md) | [tasks](057-free-modules/tasks.md) | @0 |
+| [Finitely generated module property category](058-finitely-generated-modules/spec.md) | [tasks](058-finitely-generated-modules/tasks.md) | @0 |
+| [Finite free rank property category](059-finite-rank-modules/spec.md) | [tasks](059-finite-rank-modules/tasks.md) | @0 |
+| [Slices of Sets](060-slice-sets/spec.md) | [tasks](060-slice-sets/tasks.md) | @0 |
+| [Coslices of Sets](061-coslice-sets/spec.md) | [tasks](061-coslice-sets/tasks.md) | @0 |
+| [Pointed sets](062-pointed-sets/spec.md) | [tasks](062-pointed-sets/tasks.md) | @0 |
+| [Core of pointed sets](063-core-pointed-sets/spec.md) | [tasks](063-core-pointed-sets/tasks.md) | @0 |
+| [Endofunctors of Sets](064-endofunctors-sets/spec.md) | [tasks](064-endofunctors-sets/tasks.md) | @0, @1 |
+| [Well-ordered sets](065-well-ordered-sets/spec.md) | [tasks](065-well-ordered-sets/tasks.md) | @0 |
+| [Core of well-ordered sets](066-core-well-ordered-sets/spec.md) | [tasks](066-core-well-ordered-sets/tasks.md) | @0 |
+| [Enumerated sets with monotone maps](067-enumerated-monotone-sets/spec.md) | [tasks](067-enumerated-monotone-sets/tasks.md) | @0 |
+| [Ordinals](068-ordinals/spec.md) | [tasks](068-ordinals/tasks.md) | @0 |
+| [Magmas with two operations](069-magmas-with-two-operations/spec.md) | [tasks](069-magmas-with-two-operations/tasks.md) | @0 |
+| [Division rings](070-division-rings/spec.md) | [tasks](070-division-rings/tasks.md) | @0 |
+| [Extension-of-scalars total category](071-modules-over-rings-ext/spec.md) | [tasks](071-modules-over-rings-ext/tasks.md) | @0 |
+| [Torsion-free modules](072-torsion-free-modules/spec.md) | [tasks](072-torsion-free-modules/tasks.md) | @0 |
+| [Quotients of Sets](073-quotients-sets/spec.md) | [tasks](073-quotients-sets/tasks.md) | @0 |
+| [Sets with a selected group action](074-group-actions-sets/spec.md) | [tasks](074-group-actions-sets/tasks.md) | @0 |
+| [Associative unital algebras over a commutative ring](075-associative-unital-algebras/spec.md) | [tasks](075-associative-unital-algebras/tasks.md) | @0 |
+| [Bialgebras over a commutative ring](076-bialgebras-and-hopf-algebras/spec.md) | [tasks](076-bialgebras-and-hopf-algebras/tasks.md) | @0 |
+| [Bimodules and handed scalar actions](077-bimodules/spec.md) | [tasks](077-bimodules/tasks.md) | @0 |
+| [Graded modules](078-graded-modules/spec.md) | [tasks](078-graded-modules/tasks.md) | @0 |
+| [Filtered modules](079-filtered-modules/spec.md) | [tasks](079-filtered-modules/tasks.md) | @0 |
+| [Super modules and signed tensor](080-super-modules/spec.md) | [tasks](080-super-modules/tasks.md) | @0 |
+| [Chain complexes of modules](081-complexes-modules/spec.md) | [tasks](081-complexes-modules/tasks.md) | @0 |
+| [Topological spaces](082-topological-spaces/spec.md) | [tasks](082-topological-spaces/tasks.md) | @0 |
+| [Metric spaces](083-metric-spaces/spec.md) | [tasks](083-metric-spaces/tasks.md) | @0 |
+| [Modules with group action](084-group-modules/spec.md) | [tasks](084-group-modules/tasks.md) | @0 |
+| [Cyclic left modules](085-cyclic-modules/spec.md) | [tasks](085-cyclic-modules/tasks.md) | @0 |
+| [Torsors for a selected group](086-torsors/spec.md) | [tasks](086-torsors/tasks.md) | @0 |
+| [Sets with injective maps](087-mono-sets/spec.md) | [tasks](087-mono-sets/tasks.md) | @0 |
+| [Abelian groups](088-abelian-groups/spec.md) | [tasks](088-abelian-groups/tasks.md) | @0 |

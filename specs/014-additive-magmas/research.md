@@ -17,17 +17,23 @@ The additive role of a supplied table is the same table with its selected operat
 These small finite-table domains require actual products, equalizers, subobjects
 and compatible-relation quotients in addition to scalar evaluation. Use the
 selected native finite table and map representation; for a given relation use
-the finite quotient and evaluate the inherited operation on its classes.
+the finite quotient and evaluate the operation descended from the source's public operation on its classes.
 The compatibility equations guarantee independence of representatives.
-For product/equalizer use the actual finite-set limit and lift its inherited
-operation; the projection or inclusion preserves it. For generated closures
+For product/equalizer use the actual selected finite-set cone. Define the
+product operation componentwise from each factor's public operation and the
+cone's projections/pairing; restrict the operation along the equalizer
+inclusion. The admitted structure equations make the projection or inclusion
+operation-preserving. These are public parameterized construction APIs, not
+projections recovered from an arbitrary carrier or its initialization history. For generated closures
 use the native engine's generated submagma/subsemigroup/submonoid operations
 where exposed; on an explicitly finite table the least closed subset is
 the closure under the already selected table operations, including constants.
 This is a composition of existing operations, not a new general congruence
 solver or a new table engine. Compare the GAP table APIs and alternatives in
 [Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
-For an operation inherited from a native ring or module use that parent's
-actual operation and corresponding subobject/quotient machinery.
+For an operation obtained from a ring or module by the declared public
+forgetful API, bind that selected native parent's actual operation and
+corresponding subobject/quotient machinery. Native class placement supplies
+no additional mathematical operation or source-domain guarantee.
 
 The [native free-object comparison](../010-magmas/research.md) applies to this counterpart by the actual additive/multiplicative equivalence. Reuse the same native word/tree or finite family operations and retain the transported maps and endpoint structures. Do not create a separate additive algorithm or identify the two roles in the catalogue.

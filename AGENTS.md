@@ -14,15 +14,28 @@ before selecting one; record the actual alternatives and source evidence
 in the category-local research. Keep planning distinct from implementation.
 For provider implementation, follow the independent interface and initial joint release requirements in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and contract under MTH001. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
+After cas-dsl T172, select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and contract under MTH001. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
 
-Begin with the ordinary construction domains in the
-[kernel roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/category-versions.md):
-finite diagram and map operations, elementary algebra and module calculus,
-actual quotients/presentations, tensor, actions and scalar change, and the
-basic grading and complex domains. Use the local native comparison before
-selecting a realization. Later specialized research algorithms extend these
-working interfaces rather than determine the first implementation frontier.
+## Core-first execution order
+
+Start with [089-core-transport-witnesses](specs/089-core-transport-witnesses/spec.md)
+and its [concrete tasks](specs/089-core-transport-witnesses/tasks.md), together
+with the generic kernel and the formal/contract owners. This minimal native
+domain proves constructor-bearing public-API transport. All full category
+versions below are scheduled after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+Each category now has its own tasks.md with exact version domains, native
+construction work, map/continuation work, dependencies and release acceptance.
+
+A functor obtains target-constructor inputs only by composing APIs guaranteed
+on its source domain. Leaves provide primitive native operations; no ancestor
+payload, remembered initializer, inheritance lookup, residual data packet or
+forwarding method supplies transport. Actual selected objects, points and maps
+are ordinary public results; scoped native handles own resources only.
+
+The initial witness consumes the contract owner's planned sole
+`cas-computation/3` binding, with direct primitive invocation and no v2
+residual-method or raw-receiver fallback. Implement and test the compatible
+candidate before freezing it; this plan does not claim a current v3 executable.
 
 A leaf implements one version of a category's declared interface. The purpose
 is to expose existing mathematical software through that interface with
@@ -187,3 +200,9 @@ or a narrative of what did get done.
 Nuance belongs in the evidence and blocker analysis, not in softening the completion
 standard. The review should make it easy to finish the work, not easy to feel satisfied
 with less than the original contract required.
+
+A separate leaf implementer carries out the assigned receiving tasks here.
+Formal definitions are implemented by the lean-categories worker, and binding
+deficiencies by the contract worker. Do not treat a cas-dsl task's mention of
+another repository as a completed handoff: the receiving spec, task IDs,
+dependencies, committed implementation and consumer revision must exist.

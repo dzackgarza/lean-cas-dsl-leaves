@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Required use and dependencies.** sets-v1.cas and B0 refinement.finite_product_card: finite classifiers, finite graphs, finite products and the original sets.cas finite pullback. Depends on Sets@0/1.
 
-**Selected computation.** Reuse Sage FiniteEnumeratedSet on already distinct labeled points, Set and FiniteSetMaps; selected enumeration is a separate choice. Use native finite product/coproduct extent and the admitted actual Finite witness, not iteration as proof. Apply the selected forgetful functor to the actual cospan, invoke the Sets@1 native selected construction and create the finite cone via the accepted comparison. Keep source and image diagrams and both projections, not a fresh Fin(n) inferred from its cardinal.
+**Selected computation.** Reuse Sage FiniteEnumeratedSet on already distinct labeled points, Set and FiniteSetMaps; selected enumeration is a separate choice. Use native finite product/coproduct extent and the admitted actual Finite witness, not iteration as proof. Apply the selected forgetful functor to the actual cospan, invoke the Sets@1 native selected construction and create the finite cone via the accepted comparison. The admitted created cone exposes its source/image diagrams and both projections by public API, including for independently constructed cones. These are mathematical fields, not saved constructor inputs; a fresh Fin(n) inferred from cardinality supplies neither cone nor comparison.
 
 ## Version 1
 

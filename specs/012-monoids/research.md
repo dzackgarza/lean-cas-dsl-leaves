@@ -17,17 +17,23 @@ The actual unit of a supplied table uses the same native table refinement. For s
 These small finite-table domains require actual products, equalizers, subobjects
 and compatible-relation quotients in addition to scalar evaluation. Use the
 selected native finite table and map representation; for a given relation use
-the finite quotient and evaluate the inherited operation on its classes.
+the finite quotient and evaluate the operation descended from the source's public operation on its classes.
 The compatibility equations guarantee independence of representatives.
-For product/equalizer use the actual finite-set limit and lift its inherited
-operation; the projection or inclusion preserves it. For generated closures
+For product/equalizer use the actual selected finite-set cone. Define the
+product operation componentwise from each factor's public operation and the
+cone's projections/pairing; restrict the operation along the equalizer
+inclusion. The admitted structure equations make the projection or inclusion
+operation-preserving. These are public parameterized construction APIs, not
+projections recovered from an arbitrary carrier or its initialization history. For generated closures
 use the native engine's generated submagma/subsemigroup/submonoid operations
 where exposed; on an explicitly finite table the least closed subset is
 the closure under the already selected table operations, including constants.
 This is a composition of existing operations, not a new general congruence
 solver or a new table engine. Compare the GAP table APIs and alternatives in
 [Magmas](../010-magmas/research.md#comparative-selection-arbitrary-multiplication-tables-and-their-refinements).
-For an operation inherited from a native ring or module use that parent's
-actual operation and corresponding subobject/quotient machinery.
+For an operation obtained from a ring or module by the declared public
+forgetful API, bind that selected native parent's actual operation and
+corresponding subobject/quotient machinery. Native class placement supplies
+no additional mathematical operation or source-domain guarantee.
 
 For the same selected finite generator index, [GAP FreeMonoid](https://docs.gap-system.org/doc/ref/chap51.html) supports nonnegative rank and the [native associative word representation](https://docs.gap-system.org/doc/ref/chap37.html); the empty word is its actual identity. [Sage FreeMonoid](https://doc.sagemath.org/html/en/reference/monoids/sage/monoids/free_monoid.html) provides a real alternative on this domain, including indexed generator/exponent representations. Both can implement the required lift by evaluating the ordered product of the actual target generator images, and the unit case by its identity. Select GAP in the existing finite algebraic table path because it shares the same native word/generator machinery with free semigroups and groups, not because of a language preference. When a selected Sage monoid already owns the source and target, retain its native word and generator map rather than translating solely to dispatch GAP. The empty-index case has exactly one word. These constructions do not require enumerating all words. The associativity proof is induction on concatenation; the unit follows from empty product.

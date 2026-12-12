@@ -1,6 +1,7 @@
 # Feature Specification: Development feedback loop for the computational leaves
 
 **Feature directory**: `specs/000-feedback-loop`
+**Implementation**: [concrete tasks](tasks.md); T001/T002/T004 supply focused invocation, hooks and current-core CI before cas-dsl T172. T003 retains the complete shared timing/CI obligation under its producer dependencies and does not block the core.
 **Status**: Baseline specification of the existing loop and its unmet requirements
 **Governing authority**: the [cas-dsl kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) (§VII, *Simplicity and fast feedback serve mathematical correctness*) governs this repository; [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) record that this repository has no constitution of its own. The ecosystem-wide five-layer workflow is owned by [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16). This spec states how that workflow applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`.
 
@@ -54,7 +55,7 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
 
 ### Key Entities
 
-- **Leaf**: a registered backend program in `leaves.json` implementing one version of a category's declared ports.
+- **Leaf**: an implementation of a category/version; a backend program may implement several leaves and each registration names a port.
 - **Focused case**: one exact admitted request to one registered port of one leaf.
 - **Tier**: edit, commit, push, CI, review, as tabled in cas-dsl#16 §3.
 

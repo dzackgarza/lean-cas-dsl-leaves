@@ -1,5 +1,14 @@
 # Subobjects of bilinear modules category interface
 
+[Concrete implementation tasks](tasks.md) decompose every version below into
+native construction, arrow/continuation and complete-version publication work.
+Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
+bounded computational restriction and does not establish this version's completion.
+Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
+no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
+
+
 Category: `cat.subobjects_bilin_module`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public typed interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). [Implementation research](research.md).
@@ -23,7 +32,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 | @0 | For C=BilinModule(R,W), a selected mono j:K↪B in C defines (j,Mono j)∈Ob(Subobjects(C)), and a commuting square defines its morphism. Domain:Subobjects(C)⥤C and Inclusion:Subobjects(C)⥤Arr(C) on actual objects and square actions. | Actual formed mono-arrow category; fun.subobjects_bilin_module.domain, fun.subobjects_bilin_module.inclusion, meth.bilin_module.inclusion. Retain underlying module inclusion and actual restricted pairing. |
 | @0 | For the selected ordinary-module mono i:K↪Forget(B), the registered lift at the arrow interface supplies the actual formed mono j:B'↪B. This mono is the selected subobject's input, with all its dependent comparison maps. | Lift remains owned by its declared source interface, not a duplicate subobject computation. |
 | @1 | Extend the same mono-arrow objects, domain/inclusion functors and square actions to the actual successive change-value and restriction lift outputs. | Same declarations; lift.bilin_module.change_value_restriction and actual composite continuations supply the selected inputs. |
-| @1 | For change-value/base-change lifts, compare the actual changed and restricted forms along the selected four-map lift. Saturation or integral submodule membership refers to the actual ℤ-module relation and inherited pairing. Compute inherited restricted form, orthogonal complement and inclusion on the admitted integral finite free domain; a degenerate restriction may be a formed subobject without being an intrinsic lattice.  | Actual restriction/lift coherences, IntegralLattice property classifier. |
+| @1 | For change-value/base-change lifts, compare the actual changed and restricted forms along the selected four-map lift. Saturation or integral submodule membership refers to the actual ℤ-module relation and the pairing pulled back along its public inclusion. Compute that restricted form from the public pairing and inclusion, orthogonal complement and inclusion on the admitted integral finite free domain; a degenerate restriction may be a formed subobject without being an intrinsic lattice.  | Actual restriction/lift coherences, IntegralLattice property classifier. |
 | @2 | For fixed formed B=(M,b) and selected module subobjects S,T↪M, lift their inclusions by the actual restriction forms. In the fixed ambient compute meet as module intersection with restricted pairing and join as module sum with restricted pairing; every inclusion preserves the actual restricted form. Equality over B is equality of their images under Forget.  | Actual cartesian restriction along Forget and Subobjects(Mod_R) lattice. |
 | @2 | For a formed morphism f:B→C, compute inverse image of a selected subobject T↪C by its module pullback and restriction of b, and image of S↪B by the actual formed image factorization. Give both defining squares, and inclusion maps for their fixed-ambient posets. Orthogonal complement of S is the lift of the corresponding adjoint kernel, retaining actual inclusion; distinguish left and right for nonsymmetric forms.  | FOUNDATIONS §§15,18,28; module subobject and formed-arrow interfaces. |
 

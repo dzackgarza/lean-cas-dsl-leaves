@@ -1,5 +1,14 @@
 # Cardinals category implementation
 
+[Concrete implementation tasks](tasks.md) decompose every version below into
+native construction, arrow/continuation and complete-version publication work.
+Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
+bounded computational restriction and does not establish this version's completion.
+Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
+no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
+
+
 Category: `cat.cardinals`.
 
 Mathematical owner: [lean-categories](https://github.com/dzackgarza/lean-categories). Public implementation interface: [leaf contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). Engine selection and native APIs: [research.md](research.md). Follow the [project constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md).

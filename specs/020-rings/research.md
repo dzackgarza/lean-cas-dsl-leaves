@@ -4,7 +4,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 0
 
-**Required use and dependencies.** numbers.cas, session/ring-arithmetic.cas and RX05: scalar rings, exact arithmetic, both inherited carrier routes.
+**Required use and dependencies.** numbers.cas, session/ring-arithmetic.cas and RX05: scalar rings, exact arithmetic, both public carrier-functor compositions and their accepted comparison.
 
 **Selected computation.** Sage ZZ, QQ, Zmod(n), +, *, unary -, power, numerator/denominator through the actual rational representation. Preserve the chosen ring and ring map; do not rely on native coercion to decide ambiguous formal routes. Sage native calls already used in sage_symbolic.py. FLINT/PARI are mature arithmetic engines exposed through Sage; direct python-flint fmpz/fmpq would add parent/map glue here.
 
