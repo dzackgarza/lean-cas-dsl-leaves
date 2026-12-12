@@ -52,6 +52,14 @@ Repeated calls must preserve exact declared endpoints through the formal
 owner's public comparisons, including for the second representation. No
 initialization cache or equality of opaque handles establishes that comparison.
 
+The initial parallel-route control uses the fixed public coslice K↓FinSet,
+K={0,1}. An object exposes its actual q:K→X and carrier X; a morphism exposes
+u:X→Y satisfying its declared triangle. Carrier and pointed routes use those
+public projections and the two public points of K. Their complete agreement
+and disagreement laws belong to formal T007/T008. This adds no native solver
+or full Coslice(Sets) version: the same finite-map primitives supply the
+values and maps, without a construction-history packet.
+
 The existing `backends/sage_set_limits.py`, `backends/sage_backend.py`,
 `backends/sage_fin_rev.py`, `backends/wire.py` and manifest are reuse points,
 not authority to preserve obsolete descriptor evaluation. Sets research already
