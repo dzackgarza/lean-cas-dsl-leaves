@@ -68,21 +68,112 @@ cone paths that must be replaced at their owners. Do not preserve those paths
 inside a resource handle. A shared-binding defect is implemented by the separate
 contract worker, not by a second SDK in this repository.
 
-## Independent representation trial
+## Independent representation: a complete second native path
 
-The first baseline uses only native tasks T001–T003 and contract tasks T001–T003,
-with formal feature 010 T011's initial release. Cas-dsl T168 freezes the actual
-core, contract and existing leaf revision. A separate native author then supplies
-T004's second real representation or independent implementation using only the
-public interface. The compared native Set and FiniteEnumeratedSet paths provide
-existing candidates; the selected implementation must meet the same checked
-finite domain and return arbitrary values. A manifest rename is insufficient.
+The initial Sage implementation uses `Set` for extents and
+`FiniteEnumeratedSet` where native product parents require it. These are parts
+of one initial realization, not two independent implementations. The
+[FiniteEnumeratedSet manual](https://doc.sagemath.org/html/en/reference/sets/sage/sets/finite_enumerated_set.html)
+records order-sensitive equality and repeated entries; neither enumeration
+order nor a repeated-list representation establishes extensional set equality.
+The Sets research's raw unordered-product restriction still applies.
 
-The formal diagonal and Arrow(FinPointed) extension run after that freeze. They
-must work with the original primitive bindings unchanged. This checks operation
-extension and source-category extension separately from native representation
-independence. Their new mathematical declarations and laws belong to the
-formal owner; no leaf authors a private derivation or forwarding method.
+The comparison below covers the **whole initial finite interface**: arbitrary
+admitted labels, all total finite maps, the empty set and singleton, selected
+binary sums/products with actual legs and universal maps, finite extent/count,
+and the pointed/coslice constructors and underlying public projections. It
+compares existing computation, not completed cas-dsl integration.
+
+| Native realization | Complete witness coverage and required boundary work | Decision |
+| --- | --- | --- |
+| Existing Sage labelled finite-map and selected-parent path | `FiniteSetMaps` supports the actual labelled domain/codomain and evaluation; the existing set/diagram research identifies singleton, tagged sum and product parents with their maps. Use duplicate-free extents and actual selected endpoints. Pointed values use the declared singleton-arrow interface. | Retain as initial tasks T001–T003. A Set/FiniteEnumeratedSet rename is not a second implementation. |
+| **GAP/CAP non-skeletal FinSets** | Labelled `FinSet` and `MapOfFinSets` provide objects, total graphs and composition. The actual implementation supplies initial/terminal objects, selected products/coproducts, given-apex projections/injections and their mediators. Its internal `FinSetNC` order must be compared by public maps rather than treated as extensional equality. The same singleton-arrow representation supplies pointed structure without a separate pointed arithmetic engine. | Select for independent T004. Reuse the existing GAP/libgap process and shared public binding; bind these CAP computations without calling the initial Sage set implementation. |
+| **Catlab labelled FinSetC** | Current `FinSetHash`/`FinFunctionDict` supports labelled sets/maps, while `finsetcat/Limits.jl` and `Colimits.jl` construct actual product/sum cones and universal maps. It can realize the same singleton-arrow pointed interface. Its skeletal alternative instead requires actual label bijections to ordinal representatives. Both need the same public selected-endpoint comparisons. | Viable complete alternative, but it requires a Julia provider boundary where the current repository already has a GAP entrypoint. Do not install a third provider for this trial. |
+
+The selected CAP source is
+[FinSetsForCAP at 5b3b0471f41040cfdcce606bf7392aa6c5d197db](https://github.com/homalg-project/FinSetsForCAP/blob/5b3b0471f41040cfdcce606bf7392aa6c5d197db/gap/FinSets.gi).
+The source registers identity/composition (560–578), terminal and product
+operations (589–640), initial objects (651–664), and coproduct operations
+(695–721). In particular, `ProjectionInFactorOfDirectProductWithGivenDirectProduct`
+and `UniversalMorphismIntoDirectProductWithGivenDirectProduct` operate at the
+supplied actual apex; the dual given-coproduct APIs do the same. These existing
+operations, not new native free-pointing or product-action solvers, are the
+implementation targets. The [labelled-set manual, chapter 3](https://homalg-project.github.io/FinSetsForCAP/doc/chap3_mj.html)
+documents labelled graphs, malformed-map rejection, selected products and
+coproduct injections/mediators. It also warns that internally produced
+`FinSetNC` objects need not use the sorted order of an explicit `FinSet` call.
+
+The Catlab comparison uses inspected source at
+[d1ea121e76d39c323c60a8a8fa9da5fa813f2988](https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/basic_sets/set_impls/FinSetHash.jl),
+including [finite dictionary maps](https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/basic_sets/fun_impls/FinFnDict.jl),
+[finite limits](https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/finsetcat/Limits.jl)
+and [finite colimits](https://github.com/AlgebraicJulia/Catlab.jl/blob/d1ea121e76d39c323c60a8a8fa9da5fa813f2988/src/categorical_algebra/setcats/finsetcat/Colimits.jl).
+The current labelled implementation is not excluded by an overview that only
+describes the ordinal skeleton.
+
+### Exact label and selected-construction obligations
+
+T004 is assigned to a separate native author using the published interface,
+without access to protected cas-dsl acceptance fixtures. Every admitted finite
+label remains an actual typed point. At the shared binding boundary, convert
+through public point operations and actual label-preserving bijections where
+a native representation differs. Construct those arrows from the current
+public finite extent and map APIs; do not save the DSL initializer or assign
+mathematical identity from a JSON string, an address or a cardinality. The old
+[gap_backend.py](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/5251a1b91baed752d894f499bcb465bb3faec6cc/backends/gap_backend.py)
+is a process/libgap reuse point, but its `json.dumps` inventory and descriptor
+recovery are not a conforming mathematical transport implementation.
+
+For a repeated or reordered finite realization, the public comparison and its
+inverse must preserve every actual label and satisfy both inverse laws. For a
+compared arrow f:X→Y, the source and target comparisons must also make its
+square commute; separate objectwise bijections do not establish that property.
+No private FinSetNC order is a public source API or a canonical enumeration
+assumption on every finite set. For a
+selected sum, require the comparison to commute with both injections; for a
+selected product, with both projections. Pairing/copairing must use the same
+chosen endpoints. For a pointed value, require preservation of the actual
+singleton map, including two different marks on the same carrier. These are
+formal T001–T008/T011 interface and law obligations, tested through real
+returned-map invocation, not inferences from native object equality.
+
+The CAP native object/map values and selected singleton arrow are actual
+mathematical values exposed by the public APIs. Binding an intrinsic native
+representation is permitted; retaining constructor inputs, an ancestral
+payload, a recipe or a private conversion table for later functor execution
+is not. The public pointed constructor consumes its current carrier and point;
+its source-independent projections work for native-produced objects as well.
+Pointed-map admission uses the actual point-preservation triangle. CAP does
+not need a newly invented pointed-set solver or a full coslice implementation.
+
+Package preparation uses the existing `engine_python.py`/`CAS_GAP_PYTHON`
+path and libgap boundary. The pinned
+[package metadata](https://github.com/homalg-project/FinSetsForCAP/blob/5b3b0471f41040cfdcce606bf7392aa6c5d197db/PackageInfo.g)
+names GAP, CAP, MonoidalCategories, CartesianCategories and Toposes dependencies.
+T004 must prepare compatible published versions outside focused/hook checks,
+record the tested versions and complete the whole initial finite domain. This
+planning decision does not claim that those packages are already present or
+that the required public boundary has been implemented. An environment failure
+must be repaired there; it does not license narrowing the admitted domain or
+substituting the initial Sage implementation under a new manifest name.
+
+### Freeze and extension trials
+
+The first baseline exposes only native tasks T001–T003 and contract tasks
+T001–T003, with formal feature 010 T011's initial release. Cas-dsl T168 freezes
+the actual core, contract and existing leaf revision. T004's CAP implementation
+is then tested through that unchanged public consumer. Isolated independent
+author preparation may occur before the freeze, but its implementation and
+new declarations stay outside the initial pin and baseline consumer.
+
+The formal diagonal and Arrow(FinPointed) extension trials likewise run against
+the frozen kernel and old leaf revision. Their new mathematical definitions
+and checked bodies belong to the formal owner. The initial closure includes
+already generic arrow-domain and square-component public APIs, or checked
+bodies grounded in its initial primitives; the later FinPointed instance must
+not introduce a new native accessor. No leaf authors a private derivation or
+forwarding method. The common consumer interprets the checked Lean bodies and
+only genuine primitive calls cross the contract boundary.
 
 ## Alternatives and reasons
 
@@ -108,9 +199,15 @@ needed by Top, group actions and module powers have their own task groups and
 separate implementer; the leaf worker consumes their committed API.
 
 The original feedback-loop specification remains the owner of focused invocation,
-hook input scope and CI/timing. Its focused native check supports the core;
-broader hook/CI work follows T172. Core failures are repaired without changing
-the admitted domain, replacing an expected answer, or accepting an empty selector.
+hook input scope and CI/timing. Focused invocation, staged/outgoing hook
+checks and current-core CI are required with the first real native slice and
+before core closure. They are planned as T001/T002/T004 in that existing
+feature. Independent feedback engineering proceeds alongside the core under
+its actual producer dependencies; substantive mathematics alone waits for
+T172. T003 preserves the complete shared timing/CI obligation and reuses the
+current-core CI without making unrelated global timing history a core blocker.
+Core failures are repaired without changing the admitted domain, replacing an
+expected answer, or accepting an empty selector.
 
 Candidate native evidence is supplied before the contract release. Contract
 T006 publishes first, native T006 publishes against it, and cas-dsl T172 checks
