@@ -37,6 +37,15 @@ map/action task is [T058](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a04). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.LinearOrders.V0`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_009_linear_orders_v0.py
@@ -44,6 +53,8 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_009_linear_orders_v0.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.linear_orders@0`, including `obj.linear_orders.fin_ordinary`, `obj.linear_orders.fin_reverse`, `op.linear_orders.le`, `op.linear_orders.lt`, on each port's complete declared
@@ -65,6 +76,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The covariant order-dual functor LinOrd→LinOrd reverses the selected order and leaves the underlying map direction and function unchanged. Use its actual inverse equivalence, with unit Id→dual∘dual and inverse component, and compatibility with the forgetful functor. The registered carrier natural isomorphism compares LinearOrders→PartialOrders→Sets with LinearOrders→Sets, including actual inverse components and naturality for every map. No general product of linear orders is required: two two-element chains have no product in LinOrd.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [009-linear-orders T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.linear_orders@0`, including `fun.linear_orders.to_partial_orders`, `fun.linear_orders.forget`, `cmp.linear_orders.carrier`, `cmp.linear_orders.double_dual`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -83,6 +98,10 @@ Paths: leaves.json, README.md, specs/009-linear-orders/tasks.md, :(glob)records/
 **Exact semantic case to implement:** `tests/public_contracts/test_009_linear_orders_v0.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [009-linear-orders T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T003 Publish and integrate the complete `cat.linear_orders@0`.
   **After:** T001, T002, the exact formal law/release child
@@ -116,6 +135,15 @@ map/action task is [T061](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#009-linear-orders-a05). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.LinearOrders.V1`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 4: T004
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_009_linear_orders_v1.py
@@ -123,6 +151,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_009_linear_orders_v1.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [009-linear-orders T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.linear_orders@1`, including `obj.linear_orders.naturals`, `obj.linear_orders.integers`, `obj.linear_orders.rationals`, `obj.linear_orders.reals`, on each port's complete declared
@@ -144,6 +176,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [009-linear-orders T002](tasks.md), [009-linear-orders T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.linear_orders@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -162,6 +198,10 @@ Paths: leaves.json, README.md, specs/009-linear-orders/tasks.md, :(glob)records/
 **Exact semantic case to implement:** `tests/public_contracts/test_009_linear_orders_v1.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 1: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [009-linear-orders T003](tasks.md), [009-linear-orders T005](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T006 Publish and integrate the complete `cat.linear_orders@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child

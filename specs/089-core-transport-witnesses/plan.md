@@ -149,3 +149,44 @@ any full category version. Every native version release completes its entire
 owner-local public conformance before its CAS parent pins that revision and
 runs the unchanged protected acceptance. Neither producer waits for its
 consumer's completion. The common core is not reimplemented in each leaf.
+
+## Exact later public input producers
+
+The complete later category tasks consume the fixed typed A-row value,
+action and law statements at the formal owner, with their actual admitted
+domains. A registered declaration alone does not provide a native value.
+The constructor/action/release prerequisites in each receiving unit identify
+the corresponding actual provider and preserve its phase.
+
+The six additional complete native interfaces are [selected finite extents,
+core squares and predicate evaluation, 001 T025–T027](../001-sets/tasks.md),
+[elementary scalar/module/supplied-map inputs, 025 T010–T012](../025-modules-r/tasks.md),
+[selected kernels/images/spans/rank comparisons, 025 T013–T015](../025-modules-r/tasks.md),
+[basic bilinear/formed inputs and evaluation, 031 T010–T012](../031-bil-wform/tasks.md),
+[finite ordered/commutative folds and powers, 021 T004–T006](../021-commutative-monoids/tasks.md),
+and [normalized divisibility/gcd with exact scalar/polynomial inputs,
+021 T007–T009](../021-commutative-monoids/tasks.md). All follow cas-dsl T172.
+They use separate native implementers and the linked separate formal
+constructor/action/release implementers. None waits for its consuming CAS
+version or marks a whole category version complete. The generic predicate
+source is quantified over its actual ambient; the concrete Symbols input
+consumes formal001 T365/A01. Elementary module zero does not depend on the
+unrelated native is_zero parent-predicate repair.
+
+The formal global point has type 1→X; unitElt belongs only to singleton
+evaluation. Any native element interface crosses the formal public
+global-element equivalence with both inverse laws and naturality. The
+frozen source-extension check uses the actual functor
+D(a:A→B)=δ_A:A→Ppt(A,A), D(u,v)=(u,Ppt.map(u,u)) in Arrow(FinPointed).
+Its new instance is grounded in the initial generic Arrow/square primitives;
+neither it nor the checked comparison component creates a new native port.
+
+## Native candidate and publication checks
+
+T006 first runs test_witness_release_candidate on the complete native candidate
+with the published contract/formal tuple, then publishes that exact native
+revision once. The fresh test_published_witness_tuple follows publication and
+repeats all five public cases on the actual manifest/revision. Only then does
+the separate cas-dsl T172 owner consume those pins for its complete independent
+C01–C14 acceptance. The full owner-local native conformance and all global
+acceptance remain mandatory; neither publisher waits on its subsequent consumer.

@@ -39,6 +39,15 @@ map/action task is [T022](https://github.com/dzackgarza/lean-categories/blob/mai
 **Contract implementer:** [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a08). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.Rings.V0`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_020_rings_v0.py
@@ -46,6 +55,8 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v0.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: ℤ,ℚ,ZMod(n) as objects of Rings (n∈ℕ, including ZMod(0) when selected). For R∈Ob(Rings), k∈ℕ, numeral_{R,k}:1⟶U(R). Negative integer numerals use the selected negation; a numeral is a point of R's carrier, not a host number.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.rings@0`, including `obj.rings.integers`, `obj.rings.rationals`, `obj.rings.integers_mod`, `num.rings`, `op.rings.add`, `op.rings.mul`, `op.rings.neg`, `op.rings.pow`, on each port's complete declared
@@ -67,6 +78,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The declared functors Rings⥤Monoids, Rings⥤AdditiveGroups, Rings⥤AdditiveCommutativeMonoids, Rings⥤Semirings, with actual object and map actions and registered natural comparisons of the carrier routes.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [020-rings T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.rings@0`, including `fun.rings.multiplicative_monoid`, `fun.rings.additive_group`, `fun.rings.additive_commutative_monoid`, `fun.rings.semiring`, `cmp.rings.carrier`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -85,6 +100,10 @@ Paths: leaves.json, README.md, specs/020-rings/tasks.md, :(glob)records/timing/*
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v0.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [020-rings T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T003 Publish and integrate the complete `cat.rings@0`.
   **After:** T001, T002, the exact formal law/release child
@@ -120,6 +139,15 @@ map/action task is [T025](https://github.com/dzackgarza/lean-categories/blob/mai
 **Contract implementer:** [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a10), [A11](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a11), [A12](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a12). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.Rings.V1`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 4: T004
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_020_rings_v1.py
@@ -127,6 +155,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v1.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For R∈Ob(CommutativeRings), n∈ℕ, Polynomial R and Matrix(Fin n,Fin n,R) as actual RingCat objects. Actual constants/variable and induced coefficient morphisms use the selected ring structure.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [020-rings T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.rings@1`, including `obj.rings.polynomials`, `obj.rings.matrices`, on each port's complete declared
@@ -148,6 +180,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For R∈Ob(CommutativeRings), n∈ℕ, Polynomial R and Matrix(Fin n,Fin n,R) as actual RingCat objects. Actual constants/variable and induced coefficient morphisms use the selected ring structure.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [020-rings T002](tasks.md), [020-rings T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.rings@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -166,6 +202,10 @@ Paths: leaves.json, README.md, specs/020-rings/tasks.md, :(glob)records/timing/*
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v1.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 1: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [020-rings T003](tasks.md), [020-rings T005](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T006 Publish and integrate the complete `cat.rings@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
@@ -201,6 +241,15 @@ map/action task is [T028](https://github.com/dzackgarza/lean-categories/blob/mai
 **Contract implementer:** [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a10), [A11](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a11), [A12](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a12), [A13](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a13), [A14](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a14). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.Rings.V2`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 7: T007
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_020_rings_v2.py
@@ -208,6 +257,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v2.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: ℝ,ℂ and MvPolynomial(Fin n,R) as actual ring objects; extend the preceding morphisms to exact algebraic points and admitted multivariate polynomial coefficients, retaining the actual coefficient morphisms.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [020-rings T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T007 Bind the native constructors and primitive computations for
   `cat.rings@2`, including `obj.rings.reals`, `obj.rings.complexes`, `obj.rings.mv_polynomials`, on each port's complete declared
@@ -229,6 +282,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: ℝ,ℂ and MvPolynomial(Fin n,R) as actual ring objects; extend the preceding morphisms to exact algebraic points and admitted multivariate polynomial coefficients, retaining the actual coefficient morphisms.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [020-rings T005](tasks.md), [020-rings T007](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T008 Connect the arrow actions and public continuations for
   `cat.rings@2`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -247,6 +304,10 @@ Paths: leaves.json, README.md, specs/020-rings/tasks.md, :(glob)records/timing/*
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v2.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 2: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [020-rings T006](tasks.md), [020-rings T008](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T009 Publish and integrate the complete `cat.rings@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
@@ -282,6 +343,15 @@ map/action task is [T031](https://github.com/dzackgarza/lean-categories/blob/mai
 **Contract implementer:** [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a10), [A11](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a11), [A12](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a12), [A13](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a13), [A14](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a14), [A15](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a15), [A16](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a16), [A17](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#020-rings-a17). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.Rings.V3`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 10: T010
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_020_rings_v3.py
@@ -289,6 +359,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v3.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For commutative R, PowerSeries R as actual ring object, extend numeral/add/mul/neg/pow on its admitted lazy representations, with selected constant/variable maps.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [020-rings T007](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T010 Bind the native constructors and primitive computations for
   `cat.rings@3`, including `obj.rings.power_series`, on each port's complete declared
@@ -310,6 +384,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For commutative R, PowerSeries R as actual ring object, extend numeral/add/mul/neg/pow on its admitted lazy representations, with selected constant/variable maps.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [020-rings T008](tasks.md), [020-rings T010](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T011 Connect the arrow actions and public continuations for
   `cat.rings@3`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -328,6 +406,10 @@ Paths: leaves.json, README.md, specs/020-rings/tasks.md, :(glob)records/timing/*
 **Exact semantic case to implement:** `tests/public_contracts/test_020_rings_v3.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 3: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [020-rings T009](tasks.md), [020-rings T011](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T012 Publish and integrate the complete `cat.rings@3`.
   **After:** T010, T011 and the complete previous-version release T009, the exact formal law/release child

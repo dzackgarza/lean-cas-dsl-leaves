@@ -37,6 +37,15 @@ map/action task is [T091](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#021-commutative-monoids-a07). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.CommutativeMonoids.V0`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_021_commutative_monoids_v0.py
@@ -44,6 +53,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_021_commutative_monoids_v0.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: Use the selected commutative multiplication for finite products with empty unit.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [021-commutative-monoids T006](tasks.md), [021-commutative-monoids T009](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.commutative_monoids@0`, including `op.monoids.mul`, `op.monoids.one`, `bind.sets.finite_product`, on each port's complete declared
@@ -65,6 +78,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For a commutative monoid structure on a selected M, the corresponding actual CommutativeMonoids object and its functor to Monoids on objects and arrows.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [021-commutative-monoids T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.commutative_monoids@0`, including `fun.commutative_monoids.monoid`, `mor.sets.monoid_power`, `mor.sets.finite_product`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -84,6 +101,10 @@ Paths: leaves.json, README.md, specs/021-commutative-monoids/tasks.md, :(glob)re
 
 Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
 
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [021-commutative-monoids T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T003 Publish and integrate the complete `cat.commutative_monoids@0`.
   **After:** T001, T002, the exact formal law/release child
   [T092](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), and every exact published contract form named
@@ -100,3 +121,149 @@ Run the complete public contract for this exact Version 0: every API row through
   native release alone.
   Provider code uses no protected acceptance fixtures or expected answers;
   missing required computations are repaired at their owner before closure.
+
+## Narrow public interface: selected-folds
+
+**Complete receiving scope:** Finite ordered folds, commutative folds and powers. A separately allocated native
+implementer owns these three tasks; the formal constructor/action/release
+tasks have a separate lean-categories implementer. These tasks complete the
+linked narrow interface and publish its actual revision. They do not mark any
+full category version complete and do not wait for a consuming CAS task.
+
+**Admitted native domain:** Actual lawful finite tables and the admitted selected scalar/vector monoid structures. Ordered lists use monoids/additive monoids; unordered finite-set and occurrence-indexed multiset folds require the declared commutative refinement. Empty inputs are included. Gcd, polynomial, ideal and free-object completion are not prerequisites.
+
+**Exact mathematical source:** [005-catalogue-foundation-and-release T198/T199/T200](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md),
+with the complete [typed values, actions and laws](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/declaration-producers.md#selected-folds). The public
+families include `mor.sets.finite_sum`, `mor.sets.finite_product`, `bind.sets.finite_sum`, `bind.sets.finite_product`, `mor.sets.monoid_power`. Those are mathematical public families; a checked
+derived family is evaluated by the common kernel, not given a synthetic native
+port. Constructor arguments and selected maps are actual public values at
+their checked dependent types. No retained constructor history, ancestor
+payload or representation-specific transport rule is admitted.
+
+The focused selectors below are planned ordinary public-contract tests, using
+feature000's existing route and the published recorder from the first setup
+or invocation. They consume no protected CAS test source or expected answers.
+The linked full typed obligations remain binding beyond these separating cases.
+
+### Unit 4: T004
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_folds.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_folds.py::test_fold_input_admission`.
+
+Admit the finite endomorphism monoid End(Fin2) with actual composition, swap t and constant map c0: evaluating (t∘c0)(0) gives1 whereas (c0∘t)(0) gives0. Use this as the ordered-fold control, and reject its use as an unordered commutative fold. Also admit a commutative finite additive table with zero and test the empty input. Reject a supplied table or identity that violates the required equations.
+
+- [ ] T004 Consume formal005 T198’s actual public finite-table constructor/admission: a selected finite carrier, operation map and identity satisfying the complete associative and two-sided-unit equations, with the additive analogue. Preserve its exact forgetting/operation/identity projections and supplied homomorphism. Bind the already selected native operations and finite input/occurrence representations. A bare set or an operation with no identity does not acquire a monoid structure.
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [005-catalogue-foundation-and-release T198](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [contract001 T029/T032](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+
+### Unit 5: T005
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_folds.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_folds.py::test_ordered_commutative_fold_laws`.
+
+Check fold(l++k)=fold(l)*fold(k), power(a,0)=1 and power(a,n+1)=power(a,n)*a through actual public values, including empty and noncommutative cases. A supplied structure hom must commute with the fold. For the commutative domain, bijectively reindex a finite family and preserve the result; repeat one occurrence and verify multiplicity is retained. A finite-subset binder must evaluate at its actual ambient and input subset, with empty sum/product0/1.
+
+- [ ] T005 Implement the public ordered fold equations fold([])=1 and fold(a::l)=a*fold(l), their additive counterparts, and natural powers. Use the actual selected commutative structure for finite unordered sum/product binders and occurrence folds; do not discard multiplicity. Execute the published derived bodies where grounded in existing primitives; bind only genuine missing primitive computations, not a native functor route or second fold language.
+  **After:** T004, [005-catalogue-foundation-and-release T199](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+
+### Unit 6: T006
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_folds.py, README.md, specs/021-commutative-monoids/tasks.md
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_folds.py::test_fold_publication`.
+
+From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
+
+- [ ] T006 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
+  **After:** T005, [005-catalogue-foundation-and-release T200](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+  **Publication check:** `just test-push` on the actual outgoing revision,
+  followed by the complete fresh-consumer narrow-interface check.
+
+## Narrow public interface: selected-divisibility
+
+**Complete receiving scope:** Normalized gcd on exact scalar and polynomial inputs. A separately allocated native
+implementer owns these three tasks; the formal constructor/action/release
+tasks have a separate lean-categories implementer. These tasks complete the
+linked narrow interface and publish its actual revision. They do not mark any
+full category version complete and do not wait for a consuming CAS task.
+
+**Admitted native domain:** The actual declared normalized-GCD/UFD restriction on Z, Z[x] and K[x] for each admitted exact field K, with its lawful coefficient object and selected polynomial parent. Finite indexed inputs include empty/all-zero families. The general commutative-monoid category alone does not guarantee this operation, and a UFD is not silently given a Bézout ideal comparison.
+
+**Exact mathematical source:** [005-catalogue-foundation-and-release T201/T202/T203](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md),
+with the complete [typed values, actions and laws](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/declaration-producers.md#selected-divisibility). The public
+families include `mor.sets.gcd`. Those are mathematical public families; a checked
+derived family is evaluated by the common kernel, not given a synthetic native
+port. Constructor arguments and selected maps are actual public values at
+their checked dependent types. No retained constructor history, ancestor
+payload or representation-specific transport rule is admitted.
+
+The focused selectors below are planned ordinary public-contract tests, using
+feature000's existing route and the published recorder from the first setup
+or invocation. They consume no protected CAS test source or expected answers.
+The linked full typed obligations remain binding beyond these separating cases.
+
+### Unit 7: T007
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_divisibility.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_divisibility.py::test_gcd_input_contract`.
+
+Construct integer inputs, zero/nonzero polynomials over Z and Q, and a polynomial over an admitted finite exact field through the public input APIs. Verify selected coefficient/parent identities and actual zero polynomial handling. Pass the same-shaped polynomial from a different coefficient parent and require the appropriate explicit coefficient map or rejection; no equality-by-printing conversion is admitted.
+
+- [ ] T007 Consume formal005 T201’s complete public scalar/polynomial input publication, including named integers/rationals, the selected exact field, actual Polynomial(R) object and carrier comparisons, and the normalization/Associates structure. Bind those genuine constructors and the existing Sage ZZ/PolynomialRing native values with exact coefficient maps. Preserve a polynomial and its parent; an arbitrary expression string or unrelated equal-degree value is not that input. This task does not wait for completed Sets@3, a complete Rings version or a factorization programme. The reduction control uses the actual obj.commutative_rings.integers_mod at 2 and mor.commutative_rings.integer_coefficients for q:ℤ→ℤ/2.
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [005-catalogue-foundation-and-release T201](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [contract001 T023/T032](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+
+### Unit 8: T008
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_divisibility.py
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_divisibility.py::test_normalized_gcd_laws`.
+
+Check gcd of an empty family and an all-zero family is0, a negative integer pair has the declared normalized result, and field-polynomial gcd is monic. For (2,x) in Z[x], gcd is1 but the ideal need not be the unit ideal: the actual reduction/evaluation map to F2 kills2 andx and sends1 to1. This public map control and the formal source law exclude the false Bézout comparison without requiring a full ideal solver. Check permitted integer/field PID comparisons at their actual selected maps and retain multiplicity/order-independent family inputs.
+
+- [ ] T008 Use the selected native normalized gcd family, retaining the actual finite input maps into its parent. Check normalized output, divisibility of every input and the universal common-divisor implication at the formal domain; compare the binary integer result with the existing declared specialization. Empty/all-zero input gives0. Normalize nonzero integer polynomials by positive leading coefficient and field polynomials to monic. Invoke a span/ideal generator comparison only under its actual declared Bézout/PID hypothesis. Evaluate the checked public composite φ(p)=Polynomials.evaluationAlong ℤ (ℤ/2) q (p,0)=eval₂ q 0 p through mor.sets.polynomial_selected_evaluation. It has φ(2)=φ(x)=0 and φ(1)=1≠0; this supplies the fixed non-Bézout control without an ideal solver or a new primitive.
+  **After:** T007, [005-catalogue-foundation-and-release T202](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+
+### Unit 9: T009
+
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_divisibility.py, README.md, specs/021-commutative-monoids/tasks.md
+
+**Exact semantic case to implement:** `tests/public_contracts/test_selected_divisibility.py::test_gcd_publication`.
+
+From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
+
+- [ ] T009 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
+  **After:** T008, [005-catalogue-foundation-and-release T203](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
+  **Commit check:** `just test-commit` and the exact focused public selector
+  above. **Acceptance:** the complete typed scope at this task's boundary
+  passes through the actual native program and public binding, with its
+  declared domain and actual returned maps. Existing mathematical claims
+  cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
+  **Publication check:** `just test-push` on the actual outgoing revision,
+  followed by the complete fresh-consumer narrow-interface check.

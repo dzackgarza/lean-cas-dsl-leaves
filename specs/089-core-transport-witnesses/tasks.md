@@ -22,7 +22,7 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 For arbitrary total finite f:X→Y and g:Y→Z built through the public graph API, invoke id_X, f and g∘f on actual public points and check (g∘f)(x)=g(f(x)) with the exact X,Y,Z endpoints. Include X=∅ and a native-produced finite object with no retained DSL initializer. A selected isomorphism must satisfy both inverse equations; a wrong domain of equal cardinality must reject. The generic Arrow public projections must return their actual square component maps. The fixed-coslice boundary and selected-sum fixture are checked in T002 after its sum/cotupling primitives exist.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
 
 - [ ] T001 [US1] Bind finite objects and arbitrary total finite maps to existing
   native routines through the generated public interface. Include empty and
@@ -56,7 +56,7 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 For actual public a:X→Z,b:Y→Z, call [a,b]:S(X,Y)→Z and subsequently evaluate [a,b]∘inl=a and [a,b]∘inr=b. Dually check fst∘⟨c,d⟩=c and snd∘⟨c,d⟩=d for c:W→X,d:W→Y. Exercise both empty-factor cases and nonidentity maps. Repeated parameterized constructions must preserve these equations at the selected endpoints using the public comparisons, without extracting a cone from a carrier.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
 
 - [ ] T002 [US1] Bind singleton, finite coproduct and finite product primitives with
   their actual injections, projections, copairings and pairings, using existing
@@ -95,16 +95,16 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 **Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps`.
 
-Construct Pointed.mk(S(X,1),inr∘star) from the actual previous public results. Its underlying-object and selected-point APIs must return those same typed values up to the declared public comparison. For f:X→Y, assemble h=[inl_Y∘f,inr_Y] by ordinary public composition and copairing calls, check h∘inr_X=inr_Y, and invoke the resulting pointed map. This is direct primitive conformance; execution of the checked S.map/F body is the later common-evaluator acceptance, not this producer's prerequisite. Two distinct marks on one carrier must remain distinct; reject a map that fails its point-preservation equation even when its carrier endpoints fit.
+Construct Pointed.mk(S(X,1),inr(X,1)) from actual previous public results. Its point argument and selected-point accessor have type 1→S(X,1), exactly formal010 T003/T011. For star=id₁ the composite inr∘star is this same global point. The singleton element unitElt is used only in public application. An element-taking realization consumes the formal public equivalence h↦app(h,unitElt), its inverse a↦constant(a), both inverse laws and naturality; it does not relabel an element as a morphism. The public underlying and selected-point APIs return these actual typed values up to their declared public comparisons. For a supplied f:X→Y, assemble h=[inl_Y∘f,inr_Y] by ordinary public composition and copairing, check h∘inr_X=inr_Y, and invoke the resulting pointed map. This is direct primitive conformance; the checked S.map/F body is later common-evaluator acceptance. Two distinct marks on one carrier remain distinct, and a non-point-preserving map is rejected even when its carrier endpoints fit.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
 
 - [ ] T003 [US1] Bind the pointed object/map constructor and guaranteed public
   underlying-carrier, selected-point and underlying-map APIs at the admitted
   finite domain. **After:** T001–T002, formal 010 T003–T005/T008 and the complete
   contract002 T001/T007 signatures/binding. **Acceptance:** the target constructor accepts exactly the public
-  coproduct carrier and injection composed with the public singleton point;
+  coproduct carrier and global point inr(X,1):1→S(X,1);
   different selected marks on one carrier remain distinct;
   maps use the declared point-preservation admission and exact endpoints.
   No class ancestry, defaults or historical constructor fields supply the mark.
@@ -119,7 +119,7 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 Run the same constructor/map cases with the separately implemented labelled CAP path. For each supplied public comparison a:X→X′ and its inverse, check both inverse equations and a_Y∘f=f′∘a_X; for sum and product comparisons check commutation with both injections or projections and the selected point. Include arbitrary labels and an empty carrier. No assertion may derive a comparison from FinSetNC order, native identity, serialization or equal cardinality.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
 
 - [ ] T004 [US2] Bind the independent labelled GAP/CAP FinSets implementation
   selected in `research.md`, using its pinned actual finite maps, singleton,
@@ -149,10 +149,10 @@ Paths: README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/t
 
 **Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_frozen_public_extensions`.
 
-On the unchanged baseline binding, invoke the formal extension diagonal and check fst∘Δ_X=id_X=snd∘Δ_X. Invoke the Arrow(FinPointed) domain action on an actual commuting square and the exact arrowIdentityComparison component, checking its left/right identity maps. The exact-reference cardinality slot succeeds and the unresolved method/functor shared-head control fails before a native call. Canonical old action/component requests fail before dispatch; no new native forwarding port or edit to the frozen primitives is allowed.
+On the unchanged baseline binding, invoke the formal extension diagonal and check fst∘Δ_X=id_X=snd∘Δ_X. Invoke the exact source-composed diagonal D:Arrow(FinPointed)→Arrow(FinPointed): an arrow a:A→B maps to δ_A:A→Ppt(A,A), and a commuting square (u,v) maps to (u,Ppt.map(u,u)); check its square equation and identity/composition through the initial generic public Arrow APIs. Also invoke the exact arrowIdentityComparison component and check its left/right identity maps. Ppt is the selected pointed product, distinct from the finite-set product P. The exact-reference cardinality slot succeeds and the unresolved method/functor shared-head control fails before a native call. Canonical old action/component requests fail before dispatch; no new native forwarding port or edit to the frozen primitives is allowed.
 
 **Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
 
 - [ ] T005 [US2] Complete public-only invocation and return the exact candidate
   revision to the independent cas-dsl integration implementer. Exercise real
@@ -182,24 +182,46 @@ On the unchanged baseline binding, invoke the formal extension diagonal and chec
 
 Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_published_witness_tuple`.
+**Exact semantic cases to implement:**
 
-Re-run all five exact public cases against the published contract and formal revisions with the released native manifest. Verify those are the revisions published for the independent cas-dsl consumer to pin for its full mandatory object/map/composition/continuation acceptance. That global consumer follows this completed native release and is not its prerequisite. Its protected answers are not test inputs here; an unpublished candidate or a successful framing-only peer cannot close this unit.
+- `tests/public_contracts/test_core_transport.py::test_witness_release_candidate`:
+  re-run all five exact owner-local public cases using the actual native
+  candidate with the published contract and formal revisions. Complete its
+  finite object/map/constructor/composition, representation/extension and
+  lifetime conformance before native publication. Record the exact candidate
+  implementation, manifest and upstream tuple. Independent cas-dsl protected
+  answers are not inputs to these public native cases.
+- `tests/public_contracts/test_core_transport.py::test_published_witness_tuple`:
+  after ordinary native publication, a fresh public consumer pins the actual
+  published native manifest/revision and the same contract/formal tuple,
+  verifies their identity with the qualified candidate, and repeats all five
+  public cases. An unpublished candidate or a framing-only peer cannot close
+  this publication check. The complete independent cas-dsl C01–C14 consumer
+  follows this native release; its completion is not a prerequisite here.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
-**Milestone push check:** `just test-push`; T006 also requires the full named consumer acceptance.
+**Commit check:** `just test-commit` and
+`pytest tests/public_contracts/test_core_transport.py::test_witness_release_candidate`
+through the repository's actual selected native environment.
+**Milestone push check:** `just test-push`, then
+`pytest tests/public_contracts/test_core_transport.py::test_published_witness_tuple`
+against the actual published revision in that environment.
 
-- [ ] T006 [US3] Publish the exact admitted witness restriction and compatible
-  native implementation revision with formal 010 T012 and contract 002 T006.
-  **After:** T001–T005, published contract 002 T006 and successful candidate execution; the published
-  contract 002 T006 is a strict prerequisite of this publication.
-  **Acceptance:** the fresh public consumer pins the tested tuple and completes
-  the entire owner-local finite object/map/constructor/composition and lifetime
-  conformance, then publish that exact native revision. Cas-dsl T172 consumes
-  it and separately completes the unchanged independent global acceptance;
-  this producer does not wait on T172. No full existing category version is
-  advertised on skeleton evidence. **Consumer:** cas-dsl T172. Subsequent full-version work starts only after
-  that core gate.
+- [ ] T006 [US3] Complete the native candidate conformance, publish the exact
+  admitted witness restriction and compatible implementation revision, then
+  complete the fresh published-tuple check above. Use formal010 T012 and
+  published contract002 T006.
+  **After:** T001–T005, published contract002 T006 and successful candidate
+  execution. Contract publication is a strict prerequisite of this native
+  publication; the native task never waits for cas-dsl T172.
+  **Acceptance:** both exact cases pass at their stated boundaries, with the
+  entire owner-local finite object/map/constructor/composition and lifetime
+  conformance preserved. The published implementation/manifest is the tested
+  candidate and uses the exact published upstream tuple. The separate cas-dsl
+  T172 implementer pins it and completes every unchanged independent global
+  acceptance. No full existing category version is advertised on skeleton
+  evidence. **Consumer:** cas-dsl T172; subsequent full-version mathematics
+  starts only after that gate.
+
 
 ## Exact external tasks
 

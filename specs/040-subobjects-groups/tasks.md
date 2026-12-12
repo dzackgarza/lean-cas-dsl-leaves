@@ -37,6 +37,15 @@ map/action task is [T121](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a07). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.SubobjectsGroups.V0`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_040_subobjects_groups_v0.py
@@ -44,6 +53,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_040_subobjects_groups_v0.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For G∈Ob(Groups), X∈Ob(Sets), action homomorphism ρ:G⟶_Groups Sym(X) (the group Equiv.Perm X) and x:1⟶X, stabilizer is the subgroup object ({g∈G:ρ(g)(x)=x}↪G), with its actual ambient.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [001-sets T027](../001-sets/tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.subobjects_groups@0`, including `obj.subgroups.subgroup`, `obj.subgroups.alternating`, `obj.subgroups.kernel`, `obj.subgroups.center`, `obj.subgroups.action_stabilizer`, `meth.inclusion`, `prop.is_abelian`, `prop.is_commutative`, `prop.is_finite`, `meth.cardinality`, on each port's complete declared
@@ -65,6 +78,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For G∈Ob(Groups) and H:Subgroup G, the mono-arrow (H↪G)∈Ob(Subobjects(Groups)). Alternating(n)=(Alt(Fin n)↪Sym(Fin n)), kernel(f)=(ker f↪G), center(G)=(Z(G)↪G) for f:G⟶H, are the actual subgroup objects.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [040-subobjects-groups T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.subobjects_groups@0`, including `fun.subobjects_groups.domain`, `fun.subobjects_groups.inclusion`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -83,6 +100,10 @@ Paths: leaves.json, README.md, specs/040-subobjects-groups/tasks.md, :(glob)reco
 **Exact semantic case to implement:** `tests/public_contracts/test_040_subobjects_groups_v0.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [040-subobjects-groups T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T003 Publish and integrate the complete `cat.subobjects_groups@0`.
   **After:** T001, T002, the exact formal law/release child
@@ -116,6 +137,15 @@ map/action task is [T124](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a10), [A11](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#040-subobjects-groups-a11). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.SubobjectsGroups.V1`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 4: T004
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_040_subobjects_groups_v1.py
@@ -123,6 +153,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_040_subobjects_groups_v1.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For the admitted finite discriminant or supported integral group action, compute the actual stabilizer, transporter and selected conjugate inclusion; preserve the chosen ambient group and map.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [001-sets T027](../001-sets/tasks.md), [040-subobjects-groups T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.subobjects_groups@1`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -144,6 +178,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For the admitted research group map, take subgroup image and preimage with actual restriction and inclusion maps. Index is the cardinal of the coset set; quotient group requires normality.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [040-subobjects-groups T002](tasks.md), [040-subobjects-groups T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.subobjects_groups@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -162,6 +200,10 @@ Paths: leaves.json, README.md, specs/040-subobjects-groups/tasks.md, :(glob)reco
 **Exact semantic case to implement:** `tests/public_contracts/test_040_subobjects_groups_v1.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 1: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [040-subobjects-groups T003](tasks.md), [040-subobjects-groups T005](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T006 Publish and integrate the complete `cat.subobjects_groups@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child

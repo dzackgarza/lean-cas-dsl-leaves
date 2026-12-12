@@ -37,6 +37,15 @@ map/action task is [T076](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a05). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V0`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_033_arrows_bilin_module_v0.py
@@ -44,6 +53,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v0.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For f:B⟶_BilinModule(R,W)C, Arrow.mk f is an object of Arr(BilinModule(R,W)); a morphism is the actual square (a,b) with g∘a=b∘f.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [025-modules-r T015](../025-modules-r/tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.arrows_bilin_module@0`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -65,6 +78,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For the selected forget functor U:C⥤D, B∈Ob(C) and mono i:K↪U(B) in D, the declared lift computation yields B'∈Ob(C), j:B'⟶_C B, s:U(B')⟶_D K and t:K⟶_D U(B'), with inverse equations and U(j)=i∘s. For Y∈Ob(C), g:U(Y)⟶K, f:Y⟶B, U(f)=i∘g, return h:Y⟶_C B' satisfying s∘U(h)=g and j∘h=f. Use the actual selected lift.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.arrows_bilin_module@0`, including `fun.bilin_module.forget`, `fun.bilin_module.fixed_value`, `lift.bilin_module.restrict`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -83,6 +100,10 @@ Paths: leaves.json, README.md, specs/033-arrows-bilin-module/tasks.md, :(glob)re
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v0.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 0: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T003 Publish and integrate the complete `cat.arrows_bilin_module@0`.
   **After:** T001, T002, the exact formal law/release child
@@ -116,6 +137,15 @@ map/action task is [T079](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a10). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V1`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 4: T004
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_033_arrows_bilin_module_v1.py
@@ -123,6 +153,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v1.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: Extend the same arrow objects, square and functor actions to full composed lifts and integral carrier/value domains.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [025-modules-r T015](../025-modules-r/tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md), [033-arrows-bilin-module T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.arrows_bilin_module@1`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -144,6 +178,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: Arr(ChangeValue_α):Arr(BilinModule(R,W))⥤Arr(BilinModule(R,W')); Arr(BaseChange_q):Arr(BilinModule(R,W))⥤Arr(BilinModule(S,S⊗_R W)), on actual arrows and commutative squares.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T002](tasks.md), [033-arrows-bilin-module T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.arrows_bilin_module@1`, including `fun.bilin_module.change_value`, `lift.bilin_module.change_value_restriction`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -162,6 +200,10 @@ Paths: leaves.json, README.md, specs/033-arrows-bilin-module/tasks.md, :(glob)re
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v1.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 1: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T003](tasks.md), [033-arrows-bilin-module T005](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T006 Publish and integrate the complete `cat.arrows_bilin_module@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
@@ -195,6 +237,15 @@ map/action task is [T082](https://github.com/dzackgarza/lean-categories/blob/mai
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
+**Fixed typed public obligations:** [A01](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a01), [A02](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a02), [A03](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a03), [A04](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a04), [A05](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a05), [A06](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a06), [A07](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a07), [A08](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a08), [A09](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a09), [A10](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a10), [A11](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md#033-arrows-bilin-module-a11). These are the actual fixed
+value/input, action and law statements for this complete version, at
+`CasCatalogue.CategoryVersionChecks.ArrowsBilinModule.V2`. Each row
+binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
+The three ordinary native selectors below must check those clauses through
+the public binding on every port's declared admitted inputs; the displayed
+separating examples do not replace the remaining rows. The mathematical
+statements and exact parameter types stay at the linked formal owner.
+
 ### Unit 7: T007
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_033_arrows_bilin_module_v2.py
@@ -202,6 +253,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v2.py::test_constructor_contract`.
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: Extend the same actual formed image, underlying kernel restriction and descended quotient maps to the integral formed domains of BilinModule@2, with the original isotropic-reduction and sublattice continuations.
+
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Actual public input prerequisites:** [025-modules-r T015](../025-modules-r/tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md), [033-arrows-bilin-module T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T007 Bind the native constructors and primitive computations for
   `cat.arrows_bilin_module@2`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -223,6 +278,10 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: Extend the same actual formed image, underlying kernel restriction and descended quotient maps to the integral formed domains of BilinModule@2, with the original isotropic-reduction and sublattice continuations.
 
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T005](tasks.md), [033-arrows-bilin-module T007](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+
 - [ ] T008 Connect the arrow actions and public continuations for
   `cat.arrows_bilin_module@2`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
@@ -241,6 +300,10 @@ Paths: leaves.json, README.md, specs/033-arrows-bilin-module/tasks.md, :(glob)re
 **Exact semantic case to implement:** `tests/public_contracts/test_033_arrows_bilin_module_v2.py::test_version_contract`.
 
 Run the complete public contract for this exact Version 2: every API row through that version on its own declared admitted inputs, and every explicit extension of those inputs in this version. Reuse the two exact constructor/arrow cases above and execute each additional required result field and continuation from the linked version. Check every advertised constructor, operation and returned arrow through the actual registered program on the pinned formal/contract/native tuple. Prior finite-only ports remain finite-only unless their source requirements explicitly extend them. This public conformance check is separate from the named cas-dsl consumer's protected full mathematical acceptance. That consumer pins this completed native release and must pass its unchanged acceptance before the global version is complete; its completion is not a prerequisite to this producer.
+
+**Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
+
+**Actual public input prerequisites:** [033-arrows-bilin-module T006](tasks.md), [033-arrows-bilin-module T008](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
 
 - [ ] T009 Publish and integrate the complete `cat.arrows_bilin_module@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
