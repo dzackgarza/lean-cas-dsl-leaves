@@ -1,6 +1,6 @@
 # Category implementation specifications
 
-Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit.
+Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
 
 ## Selecting a version
 
