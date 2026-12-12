@@ -41,6 +41,17 @@ public binding. A target constructor consumes the outputs of public source
 operations with their actual dependent types. A newly returned native value
 must support those same operations without retaining its DSL initialization.
 
+The public sum S(X,Y), its injections and its copairing are selected by their
+parameters. The map S.map(f,g) is the declared copairing of the two target
+injections composed with f and g. F(f) obtains X/X' from f's public endpoints
+and uses S.map(f,id_1); it does not extract sum injections from F(X). The
+product P(X,Y), projections and pairing follow the same parameterized rule.
+A pointed product starts from the public underlying objects and selected
+points, not a supposed product-cone accessor on an arbitrary pointed carrier.
+Repeated calls must preserve exact declared endpoints through the formal
+owner's public comparisons, including for the second representation. No
+initialization cache or equality of opaque handles establishes that comparison.
+
 The existing `backends/sage_set_limits.py`, `backends/sage_backend.py`,
 `backends/sage_fin_rev.py`, `backends/wire.py` and manifest are reuse points,
 not authority to preserve obsolete descriptor evaluation. Sets research already
