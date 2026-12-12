@@ -1,6 +1,6 @@
 # Torsors for a selected group
 
-[Concrete implementation tasks](tasks.md) decompose every version below into
+The [concrete implementation tasks](tasks.md) must decompose every version below into
 native construction, arrow/continuation and complete-version publication work.
 Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
 The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate

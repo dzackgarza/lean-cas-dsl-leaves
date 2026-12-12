@@ -23,8 +23,10 @@ and its [concrete tasks](specs/089-core-transport-witnesses/tasks.md), together
 with the generic kernel and the formal/contract owners. This minimal native
 domain proves constructor-bearing public-API transport. All full category
 versions below are scheduled after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
-Each category now has its own tasks.md with exact version domains, native
-construction work, map/continuation work, dependencies and release acceptance.
+Each category must receive its own tasks.md at the following planning gate,
+with exact version domains, native construction work, map/continuation work,
+dependencies and release acceptance. These specification-stage requirements
+do not assert that those task files already exist.
 
 A functor obtains target-constructor inputs only by composing APIs guaranteed
 on its source domain. Leaves provide primitive native operations; no ancestor

@@ -145,8 +145,9 @@ no precomputed fixture or private enumeration defines them.
 
 This feature names the complete **core witness domain** explicitly. It does
 not register or claim completion of any broader existing category version.
-All original obligations in the 88 category specs remain required and have
-owner-local `tasks.md` files. Those complete-version tasks wait for cas-dsl
+All original obligations in the 88 category specs remain required and must
+receive owner-local `tasks.md` decompositions at the following planning gate.
+Those complete-version tasks wait for cas-dsl
 T172, then follow the actual mathematical dependencies and milestone order.
 Do not advertise Sets@1 or PointedSets@0 complete merely because the witness
 has their primitive constructors. Publish the exact checked computational
@@ -157,6 +158,9 @@ The native implementer receives accepted mathematical interfaces, the public
 contract and native documentation. Independent answer expectations and the
 acceptance implementation stay with cas-dsl. Review may inspect both after
 implementation; provider code must never be written from protected fixtures.
+Cas-dsl T161 must fix the independent literal C01–C09/C13–C14 source before
+the affected native implementation begins. That source's existence and fixed
+revision are a prerequisite, not an input granted to the leaf implementer.
 
 
 ## Success Criteria

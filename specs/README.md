@@ -10,8 +10,8 @@ The first scheduled implementation is [089-core-transport-witnesses](089-core-tr
 with its [tasks](089-core-transport-witnesses/tasks.md). It proves the common
 mechanism using a deliberately bounded native domain. Complete the core gate
 [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before implementing the full
-category versions below. Each of the 88 category directories has a tasks.md
-decomposition of every version, with the separate receiving implementer,
+category versions below. Each of the 88 category directories must receive a tasks.md
+decomposition of every version at the following native planning gate, with the separate receiving implementer,
 mathematical dependencies, constructor/primitive task, arrow/continuation task
 and complete-version publication task. The version's whole original API remains
 binding. Skeleton execution never closes a full-version task.
@@ -392,7 +392,16 @@ cache or transport packet fills an absent source API. Public selected objects,
 points and maps are ordinary typed results. A wholly formal or derived
 interface introduces no artificial provider; use its existing primitive path.
 
-Every version includes all earlier signatures on the full new domain.
+A later version retains each previously published port on its declared
+admitted input domain and adds only the per-port domain extensions explicitly
+required by that version. A newly admitted carrier does not automatically
+enlarge every earlier port's domain. A functor F:C→D may call a public
+operation only when that operation's declared preconditions hold for every
+admitted input in C; otherwise its source must be restricted to the
+corresponding declared subcategory. Retaining a finite-only port does not
+make it guaranteed on a larger source, and a partial-method fallback cannot
+establish whole-source transport.
+
 Neighboring mathematical interfaces can co-develop compatible candidates;
 finish their actually used prerequisites, not unrelated entire libraries.
 Native construction, arrow action and publication are separate implementation
@@ -404,9 +413,10 @@ neither reads protected expectations nor imports their fixtures.
 
 ## Concrete owner task index
 
-Each version has three implementation children: native constructors/primitives,
+Each version requires three implementation children: native constructors/primitives,
 arrow actions and public continuations, then complete-version publication.
-The linked files contain the exact domains and parent/formal task IDs. All
+The linked task files must contain the exact domains and parent/formal task IDs
+before the planning contribution is published. All
 full-version work waits for the core gate; feature 089 is the sole minimal
 native witness exception. Feature 000 T001/T002/T004 supply its focused
 invocation, staged/outgoing hooks and current-core CI; independent feedback
