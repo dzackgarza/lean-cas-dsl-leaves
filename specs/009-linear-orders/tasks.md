@@ -61,11 +61,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For n∈ℕ, FinOrder(n),ReverseFinOrder(n)∈Ob(LinearOrders), the actual Fin(n) with its usual order and with the dual order.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Fixed constructor/admission control:** On labels{0,1,2}, construct the chosen order2<0<1 and its dual on the same carrier. Reject the partial order with0,1 incomparable as a linear order. The empty relation on the empty carrier is total.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_009_linear_orders_v0.py::test_working_constructor`. Construct the named ordinary Fin(3) order from the admitted domain. Invoke returned≤ and< at(0,2):both True, retaining actual Fin3. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 **Actual public input prerequisites:** [001-sets T027](../001-sets/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -88,13 +90,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The covariant order-dual functor LinOrd→LinOrd reverses the selected order and leaves the underlying map direction and function unchanged. Use its actual inverse equivalence, with unit Id→dual∘dual and inverse component, and compatibility with the forgetful functor. The registered carrier natural isomorphism compares LinearOrders→PartialOrders→Sets with LinearOrders→Sets, including actual inverse components and naturality for every map. No general product of linear orders is required: two two-element chains have no product in LinOrd.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [009-linear-orders T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** The map to0<1 sending2,0↦0 and1↦1 is weakly monotone but not strictly monotone. Its underlying function is unchanged when both orders are dualized. Check dual² comparisons on all points, nonidentity composition, and both weak/strict relations at their exact public owners.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_009_linear_orders_v0.py::test_working_action`. On the supplied selected source order2<0<1, apply the underlying-function action to the admitted monotone map f(2)=f(0)=0,f(1)=1 into0<1. Retain its actual value at0, namely0, and apply the target ranking, obtaining0. The original full non-strict/strict controls remain unchanged. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.linear_orders@0`, including `fun.linear_orders.to_partial_orders`, `fun.linear_orders.forget`, `cmp.linear_orders.carrier`, `cmp.linear_orders.double_dual`. Use source public API results as
@@ -120,16 +124,18 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Fixed full release control:** Complete every selected Fin(n), reversal, forgetful and relation-family comparison without inferring a relation from numeric label order or evaluated agreement alone.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_009_linear_orders_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_009_linear_orders_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_009_linear_orders_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_009_linear_orders_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_009_linear_orders_v0.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Construct the named ordinary Fin(3) order from the admitted domain. Invoke returned≤ and< at(0,2):both True, retaining actual Fin3. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `cat.linear_orders@0`.
   **After:** T001, T002, the exact formal law/release child
   [T059](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T016.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -177,13 +183,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [001-sets T007](../001-sets/tasks.md), [009-linear-orders T001](tasks.md), [009-linear-orders T009](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** Use-3,0,5 in ZZ,1/3 and2/5 in QQ and the positively selected algebraic root of x²-2 through its actual public point producer. Require1<s<2, with the selected rational inclusion explicit. Reject a nonreal complex point at the real-order boundary.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_009_linear_orders_v1.py::test_working_constructor`. Request the named rational linear-order object and its actual point 1/3; retain that point and compare it with 2/5 in the same order, obtaining True for 1/3 < 2/5 by 5 < 6 after multiplying by 15. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.linear_orders@1`, including `obj.linear_orders.naturals`, `obj.linear_orders.integers`, `obj.linear_orders.rationals`, `obj.linear_orders.reals`, on each port's complete declared
@@ -204,13 +212,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The selected ordered ℕ,ℤ,ℚ,ℝ are objects of LinearOrders. Extend le_L,lt_L and the two forgetful actions to their admitted exact points.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [009-linear-orders T002](tasks.md), [009-linear-orders T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** For ε=2^-80, exact comparisons distinguish s-ε<s<s+ε. Invoke scalar inclusion and dual-order maps and check the relation/carrier comparisons at the same points. Validate the returned approximation's strict bound against s; decimal tolerance is not an equality/order oracle.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_009_linear_orders_v1.py::test_working_action`. Request the supplied dual-order map on the selected QQ order and apply it to 1/3. Retain the returned point in the dual parent; comparison with the image of 2/5 gives image(2/5) <_dual image(1/3), with underlying scalar 1/3 unchanged. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.linear_orders@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
@@ -236,16 +246,18 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Fixed full release control:** Retain all N/Z/Q/exact-real and approximation clauses at their admitted domains, with actual selected inclusions. The native comparison source must justify exactification on undecided finite intervals rather than silently return an approximate answer.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_009_linear_orders_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_009_linear_orders_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_009_linear_orders_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_009_linear_orders_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_009_linear_orders_v1.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Request the named rational linear-order object and its actual point 1/3; retain that point and compare it with 2/5 in the same order, obtaining True for 1/3 < 2/5 by 5 < 6 after multiplying by 15. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_009_linear_orders_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T006 Publish and integrate the complete `cat.linear_orders@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
   [T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T085.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 1 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -297,7 +309,9 @@ nonproof inputs. No proof packet, Option codec or new contract form is needed.
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_real_order.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_isolating_input_admission` on the prepared tuple, through the existing `just test-commit` gate.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_real_order.py::test_working_constructor`. With the actual public polynomial x²−2 and rational bounds1,2 prepared, make one Isolates admission request for that triple. Apply the public total root map to the returned admitted point as its dependent continuation; the resulting actual real s lies strictly between1 and2 and satisfies s²=2. No AA packet or new composite native port is a public argument. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [021-commutative-monoids T007](../021-commutative-monoids/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -333,11 +347,15 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_rea
   Every constructor/admission clause and ordered public/native
   interpretation works on the complete declared exact domain.
 
+**Preserved complete unit check:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_isolating_input_admission` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 8: T008
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_real_order.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_exact_root_order_and_nonnegative_maps`, selected by `just test-commit`.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_real_order.py::test_working_action`. With that actual real s and ε=1/2^80 prepared, invoke the selected real-order comparison s−ε<s once and require true. The same actual selected scalar parent and typed points are retained. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [009-linear-orders T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -365,11 +383,15 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_rea
   equality of different admitted presentations. No root history travels
   with a returned real point.
 
+**Preserved complete unit check:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_exact_root_order_and_nonnegative_maps` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 9: T009
 
 Paths: leaves.json, README.md, specs/009-linear-orders/tasks.md, tests/public_contracts/test_selected_real_order.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_real_order_tuple_identity`, selected by `just test-commit`; it checks this candidate's actual revisions, generated interfaces and completed component qualifications, without rerunning them.
+**Actual native release working case:** `tests/public_contracts/test_selected_real_order.py::test_working_constructor`. With the actual public polynomial x²−2 and rational bounds1,2 prepared, make one Isolates admission request for that triple. Apply the public total root map to the returned admitted point as its dependent continuation; the resulting actual real s lies strictly between1 and2 and satisfies s²=2. No AA packet or new composite native port is a public argument. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
+
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [009-linear-orders T008](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -385,3 +407,5 @@ Paths: leaves.json, README.md, specs/009-linear-orders/tasks.md, tests/public_co
   behavior. Deliver it to Metric083 constructor/action/release
   consumers without waiting for those consumers. The complete
   strict-ball receiver cases at083 preserve their separate acceptance.
+
+**Preserved complete release identity check:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_real_order.py::test_real_order_tuple_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.

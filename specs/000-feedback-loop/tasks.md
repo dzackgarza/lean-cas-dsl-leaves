@@ -12,7 +12,7 @@ full-profile integration without a prerequisite on their own future consumers.
 
 Paths: justfile, backends/engine_python.py, leaves.json, tests/conftest.py, tests/test_feedback_invocation.py, :(glob)specs/000-feedback-loop/**, :(glob)records/timing/**
 
-**Focused working-step command before the adapter exists:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/test_feedback_invocation.py --case test_manifest_argv_explicit_selection --timeout 60` on the actual prepared tuple; thereafter `just test-file backends/sage_set_limits.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection`. The existing commit gate selects this case only.
+**Focused working-step command before the adapter exists:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/test_feedback_invocation.py --case test_manifest_argv_explicit_selection --timeout 60` on the actual prepared tuple; thereafter `just test-file backends/sage_set_limits.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection`. Before T002 publishes the focused hook integration, run this shared command directly and preserve the unchanged then-existing normal commit gate. After T002, that gate selects this exact case.
 
 - [ ] T001 Publish the complete local focused/launch capability with exact
   grammar `just test-file BACKEND_FILE TEST_FILE::EXACT_CASE`. Reuse the
@@ -43,11 +43,14 @@ Paths: justfile, backends/engine_python.py, leaves.json, tests/conftest.py, test
   executable, Python without Sage and an exit0 process that never serves
   reject. Record actual executable/argv, engine path/version and process
   identity. No installation or engine build occurs inside a focused check.
-  **Fixed working control:** the prepared modular launch preserves a
-  two-argument manifest vector including an argument containing spaces;
-  an invalid explicit engine choice fails without trying the prepared
-  ambient candidate. Drive the actual public port through the generated
-  binding. The other advertised forms and timeout/error cases are mandatory
+  **Fixed working control:** one prepared modular launch with an explicit
+  valid engine path preserves the two ordered manifest arguments, including
+  an argument containing spaces. Invoke its actual registered finite-map
+  composition from089 T001 once and apply the retained map at α,
+  requiring s at its actual selected codomain; preserve the exact
+  executable/argv and mathematical endpoint/result.
+  Invalid explicit selection without ambient fallback is a separate
+  mandatory full-capability control. The other advertised forms and timeout/error cases are mandatory
   at the complete capability milestone, not silently dropped to fit this
   focused case.
   **Complete local feedback acceptance:** deliberately break the native
@@ -75,7 +78,11 @@ Paths: justfile, backends/engine_python.py, leaves.json, tests/conftest.py, test
 
 Paths: justfile, tests/test_feedback_hooks.py, :(glob)specs/000-feedback-loop/**, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/test_feedback_hooks.py::test_index_is_the_test_input`, selected by `just test-commit` without setup/build.
+**Single-request working case to implement:** `tests/test_feedback_hooks.py::test_staged_broken_binding_is_selected`. Preparation supplies an isolated index with the selected broken native binding and a correct working-tree copy; that isolated fixture maps the changed backend to089 T001's actual test_finite_map_composition case. Invoke the actual staged hook once and require the selected native case to fail at that index revision; do not run a second corrected revision inside this working case.
+
+**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/test_feedback_hooks.py::test_staged_broken_binding_is_selected`, selected by `just test-commit` after this unit's hook integration exists, without setup/build.
+
+**Complete hook milestone:** the entire `tests/test_feedback_hooks.py::test_index_is_the_test_input` staged-broken/staged-correct/outgoing matrix below remains mandatory.
 
 - [ ] T002 Apply the existing shared index/outgoing-ref hook input contract
   to `test-commit` and `test-push`. **After:** T001's complete native
@@ -92,11 +99,38 @@ Paths: justfile, tests/test_feedback_hooks.py, :(glob)specs/000-feedback-loop/**
   the actual outgoing revision. **Consumers:** CAS T171 and laterT056.
   This complete core engineering task does not wait for T172.
 
-### Unit 3: T003
+### Unit 3: T004
+
+Paths: .github/workflows/ci.yml, justfile, :(glob)tests/**, :(glob)specs/000-feedback-loop/**, :(glob)records/timing/**
+
+**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map`, selected by `just test-commit` on the prepared tuple. Reuse089 T003's single admitted swap between the prepared a-marked and b-marked two-point objects; invoke its retained underlying map at a and require b at the exact target. The complete `tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps` matrix and clean CI run remain mandatory milestones.
+
+- [ ] T004 Complete current-core real native CI using the same selector
+  and actual staged/outgoing input contract. **After:** T001/T002,089
+  T001–T003 and contract002 T003's real compatible conformance.
+  Preparation is outside focused checks and observed from its actual start.
+  **Acceptance:** clean CI exercises the actual registered interpreter,
+  generated primitive signatures, finite constructors and later returned
+  maps, while separately naming syntax/manifest/hygiene checks. Empty or
+  ambiguous selectors fail; the deliberately wrong binding is red and its
+  correction green on unchanged admitted inputs. Missing interpreter is an
+  environment failure. Run the same generic harness on the completed core
+  tuple without representation-specific answer logic or old-leaf changes
+  for extensions. Keep complete output, scope, tested revision, actual
+  status, elapsed time and shared normalized history. `just test-push`
+  and the actual outgoing-revision CI run qualify the milestone.
+  **Consumer:** CAS T171; T003 reuses this CI and retains its broader
+  all-profile obligation. Neither T172 nor fullQC010 is an entry condition.
+
+### Unit 4: T003
 
 Paths: .github/workflows/ci.yml, justfile, tests/conftest.py, tests/test_feedback_history.py, :(glob)specs/000-feedback-loop/**, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/test_feedback_history.py::test_current_history_tuple_identity`, selected by `just test-commit`; it checks actual compatible producer/context/publication identity and one existing record without running the complete history matrix.
+**Single-request working case to implement:** `tests/test_feedback_history.py::test_current_native_call_history`. On the prepared current public tuple, invoke the registered finite-map composition from089 T001 once and apply its retained map at the supplied point α, requiring s at the exact codomain. Read that same call's real start/terminal/context through the released reader; no stored metadata record substitutes for the native invocation.
+
+**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/test_feedback_history.py::test_current_native_call_history`, selected by `just test-commit`.
+
+**Complete history milestone:** the full `tests/test_feedback_history.py::test_current_history_tuple_identity` check and complete two-revision/publication/history matrix remain mandatory.
 
 - [ ] T003 Complete the original FR005–FR007 CI/recipe/timing integration.
   **After:** T002, T004's actual current-core CI,
@@ -123,26 +157,3 @@ Paths: .github/workflows/ci.yml, justfile, tests/conftest.py, tests/test_feedbac
   run/history qualification, outside focused hooks. **Consumer:** CAS T056
   full delivery integration after the core, with exact producer revisions.
   ai#84 remains observed policy evidence, not an external task substitute.
-
-### Unit 4: T004
-
-Paths: .github/workflows/ci.yml, justfile, :(glob)tests/**, :(glob)specs/000-feedback-loop/**, :(glob)records/timing/**
-
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps`, selected by `just test-commit` on the prepared tuple. The complete clean CI run is a milestone, not this edit check.
-
-- [ ] T004 Complete current-core real native CI using the same selector
-  and actual staged/outgoing input contract. **After:** T001/T002,089
-  T001–T003 and contract002 T003's real compatible conformance.
-  Preparation is outside focused checks and observed from its actual start.
-  **Acceptance:** clean CI exercises the actual registered interpreter,
-  generated primitive signatures, finite constructors and later returned
-  maps, while separately naming syntax/manifest/hygiene checks. Empty or
-  ambiguous selectors fail; the deliberately wrong binding is red and its
-  correction green on unchanged admitted inputs. Missing interpreter is an
-  environment failure. Run the same generic harness on the completed core
-  tuple without representation-specific answer logic or old-leaf changes
-  for extensions. Keep complete output, scope, tested revision, actual
-  status, elapsed time and shared normalized history. `just test-push`
-  and the actual outgoing-revision CI run qualify the milestone.
-  **Consumer:** CAS T171; T003 reuses this CI and retains its broader
-  all-profile obligation. Neither T172 nor fullQC010 is an entry condition.

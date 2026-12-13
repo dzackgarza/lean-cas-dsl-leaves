@@ -171,7 +171,13 @@ uses the released outer command recorder. Full000 T001 then supplies
 and qualifies manifest executable/ordered argv and explicit interpreter
 selection using the actual initial T001 port and contract002 T007. It does
 not wait for002 T003 or CAS T162. T002/T003 may use the direct shared route
-while that adapter develops. CAS T162 joins their complete candidate ports,
+while that adapter develops. Before000 T002 publishes the actual focused
+hook integration, run those explicit shared checks and the unchanged
+then-existing normal commit/hygiene gates; the initial089 T001 producer
+cannot require its own future000 T001/T002 consumer. After000 T002, the
+normal commit gate selects the same exact cases. Feature000 executes
+T001, T002, T004, then the complete later T003, preserving every task ID
+and full scope. CAS T162 joins their complete candidate ports,
 contract conformance and000 T001 invocation capability. Full issue10
 consumer closure also requires the actual later CAS T173 and Notebook002
 T001 installed-kernel results; neither delays its own native producer.
@@ -182,9 +188,16 @@ the complete admitted finite interface, as required by the existing
 finite graph application and the selected sum/product leg/mediator equations
 from the chosen Sage/CAP operations and actual public comparisons; labels,
 internal iteration order or the displayed finite examples are not that proof.
-The release working check is only `test_witness_tuple_identity`. Full
-`test_witness_release_candidate` and fresh published-tuple repetition remain
-mandatory publication milestones outside focused hooks.
+The release working check repeats the actual registered
+`test_finite_map_composition` request and its retained-map continuation on
+the candidate tuple, and on the published tuple after publication.
+`test_witness_tuple_identity`, full `test_witness_release_candidate` and
+fresh published-tuple repetition remain mandatory publication milestones
+outside focused hooks; metadata identity does not substitute for native
+execution. Every ordinary version and selected-interface release uses
+that same boundary: one fixed native request for working feedback, with
+all original domain/admission/comparison and publication checks retained
+at the complete milestone.
 
 Two further complete post-core inputs are [009 T007–T009](../009-linear-orders/tasks.md)
 for exact real/NNReal/root admission and [025 T016–T018](../025-modules-r/tasks.md)
@@ -211,8 +224,11 @@ prerequisites. The task graph preserves their phase rather than turning every
 mathematical category link into a whole-version release dependency. Each
 ordinary native version still owes all its fixed formal A-row obligations,
 the full native algorithm/binding argument and complete publication acceptance.
-T004's working check is the one CAP comparison square; T005's is the one
-Arrow diagonal square. Their complete representation and extension matrices
+T004's working check applies the actual CAP map at its fixed comparison
+point and uses the returned point in the prepared target identity map.
+T005's working check calls the qualified generic square left-component
+port and invokes its returned map; the derived Arrow diagonal square
+remains at the full extension milestone. Their complete representation and extension matrices
 remain mandatory milestones, as does T006's full pre-publication qualification.
 
 The exact focused cases in T001–T005 select one genuine registered primitive and its returned-value continuation, as the sole feedback specification requires. The complete finite-map, selected-sum/product, pointed, representation and frozen-extension cases remain mandatory unit/release milestones. In particular, the derived Arrow diagonal runs through the common evaluator at that milestone; the focused leaf check uses its already qualified generic square-component port and introduces no derived forwarding port.

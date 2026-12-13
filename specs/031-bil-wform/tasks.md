@@ -61,13 +61,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For commutative R, M,W∈Ob(Mod_R), b∈B_R(M,M;W)=M→ₗ[R]M→ₗ[R]W (the actual bilinear-map set), formed(R,M,W,b)∈Ob(BilWForm(R)) with pairing induced by the tensor-product lift. Carrier:BilWForm(R)⥤Mod_R on actual formed objects and arrows.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [025-modules-r T012](../025-modules-r/tasks.md), [025-modules-r T018](../025-modules-r/tasks.md), [031-bil-wform T012](tasks.md), [048-quotients-modules-r T001](../048-quotients-modules-r/tasks.md), [048-quotients-modules-r T002](../048-quotients-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** On M=Q²,W=Q² let b(x,y)=(x1*y2,2*x2*y1). Require b((1,3),(2,5))=(5,12), reverse=(6,10) and q(1,3)=(3,6). Reject a nonlinear supplied point as bilinear.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_031_bil_wform_v0.py::test_working_constructor`. Admit the supplied bilinear point b(x,y)=(x₁y₂,2x₂y₁) on QQ² with values QQ² once. Evaluate that returned point at((1,3),(2,5)) and require(5,12). Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.bil_wform@0`, including `obj.bil_wform.formed`, on each port's complete declared
@@ -88,13 +90,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For commutative R, M,W∈Ob(Mod_R), b∈B_R(M,M;W)=M→ₗ[R]M→ₗ[R]W (the actual bilinear-map set), formed(R,M,W,b)∈Ob(BilWForm(R)) with pairing induced by the tensor-product lift. Carrier:BilWForm(R)⥤Mod_R on actual formed objects and arrows.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [025-modules-r T017](../025-modules-r/tasks.md), [031-bil-wform T001](tasks.md), [048-quotients-modules-r T002](../048-quotients-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** The pair(f=diag(2,1),alpha=2id_W) is a formed endomorphism; with alpha=id it fails at(e1,e2). Compose to(diag(4,1),4id). Restrict along i(t)=(t,2t) to obtain(2st,4st). Postcompose first-coordinate value map to obtain x1*y2.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_031_bil_wform_v0.py::test_working_action`. Request restriction of that prepared form along i(t)=(t,2t) once. Evaluate the returned form at(s,t)=(2,3) and require(12,24). Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.bil_wform@0`, including `fun.bil_wform.carrier`, `mor.bil_wform.from_module_maps`. Use source public API results as
@@ -120,16 +124,18 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Fixed full release control:** The fixed-value map -id_M preserves b. For scalar b=x1*y2, left radical is Qe2 and right radical Qe1; retain actual inclusions and adjoint maps. All original tensor/Hom/adjunction and domain requirements remain.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_031_bil_wform_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_031_bil_wform_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_031_bil_wform_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_031_bil_wform_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_031_bil_wform_v0.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Admit the supplied bilinear point b(x,y)=(x₁y₂,2x₂y₁) on QQ² with values QQ² once. Evaluate that returned point at((1,3),(2,5)) and require(5,12). It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `cat.bil_wform@0`.
   **After:** T001, T002, the exact formal law/release child
   [T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T039.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -177,13 +183,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For L=(M,W,b), α:W⟶_Mod_R W', changedValues(L,α)=(M,W',α∘b)∈Ob(BilWForm(R)) and defining arrow (id_M,α):L⟶changedValues(L,α). For q:R⟶_CommRing S, baseChange(q):BilWForm(R)⥤BilWForm(S) with actual tensor-extended modules and pairing, and its actual map action.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [025-modules-r T004](../025-modules-r/tasks.md), [025-modules-r T005](../025-modules-r/tasks.md), [025-modules-r T012](../025-modules-r/tasks.md), [026-modules-total T004](../026-modules-total/tasks.md), [026-modules-total T005](../026-modules-total/tasks.md), [031-bil-wform T001](tasks.md), [031-bil-wform T012](tasks.md), [032-bilin-module T012](../032-bilin-module/tasks.md), [048-quotients-modules-r T004](../048-quotients-modules-r/tasks.md), [048-quotients-modules-r T005](../048-quotients-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** Take L=(Z,0,0), L′=(Z²,Z²,b′) with b′((a,b),(c,d))=(ad,bc), f(t)=(t,0), alpha=0. This is a formed map. Its carrier cokernel is Z via pi2 and value cokernel is0 because the two cross-term families generate distinct basis vectors of Z².
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_031_bil_wform_v1.py::test_working_constructor`. Request the cokernel of the fixed formed map t↦(t,0), value0, into b′((a,b),(c,d))=(ad,bc) over ZZ once. Its retained result has carrierZZ via π₂, value0 and zero pairing, with both cross-term contributions accounted for. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.bil_wform@1`, including `obj.bil_wform.changed_values`, `obj.bil_wform.extended_scalars`, `obj.bil_wform.integral_form`, `obj.bil_wform.root_lattice_a`, `obj.bil_wform.root_lattice_a_dual`, `obj.bil_wform.root_lattice_a_discriminant`, `obj.bil_wform.metric_dual`, `obj.bil_wform.discriminant`, `obj.bil_wform.cokernel`, `colim.bil_w_form.cokernel`, on each port's complete declared
@@ -204,13 +212,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For L=(M,W,b), α:W⟶_Mod_R W', changedValues(L,α)=(M,W',α∘b)∈Ob(BilWForm(R)) and defining arrow (id_M,α):L⟶changedValues(L,α). For q:R⟶_CommRing S, baseChange(q):BilWForm(R)⥤BilWForm(S) with actual tensor-extended modules and pairing, and its actual map action.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [025-modules-r T005](../025-modules-r/tasks.md), [031-bil-wform T002](tasks.md), [031-bil-wform T004](tasks.md), [032-bilin-module T011](../032-bilin-module/tasks.md), [048-quotients-modules-r T005](../048-quotients-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** The actual cokernel pairing is0. Carrier2pi2/value0 descends uniquely by2id; pi1 fails to kill f. Omitting either cross term incorrectly leaves a rank-one value quotient and must fail.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_031_bil_wform_v1.py::test_working_action`. Request the descent of the fixed compatible carrier map2π₂,value0 through that prepared cokernel once. Apply the returned factor at1 and require2 in the actual quotient carrier. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.bil_wform@1`, including `mor.bil_wform.to_changed_values`, `fun.bil_wform.base_change`, `mor.bil_wform.root_lattice_a_to_dual`, `mor.bil_wform.root_lattice_a_to_discriminant`, `mor.bil_wform.to_metric_dual`, `mor.bil_wform.to_discriminant`, `mor.bil_wform.cokernel_projection`, `mor.bil_wform.cokernel_desc`. Use source public API results as
@@ -236,16 +246,18 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Fixed full release control:** For negative A2 Gram[[-2,1],[1,-2]], retain dual representative(-2/3,-1/3), its order-three discriminant class and self-value -2/3 modZ; do not replace by +2/3. Preserve all full integral, scalar/tensor, quotient and #8 continuations.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_031_bil_wform_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_031_bil_wform_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_031_bil_wform_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_031_bil_wform_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_031_bil_wform_v1.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Request the cokernel of the fixed formed map t↦(t,0), value0, into b′((a,b),(c,d))=(ad,bc) over ZZ once. Its retained result has carrierZZ via π₂, value0 and zero pairing, with both cross-term contributions accounted for. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_031_bil_wform_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T006 Publish and integrate the complete `cat.bil_wform@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
   [T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T074.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 1 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -284,13 +296,15 @@ The linked full typed obligations remain binding beyond these separating cases.
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_bilinear_inputs.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_input_contract`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_input_contract`.
 
 Construct a rational two-dimensional form with matrix diag(1,2), a degenerate form diag(1,0), a zero-dimensional carrier, and an actual vector-valued bilinear map. Evaluate pairing and the returned formMap at actual public vectors and the singleton point; verify quadratic agrees with evaluation on the diagonal. Reject a supplied map failing linearity in either argument. The selected form and value module must remain distinguishable on equal carrier dimensions.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_input_contract`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_working_constructor`. Construct the public formed object on M=Q²,W=Q² from b(x,y)=(x1*y2,2*x2*y1) once. Evaluate its retained pairing at(1,3),(2,5) and require(5,12). The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 **Actual public input prerequisites:** [025-modules-r T012](../025-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -301,17 +315,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_input_contract` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 11: T011
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_bilinear_inputs.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_formed_evaluation_actions`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_formed_evaluation_actions`.
 
 For a selected line inclusion i:Q↪Q², check restricted pairing equals b(i x,i y) and the defining formed inclusion commutes. Exercise a nonidentity compatible pair (f,α), then alter α so the compatibility equation fails and require rejection. Check the fixed-value case uses id_W, the public carrier comparison has both inverse directions, and formMap returns the actual selected bilinear map without recovering hidden initialization.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_formed_evaluation_actions`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_working_action`. Admit the formed endomorphism with carrier diag(2,1) and value2id_W once on that prepared formed object. Its retained carrier map sends e1 to2e1; its value map remains the actual2id_W required by the pairing equation. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 **Actual public input prerequisites:** [025-modules-r T015](../025-modules-r/tasks.md), [031-bil-wform T010](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -322,17 +340,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_formed_evaluation_actions` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 12: T012
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_bilinear_inputs.py, README.md, specs/031-bil-wform/tasks.md
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_publication`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_publication`.
 
 From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
 
-**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_interface_tuple_identity`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Actual native release working case:** `tests/public_contracts/test_selected_bilinear_inputs.py::test_working_constructor`. Construct the public formed object on M=Q²,W=Q² from b(x,y)=(x1*y2,2*x2*y1) once. Evaluate its retained pairing at(1,3),(2,5) and require(5,12). The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
 
-The focused identity case checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
+**Focused working-step command:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The mandatory release-identity milestone checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_bilinear_inputs.py::test_bilinear_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
 
 **Actual public input prerequisites:** [031-bil-wform T011](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -344,3 +366,5 @@ The focused identity case checks the actual formal/contract/native revisions, ge
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
   **Publication check:** `just test-push` on the actual outgoing revision,
   followed by the complete fresh-consumer narrow-interface check.
+
+**Preserved complete release identity check:** `just test-file backends/sage_bilinear_lift.py tests/public_contracts/test_selected_bilinear_inputs.py::test_interface_tuple_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.

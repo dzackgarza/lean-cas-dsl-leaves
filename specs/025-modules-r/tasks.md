@@ -61,13 +61,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For R∈Ob(Rings), Mod_R=ModuleCat R. Regular module R and V_n(R)=Fin(n)→R with coordinatewise module structure are objects of Mod_R. For q:R⟶_Rings S, restrictedRegular(R,S,q)∈Ob(Mod_R) has carrier U(S) and action (r,s)↦q(r)s.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [025-modules-r T012](tasks.md), [025-modules-r T015](tasks.md), [025-modules-r T018](tasks.md), [025-modules-r T021](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** Construct the declared QQ/ZZ regular and finite-free modules, including rank0, and the Z-module restricted along Z→Z/4. The residue point1 has order4. Admit A=[[1,2],[0,1],[3,-1]]:Z²→Z³; reject wrong scalar parent, wrong row length and a map that fails a supplied source relation.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v0.py::test_working_constructor`. Request the regular Z/4 module restricted along ZZ→Z/4 once. In the returned ZZ-module the retained point1 satisfies4·1=0 and2·1≠0. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.modules_r@0`, including `obj.modules.regular`, `obj.modules.vectors`, `obj.modules_r.restricted_regular`, `op.modules.zero`, `op.modules.scalar_action`, `lim.modules.product`, `obj.modules.linear_kernel`, `obj.modules.subobject_domain`, `obj.modules.subobject_ambient`, `incl.modules.chosen_subobject`, on each port's complete declared
@@ -88,13 +90,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For K∈Ob(CommutativeRings), n∈ℕ and A∈U(Mat_n(K)), matrixLinearMap(A):V_n(K)⟶_Mod_K V_n(K). For admitted rectangular A:Fin(m)×Fin(n)→K, require its actual linear map V_n(K)⟶_Mod_K V_m(K) by matrix multiplication; a formula-defined function must supply the actual linearity admission.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [025-modules-r T001](tasks.md), [025-modules-r T017](tasks.md), [025-modules-r T020](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** Require A(2,-1)=(0,-1,7), addition/scalar compatibility on the actual public maps, identities and rectangular composition with the declared endpoint comparison. A map Z/4→Z sending[1]↦1 rejects; multiplication by2 on Z/4 admits.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v0.py::test_working_action`. Apply the prepared admitted rectangular map A=[[1,2],[0,1],[3,−1]]:ZZ²→ZZ³ once to (2,−1), requiring (0,−1,7) at the original target. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.modules_r@0`, including `mor.modules.matrix_linear_map`, `mor.modules.row_linear_map`, `fun.modules.fibre_inclusion`, `mor.modules.linear_kernel_inclusion`, `mor.modules.kernel_inclusion`, `mor.modules.kernel_to_linear_kernel`, `mor.modules.linear_kernel_to_kernel`, `mor.modules.coimage_projection`, `mor.modules.image_inclusion`, `mor.modules.coimage_to_image`, `mor.modules.image_to_coimage`, `mor.modules.factor_thru_image`. Use source public API results as
@@ -120,16 +124,18 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Fixed full release control:** Exercise the complete original tensor/Hom, free objects, product/coproduct and selected module continuations through their actual producing interfaces, including the new selected closed-module release where used. Rank/cardinality cannot replace a module map or its relation check.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_025_modules_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_025_modules_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_025_modules_r_v0.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Request the regular Z/4 module restricted along ZZ→Z/4 once. In the returned ZZ-module the retained point1 satisfies4·1=0 and2·1≠0. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v0.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `cat.modules_r@0`.
   **After:** T001, T002, the exact formal law/release child
   [T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T033.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -177,13 +183,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: Extend linear maps, scalar actions, kernels/subobject maps, quotients and comparisons to the selected polynomial and integral domains. For L∈Ob(BilWForm(R)), its carrier M and value W are objects of Mod_R; on a:L⟶L' the two actual component maps M⟶_Mod_R M' and W⟶_Mod_R W'.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [025-modules-r T001](tasks.md), [025-modules-r T012](tasks.md), [025-modules-r T015](tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** Let M=Z⊕Z/4 with generators u,t and N=Z⊕Z/2 with v,s. Admit f(u)=2v,f(t)=s. Its kernel is generated by2t, image is2Zv⊕(Z/2)s and cokernel is Z/2 on v.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v1.py::test_working_constructor`. Request the kernel of f:ZZ⊕ZZ/4→ZZ⊕ZZ/2, f(u)=2v,f(t)=s, once. Its returned inclusion sends its nonzero order-two generator to2t. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.modules_r@1`, including `obj.modules.formed_carrier`, `obj.modules.formed_values`, on each port's complete declared
@@ -204,13 +212,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: Extend linear maps, scalar actions, kernels/subobject maps, quotients and comparisons to the selected polynomial and integral domains. For L∈Ob(BilWForm(R)), its carrier M and value W are objects of Mod_R; on a:L⟶L' the two actual component maps M⟶_Mod_R M' and W⟶_Mod_R W'.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [025-modules-r T002](tasks.md), [025-modules-r T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** The fibre of4v+s contains2u+t and2u+3t and is their full kernel coset; v has no preimage. Verify each returned inclusion/projection, kernel annihilation, quotient equation and induced map, including a nonzero torsion image.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v1.py::test_working_action`. Request the fibre of the same f at4v+s once. Its returned kernel coset admits2u+t and retains the exact inclusion whose value is that point; the separate no-preimage target remains a full-milestone control. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.modules_r@1`, including `mor.modules.formed_carrier_map`, `mor.modules.formed_value_map`. Use source public API results as
@@ -236,16 +246,18 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Fixed full release control:** Retain the full source domain, including M⊗M≅Z⊕(Z/4)^3 with its actual pure-tensor maps, torsion inclusion, annihilators Ann(t)=4Z and Ann(2t)=2Z, and the separately declared polynomial/differentiation continuations. Compare actual maps under a changed presentation.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_025_modules_r_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_025_modules_r_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_025_modules_r_v1.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Request the kernel of f:ZZ⊕ZZ/4→ZZ⊕ZZ/2, f(u)=2v,f(t)=s, once. Its returned inclusion sends its nonzero order-two generator to2t. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v1.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T006 Publish and integrate the complete `cat.modules_r@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
   [T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T087.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 1 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -293,13 +305,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For the later admitted polynomial-coefficient finite presentations extend the ordinary tensor and Hom calculus with actual relation and evaluation maps. For the specified derived operations use the selected resolution and degree observation; retain syzygy inclusions and the actual comparison.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
 **Actual public input prerequisites:** [022-commutative-rings T004](../022-commutative-rings/tasks.md), [025-modules-r T004](tasks.md), [025-modules-r T012](tasks.md), [025-modules-r T015](tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed constructor/admission control:** Over R=Q[x], take M=R/(x²) and multiplication by x. Kernel=image=xM and cokernel=R/(x). Over R=Q[x,y]/(xy), multiplication by x has kernel(y), whose generator is killed by x; it must not be treated as a free rank-one submodule.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v2.py::test_working_constructor`. Request the kernel of multiplication by x on QQ[x]/(x²) once. The returned inclusion sends its actual generator to[x] and its composite with multiplication by x is zero. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T007 Bind the native constructors and primitive computations for
   `cat.modules_r@2`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -320,13 +334,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For finite presentations on the admitted exact commutative polynomial and quotient domains retain the fibre-dimension function on Spec R, and its comparison with local rank on the actual locally free locus; extend the ordinary maps and tensor/Hom operations of @1 on their selected coefficient domains. Use the actual arbitrary scalar-change presentation, Fitting ideal extension and localized trivialization of Core(Mod_R)@2.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; all separating map controls below remain mandatory at that milestone; the separate working case selects only its stated request; no result is inferred from a carrier summary.
 
 **Actual public input prerequisites:** [022-commutative-rings T005](../022-commutative-rings/tasks.md), [025-modules-r T005](tasks.md), [025-modules-r T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 **Fixed map/continuation control:** Return actual lifts, quotient descent and chain maps. For Tor_1(Z/4,Z/6) and Ext^1(Z/4,Z/6), the resolution differential×4 gives Z/2 with the actual cycle/cocycle comparison. The quotient Z/4→Z/2 uses lift(id,×2); its Tor map sends the represented class3 to0.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Single-request working case to implement:** `tests/public_contracts/test_025_modules_r_v2.py::test_working_action`. Apply the Tor₁ map induced by ZZ/4→ZZ/2 using the fixed resolution lift(id,×2) once. The represented input class3 maps to0 at the actual target; the other Tor/Ext computations remain full-milestone checks. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_working_action`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T008 Connect the arrow actions and public continuations for
   `cat.modules_r@2`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
@@ -352,16 +368,18 @@ Run the complete public contract for this exact Version 2: every API row through
 
 **Fixed full release control:** Keep every selected affine and #7 module workload, including mixed free/torsion tensor and base-change continuations. Check a supplied noncontained image rejects descent and an unknown native admission remains distinct from false. The finite controls do not narrow the full admitted polynomial domain.
 
-**Focused release-identity control:** implement `tests/public_contracts/test_025_modules_r_v2.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v2.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+**Mandatory release identity control:** implement `tests/public_contracts/test_025_modules_r_v2.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_025_modules_r_v2.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+**Actual native release working case:** reuse `tests/public_contracts/test_025_modules_r_v2.py::test_working_constructor` on the actual candidate tuple, and on the actual published tuple after publication. Request the kernel of multiplication by x on QQ[x]/(x²) once. The returned inclusion sends its actual generator to[x] and its composite with multiplication by x is zero. It invokes the registered native provider and its retained result; metadata identity does not substitute for execution. The entire version contract and all identity/full-domain checks below remain mandatory milestones.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_025_modules_r_v2.py::test_working_constructor`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T009 Publish and integrate the complete `cat.modules_r@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
   [T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T117.
-  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 2 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -400,13 +418,15 @@ The linked full typed obligations remain binding beyond these separating cases.
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_linear_inputs.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_input_contract`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_input_contract`.
 
 Construct V_0(Q), V_3(Q), Regular(Z), and the regular residue module Z/6 restricted along Z→Z/6. Check zero in each actual module and 7•[1]=[1] in the restricted residue module. For A=[[1,2,0],[0,1,1]], obtain a Q-linear map Q³→Q²; at v=(3,−1,2), its output is (1,1). Its first-row map lands in Regular(Q) and returns1. Reject a mismatched scalar base or vector length; do not relabel Q¹ as Q without the declared comparison.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_linear_input_contract`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_working_constructor`. Admit the public linear map represented in column convention by A=[[1,2],[0,1],[3,-1]]:Z²→Z³ once. Apply that returned map to(2,-1) and require(0,-1,7), retaining the exact scalar parent and endpoints. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 - [ ] T010 Bind the actual law-bearing scalar/group input objects and operations in formal009 T174, Regular(R), V_n(R), and restrictedRegular(R,S,q) with r•s=q(r)s. Bind zero_M:1→U(M), scalar action and the actual underlying/additive/fibre-inclusion projections. Bind the genuine module/group morphism object, application and admission of a supplied map, and the rectangular, square and row-map constructor inputs. Zero is an element-producing operation; it is not Sage’s unrelated is_zero parent predicate and does not wait for that repair or algebra powers. The exact restricted-regular input is obj.modules_r.restricted_regular, CasCatalogue.Modules.IntegerResidueModules.restrictedRegularModule : (R S : RingCat) → (R ⟶ S) → ModuleCat R. Its public q is an actual ring morphism, with the existing reindex/map comparison.
   **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [009-algebraic-category-catalogue T174](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), [contract001 T023/T027/T032/T033](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
@@ -415,17 +435,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_linear_input_contract` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 11: T011
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_linear_inputs.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_map_contract`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_map_contract`.
 
 Check addition and scalar preservation on the supplied maps, identity/composition on nonzero points and zero-dimensional endpoints, and both directions of each coordinate comparison. Admit the actual quotient hom Z/6→Z/3 and reject a supplied function that violates its relation or addition. Reject a formula with a nonzero constant offset as a linear map even when source/target dimensions agree. These are owner-local public fixtures, independent of protected CAS expected answers.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_linear_map_contract`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_working_action`. For prepared u:Z→Z²,u(t)=(t,2t), and the same A, request A∘u once. Its returned map at1 is(5,2,1), with the original Z and Z³ endpoints. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 **Actual public input prerequisites:** [025-modules-r T010](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -436,17 +460,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_linear_map_contract` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 12: T012
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_linear_inputs.py, README.md, specs/025-modules-r/tasks.md
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_publication`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_linear_inputs.py::test_linear_publication`.
 
 From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_interface_tuple_identity`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Actual native release working case:** `tests/public_contracts/test_selected_linear_inputs.py::test_working_constructor`. Admit the public linear map represented in column convention by A=[[1,2],[0,1],[3,-1]]:Z²→Z³ once. Apply that returned map to(2,-1) and require(0,-1,7), retaining the exact scalar parent and endpoints. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
 
-The focused identity case checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_linear_inputs.py::test_linear_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The mandatory release-identity milestone checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_linear_inputs.py::test_linear_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
 
 **Actual public input prerequisites:** [025-modules-r T011](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -458,6 +486,9 @@ The focused identity case checks the actual formal/contract/native revisions, ge
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
   **Publication check:** `just test-push` on the actual outgoing revision,
   followed by the complete fresh-consumer narrow-interface check.
+
+**Preserved complete release identity check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_linear_inputs.py::test_interface_tuple_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 
 ## Narrow public interface: selected-module-constructions
 
@@ -486,13 +517,15 @@ The linked full typed obligations remain binding beyond these separating cases.
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_module_constructions.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_selected_submodules`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_selected_submodules`.
 
 For A=[[1,2,0],[0,1,1]] over Q, construct the actual kernel, image and both inclusions; verify that (−2,1,−1) maps to zero and that the image corestriction followed by inclusion is A. Include the zero map, a zero-dimensional endpoint and the empty generating family. Two presentations spanning the same plane must supply actual comparison maps; two different planes of the same dimension must remain different selected subobjects.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_selected_submodules`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_working_constructor`. Request the public kernel of A=[[1,2,3],[2,4,6]]:Q³→Q² once. Apply its retained inclusion to the admitted kernel point(-2,1,0); it returns that exact ambient vector, whose A-image is0. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 **Actual public finite-family prerequisite:** [001-sets T027](../001-sets/tasks.md) supplies the selected finite extent/inclusion into the possibly infinite rational ambient before span/kernel input use; a finite carrier is not assumed.
 
@@ -505,17 +538,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_selected_submodules` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 14: T014
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_module_constructions.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_kernel_image_span_maps`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_kernel_image_span_maps`.
 
 Use a nonidentity commuting square and check the kernel/image equations at actual public vectors, with identity/composition and a compatible-map factor. For each selected-kernel comparison check both composites and commutation with the original inclusion. Check span(S)≤N exactly when every supplied generator lies in N on this admitted domain, including a noncontained generator. Compare cardinal rank/dimension through their published maps and actual hypotheses; a matching integer alone never validates a subobject comparison.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_kernel_image_span_maps`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_working_action`. With f=diag(1,0):Q²→Q² and the commuting square whose domain and codomain legs are2id prepared, request the induced kernel map once. Its retained action sends the kernel point e2 to2e2, and the kernel inclusion retains the original Q² endpoint. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
 
-The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 **Actual public input prerequisites:** [025-modules-r T013](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -526,17 +563,21 @@ The fixed control above is the focused case. Every additional linked constructor
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_kernel_image_span_maps` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 15: T015
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_selected_module_constructions.py, README.md, specs/025-modules-r/tasks.md
 
-**Exact semantic case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_submodule_publication`.
+**Complete unit case to implement:** `tests/public_contracts/test_selected_module_constructions.py::test_submodule_publication`.
 
 From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_interface_tuple_identity`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+**Actual native release working case:** `tests/public_contracts/test_selected_module_constructions.py::test_working_constructor`. Request the public kernel of A=[[1,2,3],[2,4,6]]:Q³→Q² once. Apply its retained inclusion to the admitted kernel point(-2,1,0); it returns that exact ambient vector, whose A-image is0. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
 
-The focused identity case checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_module_constructions.py::test_submodule_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
+
+The mandatory release-identity milestone checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_module_constructions.py::test_submodule_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
 
 **Actual public input prerequisites:** [025-modules-r T014](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -548,6 +589,9 @@ The focused identity case checks the actual formal/contract/native revisions, ge
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
   **Publication check:** `just test-push` on the actual outgoing revision,
   followed by the complete fresh-consumer narrow-interface check.
+
+**Preserved complete release identity check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_module_constructions.py::test_interface_tuple_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 
 ## Narrow public interface: selected-closed-module-inputs
 
@@ -583,7 +627,9 @@ is not an invented dependency on a full separate mathematical programme.
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_closed_modules.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_hom_tensor_public_inputs`, selected by `just test-commit`.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_closed_modules.py::test_working_constructor`. With the actual H_Z(Z²,Z³) object and the raw linear map A=[[1,2],[0,1],[3,-1]] prepared, invoke the public comparison from raw linear maps to Hom points once. Evaluate the returned Hom point at(2,-1) and require(0,-1,7), retaining the exact Hom object and both module endpoints. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [025-modules-r T010](tasks.md), [031-bil-wform T010](../031-bil-wform/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -607,11 +653,15 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_clo
   selected-carrier comparison clauses hold on every admitted QQ/ZZ
   finite-free module, using the exact native argument/result map above.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_hom_tensor_public_inputs` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 17: T017
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_closed_modules.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_evaluation_curry_and_variance`, selected by `just test-commit`.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_closed_modules.py::test_working_action`. For prepared u(t)=(t,2t), v(a,b,c)=a−c and that Hom point A, request the Hom action Hom(u,v)(A) once. Its retained linear map sends1 to4. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [025-modules-r T011](tasks.md), [025-modules-r T016](tasks.md), [031-bil-wform T011](../031-bil-wform/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -639,11 +689,15 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_clo
   formal scope are preserved by the selected native algorithms and
   wrapper on the entire native restriction.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_evaluation_curry_and_variance` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 18: T018
 
 Paths: leaves.json, README.md, specs/025-modules-r/tasks.md, tests/public_contracts/test_selected_closed_modules.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_closed_module_tuple_identity`, selected by `just test-commit`; validate the actual tuple/interface and completed component identities without repeating their full acceptance.
+**Actual native release working case:** `tests/public_contracts/test_selected_closed_modules.py::test_working_constructor`. With the actual H_Z(Z²,Z³) object and the raw linear map A=[[1,2],[0,1],[3,-1]] prepared, invoke the public comparison from raw linear maps to Hom points once. Evaluate the returned Hom point at(2,-1) and require(0,-1,7), retaining the exact Hom object and both module endpoints. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [025-modules-r T012](tasks.md), [025-modules-r T017](tasks.md), [031-bil-wform T012](../031-bil-wform/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -660,6 +714,9 @@ Paths: leaves.json, README.md, specs/025-modules-r/tasks.md, tests/public_contra
   consumers pin this completed producer; their completion is not
   its prerequisite. Later presented/torsion domains keep all their
   separate full-version obligations.
+
+**Preserved complete release identity check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_closed_modules.py::test_closed_module_tuple_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 
 ## Selected integral and residue relation-linear interface
 
@@ -704,7 +761,9 @@ rings retain their original later tasks.
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_relation_linear.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_integer_image_kernel_factorization`, selected by `just test-commit`. This working case exercises only f=(6,10) with its actual image/corestriction/inclusion/kernel equations. All residue, empty and coefficient-parent controls below remain mandatory at the complete unit milestone.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_relation_linear.py::test_working_constructor`. Request the image factorization of f:Z²→Z,f(a,b)=6a+10b once. Retain I=2Z, its actual inclusion and original free-cover epi q; the returned composite at(1,1) is16 in Z. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [001-sets T027](../001-sets/tasks.md), [025-modules-r T011](tasks.md), [025-modules-r T013](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -723,11 +782,15 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_rel
   constructor, admission, inclusion, epi and comparison on the complete
   domain has the specified public type and native correspondence.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_integer_image_kernel_factorization` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 20: T020
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_relation_linear.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_integer_cover_fibre_admission`, selected by `just test-commit`. This working case admits14 into2ZZ, checks the selected q-fibre point and kernel action, and rejects ambient13 at image admission before the fibre call. All square, residue, zero-ring, lift and descent controls below remain mandatory at the complete unit milestone.
+**Single-request working case to implement:** `tests/public_contracts/test_selected_relation_linear.py::test_working_action`. Preparation supplies14 as an already admitted point of the actual image I=2Z. Request the public q-fibre at that point once, then apply q to its retained selected lift and require14 at the original image endpoint. All homogeneous-kernel/action controls and the failed admission of ambient13 remain mandatory milestone checks before any invalid q-fibre invocation. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. All other fixed controls below remain mandatory in the complete unit milestone.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_working_action`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [025-modules-r T014](tasks.md), [025-modules-r T019](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
@@ -754,17 +817,21 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_rel
   and admitted/invalid descent on the full domain follows the specified
   equations and complete relation check.
 
+**Preserved complete unit check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_integer_cover_fibre_admission` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
+
 ### Unit 21: T021
 
 Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_relation_linear.py, :(glob)records/timing/**
 
-**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_relation_linear_release_identity`, selected by `just test-commit`.
+**Actual native release working case:** `tests/public_contracts/test_selected_relation_linear.py::test_working_constructor`. Request the image factorization of f:Z²→Z,f(a,b)=6a+10b once. Retain I=2Z, its actual inclusion and original free-cover epi q; the returned composite at(1,1) is16 in Z. The qualified manifest/interpreter and actual public arguments are prepared before this command; applications of its retained result are dependent continuations of this one request. This future ordinary case is not an executed result. Repeat the same registered native request on the actual published tuple after publication; metadata identity alone does not satisfy this check.
+
+**Focused working-step command:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_working_constructor`, selected by the existing `just test-commit` gate on the prepared tuple; no environment synchronization, producer build or installation occurs inside it.
 
 **Actual public input prerequisites:** [025-modules-r T012](tasks.md), [025-modules-r T015](tasks.md), [025-modules-r T020](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T021 Publish this complete selected interface after T019/T020, local
-  T012/T015 and formal009 T062 plus formal005 T122. The focused case checks
-  only the current revision, exact generated interface/domain and the
+  T012/T015 and formal009 T062 plus formal005 T122. The separate release-identity milestone checks
+  the current revision, exact generated interface/domain and the
   identity of its completed qualification. **Full publication milestone:**
   run the entire independently fixed constructor/action suite, every
   original input/result law of this narrow interface, real framed negative
@@ -774,3 +841,5 @@ Paths: :(glob)backends/**, leaves.json, tests/public_contracts/test_selected_rel
   Modules@0/1, FreeCover and Ideals retain all other original obligations;
   their actual CAS integration follows this native publication and is not
   its prerequisite.
+
+**Preserved complete release identity check:** `just test-file backends/sage_modules.py tests/public_contracts/test_selected_relation_linear.py::test_relation_linear_release_identity` remains mandatory at the full milestone together with every declared constructor/action/invalid/domain/publication control. It is not the working-step selection.
