@@ -157,7 +157,7 @@ acceptance remain mandatory; neither publisher waits on its subsequent consumer.
 ## Actual first checks and complete native correctness
 
 Before the local adapter exists, use the already published command
-`ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_public_objects_maps --timeout 60`
+`ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_map_composition --timeout 60`
 on the qualified prepared tuple. The fixed cases in T001–T005 precede their
 affected implementation. T001 adopts the released shared ingress at its
 actual fixture/native-call owner before its first invocation; its own setup
@@ -209,3 +209,5 @@ the full native algorithm/binding argument and complete publication acceptance.
 T004's working check is the one CAP comparison square; T005's is the one
 Arrow diagonal square. Their complete representation and extension matrices
 remain mandatory milestones, as does T006's full pre-publication qualification.
+
+The exact focused cases in T001–T005 select one genuine registered primitive and its returned-value continuation, as the sole feedback specification requires. The complete finite-map, selected-sum/product, pointed, representation and frozen-extension cases remain mandatory unit/release milestones. In particular, the derived Arrow diagonal runs through the common evaluator at that milestone; the focused leaf check uses its already qualified generic square-component port and introduces no derived forwarding port.
