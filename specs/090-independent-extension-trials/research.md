@@ -24,7 +24,7 @@ Actual receiving planning sources inspected for this design are:
 | Owner | Task-bearing source | Complete role |
 | --- | --- | --- |
 | CAS | [`cc2328880c3ef6b588f59af3b91daa582cd1eb7b`](https://github.com/dzackgarza/lean-cas-dsl/blob/cc2328880c3ef6b588f59af3b91daa582cd1eb7b/specs/001-categorical-research-language/tasks.md), T176/T178/T177 | Original connected workflows, full applicable V1 baseline qualification/freeze, then complete independent trials |
-| Formal | [`5851957ff35358777592a9352ba0f90b7b4c8587`](https://github.com/dzackgarza/lean-categories/blob/5851957ff35358777592a9352ba0f90b7b4c8587/specs/005-catalogue-foundation-and-release/tasks.md), T373–T391 | Nine actual definition/proof-publication pairs and full release |
+| Formal | [`eadcf8d397184f1a336d784d46dcb49d67bba81c`](https://github.com/dzackgarza/lean-categories/blob/eadcf8d397184f1a336d784d46dcb49d67bba81c/specs/005-catalogue-foundation-and-release/tasks.md), T373–T391 | Nine actual definition/proof-publication pairs and full release |
 | Contract | [`892c5954f1317762567c720880b9db523f8d9606`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/892c5954f1317762567c720880b9db523f8d9606/specs/001-released-contract-v2/tasks.md), T019/T020/T021 and their real children | Shared initial contract, later complete demanded forms and compatible publications |
 | Native | [`b92c5124c764831d71a930b52c61650629e86d8d`](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/b92c5124c764831d71a930b52c61650629e86d8d/specs), features000/001–089 | Existing invocation/feedback, all149 complete category versions, finite core witnesses |
 | Notebook | Existing feature002 T006/T007 at its actual receiving owner | Installed original workflows before B, then installed full-trial assessment |
@@ -181,7 +181,7 @@ extra source capabilities or replace typed public accessors.
 | Structured results/lifts |005 T389/T390| Preserve the actual apex, every defining map, mediator/selected lift and later nonzero factor/map use; no separately recomputed isomorphic substitute |
 
 The exact full statements and future modules are fixed in the
-[formal task source](https://github.com/dzackgarza/lean-categories/blob/5851957ff35358777592a9352ba0f90b7b4c8587/specs/005-catalogue-foundation-and-release/tasks.md).
+[formal task source](https://github.com/dzackgarza/lean-categories/blob/eadcf8d397184f1a336d784d46dcb49d67bba81c/specs/005-catalogue-foundation-and-release/tasks.md).
 The formal release proves the mathematical interface; it is not a proof that
 a native wrapper computes correctly. Native conformance must state the actual
 algorithm's full admitted domain and source-backed correctness argument,
