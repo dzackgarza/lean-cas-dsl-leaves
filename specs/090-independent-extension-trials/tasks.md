@@ -11,7 +11,15 @@ runtime/specimen material. Protected CAS sources, answers, prior outcomes and
 internal handoff are not supplied. T003 integrates their actual public
 outputs; it does not substitute their exposure or full qualification.
 
-All three tasks are after CAS T178 and therefore after CAS T172. Consume the
+All three tasks are after CAS T178 and therefore after CAS T172. Before T001
+or T002 begins affected implementation, consume the completed CAS T181 non-oracle
+source-fixation handoff from actual CAS d0767faf41fb8f15acdbf80053ef76795c5162f8,
+[Unit170](https://github.com/dzackgarza/lean-cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181).
+It binds exact B/public-interface identities and prior complete protected-source
+fixation after all nine formal definition/statement choices, without disclosing
+the protected questions, inputs or answers. Keep T001/T002 authors separate;
+neither is the other's prerequisite, and full formal T391 remains due at T003.
+Consume the
 actual delivered invocation/feedback and generic contract tuple in B before
 the first setup/check: complete native000 T001/T002/T004 and089 T006 supply
 the public exact-case route, shared tests/conftest.py and qualified native
@@ -19,6 +27,21 @@ conformance infrastructure. Their planning files are not an executable
 release. The test files below are new ordinary cases on that delivered
 infrastructure; do not alter B's conftest, hooks, SDK or consumer for E. Preserve every original full scope and unchanged B
 byte. No task waits for CAS T177 or Notebook002 T007.
+
+**Complete acceptance for every unit:** apply the two conjunctive conditions
+in [plan.md](plan.md#native-correctness-and-fixed-public-cases). Before affected
+implementation, fix the complete required obligation/continuation/control set
+and exact expected relations from the independently released public input.
+The complete commands must compare that set with the obligations and relations
+actually asserted and executed, reject any missing/duplicate/unasserted/skipped/
+xfailed required case, and check actual native results and continued uses.
+The existing independent contribution review must also establish, for every
+required primitive, whole admitted-domain coverage by the pinned algorithm/API
+and exact public-argument/result/map/failure correspondence in the actual binding.
+Its deciding evidence and reject conditions are fixed in that plan section.
+Passing finite cases, source identities or a test name cannot replace this
+full-domain condition. T003 applies the same obligations to candidate and
+freshly installed tuples; no additional registry, runner or approval gate is added.
 
 ### Unit 1: T001
 
@@ -28,15 +51,17 @@ Paths: :(glob)backends/independent_trials/**, :(glob)manifests/independent_trial
 selected by the existing `just test-commit` hook after native000 T002.
 **Complete unit milestone:** in the actual prepared public harness environment,
 `pytest tests/public_contracts/test_independent_extension_provider.py::test_extension_provider_contract`
-executes the whole declared native provider contract and every continuation;
-the full-domain source/algorithm/binding justification remains required.
+executes and compares the entire independently fixed public obligation set,
+exact result/map relations, continuations and controls under the common
+acceptance above; the complete full-domain source review is also required.
 **Milestone push check:** unchanged `just test-push`, with that complete
 qualification on the exact outgoing source. Full acceptance is not run
 inside the bounded focused selector.
 
 - [ ] T001 [US1] Implement and qualify the complete genuine primitive provider for
   the independently chosen mathematical E.
-  **After**: complete CAS T178 B and each actual required formal pair's full
+  **After**: complete CAS T178 B, completed T181 non-oracle fixation handoff,
+  and each actual required formal pair's full
   proof/publication (005 T374/T376/T378/T380/T382/T384/T386/T388/T390 as
   applicable to the genuinely new primitive declared by that pair). Each
   exact declaration, domain, source, argument/result/map equation and fixed
@@ -80,15 +105,17 @@ Paths: :(glob)backends/independent_trials/**, :(glob)manifests/independent_trial
 selected by the existing `just test-commit` hook after native000 T002.
 **Complete unit milestone:** in the actual prepared public harness environment,
 `pytest tests/public_contracts/test_independent_replacement_provider.py::test_replacement_provider_contract`
-executes the entire independently selected interface and every continuation;
-the full-domain source/algorithm/binding justification remains required.
+executes and compares the entire independently selected interface's fixed
+public obligation set, exact relations, continuations and controls under the
+common acceptance above; the complete full-domain source review is also required.
 **Milestone push check:** unchanged `just test-push`, with that complete
 qualification on the exact outgoing source. This remains separate from the
 primitive provider's authorship and qualification.
 
 - [ ] T002 [US2] Have a different public-only native author implement and qualify
   the entire independently selected frozen-B interface.
-  **After**: complete CAS T178 B and the independently selected interface's
+  **After**: complete CAS T178 B, completed T181 non-oracle fixation handoff,
+  and the independently selected interface's
   full released mathematical/contract specification and fixed public
   comparison criteria. T001's private implementation or outcomes are not
   an input, and T001's completion is not an artificial prerequisite.
@@ -127,7 +154,9 @@ Paths: :(glob)manifests/independent_trials/**, README.md, tests/public_contracts
 this unit, selected by the existing `just test-commit` hook.
 **Complete candidate milestone:** in the actual prepared public harness,
 `pytest tests/public_contracts/test_independent_extension_provider.py::test_extension_provider_contract tests/public_contracts/test_independent_replacement_provider.py::test_replacement_provider_contract tests/public_contracts/test_independent_extension_publication.py::test_all_mechanisms_candidate`
-executes both full native contracts and every nine-mechanism/manifest clause.
+executes both full native contracts and compares every actual
+nine-mechanism/manifest observation and relation to the complete independently
+fixed public obligation set under the common acceptance above.
 **Milestone push check:** unchanged `just test-push`, then
 `pytest tests/public_contracts/test_independent_extension_publication.py::test_published_independent_tuple`
 against a fresh public-only installation of the actual published tuple.
@@ -175,7 +204,8 @@ prerequisite.
   producer or kernel checkout. Retain later recording events through the
   existing durable pending path; no recorder commits autonomously.
   **Consumers**: supply the actual published tuple to CAS T177's unchanged
-  complete protected trial. Notebook002 T007 consumes that actual published
+  complete protected trial on the identical sources fixed by T181 before
+  affected implementation. Notebook002 T007 consumes that actual published
   trial through the installed session; CAS T055/T056 retain full assessment.
   These independent outcomes remain mandatory and are not claimed by native
   release. Apply original T108 unchanged-evidence reuse and affected

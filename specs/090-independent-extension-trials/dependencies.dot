@@ -2,6 +2,8 @@ digraph IndependentNativeTrials {
   rankdir=TB;
   node [shape=box];
   baseline [label="CAS T178: qualified frozen B"];
+  formal_definitions [label="Formal005 T373/375/377/379/381/383/385/387/389\ncomplete independently chosen definitions/statements"];
+  fixation [label="CAS T181: complete protected-source fixation\nnon-oracle completion handoff"];
   formal_pairs [label="Formal005 T374/376/378/380/382/384/386/388/390\npublished actual interfaces"];
   formal_full [label="Formal005 T391: full publication"];
   primitive [label="Native090 T001\ngenuine primitive provider"];
@@ -10,7 +12,13 @@ digraph IndependentNativeTrials {
   trial [label="CAS T177\ncomplete protected trial"];
   installed [label="Notebook002 T007\ninstalled trial assessment"];
   assessment [label="CAS T055/T056\nfull final assessment"];
-  baseline -> formal_pairs;
+  baseline -> formal_definitions;
+  formal_definitions -> formal_pairs;
+  baseline -> fixation;
+  formal_definitions -> fixation;
+  fixation -> primitive;
+  fixation -> replacement;
+  fixation -> trial;
   formal_pairs -> formal_full;
   baseline -> primitive;
   formal_pairs -> primitive [label="actual required pair before its implementation"];

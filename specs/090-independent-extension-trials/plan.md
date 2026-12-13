@@ -40,8 +40,8 @@ the all-mechanism native qualification and publishes the exact compatible tuple.
 The three future implementation tasks remain unchecked.
 
 The actual original authority and source comparison are in [research.md](research.md).
-CAS d4e5fba4af99ab3aa8eb8bb8d5aa2c8d0d4c46b9 supplies actual planning owners
-T176/T178/T177. Formal 6f1f63dd0114287dd933871ff403c3d5da673ffa supplies actual
+CAS d0767faf41fb8f15acdbf80053ef76795c5162f8 supplies actual planning owners
+T176/T178/T181/T177, including the separately executable protected-source fixation. Formal 6f1f63dd0114287dd933871ff403c3d5da673ffa supplies actual
 T373–T391. These are source locators for planning; implementation consumes their
 actual qualified runtime/public-API outputs, never a planning commit as a
 claim of implementation.
@@ -55,14 +55,16 @@ Native publication precedes CAS T177, Notebook002 T007 and CAS T055/T056.
 
 | Work | Required actual predecessor | Result supplied |
 | --- | --- | --- |
-| T001 primitive provider | Complete CAS T178 B; each independently released formal definition/proof pair supplying its actual primitive interface; the already published native000 invocation/feedback and compatible generic contract tuple in B | Complete actual new primitive implementation and public continuations for E |
-| T002 independent replacement | Complete CAS T178 B; the independently selected frozen public interface and its complete released mathematical/contract specification; the same already published native000/contract capability in B | Complete independently authored replacement and public continuations |
+| CAS T181 protected-source fixation | Complete T178 and all nine independently selected formal definition/statement children,005 T373/375/377/379/381/383/385/387/389 | Complete protected source fixed before affected implementation; native authors receive only its completion/B/public-interface identities |
+| T001 primitive provider | Complete CAS T178 B and T181 non-oracle handoff; each independently released formal definition/proof pair supplying its actual primitive interface; the already published native000 invocation/feedback and compatible generic contract tuple in B | Complete actual new primitive implementation and public continuations for E |
+| T002 independent replacement | Complete CAS T178 B and T181 non-oracle handoff; the independently selected frozen public interface and its complete released mathematical/contract specification; the same already published native000/contract capability in B | Complete independently authored replacement and public continuations |
 | T003 full native publication | Complete T001 and T002, formal005 T391 and the actual compatible B/API/dependency tuple | Complete qualified/publicly installed providers and explicit alternative/combined manifests |
-| CAS T177 | Native090 T003 plus formal005 T391 and its unchanged original inputs | Original protected all-mechanism trial |
+| CAS T177 | Complete T181 source fixation, Native090 T003 plus formal005 T391 and its unchanged original inputs | Original protected all-mechanism trial |
 | Notebook002 T007, CAS T055/T056 | The actual published CAS T177 trial and their original installed/assessment prerequisites | Full installed trial and final assessment |
 
-A primitive can be implemented after its complete formal pair is published;
-it need not wait for unrelated mathematical pairs. T001 cannot close before
+After complete T181 source fixation, a primitive can be implemented when its
+own complete formal pair is published; it need not wait for unrelated proof
+pairs or full T391. T001 cannot close before
 all genuine primitive obligations in its actual E input are complete. T002
 is a separate assignment, not a step implemented by T001's author. Neither
 provider waits for the consumer assessment that needs its publication.
@@ -90,8 +92,19 @@ make those choices under the original experiment. Their definition children
 publish actual types, domains, equations, source references and continued uses;
 their paired proof children publish the complete law-bearing APIs.
 
-Only after that publication does the corresponding native allocation receive
-its actual interface. The permitted input is the released computational
+The separate protected CAS source author completes actual
+[T181](https://github.com/dzackgarza/lean-cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181)
+after the nine complete definition/statement inputs. It fixes and source-checks
+the entire original protected question/input/judgment inventory and selected
+frozen-B replacement interface before either affected native implementation.
+The native handoff binds completed T181, exact B and public mathematical/interface
+identities and prior-fixation confirmation; it contains no protected questions,
+inputs, answers or endpoint that exposes them. This is the existing single CAS
+oracle source, not a native copy. Formal proofs and full T391 remain due; T181
+does not wait for native work and full T177 execution remains after publication.
+
+Only after that completed fixation and the corresponding full formal/API
+publication does the native allocation receive its actual interface. The permitted input is the released computational
 contract/catalogue and authorized specimen/runtime material. No kernel source,
 internal handoff, protected answer, prior trial outcome or whole issue that
 contains them is supplied. The native author cannot choose or self-formalize
@@ -141,23 +154,88 @@ typed native ownership.
 
 ## Native correctness and fixed public cases
 
-The full formal statement is not a proof of a wrapper. Each actual primitive
-requires source-backed algorithm correctness on its entire admitted domain
-and exact correspondence of each public input/result/map to that operation.
-The independent public separating cases verify that correspondence; they do
-not replace an unbounded correctness claim with finite samples.
+Complete acceptance is the conjunction of the exhaustive public checks and
+the full-domain native correspondence below. A formal theorem about the
+interface, a finite sample or a passing test name alone cannot close a unit.
 
-After the mandated formal publication and before affected implementation, fix
-the literal public cases and expected equations from that released input.
-Keep those cases independent of the protected CAS oracle. Include actual
-nonidentity map/comparison continuations and the required false/unknown/
-wrong-endpoint/ownership controls. A mathematical failure is not relabeled
-as a permissible protocol or recording failure.
+### Required public obligations fixed before implementation
 
-For derived rows, execute the complete public continuations through the
-actual already released B runtime with authorized run-only inputs. No kernel
-checkout or new evaluator is provided to the native author. CAS T177 alone
-owns the original protected all-mechanism oracle.
+At each actual formal/contract release, take the complete obligation set from
+that immutable public input before coding the affected native contribution.
+Use its existing declaration, constructor, operation, endpoint and relation
+identities; do not infer the expected set from implemented ports or collected
+tests. The set contains every required constructor-operation combination,
+genuine primitive and unchanged derived family; all declared parameter,
+admission, result-field and map obligations; each required nonidentity
+retained-result/comparison continuation; and the applicable false, unknown,
+wrong-endpoint, native-ownership and lifetime controls in the released
+contract. For T002 it is the entire independently selected frozen interface;
+for T003 it additionally includes all nine mechanism rows, all their required
+continuations, and every manifest/selection/removal clause.
+
+Each required public case instantiates the actual independently published
+typed relation at the permitted fixed public input, with its exact hypotheses
+and dependent endpoints. Fix its literal expected equation or prescribed
+failure before affected implementation; never obtain an expected result from
+the candidate's output. The existing public mathematical/contract sources
+supply these relations. They are separate from the protected CAS questions
+and answers, which remain unavailable to native authors.
+
+The literal complete pytest commands in tasks.md must compare the required
+source obligation identities and relations with those actually asserted and
+executed, and require equality of the two sets. A missing, duplicate,
+unasserted, skipped or xfailed required case fails the complete check.
+The checks must invoke the actual qualified native providers or unchanged
+derived body, inspect every promised typed field and endpoint, and assert the
+independently fixed equations after each required continuation. A collected
+name, returned frame, source hash or successful process is not an exercised
+mathematical obligation. Required cases may be ordinary pytest parameters
+over the existing released catalogue; no second registry or test runner is
+introduced. T003's candidate and fresh installed checks enforce the same
+complete set and exact relations on their respective actual tuples.
+
+### Full-domain native correspondence
+
+For each genuine primitive, the existing independent native contribution
+review must establish all of the following at the exact qualified sources:
+
+1. Every public admitted input satisfies the selected native API's actual
+   preconditions, with the same scalar, ambient, dimension, parameter and
+   other hypotheses. No unproved or stronger native restriction is allowed.
+2. The pinned authoritative algorithm/API source establishes the prescribed
+   operation on that whole admitted domain. Its actual theorem, algorithm
+   conditions or documented guarantee must cover the promised result and
+   maps, not merely a similar operation or a successful example.
+3. The actual binding source calls that API with the corresponding public
+   arguments and returns every declared dependent value, field and map at
+   the promised endpoints. Any representation comparison is the released
+   public directed map or isomorphism, with the prescribed subsequent
+   operations; a private decoder or retained constructor packet is invalid.
+4. The actual failure/admission/ownership branches have precisely the
+   released distinctions, with no silent fallback or unsupported portion
+   of an admitted domain.
+
+The deciding evidence is the exact public declarations and hypotheses,
+pinned upstream source/API guarantees, actual binding functions and complete
+source review of these correspondences for every required primitive.
+The ordinary contribution review must compare that accounted-for set with
+the independently released primitive set and reject any missing primitive,
+uncovered hypothesis/result/map/branch or unsupported correctness assertion.
+It must examine the code and source claims, not accept a table of citations
+or a metadata-only certificate. These are the native owner's established
+algorithm selection and binding obligations, not a new leaf-side mathematical
+formalization task or approval service. Repair an inadequate engine choice
+or binding to satisfy the original whole interface.
+
+Each unit closes only when its complete commands pass and this existing
+source review establishes every conjunct for its exact source/API/engine
+tuple. T003 retains both complete arguments and reruns all required public
+observations on the published tuple. Finite conformance never substitutes
+for this full-domain condition. For derived rows, the already checked public
+body, its released full-domain justification and unchanged registrations
+remain the realization; use the authorized run-only B consumer without a
+kernel checkout or new evaluator. CAS T177 alone executes the original
+protected all-mechanism oracle.
 
 ## Working feedback and complete milestones
 
@@ -205,8 +283,9 @@ complete public qualification. A fresh public-only installation must invoke
 the real released provider and retained results without a producer/kernel
 checkout.
 
-Only then does CAS T177 pin the native publication and execute its unchanged
-full protected trial. Notebook002 T007 and CAS T055/T056 retain their original
+Only then does CAS T177 pin the native publication and execute the exact
+protected sources fixed by completed T181, without changing their inputs or
+judgments to fit that publication. Notebook002 T007 and CAS T055/T056 retain their original
 full installed and final assessment. Native publication does not claim those
 outcomes, and their completion is not a prerequisite of this producer.
 
