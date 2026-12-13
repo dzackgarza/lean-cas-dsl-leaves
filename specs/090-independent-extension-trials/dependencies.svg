@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+
+<svg width="882pt" height="545pt"
+ viewBox="0.00 0.00 881.50 545.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 541)">
+<title>IndependentNativeTrials</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-541 877.5,-541 877.5,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>baseline</title>
+<polygon fill="none" stroke="black" points="652,-537 430,-537 430,-501 652,-501 652,-537"/>
+<text text-anchor="middle" x="541" y="-515.3" font-family="Times,serif" font-size="14.00">CAS T178: qualified frozen B</text>
+</g>
+
+<g id="node2" class="node">
+<title>formal_pairs</title>
+<polygon fill="none" stroke="black" points="386,-450 0,-450 0,-412 386,-412 386,-450"/>
+<text text-anchor="middle" x="193" y="-434.8" font-family="Times,serif" font-size="14.00">Formal005 T374/376/378/380/382/384/386/388/390</text>
+<text text-anchor="middle" x="193" y="-419.8" font-family="Times,serif" font-size="14.00">published actual interfaces</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>baseline&#45;&gt;formal_pairs</title>
+<path fill="none" stroke="black" d="M471.83,-500.91C415.41,-486.96 335.54,-467.22 275.73,-452.45"/>
+<polygon fill="black" stroke="black" points="276.49,-449.03 265.94,-450.02 274.81,-455.82 276.49,-449.03"/>
+</g>
+
+<g id="node4" class="node">
+<title>primitive</title>
+<polygon fill="none" stroke="black" points="578.5,-338 369.5,-338 369.5,-300 578.5,-300 578.5,-338"/>
+<text text-anchor="middle" x="474" y="-322.8" font-family="Times,serif" font-size="14.00">Native090 T001</text>
+<text text-anchor="middle" x="474" y="-307.8" font-family="Times,serif" font-size="14.00">genuine primitive provider</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>baseline&#45;&gt;primitive</title>
+<path fill="none" stroke="black" d="M544.02,-500.97C548.64,-469.8 554.27,-402.52 527,-356 524.56,-351.84 521.43,-348.06 517.91,-344.64"/>
+<polygon fill="black" stroke="black" points="520.13,-341.94 510.23,-338.15 515.61,-347.28 520.13,-341.94"/>
+</g>
+
+<g id="node5" class="node">
+<title>replacement</title>
+<polygon fill="none" stroke="black" points="873.5,-394 556.5,-394 556.5,-356 873.5,-356 873.5,-394"/>
+<text text-anchor="middle" x="715" y="-378.8" font-family="Times,serif" font-size="14.00">Native090 T002</text>
+<text text-anchor="middle" x="715" y="-363.8" font-family="Times,serif" font-size="14.00">independent frozen&#45;interface replacement</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>baseline&#45;&gt;replacement</title>
+<path fill="none" stroke="black" d="M561.99,-500.87C592.62,-475.88 649.72,-429.28 684.84,-400.61"/>
+<polygon fill="black" stroke="black" points="687.31,-403.12 692.84,-394.08 682.88,-397.7 687.31,-403.12"/>
+<text text-anchor="middle" x="724.5" y="-471.8" font-family="Times,serif" font-size="14.00">selected released frozen interface</text>
+</g>
+
+<g id="node3" class="node">
+<title>formal_full</title>
+<polygon fill="none" stroke="black" points="351.5,-337 100.5,-337 100.5,-301 351.5,-301 351.5,-337"/>
+<text text-anchor="middle" x="226" y="-315.3" font-family="Times,serif" font-size="14.00">Formal005 T391: full publication</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>formal_pairs&#45;&gt;formal_full</title>
+<path fill="none" stroke="black" d="M181.34,-411.82C172.99,-396.3 164.7,-373.74 174,-356 176.42,-351.38 179.74,-347.23 183.53,-343.54"/>
+<polygon fill="black" stroke="black" points="185.9,-346.12 191.31,-337.01 181.4,-340.76 185.9,-346.12"/>
+</g>
+
+<g id="edge4" class="edge">
+<title>formal_pairs&#45;&gt;primitive</title>
+<path fill="none" stroke="black" d="M187.16,-411.73C183.09,-395.06 180.51,-370.83 194,-356 217.26,-330.43 309.34,-341.13 359.12,-337.72"/>
+<polygon fill="black" stroke="black" points="359.74,-341.18 369.35,-336.73 359.06,-334.21 359.74,-341.18"/>
+<text text-anchor="middle" x="360.5" y="-371.3" font-family="Times,serif" font-size="14.00">actual required pair before its implementation</text>
+</g>
+
+<g id="node6" class="node">
+<title>release</title>
+<polygon fill="none" stroke="black" points="511.5,-263 296.5,-263 296.5,-225 511.5,-225 511.5,-263"/>
+<text text-anchor="middle" x="404" y="-247.8" font-family="Times,serif" font-size="14.00">Native090 T003</text>
+<text text-anchor="middle" x="404" y="-232.8" font-family="Times,serif" font-size="14.00">complete native publication</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>formal_full&#45;&gt;release</title>
+<path fill="none" stroke="black" d="M267.73,-300.88C292.44,-290.75 324,-277.81 350.52,-266.93"/>
+<polygon fill="black" stroke="black" points="352.12,-270.06 360.04,-263.03 349.46,-263.58 352.12,-270.06"/>
+</g>
+
+<g id="node7" class="node">
+<title>trial</title>
+<polygon fill="none" stroke="black" points="347,-188 157,-188 157,-150 347,-150 347,-188"/>
+<text text-anchor="middle" x="252" y="-172.8" font-family="Times,serif" font-size="14.00">CAS T177</text>
+<text text-anchor="middle" x="252" y="-157.8" font-family="Times,serif" font-size="14.00">complete protected trial</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>formal_full&#45;&gt;trial</title>
+<path fill="none" stroke="black" d="M229.03,-300.73C233.47,-275.5 241.77,-228.26 247.08,-198.01"/>
+<polygon fill="black" stroke="black" points="250.54,-198.53 248.82,-188.08 243.65,-197.32 250.54,-198.53"/>
+</g>
+
+<g id="edge6" class="edge">
+<title>primitive&#45;&gt;release</title>
+<path fill="none" stroke="black" d="M456.7,-299.96C448.2,-291.09 437.81,-280.26 428.51,-270.56"/>
+<polygon fill="black" stroke="black" points="430.79,-267.89 421.35,-263.09 425.74,-272.73 430.79,-267.89"/>
+</g>
+
+<g id="edge7" class="edge">
+<title>replacement&#45;&gt;release</title>
+<path fill="none" stroke="black" d="M688,-355.91C662.74,-339.59 623.52,-315.79 587,-300 555.4,-286.34 519.35,-274.72 487.65,-265.72"/>
+<polygon fill="black" stroke="black" points="488.54,-262.34 477.97,-263.02 486.66,-269.08 488.54,-262.34"/>
+</g>
+
+<g id="edge9" class="edge">
+<title>release&#45;&gt;trial</title>
+<path fill="none" stroke="black" d="M366.43,-224.96C345.97,-215.13 320.46,-202.88 298.73,-192.44"/>
+<polygon fill="black" stroke="black" points="300.2,-189.26 289.67,-188.09 297.17,-195.57 300.2,-189.26"/>
+</g>
+
+<g id="node8" class="node">
+<title>installed</title>
+<polygon fill="none" stroke="black" points="352,-113 152,-113 152,-75 352,-75 352,-113"/>
+<text text-anchor="middle" x="252" y="-97.8" font-family="Times,serif" font-size="14.00">Notebook002 T007</text>
+<text text-anchor="middle" x="252" y="-82.8" font-family="Times,serif" font-size="14.00">installed trial assessment</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>trial&#45;&gt;installed</title>
+<path fill="none" stroke="black" d="M252,-149.96C252,-141.88 252,-132.18 252,-123.18"/>
+<polygon fill="black" stroke="black" points="255.5,-123.09 252,-113.09 248.5,-123.09 255.5,-123.09"/>
+</g>
+
+<g id="node9" class="node">
+<title>assessment</title>
+<polygon fill="none" stroke="black" points="333.5,-38 170.5,-38 170.5,0 333.5,0 333.5,-38"/>
+<text text-anchor="middle" x="252" y="-22.8" font-family="Times,serif" font-size="14.00">CAS T055/T056</text>
+<text text-anchor="middle" x="252" y="-7.8" font-family="Times,serif" font-size="14.00">full final assessment</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>installed&#45;&gt;assessment</title>
+<path fill="none" stroke="black" d="M252,-74.96C252,-66.88 252,-57.18 252,-48.18"/>
+<polygon fill="black" stroke="black" points="255.5,-48.09 252,-38.09 248.5,-48.09 255.5,-48.09"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,25 @@
+digraph IndependentNativeTrials {
+  rankdir=TB;
+  node [shape=box];
+  baseline [label="CAS T178: qualified frozen B"];
+  formal_pairs [label="Formal005 T374/376/378/380/382/384/386/388/390\npublished actual interfaces"];
+  formal_full [label="Formal005 T391: full publication"];
+  primitive [label="Native090 T001\ngenuine primitive provider"];
+  replacement [label="Native090 T002\nindependent frozen-interface replacement"];
+  release [label="Native090 T003\ncomplete native publication"];
+  trial [label="CAS T177\ncomplete protected trial"];
+  installed [label="Notebook002 T007\ninstalled trial assessment"];
+  assessment [label="CAS T055/T056\nfull final assessment"];
+  baseline -> formal_pairs;
+  formal_pairs -> formal_full;
+  baseline -> primitive;
+  formal_pairs -> primitive [label="actual required pair before its implementation"];
+  baseline -> replacement [label="selected released frozen interface"];
+  primitive -> release;
+  replacement -> release;
+  formal_full -> release;
+  release -> trial;
+  formal_full -> trial;
+  trial -> installed;
+  installed -> assessment;
+}
