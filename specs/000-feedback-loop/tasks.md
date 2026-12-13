@@ -101,7 +101,7 @@ Paths: .github/workflows/ci.yml, justfile, tests/conftest.py, tests/test_feedbac
 - [ ] T003 Complete the original FR005–FR007 CI/recipe/timing integration.
   **After:** T002, T004's actual current-core CI,
   [AI000 T001–T003](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/tasks.md)
-  and [QC000 T001–T011](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)'s
+  and [QC000 T001–T012](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md)'s
   complete published all-profile handoff. This includes QC T010's actual
   post-core Cargo prerequisite; it does not block T172. Separate AI/QC
   implementers supply the existing shared recorder/reader/publication

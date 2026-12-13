@@ -2,6 +2,11 @@
 
 **Feature:** [specification](spec.md). **Date:** 2026-12-12.
 
+**Receiving planning source:** `ai-review-ci@5aa3003a798a3e0a1f3f3b40e4c50044805dc5c0`,
+`specs/000-feedback-loop/tasks.md`. Initial089 T001 still adopts QC T009.
+Full000 T003 consumes T010's complete T001–T012 closure; post-core T012 does
+not become an initial-core prerequisite.
+
 ## Summary
 
 Bind the complete finite public constructor/map interface to the existing native engines, then verify an independent CAP
