@@ -9,7 +9,9 @@ any existing category version, choose the future challenge mathematics, or
 claim a native implementation or successful trial.
 
 The governing sources are the repository AGENTS.md and CONTRIBUTING.md, the
-[CAS constitution](https://github.com/dzackgarza/lean-cas-dsl/blob/cc2328880c3ef6b588f59af3b91daa582cd1eb7b/.specify/memory/constitution.md),
+current `dzackgarza/cas-dsl` constitution at commit
+`c01e9a348d2450baae3240c9bc1723a85416a00c:.specify/memory/constitution.md`
+in `/home/dzack/gitclones/.worktrees/cas-dsl-core-first-20261212`,
 the [original complete specification](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb85443cbc6f7b63d6cc4a3ff00f1d5fe43/specs/001-categorical-research-language/spec.md)
 FR012/014/015/023/024/031/032 and SC005/008, the corresponding original
 T078–T082/T108, and the precise
@@ -19,21 +21,36 @@ clarifications. Those links are planner/assessor authority. They are not a
 packet to give a public-only native implementer: the latter must not receive
 a whole issue containing protected answers or implementation handoff.
 
-Actual receiving planning sources inspected for this design are:
+Actual receiving planning sources inspected for this design are below. Each
+revision identifies an available Git object in its authoritative Rack checkout.
+These are unpublished planning sources unless their owner separately records
+publication; an unavailable GitHub blob URL is not the source locator.
 
-| Owner | Task-bearing source | Complete role |
+| Owner | Exact task-bearing Git source | Complete role |
 | --- | --- | --- |
-| CAS | [`cc2328880c3ef6b588f59af3b91daa582cd1eb7b`](https://github.com/dzackgarza/lean-cas-dsl/blob/cc2328880c3ef6b588f59af3b91daa582cd1eb7b/specs/001-categorical-research-language/tasks.md), T176/T178/T177 | Original connected workflows, full applicable V1 baseline qualification/freeze, then complete independent trials |
-| Formal | [`eadcf8d397184f1a336d784d46dcb49d67bba81c`](https://github.com/dzackgarza/lean-categories/blob/eadcf8d397184f1a336d784d46dcb49d67bba81c/specs/005-catalogue-foundation-and-release/tasks.md), T373–T391 | Nine actual definition/proof-publication pairs and full release |
-| Contract | [`892c5954f1317762567c720880b9db523f8d9606`](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/892c5954f1317762567c720880b9db523f8d9606/specs/001-released-contract-v2/tasks.md), T019/T020/T021 and their real children | Shared initial contract, later complete demanded forms and compatible publications |
-| Native | [`b92c5124c764831d71a930b52c61650629e86d8d`](https://github.com/dzackgarza/lean-cas-dsl-leaves/tree/b92c5124c764831d71a930b52c61650629e86d8d/specs), features000/001–089 | Existing invocation/feedback, all149 complete category versions, finite core witnesses |
-| Notebook | Existing feature002 T006/T007 at its actual receiving owner | Installed original workflows before B, then installed full-trial assessment |
+| CAS, `dzackgarza/cas-dsl` | `c01e9a348d2450baae3240c9bc1723a85416a00c:specs/001-categorical-research-language/tasks.md`, T176/T178/T177 | Original connected workflows, full applicable V1 baseline qualification/freeze, then complete independent trials |
+| Formal, `dzackgarza/lean-categories` | `85ee61c3485cae4ac470aded0a24274eb72b91df:specs/005-catalogue-foundation-and-release/tasks.md`, T373–T391 | Nine actual definition/proof-publication pairs and full release |
+| Contract, `dzackgarza/lean-cas-dsl-leaf-contracts` | `892c5954f1317762567c720880b9db523f8d9606:specs/001-released-contract-v2/tasks.md`, T019/T020/T021 and their real children | Shared initial contract, later complete demanded forms and compatible publications |
+| Native, `dzackgarza/lean-cas-dsl-leaves` | `b92c5124c764831d71a930b52c61650629e86d8d:specs/000-feedback-loop/tasks.md` and `specs/089-core-transport-witnesses/tasks.md` | Planned complete invocation/feedback and finite native conformance infrastructure before B; features001–088 retain all149 complete version obligations |
+| Notebook, `dzackgarza/lean-jupyter-kernel` | `d911c99c08e8a478640b9be3824f8768a93054d3:specs/002-cas-public-session/tasks.md`, T006/T007 | Installed original workflows before B, then installed full-trial assessment |
 
-These are planning-source revisions, not claims that their future runtime
-outputs are already released. Implementation consumes the actual published,
-qualified compatible tuple supplied by T178 and the formal producer, not a
-planning commit as a runtime dependency. T178 resolves the required compatible
-current inputs before it freezes B.
+The authoritative checkouts, in the same row order, are:
+
+- `/home/dzack/gitclones/.worktrees/cas-dsl-core-first-20261212`
+- `/home/dzack/gitclones/.worktrees/lean-categories-core-first-recovered-20261212`
+- `/home/dzack/gitclones/.worktrees/leaf-contracts-core-first-recovered-20261212`
+- `/home/dzack/gitclones/.worktrees/leaves-core-first-recovered-20261212`
+- `/home/dzack/gitclones/.worktrees/lean-jupyter-kernel-cas-plan-20261212`
+
+Read each exact source with `git -C CHECKOUT show COMMIT:PATH`. Historical
+`lean-cas-dsl@db211fb` links above remain the original authority; the current
+task/constitution owner is `cas-dsl`, not that archived repository.
+Notebook `d911c99c` preserves all25 task bodies from `2b5cd21c` and fixes
+the precise historical compiler receiving links. No already-qualified
+runtime or published native runner is inferred from any planning commit.
+Implementation consumes the actual published, qualified compatible tuple
+supplied by T178 and the formal producer. T178 resolves the required current
+inputs and their completed invocation/conformance infrastructure before B.
 
 ## The actual baseline and contribution boundary
 
@@ -87,7 +104,11 @@ author/review evidence; labels alone do not establish independence.
 
 The ordered public boundary is:
 
-1. CAS T178 completes and publishes the qualified frozen B.
+1. CAS T178 completes and publishes the qualified frozen B, including the
+   actual delivered native000 T001/T002/T004 invocation/hook/CI capability
+   and089 T006 public native conformance release required by the core.
+   These complete upstream tasks must have supplied the runnable interface;
+   their planning files alone do not establish it.
 2. Formal005 T373–T390 fixes and publishes the nine actual interfaces;
    T391 publishes their full conjunction.
 3. Native090 T001 implements genuinely new primitive obligations for E;
@@ -180,8 +201,11 @@ extra source capabilities or replace typed public accessors.
 | Binders/admission |005 T387/T388| Preserve the whole dependent telescope and actual admitted domain, distinguish invalid/unknown, and use the real resulting point/map; no wire proof packet |
 | Structured results/lifts |005 T389/T390| Preserve the actual apex, every defining map, mediator/selected lift and later nonzero factor/map use; no separately recomputed isomorphic substitute |
 
-The exact full statements and future modules are fixed in the
-[formal task source](https://github.com/dzackgarza/lean-categories/blob/eadcf8d397184f1a336d784d46dcb49d67bba81c/specs/005-catalogue-foundation-and-release/tasks.md).
+The exact full statements and future modules are fixed in the actual formal
+Git source `85ee61c3485cae4ac470aded0a24274eb72b91df:specs/005-catalogue-foundation-and-release/tasks.md`
+at the authoritative checkout listed above. Its T373–T391 scopes and
+`tests/checked/FullExtensionAcceptance.lean` receiving locator are unchanged
+from the preceding inspected full-trial publication tasks.
 The formal release proves the mathematical interface; it is not a proof that
 a native wrapper computes correctly. Native conformance must state the actual
 algorithm's full admitted domain and source-backed correctness argument,
@@ -231,14 +255,32 @@ composed runtime check is needed, use the actual already released B consumer
 and permitted run-only inputs, not CAS source or a new local evaluator.
 The independent whole-trial mathematical oracle stays at CAS T177.
 
-Use the existing pytest/native conformance owner under
-`tests/independent_trials/` and the published exact-case focused entry.
-A working check invokes one real registered native request and its retained
-result/map continuation on an already prepared tuple. Environment setup,
-native build, interface generation, full mechanism matrices, fresh-checkout
-qualification and publication remain explicit milestone work. A single test
-name wrapping the whole trial is not a focused check; metadata identity alone
-is not a native invocation.
+At the inspected native planning revision there is no tracked `tests/`
+tree and no public `just test-file` recipe. The current justfile provides
+syntax/compilation/hygiene checks only. Actual feature089 T001–T006 owns the
+planned ordinary native cases under `tests/public_contracts/test_core_transport.py`
+and shared fixture adoption in `tests/conftest.py`. Feature000 T001 owns the
+complete manifest/backend-file/exact-case adapter to the existing shared
+`ai-test-focus` route; T002 owns staged/outgoing hook selection and T004
+current-core native CI. Those complete deliveries precede their use here,
+and T178 records their actual qualified source/release on B.
+
+Feature090 adds new ordinary cases to that delivered infrastructure:
+`tests/public_contracts/test_independent_extension_provider.py`,
+`tests/public_contracts/test_independent_replacement_provider.py` and
+`tests/public_contracts/test_independent_extension_publication.py`. These
+are future test files, not an existing independent-trial runner. Reuse the
+delivered shared fixture/recording/public binding and public
+`just test-file BACKEND_FILE TEST_FILE::EXACT_CASE` entry without changing
+B's conftest, hook, SDK or consumer to accommodate E. No parallel test
+framework, collector or local evaluator is introduced.
+
+On the actual prepared B tuple, a working check invokes one real registered
+native request and its retained result/map continuation. Environment setup,
+native build, interface generation, all mechanism matrices, fresh-checkout
+qualification and publication remain explicit complete milestone work. A
+single test name wrapping the whole trial is not a focused check; metadata
+identity alone is not a native invocation.
 
 Publish separate explicit manifests for B+E and for the selected replacement.
 The combined original/replacement manifest retains both eligible registrations
