@@ -14,13 +14,16 @@ explicitly required by the version, not only the operations named below.
 
 ## Version tasks
 
-The exact case selectors below are implementation outputs of the assigned
-units, run through feature000 T001's existing public focused-selector route
-against the actual registered backend. They are ordinary repository tests;
-they add no runner or protected mathematical answer source. The native author
-chooses admitted inputs independently and checks the public defining equations
-and types. The complete linked version remains binding beyond each named
-defining-family check. A test file or selector alone is not evidence of a pass.
+The independently fixed inputs and expected equations below are authored
+planning requirements, not observed native outputs or protected CAS fixtures.
+The assigned implementer writes each named ordinary public-contract case
+before its affected native implementation, then runs that exact node through
+feature000 T001's existing focused route and the actual registered process.
+The fixed samples separate wrong endpoints, maps and admission decisions;
+they do not prove the unbounded declared domain. The selected algorithm and
+binding correspondence must establish that complete domain as specified below.
+Complete version qualification stays at the release milestone, while each
+working-step command selects only its fixed case on the prepared tuple.
 
 ## Version 0
 
@@ -41,10 +44,14 @@ map/action task is [T169](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.Torsors.V0`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Admit nonemptiness and the actual bijective action comparison G×X→X×X. Transporter is its inverse projection, not a selected witness from a larger fibre. A chosen point is an explicit parameter.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 1: T001
 
@@ -54,7 +61,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: τ(x,y) is the group projection of the inverse action comparison, with τ(x,x)=e and τ(y,z)τ(x,y)=τ(x,z). A selected x gives the actual equivariant isomorphism G≅X, g↦gx, with inverse y↦τ(x,y); nonemptiness does not select x.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Fixed constructor/admission control:** For regular C3 on labels a→b→c→a, tau(a,c)=2,tau(c,b)=2 andtau(a,b)=1, with2+2=1 mod3. Choosea only when constructing the explicit regular comparison.
+
+**Focused working-step command:** `just test-file backends/gap_groups.py tests/public_contracts/test_086_torsors_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
+
+**Actual public input prerequisites:** [013-groups T001](../013-groups/tasks.md), [074-group-actions-sets T001](../074-group-actions-sets/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `Torsors(G)@0`, including the object constructors, required operations and selected results in the version-tagged API, on each port's complete declared
@@ -63,8 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** implement the actual selected native routines and comparisons in [research.md](research.md), preserving every required result field.
   **After:** cas-dsl T172 and formal constructor/input child [T168](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -76,17 +88,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: A left G-torsor is a nonempty G-set X for which G×X→X×X, (g,x)↦(x,gx), is an isomorphism. Its inverse retains x and the unique transporter τ(x,y)∈G. Its morphisms are equivariant maps; any such map between torsors is an isomorphism since choosing x identifies both torsors with the regular action by g↦gx and g↦g f(x).
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [086-torsors T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [013-groups T002](../013-groups/tasks.md), [074-group-actions-sets T002](../074-group-actions-sets/tasks.md), [086-torsors T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** To another regular orbitu→v→w→u, the equivariant map witha↦v sendsb↦w,c↦u and has its actual inverse. Evaluation at the chosena and extension from its image are inverse on the full mapping object.
+
+**Focused working-step command:** `just test-file backends/gap_groups.py tests/public_contracts/test_086_torsors_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `Torsors(G)@0`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
   them. **After:** T001 and formal map/action child [T169](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -101,14 +116,20 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [086-torsors T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [086-torsors T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Reject the C4-restricted regularC2 action because stabilizers/transporter fibres have two elements, and reject the empty action despite its empty comparison being an isomorphism. Retain full actual maps and no implicit basepoint.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_086_torsors_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_086_torsors_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/gap_groups.py tests/public_contracts/test_086_torsors_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `Torsors(G)@0`.
   **After:** T001, T002, the exact formal law/release child
   [T170](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T155.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map

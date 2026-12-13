@@ -10,8 +10,8 @@ The first scheduled implementation is [089-core-transport-witnesses](089-core-tr
 with its [tasks](089-core-transport-witnesses/tasks.md). It proves the common
 mechanism using a deliberately bounded native domain. Complete the core gate
 [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before implementing the full
-category versions below. Each of the 88 category directories must receive a tasks.md
-decomposition of every version at the following native planning gate, with the separate receiving implementer,
+category versions below. Each of the 88 category directories owns a tasks.md
+decomposition of every version, with the separate receiving implementer,
 mathematical dependencies, constructor/primitive task, arrow/continuation task
 and complete-version publication task. The version's whole original API remains
 binding. Skeleton execution never closes a full-version task.
@@ -410,6 +410,20 @@ from a skeleton, one example, an invariant alone, or an inventory of gaps.
 The cas-dsl consumer owns independent mathematical expectations and executes
 the full version and its returned-map continuations; the native implementer
 neither reads protected expectations nor imports their fixtures.
+
+### Native algorithm and binding correctness
+
+For every primitive assigned to this unit, identify the selected existing native routine and its exact supported mathematical input domain from the linked native research/source. State the public-to-native interpretation of each ordered argument, selected endpoint, object, scalar parent and returned map. Establish for every admitted input that the native operation under those interpretations equals the declared public operation, with the specified error/admission boundary. For map-valued outputs prove the application equation at an arbitrary admitted point and preserve both endpoints; for chosen constructions prove their leg/mediator equations and stated uniqueness from the selected algorithm. Cite the source's correctness argument where it applies, and justify the wrapper's actual conversions, orientation and admission separately. A formal API theorem, successful native import, finite collection of examples or native class label is insufficient. Finite enumeration arguments must prove all of the actual finite domain is visited; infinite/symbolic domains use the selected algorithm's actual hypotheses and exact representation. No scope is reduced to the tested sample, no second checker/framework is introduced, and derived public bodies do not acquire native forwarding ports.
+
+The exact file/case grammar is `just test-file BACKEND_FILE TEST_FILE::EXACT_CASE`
+through feature000's existing shared runner. Before that local adapter exists,
+core089 uses the already published `ai-test-focus --runner pytest` route with
+its explicit prepared interpreter, exact file/case and existing timeout.
+Neither command installs, synchronizes, builds an engine or imports backend
+code instead of making the real registered process call. Formal statements
+remain upstream, and CAS's protected expected answers remain unavailable to
+native implementers. Each complete native producer publishes before its
+consumer pins it; the consumer does not block its own input release.
 
 ## Concrete owner task index
 

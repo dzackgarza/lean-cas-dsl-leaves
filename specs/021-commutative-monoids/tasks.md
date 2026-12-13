@@ -14,13 +14,16 @@ explicitly required by the version, not only the operations named below.
 
 ## Version tasks
 
-The exact case selectors below are implementation outputs of the assigned
-units, run through feature000 T001's existing public focused-selector route
-against the actual registered backend. They are ordinary repository tests;
-they add no runner or protected mathematical answer source. The native author
-chooses admitted inputs independently and checks the public defining equations
-and types. The complete linked version remains binding beyond each named
-defining-family check. A test file or selector alone is not evidence of a pass.
+The independently fixed inputs and expected equations below are authored
+planning requirements, not observed native outputs or protected CAS fixtures.
+The assigned implementer writes each named ordinary public-contract case
+before its affected native implementation, then runs that exact node through
+feature000 T001's existing focused route and the actual registered process.
+The fixed samples separate wrong endpoints, maps and admission decisions;
+they do not prove the unbounded declared domain. The selected algorithm and
+binding correspondence must establish that complete domain as specified below.
+Complete version qualification stays at the release milestone, while each
+working-step command selects only its fixed case on the prepared tuple.
 
 ## Version 0
 
@@ -41,10 +44,14 @@ map/action task is [T091](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.CommutativeMonoids.V0`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Use multiplication/one/prod in the selected commutative parent and the source's actual free commutative object representation. Preserve finite index multiplicity and normalized divisibility separately from generated-ideal principality. General matrix multiplication is not commutative.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 1: T001
 
@@ -54,9 +61,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: Use the selected commutative multiplication for finite products with empty unit.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Actual public input prerequisites:** [021-commutative-monoids T006](tasks.md), [021-commutative-monoids T009](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [021-commutative-monoids T006](tasks.md), [021-commutative-monoids T009](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed constructor/admission control:** For QQ values2,2,3 the finite product is12, not6; the empty product is1. The free commutative object on{a,b} retains the exponent family2a+b and has one unit on the empty generator index. A noncommuting matrix-unit pair does not admit the commutative refinement.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_021_commutative_monoids_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.commutative_monoids@0`, including `op.monoids.mul`, `op.monoids.one`, `bind.sets.finite_product`, on each port's complete declared
@@ -65,8 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use native multiplication/prod and unit in selected commutative parent; for principal ideals use the actual Ideal(ℤ) construction with native normalization (Ideals@0). Where polynomial divisibility gcd is needed, use p.gcd(q) on its declared domain (not an arbitrary identification of the generated ideal with a principal ideal). The finite commutative fold is distinct from a binary variadic convention.
   **After:** cas-dsl T172 and formal constructor/input child [T090](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -78,17 +88,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For a commutative monoid structure on a selected M, the corresponding actual CommutativeMonoids object and its functor to Monoids on objects and arrows.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [021-commutative-monoids T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [021-commutative-monoids T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** Permuting the finite index family preserves12. The selected map to a compatible residue parent preserves the admitted product and unit; no denominator-nonunit coercion is permitted. Evaluate the free exponent family at a=2,b=3 and obtain12; check generator relabelling and universal factor equations. Where normalized gcd is admitted, invoke the actual divisibility maps and retain unit normalization.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_021_commutative_monoids_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.commutative_monoids@0`, including `fun.commutative_monoids.monoid`, `mor.sets.monoid_power`, `mor.sets.finite_product`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
   them. **After:** T001 and formal map/action child [T091](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -103,14 +116,20 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [021-commutative-monoids T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [021-commutative-monoids T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Complete all scalar/polynomial/field domains as their actual producers become available, the free-object maps and unordered finite fold. Do not replace the stated divisibility/gcd meaning by an ideal generator claim.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_021_commutative_monoids_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_021_commutative_monoids_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_021_commutative_monoids_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `cat.commutative_monoids@0`.
   **After:** T001, T002, the exact formal law/release child
   [T092](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T028.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -153,10 +172,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Admit the finite endomorphism monoid End(Fin2) with actual composition, swap t and constant map c0: evaluating (t∘c0)(0) gives1 whereas (c0∘t)(0) gives0. Use this as the ordered-fold control, and reject its use as an unordered commutative fold. Also admit a commutative finite additive table with zero and test the empty input. Reject a supplied table or identity that violates the required equations.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_folds.py::test_fold_input_admission`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+
 - [ ] T004 Consume formal005 T198’s actual public finite-table constructor/admission: a selected finite carrier, operation map and identity satisfying the complete associative and two-sided-unit equations, with the additive analogue. Preserve its exact forgetting/operation/identity projections and supplied homomorphism. Bind the already selected native operations and finite input/occurrence representations. A bare set or an operation with no identity does not acquire a monoid structure.
   **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [005-catalogue-foundation-and-release T198](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [contract001 T029/T032](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
@@ -169,10 +191,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Check fold(l++k)=fold(l)*fold(k), power(a,0)=1 and power(a,n+1)=power(a,n)*a through actual public values, including empty and noncommutative cases. A supplied structure hom must commute with the fold. For the commutative domain, bijectively reindex a finite family and preserve the result; repeat one occurrence and verify multiplicity is retained. A finite-subset binder must evaluate at its actual ambient and input subset, with empty sum/product0/1.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_folds.py::test_ordered_commutative_fold_laws`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+
+**Actual public input prerequisites:** [021-commutative-monoids T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
 - [ ] T005 Implement the public ordered fold equations fold([])=1 and fold(a::l)=a*fold(l), their additive counterparts, and natural powers. Use the actual selected commutative structure for finite unordered sum/product binders and occurrence folds; do not discard multiplicity. Execute the published derived bodies where grounded in existing primitives; bind only genuine missing primitive computations, not a native functor route or second fold language.
   **After:** T004, [005-catalogue-foundation-and-release T199](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
@@ -185,10 +212,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_folds.py::test_interface_tuple_identity`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The focused identity case checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_folds.py::test_fold_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
+
+**Actual public input prerequisites:** [021-commutative-monoids T005](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
 - [ ] T006 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
   **After:** T005, [005-catalogue-foundation-and-release T200](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
@@ -226,10 +258,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Construct integer inputs, zero/nonzero polynomials over Z and Q, and a polynomial over an admitted finite exact field through the public input APIs. Verify selected coefficient/parent identities and actual zero polynomial handling. Pass the same-shaped polynomial from a different coefficient parent and require the appropriate explicit coefficient map or rejection; no equality-by-printing conversion is admitted.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_divisibility.py::test_gcd_input_contract`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+
 - [ ] T007 Consume formal005 T201’s complete public scalar/polynomial input publication, including named integers/rationals, the selected exact field, actual Polynomial(R) object and carrier comparisons, and the normalization/Associates structure. Bind those genuine constructors and the existing Sage ZZ/PolynomialRing native values with exact coefficient maps. Preserve a polynomial and its parent; an arbitrary expression string or unrelated equal-degree value is not that input. This task does not wait for completed Sets@3, a complete Rings version or a factorization programme. The reduction control uses the actual obj.commutative_rings.integers_mod at 2 and mor.commutative_rings.integer_coefficients for q:ℤ→ℤ/2.
   **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [005-catalogue-foundation-and-release T201](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [contract001 T023/T032](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
@@ -242,10 +277,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Check gcd of an empty family and an all-zero family is0, a negative integer pair has the declared normalized result, and field-polynomial gcd is monic. For (2,x) in Z[x], gcd is1 but the ideal need not be the unit ideal: the actual reduction/evaluation map to F2 kills2 andx and sends1 to1. This public map control and the formal source law exclude the false Bézout comparison without requiring a full ideal solver. Check permitted integer/field PID comparisons at their actual selected maps and retain multiplicity/order-independent family inputs.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_divisibility.py::test_normalized_gcd_laws`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The fixed control above is the focused case. Every additional linked constructor/action clause and the complete native binding argument remain mandatory at this unit's full milestone.
+
+**Actual public input prerequisites:** [021-commutative-monoids T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
 - [ ] T008 Use the selected native normalized gcd family, retaining the actual finite input maps into its parent. Check normalized output, divisibility of every input and the universal common-divisor implication at the formal domain; compare the binary integer result with the existing declared specialization. Empty/all-zero input gives0. Normalize nonzero integer polynomials by positive leading coefficient and field polynomials to monic. Invoke a span/ideal generator comparison only under its actual declared Bézout/PID hypothesis. Evaluate the checked public composite φ(p)=Polynomials.evaluationAlong ℤ (ℤ/2) q (p,0)=eval₂ q 0 p through mor.sets.polynomial_selected_evaluation. It has φ(2)=φ(x)=0 and φ(1)=1≠0; this supplies the fixed non-Bézout control without an ideal solver or a new primitive.
   **After:** T007, [005-catalogue-foundation-and-release T202](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.
@@ -258,10 +298,15 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 From a fresh consumer process, obtain the objects and callable maps through the advertised public interface and repeat the complete constructor/action controls, including wrong-domain and wrong-map negatives. Keep independently obtained native values usable without a saved initializer. Require the full linked mathematical domain and every declared continuation, not only the examples above; record the exact published producer tuple.
 
+**Focused working-step command:** `just test-file backends/sage_backend.py tests/public_contracts/test_selected_divisibility.py::test_interface_tuple_identity`, selected by `just test-commit` on the prepared tuple. No setup, environment synchronization or build enters this case.
+
+The focused identity case checks the actual formal/contract/native revisions, generated interface and existing completed component qualifications; it does not repeat them. The full `tests/public_contracts/test_selected_divisibility.py::test_gcd_publication` constructor/action/invalid/fresh-consumer qualification remains a mandatory pre-publication milestone outside focused hooks, followed by actual published-tuple identity.
+
+**Actual public input prerequisites:** [021-commutative-monoids T008](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
 - [ ] T009 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
   **After:** T008, [005-catalogue-foundation-and-release T203](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
-  **Commit check:** `just test-commit` and the exact focused public selector
-  above. **Acceptance:** the complete typed scope at this task's boundary
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
   cannot be replaced by a scalar, serialized recipe or scenario-fed reply.

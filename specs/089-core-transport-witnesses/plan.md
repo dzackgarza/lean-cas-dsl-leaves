@@ -28,14 +28,13 @@ The actual repository commands are `just test-commit`, `just test-push` and `jus
 check JSON, Python compilation and boundary hygiene. [Feedback feature000](../000-feedback-loop/tasks.md) T001/T002/T004
 must add the required real public invocation, staged/outgoing and current-core CI acceptance to these existing gates
 before cas-dsl T171. The sole [feedback specification](../000-feedback-loop/spec.md) requires the actual QC T009
-selected-core recorder/publication tuple before first core setup/checks; feature000 T001 integrates it, and T003 retains
-full-profile followthrough. Those existing source checks and ignored local timers alone establish neither a working
+selected-core recorder/publication tuple before first core setup/checks. Native089 T001 adopts its ingress at the first actual test/native-call boundary before invocation, using the released outer interface for preparation. Feature000 T001 reuses it for the later complete selector/launch adapter;000 T003 retains full-profile followthrough after its actual producers. Those existing source checks and ignored local timers alone establish neither a working
 witness nor the required durable history. Engine/package preparation stays outside focused gates; the contract owner's
 [quickstart](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/quickstart.md)
 supplies the real peer/public-binding procedure. The task cases below add the finite constructor/map continuation and
 frozen-extension scenarios to that procedure; no speculative CLI or duplicate harness is prescribed.
 
-**Performance and scale targets:** not stated by the request. **Scope and constraints:** all objects/maps of the
+**Performance and scale targets:** preserve the existing60-second focused-loop bound and complete triage from the sole feedback specification; no new limit is introduced. **Scope and constraints:** all objects/maps of the
 explicitly admitted finite witness restriction, independent native representations, actual selected points and map
 endpoints, public-only implementation and unchanged-source extension trials. No broader existing category version is
 closed by this work.
@@ -154,3 +153,59 @@ tuple, then publishes that exact native revision once. The fresh test_published_
 repeats all five public cases on the actual manifest/revision. Only then does the separate cas-dsl T172 owner consume
 those pins for its complete independent C01–C14 acceptance. The full owner-local native conformance and all global
 acceptance remain mandatory; neither publisher waits on its subsequent consumer.
+
+## Actual first checks and complete native correctness
+
+Before the local adapter exists, use the already published command
+`ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_public_objects_maps --timeout 60`
+on the qualified prepared tuple. The fixed cases in T001–T005 precede their
+affected implementation. T001 adopts the released shared ingress at its
+actual fixture/native-call owner before its first invocation; its own setup
+uses the released outer command recorder. Full000 T001 then supplies
+`just test-file BACKEND_FILE TEST_FILE::EXACT_CASE` through the same runner
+and qualifies manifest executable/ordered argv and explicit interpreter
+selection using the actual initial T001 port and contract002 T007. It does
+not wait for002 T003 or CAS T162. T002/T003 may use the direct shared route
+while that adapter develops. CAS T162 joins their complete candidate ports,
+contract conformance and000 T001 invocation capability. Full issue10
+consumer closure also requires the actual later CAS T173 and Notebook002
+T001 installed-kernel results; neither delays its own native producer.
+
+The selected native algorithms and exact wrapper interpretation must establish
+the complete admitted finite interface, as required by the existing
+[implementation rules](../README.md#implementation-task-rules). Prove arbitrary
+finite graph application and the selected sum/product leg/mediator equations
+from the chosen Sage/CAP operations and actual public comparisons; labels,
+internal iteration order or the displayed finite examples are not that proof.
+The release working check is only `test_witness_tuple_identity`. Full
+`test_witness_release_candidate` and fresh published-tuple repetition remain
+mandatory publication milestones outside focused hooks.
+
+Two further complete post-core inputs are [009 T007–T009](../009-linear-orders/tasks.md)
+for exact real/NNReal/root admission and [025 T016–T018](../025-modules-r/tasks.md)
+for finite-free Hom/tensor/evaluation/curry. They consume their exact formal
+constructor/action/release counterparts and previous native input phases.
+Neither closes a whole category version, requires a broad unrelated domain,
+or introduces another codec or transport mechanism.
+
+The remaining complete native input interfaces are [025 T019–T021](../025-modules-r/tasks.md)
+for selected integer/rational/residue relation-linear maps, fibres and descent,
+[032 T010–T012](../032-bilin-module/tasks.md) for the actual ZZ-module Q/Z
+and Q/2Z value quotients and their precisely admitted maps, and
+[047 T007–T009](../047-ideals-r/tasks.md) for selected integer/residue generated
+ideal inputs, inclusions and original free covers. Each consumes its exact
+existing formal phase and publishes before its stated native consumers.
+The ideal owner reuses the module image/free-cover machinery and establishes
+ring closure; it does not copy a kernel, image or quotient algorithm.
+The full original category versions remain unchanged. In particular, the
+monic AdjoinRoot constructor takes its public polynomial directly and does
+not wait for a separately supplied ideal or the full polynomial ideal version.
+
+Every receiving task now names its actual native constructor/action/continuation
+prerequisites. The task graph preserves their phase rather than turning every
+mathematical category link into a whole-version release dependency. Each
+ordinary native version still owes all its fixed formal A-row obligations,
+the full native algorithm/binding argument and complete publication acceptance.
+T004's working check is the one CAP comparison square; T005's is the one
+Arrow diagonal square. Their complete representation and extension matrices
+remain mandatory milestones, as does T006's full pre-publication qualification.

@@ -14,13 +14,16 @@ explicitly required by the version, not only the operations named below.
 
 ## Version tasks
 
-The exact case selectors below are implementation outputs of the assigned
-units, run through feature000 T001's existing public focused-selector route
-against the actual registered backend. They are ordinary repository tests;
-they add no runner or protected mathematical answer source. The native author
-chooses admitted inputs independently and checks the public defining equations
-and types. The complete linked version remains binding beyond each named
-defining-family check. A test file or selector alone is not evidence of a pass.
+The independently fixed inputs and expected equations below are authored
+planning requirements, not observed native outputs or protected CAS fixtures.
+The assigned implementer writes each named ordinary public-contract case
+before its affected native implementation, then runs that exact node through
+feature000 T001's existing focused route and the actual registered process.
+The fixed samples separate wrong endpoints, maps and admission decisions;
+they do not prove the unbounded declared domain. The selected algorithm and
+binding correspondence must establish that complete domain as specified below.
+Complete version qualification stays at the release milestone, while each
+working-step command selects only its fixed case on the prepared tuple.
 
 ## Version 0
 
@@ -43,10 +46,14 @@ map/action task is [T022](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.Rings.V0`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Use ZZ/QQ/Zmod and actual selected coefficient/quotient maps; preserve the public ring parent, zero and one. Native coercion cannot select a formal route. Localized integers use their actual parent and unit admission rather than a labelled rational field.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 1: T001
 
@@ -56,7 +63,11 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: ℤ,ℚ,ZMod(n) as objects of Rings (n∈ℕ, including ZMod(0) when selected). For R∈Ob(Rings), k∈ℕ, numeral_{R,k}:1⟶U(R). Negative integer numerals use the selected negation; a numeral is a point of R's carrier, not a host number.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+
+**Fixed constructor/admission control:** Construct ZZ, QQ, Z/6 and the zero ring Z/1. Require-2+3=1 in ZZ, (5+4)=3 in Z/6, and0=1 only in the actual zero ring. In QQ retain2/3 with its numerator/denominator map; reject an unrelated-parent value instead of silently coercing it.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v0.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T001 Bind the native constructors and primitive computations for
   `cat.rings@0`, including `obj.rings.integers`, `obj.rings.rationals`, `obj.rings.integers_mod`, `num.rings`, `op.rings.add`, `op.rings.mul`, `op.rings.neg`, `op.rings.pow`, on each port's complete declared
@@ -65,8 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Sage ZZ, QQ, Zmod(n), +, *, unary -, power, numerator/denominator through the actual rational representation. Preserve the chosen ring and ring map; do not rely on native coercion to decide ambiguous formal routes. Sage native calls already used in sage_symbolic.py. FLINT/PARI are mature arithmetic engines exposed through Sage; direct python-flint fmpz/fmpq would add parent/map glue here.
   **After:** cas-dsl T172 and formal constructor/input child [T021](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and the published contract forms [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -78,17 +88,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: The declared functors Rings⥤Monoids, Rings⥤AdditiveGroups, Rings⥤AdditiveCommutativeMonoids, Rings⥤Semirings, with actual object and map actions and registered natural comparisons of the carrier routes.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [020-rings T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** The integer-coefficient map Z→Z/6 sends8↦2 and preserves both operation roles. In ZZ[1/5],5 has a unit inverse but2 does not; the selected map toZ/2 sends1/5↦1, while a map toZ/5 cannot factor. Preserve the actual selected ring homomorphism and its composition.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v0.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T002 Connect the arrow actions and public continuations for
   `cat.rings@0`, including `fun.rings.multiplicative_monoid`, `fun.rings.additive_group`, `fun.rings.additive_commutative_monoid`, `fun.rings.semiring`, `cmp.rings.carrier`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
   them. **After:** T001 and formal map/action child [T022](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -103,14 +116,20 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [020-rings T002](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Complete all exact scalar, zero-ring, localization and selected additive/multiplicative carrier comparison clauses. Division is available only at its admitted unit/field interface.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_020_rings_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_020_rings_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v0.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T003 Publish and integrate the complete `cat.rings@0`.
   **After:** T001, T002, the exact formal law/release child
   [T023](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T027.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 0 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -143,10 +162,14 @@ map/action task is [T025](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.Rings.V1`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Use actual PolynomialRing and MatrixSpace parents, their coefficient/variable maps and selected ring homomorphisms. Coefficient and dimension arguments remain explicit. Matrix multiplication is noncommutative, and unit admission uses the actual coefficient ring.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-1). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 4: T004
 
@@ -156,9 +179,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For R∈Ob(CommutativeRings), n∈ℕ, Polynomial R and Matrix(Fin n,Fin n,R) as actual RingCat objects. Actual constants/variable and induced coefficient morphisms use the selected ring structure.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Actual public input prerequisites:** [020-rings T001](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed constructor/admission control:** Construct ZZ[x], QQ[x], the required residue polynomial parent and Mat₂(QQ). In ZZ[x], x is distinct from the coefficient1 and the zero polynomial has the actual zero value. In Mat₂(QQ), let E12 and E21 be the matrix units; preserve their row/column indices and exact parent.
+
+**Focused working-step command:** `just test-file backends/sage_presentations.py tests/public_contracts/test_020_rings_v1.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T004 Bind the native constructors and primitive computations for
   `cat.rings@1`, including `obj.rings.polynomials`, `obj.rings.matrices`, on each port's complete declared
@@ -167,8 +194,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Sage PolynomialRing and matrix/MatrixSpace(R,n), native coefficient maps/hom, determinant/trace/charpoly/rank/inverse calls with actual source/target. For square matrices the unit test must use the actual ring; nonzero determinant is sufficient over a field, not over an arbitrary ring. Do not use inverse over QQ to answer membership in Mat_n(ZZ)^×.
   **After:** cas-dsl T172 and formal constructor/input child [T024](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and the published contract forms [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -180,17 +206,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For R∈Ob(CommutativeRings), n∈ℕ, Polynomial R and Matrix(Fin n,Fin n,R) as actual RingCat objects. Actual constants/variable and induced coefficient morphisms use the selected ring structure.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [020-rings T002](tasks.md), [020-rings T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T002](tasks.md), [020-rings T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** Require E12E21=diag(1,0) while E21E12=diag(0,1). Under the selected coefficient map Z→Z/5,2x+7 maps to2x+2 and polynomial evaluation commutes with that map. On Mat₂(Z/6),diag(2,1) is not a unit despite nonzero determinant; it is invertible at the corresponding QQ parent. Invoke the actual inverse maps only on their admitted domains.
+
+**Focused working-step command:** `just test-file backends/sage_presentations.py tests/public_contracts/test_020_rings_v1.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T005 Connect the arrow actions and public continuations for
   `cat.rings@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 1](spec.md#version-1) requires
   them. **After:** T004 and formal map/action child [T025](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -205,14 +234,20 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [020-rings T003](tasks.md), [020-rings T005](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T003](tasks.md), [020-rings T005](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Complete polynomial/matrix parent construction, all specified induced coefficient/variable maps and exact operation continuations. A displayed matrix array without its dimensions/coefficient object is not a returned ring value.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_020_rings_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_020_rings_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/sage_presentations.py tests/public_contracts/test_020_rings_v1.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T006 Publish and integrate the complete `cat.rings@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
   [T026](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T043.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 1 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -245,10 +280,14 @@ map/action task is [T028](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.Rings.V2`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Use AA/QQbar representations inside the actual public real/complex objects, selected scalar inclusions and PolynomialRing/multivariate parents. Preserve every coefficient map explicitly; symbolic/floating expression equality does not replace exact algebraic equality.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-2). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 7: T007
 
@@ -258,9 +297,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: ℝ,ℂ and MvPolynomial(Fin n,R) as actual ring objects; extend the preceding morphisms to exact algebraic points and admitted multivariate polynomial coefficients, retaining the actual coefficient morphisms.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Actual public input prerequisites:** [020-rings T004](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed constructor/admission control:** At the selected algebraic-real points use s=√2 with its admitted positive-root constructor and s²=2; at complex points use i²=-1. Construct the required multivariate parent with distinct generators x,y and polynomial(s*x+i*y) only at the admitted complex coefficient object.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v2.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T007 Bind the native constructors and primitive computations for
   `cat.rings@2`, including `obj.rings.reals`, `obj.rings.complexes`, `obj.rings.mv_polynomials`, on each port's complete declared
@@ -269,8 +312,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use Sage AA/QQbar and PolynomialRing over actual algebraic coefficient domains; named real/complex field objects are not just AA/QQbar as mathematical objects. Use selected maps when changing coefficient parents and native multivariate degree/derivative. See Sets@4 for precise algebraic domain and SymPy symbolic roles.
   **After:** cas-dsl T172 and formal constructor/input child [T027](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and the published contract forms [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -282,17 +324,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: ℝ,ℂ and MvPolynomial(Fin n,R) as actual ring objects; extend the preceding morphisms to exact algebraic points and admitted multivariate polynomial coefficients, retaining the actual coefficient morphisms.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [020-rings T005](tasks.md), [020-rings T007](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T005](tasks.md), [020-rings T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** The actual real→complex map preserves s and sends its square to2; the rational→real→complex comparison agrees with the direct rational inclusion. Map polynomial coefficients through that selected inclusion and check application at a supplied point. Keep x andy distinct and test xy=yx only at the declared commutative polynomial parent, not at the matrix ring.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v2.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T008 Connect the arrow actions and public continuations for
   `cat.rings@2`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 2](spec.md#version-2) requires
   them. **After:** T007 and formal map/action child [T028](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -307,14 +352,20 @@ Run the complete public contract for this exact Version 2: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [020-rings T006](tasks.md), [020-rings T008](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T006](tasks.md), [020-rings T008](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Complete the exact algebraic and required multivariate coefficient domains and maps without promising an exact finite representation of every real/complex number or treating analytic expressions as this same admission domain.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_020_rings_v2.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_020_rings_v2.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v2.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T009 Publish and integrate the complete `cat.rings@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
   [T029](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T090.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 2 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map
@@ -347,10 +398,14 @@ map/action task is [T031](https://github.com/dzackgarza/lean-categories/blob/mai
 value/input, action and law statements for this complete version, at
 `CasCatalogue.CategoryVersionChecks.Rings.V3`. Each row
 binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
-The three ordinary native selectors below must check those clauses through
-the public binding on every port's declared admitted inputs; the displayed
-separating examples do not replace the remaining rows. The mathematical
+The complete owner-local milestone checks every clause through the actual
+public binding on that port's declared admitted inputs. The fixed working
+cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
+
+**Selected native algorithm and complete binding correspondence:** Use LazyPowerSeriesRing and the actual quotient by(t^n), selected constant/variable/coefficient maps and finite convolution. O(t^n) is a display, not the quotient object or exact source series; no total equality of arbitrary streams is added.
+
+Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-3). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
 ### Unit 10: T010
 
@@ -360,9 +415,13 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Exercise the actual public constructor or primitive family below at each newly admitted input form, including its specified empty, degenerate or invalid boundary when present. Obtain each selected field by its public API and check the stated type, actual parameter and defining equation; reject an input outside that family's declared domain. The exact defining public contract is: For commutative R, PowerSeries R as actual ring object, extend numeral/add/mul/neg/pow on its admitted lazy representations, with selected constant/variable maps.
 
-**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Use the constructor selector above; an actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
+**Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; the working selector exercises the fixed constructor/admission inputs below. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Actual public input prerequisites:** [020-rings T007](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed constructor/admission control:** Construct the exact series a with coefficient1 at every nonnegative index and the polynomial series1+t. Their product has coefficient1 at0 and2 at every positive index. In R[[t]]/(t³), t³=0 but t²≠0 for a nonzero selected R; the n=0 quotient is the zero ring.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v3.py::test_constructor_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T010 Bind the native constructors and primitive computations for
   `cat.rings@3`, including `obj.rings.power_series`, on each port's complete declared
@@ -371,8 +430,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use LazyPowerSeriesRing and coefficient(n), truncate(n), native +, * and powers, with actual R[[t]]/(t^n) class and coefficient map. Use declared finite observation, not a total equality on arbitrary infinite coefficient functions. Sage lazy series.
   **After:** cas-dsl T172 and formal constructor/input child [T030](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and the published contract forms [T034: Element operations in apply](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
-  **Commit check:** `just test-commit`, plus the real focused public invocation
-  of each newly bound primitive under feature 000 T001. **Acceptance:** every
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
 
@@ -384,17 +442,20 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Invoke the returned public arrows in later framed requests at their actual endpoints. Check the following family's defining equation, its identity and composition law where it is functorial, and both directions where an isomorphism is required. Also exercise the specification's stated nearby non-morphism or wrong-endpoint control. The exact defining public contract is: For commutative R, PowerSeries R as actual ring object, extend numeral/add/mul/neg/pow on its admitted lazy representations, with selected constant/variable maps.
 
-**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The arrow selector above checks these fixed statements and the stated invalid controls; no result is inferred from a carrier summary.
+**Complete fixed case obligations:** Implement every linked A-row action and law clause with actual public arrows and subsequent invocations, including the specified identity/composition, universal-property, inverse and comparison-square obligations. The complete action milestone checks every fixed statement and invalid control; the working selector exercises the separating map cases below; no result is inferred from a carrier summary.
 
-**Actual public input prerequisites:** [020-rings T008](tasks.md), [020-rings T010](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T008](tasks.md), [020-rings T010](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed map/continuation control:** Invoke the quotient projection and coefficient-change map ZZ→QQ, checking commutation at degrees0,1,2 and a later requested degree7 in the original exact series. The quotient(t⁴)→quotient(t²) composed with the original projection is the direct(t²) projection, at actual endpoints. Preserve the selected constant and variable maps.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v3.py::test_arrow_contract`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T011 Connect the arrow actions and public continuations for
   `cat.rings@3`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 3](spec.md#version-3) requires
   them. **After:** T010 and formal map/action child [T031](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-  **Commit check:** `just test-commit` and focused real invocation of the
-  returned maps through feature 000 T001. **Acceptance:** identities,
+  **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
   nearby inputs remain invalid. A scalar invariant does not replace a map.
@@ -409,14 +470,20 @@ Run the complete public contract for this exact Version 3: every API row through
 
 **Complete fixed case obligations:** The version selector above runs the complete linked A-row values/actions/laws conformance and all version-specific domain extensions through the published program. It verifies the actual formal/contract/native revision tuple. No unchecked row, continuation or invalid-boundary obligation may be omitted from publication.
 
-**Actual public input prerequisites:** [020-rings T009](tasks.md), [020-rings T011](tasks.md). These completed native interfaces are prerequisites to this unit; they preserve the constructor/action/release phase of the corresponding formal declaration dependencies.
+**Actual public input prerequisites:** [020-rings T009](tasks.md), [020-rings T011](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
+
+**Fixed full release control:** Complete every registered series/quotient operation and coefficientwise induced map at its precise domain. An implementation that only materializes an initial prefix or returns a truncation string fails.
+
+**Focused release-identity control:** implement `tests/public_contracts/test_020_rings_v3.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_020_rings_v3.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
+
+**Focused working-step command:** `just test-file backends/sage_symbolic.py tests/public_contracts/test_020_rings_v3.py::test_version_identity`. Use the prepared exact interpreter and manifest executable/ordered argv; no setup, environment synchronization or native build occurs in this check. The existing `just test-commit` gate selects this case only. Full unit/version acceptance is an explicit milestone outside focused hooks.
 
 - [ ] T012 Publish and integrate the complete `cat.rings@3`.
   **After:** T010, T011 and the complete previous-version release T009, the exact formal law/release child
   [T032](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T050.
-  **Commit check:** `just test-commit`. **Milestone push check:** `just
+  **Commit check:** the exact release-identity command above through `just test-commit`. **Milestone push check:** `just
   test-push` and the complete owner-local public Version 3 conformance.
   **Acceptance:** publish the compatible revision only after every required
   native public constructor, operation, result field and continuing-map

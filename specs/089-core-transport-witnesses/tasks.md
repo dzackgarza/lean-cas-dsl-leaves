@@ -4,25 +4,59 @@ All tasks are assigned to a separate implementer in **lean-cas-dsl-leaves**.
 The mathematical and contract implementers are distinct owners. The task
 list is an implementation obligation, not evidence of implementation.
 
-Before any unit's first actual setup/build/check, consume AI000 T001 and
-QC000 T009's published selected-core recorder/publication tuple under the sole
-[feedback specification](../000-feedback-loop/spec.md). The separate AI/QC
-implementers supply it from existing native fixtures, independently of these
-tasks. leaves000 T001 integrates the same route while the first real port/harness
-is developed; its full consumer acceptance is not a prerequisite to preparing
-that port. No first-run constituent observation may be deferred. Full-profile
-followthrough remains with its existing later owner.
+Before the first preparation or check, consume the actual published AI000
+T001/QC000 T009 selected-core tuple. T001 below owns adoption of its existing
+ingress at this first test/native-call boundary before its first primitive
+invocation. Its own setup runs through the released outer command interface.
+The later000 T001 provides the complete local backend-file/exact-case and
+manifest-launch adapter; its completion is not required to produce its own
+first port. Full-profile followthrough stays at000 T003 after the complete
+AI/QC producers. The sole [feedback specification](../000-feedback-loop/spec.md)
+governs every actual setup/build/fixture/construction/nested event and normal
+durable publication from the start.
+
+**Initial executable check route:** on the qualified prepared Sage tuple use
+`ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_public_objects_maps --timeout 60`.
+This existing shared command supplies exact-file/case selection, process-group
+timeout, complete output and nonzero-test enforcement before the local adapter
+exists. Other qualified tuples pass their actual prepared Python explicitly;
+no PATH guess or invalid-explicit-choice fallback is allowed. The driver
+interpreter and the manifest child executable/ordered argv are separate
+recorded inputs. Write each fixed ordinary case before its affected native
+implementation. Use only the public generated binding and actual registered
+subprocess; no backend import, scenario-fed reply or protected CAS expectation
+substitutes for the real native computation.
+
+After000 T001, the exact public grammar is
+`just test-file BACKEND_FILE TEST_FILE::EXACT_CASE`, a thin adapter to that
+same runner. Setup/install/synchronization/engine builds stay outside each
+focused check. Complete native qualification stays at its milestone.
 
 ### Unit 1: T001
 
-Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
+Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py, tests/conftest.py
 
 **Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps`.
 
 For arbitrary total finite f:X→Y and g:Y→Z built through the public graph API, invoke id_X, f and g∘f on actual public points and check (g∘f)(x)=g(f(x)) with the exact X,Y,Z endpoints. Include X=∅ and a native-produced finite object with no retained DSL initializer. A selected isomorphism must satisfy both inverse equations; a wrong domain of equal cardinality must reject. The generic Arrow public projections must return their actual square component maps. The fixed-coslice boundary and selected-sum fixture are checked in T002 after its sum/cotupling primitives exist.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Commit check:** the exact focused working-step command below, selected by the existing `just test-commit` gate. Complete owner acceptance remains a separate mandatory milestone.
 **Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
+
+**Fixed independent native control:** Fix X={"", "a b", "α"}, Y={"u","v"}, Z={"r","s"}. The total public graph f sends the first and third X points to u and the second to v; g(u)=s,g(v)=r. Require id_X(x)=x and g∘f=(s,r,s) at those three actual public points, with the exact X/Y/Z endpoints. A separately constructed X′={"p","q","t"} has the same size but cannot be substituted as f's source. Use the explicit bijection X→X′ in that order and its specified inverse; both composites are identities, while the constant proposed inverse rejects. The empty graph ∅→Y is admitted, a non-total or multivalued graph rejects, and repeated literal labels collapse only by actual Symbols equality. Cardinality of X is the finite cardinal3 and the isomorphism action has its actual discrete endpoint equality. Later public results are reused without a saved constructor recipe. This finite control supplements the arbitrary-domain graph/application proof, not replaces it.
+
+**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_public_objects_maps --timeout 60`. The existing commit gate selects this exact case on the prepared tuple; all additional full-domain clauses remain mandatory at the complete unit milestone.
+
+**Actual first-use adoption owned here:** consume the published QC009
+command/native-event interface in the test fixture and primitive call owner
+before the first actual port invocation. Run preceding setup/build through
+its already published outer interface. Record actual input/parent/process,
+source/environment, start/terminal, failure/interruption and nested native
+operations without a local timer or new record schema. Add the necessary
+shared fixture configuration in `tests/conftest.py`;000 T001 later reuses
+this adoption when it publishes the local selector. Before closure publish
+the observed selected-core history through the normal shared route and
+verify its fresh-checkout reader. No first-run events are deferred.
 
 - [ ] T001 [US1] Bind finite objects and arbitrary total finite maps to existing
   native routines through the generated public interface. Include empty and
@@ -55,8 +89,12 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 For actual public a:X→Z,b:Y→Z, call [a,b]:S(X,Y)→Z and subsequently evaluate [a,b]∘inl=a and [a,b]∘inr=b. Dually check fst∘⟨c,d⟩=c and snd∘⟨c,d⟩=d for c:W→X,d:W→Y. Exercise both empty-factor cases and nonidentity maps. Repeated parameterized constructions must preserve these equations at the selected endpoints using the public comparisons, without extracting a cone from a carrier.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Commit check:** the exact focused working-step command below, selected by the existing `just test-commit` gate. Complete owner acceptance remains a separate mandatory milestone.
 **Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
+
+**Fixed independent native control:** Fix X={a,b},Y={c},Z={u,v}; a_map(a)=v,a_map(b)=u and b_map(c)=v. Evaluate the actual copair at inl(a),inl(b),inr(c), obtaining v,u,v, and check both whole leg equations. Also use equal displayed labels in separate singleton factors: their two coproduct injections remain distinct. For W={w0,w1}, c_map(w0)=b,c_map(w1)=a and d_map constantc, pair them into the actual selected product and check both projections, including subsequent returned-map application. Include S(∅,Y),S(X,∅),P(∅,Y), and arbitrary relabelings of each selected apex; comparisons commute with every leg instead of assuming native identity. Build the fixed coslice K=S(1,1), X0=S(K,1), q=inl, z=inr and e=[q,q∘i0] through these actual public calls, with its supplied triangle maps.
+
+**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_selected_sum_product_continuations --timeout 60`. The existing commit gate selects this exact case on the prepared tuple; all additional full-domain clauses remain mandatory at the complete unit milestone.
 
 - [ ] T002 [US1] Bind singleton, finite coproduct and finite product primitives with
   their actual injections, projections, copairings and pairings, using existing
@@ -97,8 +135,12 @@ Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_c
 
 Construct Pointed.mk(S(X,1),inr(X,1)) from actual previous public results. Its point argument and selected-point accessor have type 1→S(X,1), exactly formal010 T003/T011. For star=id₁ the composite inr∘star is this same global point. The singleton element unitElt is used only in public application. An element-taking realization consumes the formal public equivalence h↦app(h,unitElt), its inverse a↦constant(a), both inverse laws and naturality; it does not relabel an element as a morphism. The public underlying and selected-point APIs return these actual typed values up to their declared public comparisons. For a supplied f:X→Y, assemble h=[inl_Y∘f,inr_Y] by ordinary public composition and copairing, check h∘inr_X=inr_Y, and invoke the resulting pointed map. This is direct primitive conformance; the checked S.map/F body is later common-evaluator acceptance. Two distinct marks on one carrier remain distinct, and a non-point-preserving map is rejected even when its carrier endpoints fit.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Commit check:** the exact focused working-step command below, selected by the existing `just test-commit` gate. Complete owner acceptance remains a separate mandatory milestone.
 **Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
+
+**Fixed independent native control:** On a two-point carrier {a,b}, construct the two global marks k_a,k_b:1→{a,b}. The two pointed objects retain their different marks. The swap is an admitted pointed arrow from the a-marked object to the b-marked object; the underlying identity with those same endpoints rejects. Build the free-pointed target from T002's actual S(X,1) and its right injection, then assemble the nonidentity carrier action by public copairing and invoke it on both an old point and the new mark. Its selected-point equation must hold at the exact endpoints. An element-taking implementation uses the published global-element equivalence in both directions; no element is silently composed as an arrow.
+
+**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_pointed_constructor_and_maps --timeout 60`. The existing commit gate selects this exact case on the prepared tuple; all additional full-domain clauses remain mandatory at the complete unit milestone.
 
 - [ ] T003 [US1] Bind the pointed object/map constructor and guaranteed public
   underlying-carrier, selected-point and underlying-map APIs at the admitted
@@ -114,12 +156,27 @@ Construct Pointed.mk(S(X,1),inr(X,1)) from actual previous public results. Its p
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_cap_representation_comparisons`.
+**Exact focused case to implement:** `tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison`.
+
+Use actual public X={a,b}, Y={c,d}, relabeled X′={p,q}, Y′={r,s},
+a_X(a)=q,a_X(b)=p,a_Y(c)=s,a_Y(d)=r, f(a)=d,f(b)=c and
+f′(q)=r,f′(p)=s. The prepared CAP path must satisfy a_Y∘f=f′∘a_X
+at both actual points and both supplied inverse equations. This single
+nonidentity comparison square is the working check.
+
+**Complete representation milestone:**
+`tests/public_contracts/test_core_transport.py::test_cap_representation_comparisons`
+runs every unchanged constructor/map and sum/product/point comparison below
+outside focused hooks.
 
 Run the same constructor/map cases with the separately implemented labelled CAP path. For each supplied public comparison a:X→X′ and its inverse, check both inverse equations and a_Y∘f=f′∘a_X; for sum and product comparisons check commutation with both injections or projections and the selected point. Include arbitrary labels and an empty carrier. No assertion may derive a comparison from FinSetNC order, native identity, serialization or equal cardinality.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Commit check:** the exact focused working-step command below, selected by the existing `just test-commit` gate. Complete owner acceptance remains a separate mandatory milestone.
 **Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
+
+**Fixed independent native control:** Repeat T001-T003 through the independent labelled CAP implementation, with the supplied public label bijections and their explicit inverses. Deliberately permute the construction order of the labels on the CAP side. Check both inverse laws, every f comparison square, both sum injections, both product projections and the selected mark; include ∅ and equal labels in distinct summands. The equations, not internal FinSetNC order, decide the comparison. The CAP binding must implement the full arbitrary finite graph/selected-construction interface itself rather than call the Sage provider.
+
+**Focused working-step command:** `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison`. The existing commit gate selects this exact case on the prepared tuple; all additional full-domain clauses remain mandatory at the complete unit milestone.
 
 - [ ] T004 [US2] Bind the independent labelled GAP/CAP FinSets implementation
   selected in `research.md`, using its pinned actual finite maps, singleton,
@@ -147,12 +204,27 @@ Run the same constructor/map cases with the separately implemented labelled CAP 
 
 Paths: README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
 
-**Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_frozen_public_extensions`.
+**Exact focused case to implement:** `tests/public_contracts/test_core_transport.py::test_arrow_diagonal_nonidentity_square`.
+
+On the prepared extension tuple use the explicit nonidentity square
+(h,h′,u,v) fixed below. Invoke D(u,v), evaluate its two actual square legs
+and check Ppt.map(u,u)∘δ_A=δ_A′∘u on0 and a. This is one existing
+checked derived-map control; it does not rerun alias, comparison-component,
+legacy-form or source-freeze qualification.
+
+**Complete extension milestone:**
+`tests/public_contracts/test_core_transport.py::test_frozen_public_extensions`
+runs every unchanged extension/component/alias/legacy-form and frozen-source
+control below outside focused hooks.
 
 On the unchanged baseline binding, invoke the formal extension diagonal and check fst∘Δ_X=id_X=snd∘Δ_X. Invoke the exact source-composed diagonal D:Arrow(FinPointed)→Arrow(FinPointed): an arrow a:A→B maps to δ_A:A→Ppt(A,A), and a commuting square (u,v) maps to (u,Ppt.map(u,u)); check its square equation and identity/composition through the initial generic public Arrow APIs. Also invoke the exact arrowIdentityComparison component and check its left/right identity maps. Ppt is the selected pointed product, distinct from the finite-set product P. The exact-reference cardinality slot succeeds and the unresolved method/functor shared-head control fails before a native call. Canonical old action/component requests fail before dispatch; no new native forwarding port or edit to the frozen primitives is allowed.
 
-**Commit check:** `just test-commit` plus the task's actual boundary/invocation acceptance below.
+**Commit check:** the exact focused working-step command below, selected by the existing `just test-commit` gate. Complete owner acceptance remains a separate mandatory milestone.
 **Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
+
+**Fixed independent native control:** Use pointed A={0,a},B={0,b,c},A′={0,d},B′={0,e}, all marked0. Let h(a)=b,h(0)=0, h′(d)=e,h′(0)=0, u(a)=d,u(0)=0 and v(b)=v(c)=e,v(0)=0. This is a nonidentity square. Through the unchanged public consumer invoke D(h)=δ_A and D(u,v)=(u,Ppt.map(u,u)); check the actual square equation, diagonal projections, identity and a nonidentity composable second square. Invoke the published Arrow identity-comparison component and evaluate both identity legs. Keep the exact-address cardinality positive and unresolved shared-head negative, and reject canonical old recursive action/component requests before any native call. These controls use only the checked formal extension and initial primitives, with no new native port or frozen-source edit.
+
+**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_arrow_diagonal_nonidentity_square`. The existing commit gate selects this exact case on the prepared tuple; all additional full-domain clauses remain mandatory at the complete unit milestone.
 
 - [ ] T005 [US2] Complete public-only invocation and return the exact candidate
   revision to the independent cas-dsl integration implementer. Exercise real
@@ -199,9 +271,8 @@ Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(g
   this publication check. The complete independent cas-dsl C01–C14 consumer
   follows this native release; its completion is not a prerequisite here.
 
-**Commit check:** `just test-commit` and
-`pytest tests/public_contracts/test_core_transport.py::test_witness_release_candidate`
-through the repository's actual selected native environment.
+**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_witness_tuple_identity`, selected by `just test-commit`. Implement this narrow case to check actual candidate formal/contract/native revisions, generated interface/manifest identity and already completed component qualifications. A stale pin or different manifest fails; the case does not repeat component or full witness acceptance and creates no new completion registry.
+**Mandatory pre-publication milestone:** `tests/public_contracts/test_core_transport.py::test_witness_release_candidate` runs all unchanged owner-local cases and every required full-domain clause outside focused checkpoint hooks. A single aggregate selector is still broad acceptance.
 **Milestone push check:** `just test-push`, then
 `pytest tests/public_contracts/test_core_transport.py::test_published_witness_tuple`
 against the actual published revision in that environment.
