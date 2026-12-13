@@ -93,7 +93,7 @@ publish actual types, domains, equations, source references and continued uses;
 their paired proof children publish the complete law-bearing APIs.
 
 The separate protected CAS source author completes actual
-[T181](https://github.com/dzackgarza/lean-cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181)
+[T181](https://github.com/dzackgarza/cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181)
 after the nine complete definition/statement inputs. It fixes and source-checks
 the entire original protected question/input/judgment inventory and selected
 frozen-B replacement interface before either affected native implementation.

@@ -14,7 +14,7 @@ outputs; it does not substitute their exposure or full qualification.
 All three tasks are after CAS T178 and therefore after CAS T172. Before T001
 or T002 begins affected implementation, consume the completed CAS T181 non-oracle
 source-fixation handoff from actual CAS d0767faf41fb8f15acdbf80053ef76795c5162f8,
-[Unit170](https://github.com/dzackgarza/lean-cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181).
+[Unit170](https://github.com/dzackgarza/cas-dsl/blob/d0767faf41fb8f15acdbf80053ef76795c5162f8/specs/001-categorical-research-language/tasks.md#unit-170-t181).
 It binds exact B/public-interface identities and prior complete protected-source
 fixation after all nine formal definition/statement choices, without disclosing
 the protected questions, inputs or answers. Keep T001/T002 authors separate;
