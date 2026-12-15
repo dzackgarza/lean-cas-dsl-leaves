@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** algebras_schemes.cas schemes.affine_line and affine_space. Depends on Schemes@0, Algebras@0.
 
-**Selected computation.** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra. No distinct engine for the relative category.
+**Selected computation.** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra, while the relative affine equivalence AffSch_{/Spec R}≃(CAlg_R)^{op} is retained as actual functors (relative Spec, relative algebra/global sections), structure-arrow action, and unit/counit comparison rather than a bare identification. Any strict opposite-model presentation must include its comparison to the geometric relative affine category. No distinct engine for the relative category.
 
 ## Version 1
 

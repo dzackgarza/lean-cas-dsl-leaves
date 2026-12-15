@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The following
 
 **Required use and dependencies.** finite products over scalar/root sets in spike/finite-sets and composed.cas; integer gcd/divisibility in factorization and ideal-generators.
 
-**Selected computation.** Use native multiplication/prod and unit in selected commutative parent; for principal ideals use the actual Ideal(ℤ) construction with native normalization (Ideals@0). Where polynomial divisibility gcd is needed, use p.gcd(q) on its declared domain (not an arbitrary identification of the generated ideal with a principal ideal). The finite commutative fold is distinct from a binary variadic convention.
+**Selected computation.** Use native multiplication/prod and unit in selected commutative parent; for principal ideals use the actual Ideal(ℤ) construction with native normalization (Ideals@0). Where polynomial divisibility gcd is needed, use p.gcd(q) on its admitted UFD/exact domain as a realization of the divisibility-order meet (gcd-monoid meaning), not the definition or a generated-ideal solver; normalization selects a representative of the meet class, and the ideal-generator comparison holds only on the appropriate Bézout/principal-ideal domain (gcd(2,x)=1 in ℤ[x] while (2,x) is proper with quotient 𝔽₂). The finite commutative fold is distinct from a binary variadic convention.
 
 ## Choice of native realization
 

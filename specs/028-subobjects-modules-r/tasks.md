@@ -27,7 +27,7 @@ working-step command selects only its fixed case on the prepared tuple.
 
 ## Version 0
 
-**Domain:** Finite-dimensional rational subspaces as actual submodules with their inclusion into the selected ambient module; spans of arbitrary finite families, exact kernel/image from actual linear maps and selected maps between subobjects. Use obj.subobjects_modules.span, fun.subobjects_modules.inclusion/domain/forget, and the actual kernel/image inclusion and factorization maps. The complete [Version 0](spec.md#version-0) and
+**Domain:** Finite-dimensional rational subspaces as actual submodules with their inclusion into the selected ambient module; spans of arbitrary finite families, exact kernel/image from actual linear maps and selected maps between subobjects. Use obj.subobjects_modules.span, fun.subobjects_modules.inclusion/domain/forget, and the actual kernel/image inclusion and factorization maps. Intrinsic subobject rank is the cardinal-valued module rank of the domain through Domain and Core-owned rank, equal to 𝕂-dimension only on the field locus; residue-fibre dimension and local rank are distinct. Selected monos with the same image remain distinct representatives with actual comparison squares. The complete [Version 0](spec.md#version-0) and
 [mathematical API](spec.md#mathematical-api) are binding. Preserve every earlier
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
@@ -49,7 +49,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use actual native submodule inclusion and containment/linear-solve algorithms. Equality is equality over the fixed ambient, with actual comparison maps; rank alone is insufficient.
+**Selected native algorithm and complete binding correspondence:** Use actual native submodule inclusion and containment/linear-solve algorithms. Equality is equality of image submodules over the fixed ambient via actual comparison maps, while distinct selected mono representatives with equal images remain distinct objects in the thin MonoOver(M) category. Intrinsic cardinal rank of the domain is distinct from field dimension and residue-fibre dimension; rank alone is insufficient for equality.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -76,7 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 0 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Sage V.span(gens), subspace/submodule inclusion, basis_matrix(), native containment/equality and linear-system lift through generator matrix; compare submodules in the selected ambient, not their dimension or basis lists. Sum/intersection are native submodule operations at same ambient. Reuse sage_symbolic.py span implementation and actual linear map representations.
+  **Native work:** Sage V.span(gens), subspace/submodule inclusion, basis_matrix(), native containment/equality and linear-system lift through generator matrix; compare selected monos by actual ambient comparison squares/images, not their dimension, basis lists or representative equality. For example id_ℤ and −id_ℤ are distinct selected monos compared by −id_ℤ over ℤ. Sum/intersection are native submodule constructions on representatives at the same ambient. Reuse sage_symbolic.py span implementation and actual linear map representations.
   **After:** cas-dsl T172 and formal constructor/input child [T084](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,

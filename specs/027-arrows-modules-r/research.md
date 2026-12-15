@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** linear_algebra.cas, spike W04–W09 and RX08, ideal rank comparison: actual kernel/image and induced maps; determinant and rank comparisons consume image domain. Depends on Modules@0, Subobjects/Quotients@0.
 
-**Selected computation.** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation.
+**Selected computation.** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. For a short complex f then g with gf=0, form the unique comparison im(f)→ker(g) over N; exactness is the isomorphism of that actual comparison with retained inverse, not equality of ranks or representative objects. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation.
 
 ## Version 1
 

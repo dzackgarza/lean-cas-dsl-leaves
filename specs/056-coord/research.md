@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** matrix, companion, rank, RX-LIFT row-map and lattice Gram computations; finite specialization of actual two-frame comparison.
 
-**Selected computation.** Use native Sage matrix/MatrixSpace over selected R, actual rectangular shape and basis comparison. Composition, inversion, det/trace/rank are native observations through the abstract-map comparison. Reuse IndexedCoord@0; FLINT/Symplex exact matrices are plausible numeric kernels but do not remove the need for chosen frames and endpoints.
+**Selected computation.** Use native Sage matrix/MatrixSpace over selected R, actual rectangular shape and basis comparison. Matrices are indexed arrays/first-class presentations of abstract homs via the two-frame comparison, not identifications; independent source/target frame changes act by A↦B_N⁻¹AB_M. Composition, inversion and rank use actual abstract-map endpoints/rank. Matrix det/trace/charpoly are legitimate native square-matrix operations; intrinsic endomorphism determinant/trace/charpoly require finite locally free/constant-rank hypotheses with the corresponding determinant-line/evaluation comparison, and independent frames of an endomorphism need not give conjugation. Reuse IndexedCoord@0; FLINT/Symplex exact matrices are plausible numeric kernels but do not remove the need for chosen frames and endpoints.
 
 ## Choice of native realization
 

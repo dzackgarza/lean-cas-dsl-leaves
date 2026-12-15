@@ -38,7 +38,7 @@ See [API notation and common categorical operations](../README.md#mathematical-a
 
 ## Version 0
 
-Actual isomorphisms of selected rational finite-dimensional subobjects, with both inverse maps, their ambient/inclusion data and fun.subobjects_modules.rank: Core(Subobjects(Mod_R)) -> Cardinals. The dim method uses the actual rank value. Equality of ranks is not an isomorphism or equality of subobjects.
+Actual isomorphisms of selected rational finite-dimensional subobjects, with both inverse maps, their ambient/inclusion data and fun.subobjects_modules.rank: Core(Subobjects(Mod_R)) -> Cardinals. Intrinsic subobject rank is Domain.core followed by module rank (equal to the cardinality of a basis index on the applicable free/basis locus); on field modules the historical dim terminology is the field-specific dimension and agrees with that rank via the explicit comparison. Residue-fibre dimension and local rank remain distinct and are not supplied by this functor. Equality of ranks is not an isomorphism or equality of subobjects.
 
 ## Version 1
 

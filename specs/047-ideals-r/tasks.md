@@ -49,7 +49,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use actual native ideals and inclusion/equality maps in the selected ring. A normalized principal generator is a chosen output with its declared convention; coefficient lifts belong to the actual free cover and retain the original family.
+**Selected native algorithm and complete binding correspondence:** Use actual native ideals and inclusion/equality maps in the selected ring. A normalized principal generator is a chosen output with its declared convention; coefficient lifts belong to the actual free cover and retain the original family. Keep the zero ideal's role as the unit/neutral element for ideal sum distinct from the identity morphism id_I:I→I in the ideal inclusion category.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 

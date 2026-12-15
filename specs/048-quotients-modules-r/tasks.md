@@ -49,7 +49,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use the actual selected relation submodule and native quotient projection. Descent is defined by the relation-killing equation and must retain its exact source/codomain, not a reconstructed isomorphic quotient.
+**Selected native algorithm and complete binding correspondence:** Use the actual selected relation submodule and native quotient projection. Descent is defined by the relation-killing equation and must retain its exact source/codomain, not a reconstructed isomorphic quotient. For q:M↠Q, q(m)=q(m′) iff m−m′∈ker q as the actual relation submodule; keep equality on Q, membership in ker q, point admission, subset membership in Q and choice of a projection-fibre representative distinct, with no unspecified quotient-membership primitive.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [048-quotients-modules-r T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Complete all finite-dimensional rational and named residue quotient, mediator, coimage and cyclic-module continuations with actual rank-one cover and selected representatives.
+**Fixed full release control:** Complete all finite-dimensional rational and named residue quotient, mediator, coimage and cyclic-module continuations with actual rank-one cover and selected representatives. Test equality of quotient points by difference in the actual relation submodule, and distinguish that from chosen representative fibres and any separately specified subset membership; do not expose a generic quotient-membership primitive.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 

@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** spike W04–W09 spans, redundancy, different planes, zero span and rational kernel; RX08 actual ordinary kernel restriction. Requires Modules@0 and selected underlying Subobjects(Sets).
 
-**Selected computation.** Sage V.span(gens), subspace/submodule inclusion, basis_matrix(), native containment/equality and linear-system lift through generator matrix; compare submodules in the selected ambient, not their dimension or basis lists. Sum/intersection are native submodule operations at same ambient. Reuse sage_symbolic.py span implementation and actual linear map representations.
+**Selected computation.** Sage V.span(gens), subspace/submodule inclusion, basis_matrix(), native containment/equality and linear-system lift through generator matrix; compare submodules in the selected ambient by actual image comparisons, not their dimension or basis lists or representative equality. Intrinsic subobject rank is cardinal-valued module rank through the domain functor; 𝕂-dimension is its field-specific terminology, residue-fibre dimension and local rank are separate, and rank alone is insufficient (for example ℤ/2 has ℤ-rank 0 while its 𝔽₂-fibre has dimension 1). Sum/intersection are native submodule constructions on representatives at the same ambient. Reuse sage_symbolic.py span implementation and actual linear map representations.
 
 ## Version 1
 

@@ -4,6 +4,10 @@
 
 Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
 
+## Ownership and authority of these specifications
+
+This repository adopts the kernel constitution and the programme-wide ownership model in [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29); it does not maintain a competing constitution. A category `spec.md` states which independently specified mathematical operations and supported version domains the leaf must realize, including complete typed results, selected structures, maps, continuations and producer conformance. It cites the authoritative lean-categories declarations and requirements rather than defining incompatible mathematics; when a required formal declaration or correction is missing, it states the requirement for the formal owner. `research.md` compares the concrete native routines, supported domains, conversions and full result adequacy. The category plan/tasks fix the selected algorithm, bindings, actual prerequisites, conformance tests and release. Private storage, engine choice and algorithms remain at this implementation owner. The generated interface and invocation contract belong to lean-cas-dsl-leaf-contracts; independent literal mathematical acceptance belongs to the kernel. No leaf specification or backend may determine expected answers or amend formal meaning.
+
 ## Selecting a version
 
 The first scheduled implementation is [089-core-transport-witnesses](089-core-transport-witnesses/spec.md)
@@ -108,7 +112,7 @@ an additional dispatch registry.
 | IsomorphicObjects | Core and isomorphism fibres with both actions: [Core(Sets)](002-core-sets/spec.md), [Core(Groups)](024-core-groups/spec.md), [Core(Mod_R)](030-core-modules-r/spec.md). |
 | Subobjects | Actual mono arrows and their fixed-ambient fibres: [Sets](006-subobjects-sets/spec.md), [Groups](040-subobjects-groups/spec.md), [Modules](028-subobjects-modules-r/spec.md). |
 | Quotients | Actual epi arrows, projections and descents: [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md), [Groups](013-groups/spec.md). |
-| Subquotients | Selected mono followed by selected epi, with the actual comparison/mediators; [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md). |
+| Subquotients | Selected subquotient is a span M←L→Q with actual mono L↪M and epi L↠Q sharing source L, with its comparison/mediator data; not a composable mono followed by epi. [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md). |
 | Realizations, WithRealizations | Chosen object and presentation/equivalence fibres, preserving forward and inverse maps: [Core(Sets)](002-core-sets/spec.md), [FreeCover](051-free-cover-indexed/spec.md), [BasedModule](053-based-module-indexed/spec.md), [Coord](055-coord-indexed/spec.md). Sage's names are presentation evidence; no universal mathematical category called Realizations is assumed. |
 | Algebras | Free linearization on the actual structured source; [associative algebras](075-associative-unital-algebras/spec.md), [monoid/group bialgebras](076-bialgebras-and-hopf-algebras/spec.md). Distinct from the [commutative under-category](035-algebras/spec.md). |
 | TensorProducts | Actual monoidal tensor and universal maps: [Modules](025-modules-r/spec.md), [Bimodules](077-bimodules/spec.md), [Graded](078-graded-modules/spec.md). |
@@ -183,13 +187,7 @@ semantics. A finite family has a selected index object,
 with tuples as the specialization Fin(n).
 
 Cardinality:Core(Sets)→Cardinals is an invariant functor.
-Module rank is likewise cardinal-valued; matrix rank and
-span dimension are obtained from the actual linear-map image
-or generated submodule followed by that same rank. Use the
-explicit comparison n↦card(Fin(n)) from discrete naturals to
-finite cardinal objects, and its inverse only on finite
-cardinals. Native integer outputs are representations,
-not the mathematical distinction between those targets.
+Module rank is likewise cardinal-valued; it is the formal module rank invariant (equal to the cardinality of a basis index under the applicable invariant-basis/basis hypotheses), not the cardinality of a free-part carrier or an unqualified dimension. Matrix rank and span dimension are obtained from the actual linear-map image or generated submodule followed by that same rank; vector-space dimension is the field-specific rank terminology, finite natural observations, residue-fibre dimension and local rank are distinct constructions. Use the explicit comparison n↦card(Fin(n)) from discrete naturals to finite cardinal objects, and its inverse only on finite cardinals. Native integer outputs are representations, not the mathematical distinction between those targets.
 
 For commutative R, Ideals(R) is the inclusion poset of
 ideals. Its core has the existing discrete ideal realization.
@@ -199,8 +197,12 @@ a:S→U(R) gives the image of the free-module map R^(S)→R;
 retain the actual inclusion and any demanded free cover.
 A choice of generators or of a normalized principal generator
 is a lift in the relevant classifier fibre, not an
-identification of ideals with tuples or elements. Gcd on
-integers is the normalized principal generator of this ideal.
+identification of ideals with tuples or elements. Gcd is the
+divisibility-order meet (gcd-monoid meaning), with normalization only choosing a
+representative of the meet class; on integers it is the normalized principal
+generator of the ideal only because ℤ is a Bézout/PID domain, and the
+ideal-generator comparison is not valid on general gcd monoids or nonprincipal
+ideals (for example gcd(2,x)=1 in ℤ[x] while (2,x) is proper with quotient 𝔽₂).
 See the [ideal interface](047-ideals-r/spec.md) and
 [mathematical analysis](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/research.md#higher-categorical-semantics-and-intrinsic-invariants).
 

@@ -49,7 +49,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use the exact public curried bilinear-point family, actual carrier/value modules and ordered arguments. Matrix data is interpreted only through the selected frames; non-symmetric and vector-valued forms remain in domain. Adjoint/radical calls consume the actual Hom/kernel producers.
+**Selected native algorithm and complete binding correspondence:** Use the exact public curried bilinear-point family with both b_L(x)=b(x,-) and b_R(y)=b(-,y) into their actual Hom endpoints, actual carrier/value modules and ordered arguments; radicals/defect cokernels are the corresponding kernels/cokernels, not identified without an explicit symmetry/comparison. Matrix data is interpreted only through the selected frames; non-symmetric and vector-valued forms remain in domain. Adjoint/radical calls consume the actual Hom/kernel producers; for B=[[0,1],[0,0]], b(x,y)=xᵀBy gives rad_L=span(e₂) and rad_R=span(e₁).
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 

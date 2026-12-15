@@ -49,7 +49,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use multiplication/one/prod in the selected commutative parent and the source's actual free commutative object representation. Preserve finite index multiplicity and normalized divisibility separately from generated-ideal principality. General matrix multiplication is not commutative.
+**Selected native algorithm and complete binding correspondence:** Use multiplication/one/prod in the selected commutative parent and the source's actual free commutative object representation. Preserve finite index multiplicity and normalized divisibility separately from generated-ideal principality. Gcd is the divisibility-order meet (gcd-monoid meaning), not a Euclidean algorithm or normalized value: a UFD/Euclidean/PID algorithm such as p.gcd realizes it only on its admitted domain, normalization selects a representative after the meet, and the ideal-generator comparison holds only on the appropriate Bézout/principal-ideal domain (over ℤ[x], gcd(2,x)=1 while (2,x) is proper with quotient 𝔽₂). General matrix multiplication is not commutative.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -76,7 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 0 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use native multiplication/prod and unit in selected commutative parent; for principal ideals use the actual Ideal(ℤ) construction with native normalization (Ideals@0). Where polynomial divisibility gcd is needed, use p.gcd(q) on its declared domain (not an arbitrary identification of the generated ideal with a principal ideal). The finite commutative fold is distinct from a binary variadic convention.
+  **Native work:** Use native multiplication/prod and unit in selected commutative parent; for principal ideals use the actual Ideal(ℤ) construction with native normalization (Ideals@0). Where polynomial divisibility gcd is needed, use p.gcd(q) on its declared UFD/exact domain as a realization of the divisibility-order meet, not the definition and not an arbitrary identification of the generated ideal with a principal ideal; normalization is the selected representative and ideal-generator comparison holds only on the Bézout domain (gcd(2,x)=1 in ℤ[x] while (2,x) is proper). The finite commutative fold is distinct from a binary variadic convention.
   **After:** cas-dsl T172 and formal constructor/input child [T090](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,

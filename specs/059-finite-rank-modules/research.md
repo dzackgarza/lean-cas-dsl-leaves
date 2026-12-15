@@ -6,7 +6,7 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 **Required use and dependencies.** matrix/lattice rank and #7 actual free vs finite-torsion comparisons; selected finite-free property category at mathematical owner.
 
-**Selected computation.** Use actual native finite free module and chosen finite basis comparison, or native PID Smith comparison on admitted finite presentations when Modules@1/2 is available. The formal property combines freeness and finite basis index, not numerical finiteness of arbitrary Module.rank. Use the actual based module as chosen lift only when requested; no independent backend.
+**Selected computation.** Use actual native finite free module and chosen finite basis comparison, or native PID Smith comparison on admitted finite presentations when Modules@1/2 is available. The formal property IsFiniteRank/FiniteRankModuleCat means finite free (existence of a finite basis index), not numerical finiteness of arbitrary Module.rank, finite generation or finite projective; reconcile the formal-library identifier to this finite-free meaning explicitly. Rank is the basis-index cardinal under invariant basis number, distinct from the finite natural observation; ℤ/2 has finite rank 0 but is not free, hence not an object. Use the actual based module as chosen lift only when requested; no independent backend.
 
 ## Choice of native realization
 

@@ -20,7 +20,7 @@ The selected rational quadratic field is an independent concrete @1 domain. The 
 
 **Required use and dependencies.** spike exact-algebraic and polynomial complex roots/factorization.
 
-**Selected computation.** Use Sage AA/QQbar exact algebraic arithmetic and comparison, with selected coefficient maps. They realize the supported algebraic points of the full mathematical fields, not all real/complex numbers. Use the approximation relation of Sets@4 and preserve branch selection for sqrt. SymPy's symbolic radicals are useful for analytic forms but are not the chosen exact algebraic equality domain.
+**Selected computation.** Use Sage AA/QQbar exact algebraic arithmetic and comparison, with selected coefficient maps. They realize the supported algebraic points of the full mathematical fields, not all real/complex numbers. Use the approximation relation of Sets@4 and implement the corrected radical semantics: unqualified real square root as the nonnegative-domain inverse, complex square relation/root multiset, and any separately authorized branch-selected operation with retained branch/embedding choice data; never substitute a totalized or principal-branch default. SymPy's symbolic radicals are useful for analytic forms but are not the chosen exact algebraic equality domain.
 
 ## Comparative selection: field presentations and exact algebraic points
 

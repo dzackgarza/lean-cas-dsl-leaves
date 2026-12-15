@@ -171,7 +171,7 @@ public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
 statements and exact parameter types stay at the linked formal owner.
 
-**Selected native algorithm and complete binding correspondence:** Use Sage/Singular presented-algebra pushout and quotient maps over the actual base, with relation coefficients transported by the supplied base morphism. Jacobian/cokernel calculations must use the actual module projection; radicalization or fraction-field coercion changes the operation.
+**Selected native algorithm and complete binding correspondence:** Use Sage/Singular presented-algebra pushout and quotient maps over the actual base, with relation coefficients transported by the supplied base morphism. Compute Ω_{A/R} through the actual conormal sequence I/I²→Ω_{P/R}⊗_P A→Ω_{A/R}→0; for a chosen generating family of I use the actual conormal map and chosen-basis Jacobian presentation with its module cokernel, not identification of the generating family or presentation matrix with the intrinsic conormal morphism. Radicalization or fraction-field coercion changes the operation.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-1). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -198,7 +198,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 1 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use native Sage/Singular polynomial ideal/quotient construction and homs, actual tensor pushout via the two coefficient/presentation maps and relation ideal, and Jacobian matrix for the relation differentials with its actual module cokernel. Reuse Sage Extensions algebra_modules.py and schemes/base_change.py where selected.
+  **Native work:** Use native Sage/Singular polynomial ideal/quotient construction and homs, actual tensor pushout via the two coefficient/presentation maps and relation ideal. For Ω_{A/R} use the conormal sequence I/I²→Ω_{P/R}⊗_P A→Ω_{A/R}→0 with its actual conormal map/cokernel and universal derivation; compute the Jacobian matrix only as the coordinate presentation after choosing a generating family of I and bases of A^{(J)}, Ω_{P/R}⊗_P A, retaining the comparison to the intrinsic conormal object. Reuse Sage Extensions algebra_modules.py and schemes/base_change.py where selected.
   **After:** cas-dsl T172 and formal constructor/input child [T111](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
