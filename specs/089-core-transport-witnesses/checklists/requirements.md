@@ -48,6 +48,12 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 - [x] Existing source requirements and completion evidence are preserved.
   Future implementation/proof tasks must remain open until their full actual
   acceptance; this specification claims no executable transport or formal proof.
+- [x] The post-B additive native implementation/conformance successor T007 and
+  independent final-tuple verification successor T008 specify exact base/addition
+  identities, no-accommodation C16/C17 rules and the invalidation/fresh-choice rule.
+- [x] Fixed C10/C11/C12 controls are distinguished from independently chosen
+  post-B C16/C17 qualification, and no unpublished formal post-B task ID or
+  revision is cited as a published source.
 
 The inspected source authority and design decisions are in
 [research.md](../research.md). Native independent review of the actual candidate

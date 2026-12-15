@@ -257,7 +257,7 @@ The independent whole-trial mathematical oracle stays at CAS T177.
 
 At the inspected native planning revision there is no tracked `tests/`
 tree and no public `just test-file` recipe. The current justfile provides
-syntax/compilation/hygiene checks only. Actual feature089 T001–T006 owns the
+syntax/compilation/hygiene checks only. Actual feature089 T001–T008 owns the
 planned ordinary native cases under `tests/public_contracts/test_core_transport.py`
 and shared fixture adoption in `tests/conftest.py`. Feature000 T001 owns the
 complete manifest/backend-file/exact-case adapter to the existing shared

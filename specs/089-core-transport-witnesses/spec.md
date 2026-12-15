@@ -51,12 +51,39 @@ larger mathematical work before the complete core behaves correctly.
 lifetime; invalid scopes and dependent endpoints reject; the release advertises
 only the exact witness restriction and requires T172 before full versions.
 
+### User Story 4 — Qualify the post-B additive tuple (Priority: P1)
+
+After cas-dsl T182 freezes the final compatible base B and cas-dsl T183 fixes
+the protected sources, independent authors' C16 derived construction and C17 new
+source category become a public formal and contract input. A separate native
+implementer adds only the genuine new-source primitive obligations and publishes
+the additive native tuple. A separate final-tuple verifier checks that the final
+published tuple retains the exact tested base plus only the allowed additions.
+
+**Why this priority:** frozen-core extensibility must also be tested with
+independently chosen post-freeze mathematics, not only disclosed fixed witnesses.
+**Independent test:** execute both independently chosen trials through the real
+checked runtime and public session on the additive tuple, and inspect the actual
+published formal/contract/native tuple identities against the frozen base and
+the allowed additive releases.
+**Acceptance scenarios:** C16's new derived construction on old eligible objects
+adds no native primitive and runs through generic execution; C17's new source
+obtains inherited operations by generic structural transport and only its
+genuine new primitive obligations are implemented with no accommodation changes
+to the frozen base or old consumers; any relevant change to the tested base or
+mechanism invalidates independence and requires corrected qualification, a fresh
+freeze and fresh independent choices/source fixation.
+
 ### Edge Cases
 
 Empty FinSets, distinct marks on one carrier, non-preserving pointed maps,
 nonidentity and composable maps, independent native-produced objects, expired
 or foreign scopes, missing implementations, and the fixed coslice's agreeing
-carrier routes and disagreeing pointed routes are all required controls.
+carrier routes and disagreeing pointed routes are all required controls. The
+post-B qualification additionally covers a new derived operation with no new
+primitive, a new source with only genuine primitive obligations, an additive
+manifest over the exact frozen base, and stale/mismatched tuple identities that
+must be rejected as invalid independence evidence.
 
 ## Exact purpose and domain
 
@@ -117,6 +144,26 @@ i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1), and
 e=[q,q∘i0]. The repeated public sum supplies the actual selected endpoints;
 no precomputed fixture or private enumeration defines them.
 
+The final-core qualification successors extend this same owner after the
+compatible base is fixed. Contract002 T008 exercises the C10 mixed-engine typed
+continuation before contract002 T006 publication and cas-dsl T182's freeze of
+the final compatible base B. After B is frozen, independent authorities choose
+C16's new derived construction and C17's new source category; cas-dsl T183 fixes
+the protected sources. The formal010 post-B additive public publication and
+contract002 T009 additive frozen-interface projection/conformance provide the
+public inputs to T007. The native implementer receives only those public
+interfaces and contract projections, never protected C16/C17 source, fixtures or
+expected answers. T007 implements only the genuine new-source primitive
+obligations on the admitted C17 interface and publishes an additive native tuple
+over the exact frozen base without accommodation edits to the base, old leaves,
+kernel, contract or consumers. T008 independently verifies the final published
+formal/contract/native tuple retains the exact tested base plus only the allowed
+post-B additions. A relevant change to the tested mechanism, mathematical
+meaning, selection, invocation, retention, providers or consumers invalidates
+independence and requires corrected qualification, a fresh freeze and fresh
+independent C16/C17 choices and source fixation. Previously disclosed fixed
+controls remain mandatory regressions but do not establish fresh choice.
+
 ## Requirements
 
 ### Functional Requirements
@@ -140,11 +187,30 @@ no precomputed fixture or private enumeration defines them.
    functor share a Lean declaration head, the common consumer rejects unresolved
    reference aliasing before native invocation. A leaf does not choose an alias
    by name, equal type, priority or whichever provider is installed.
+- **FR-007:** After the final compatible B freeze (cas-dsl T182) and independent
+   C16/C17 choices, consume only the published public formal post-B additive
+   declarations and the unchanged contract002 T009 typed projection/conformance.
+   T007 implements only genuine new-source primitive obligations; C16's derived
+   construction adds no native primitive or forwarding port; inherited old
+   operations come from generic structural transport. Publish the additive native
+   tuple over the exact frozen base with no accommodation change to frozen base
+   providers, old leaves, consumers, fixtures, kernel, contract source or codecs.
+- **FR-008:** T008 independently verifies the final published formal, contract
+   and native tuple against the exact tested B base plus the allowed post-B
+   additions. Record exact immutable revisions, manifests and relevant
+   executable/semantic identities. A relevant change to the tested mechanism,
+   mathematical meaning, selection, invocation, retention, providers or
+   consumers invalidates independence and requires corrected qualification, a
+   fresh freeze and fresh independent choices/source fixation. Purely mechanical
+   publication changes require verified identity preservation of the tested
+   executable and semantic inputs.
 
 ## Scope of the skeleton
 
-This feature names the complete **core witness domain** explicitly. It does
-not register or claim completion of any broader existing category version.
+This feature names the complete **core witness domain** explicitly, including
+the T001–T006 finite baseline witness and its T007–T008 post-B additive
+qualification successors. It does not register or claim completion of any
+broader existing category version.
 All original obligations in the 88 category specs remain required and must
 receive owner-local `tasks.md` decompositions at the following planning gate.
 Those complete-version tasks wait for cas-dsl
@@ -168,11 +234,20 @@ revision are a prerequisite, not an input granted to the leaf implementer.
 - **SC-001:** The independent consumer satisfies every mandatory case in the
   [core transport contract](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/contracts/functorial-transport.md) using
   actual public calls, including object/map composition and continued map use.
-- **SC-002:** The frozen second representation, new derived operation and new
-  source category work without new transport machinery, saved construction
-  data, a derived-operation primitive port or edits accommodating the trial.
-- **SC-003:** The compatible published tuple is pinned by cas-dsl T172; no full
-  downstream category version is claimed complete from this witness.
+- **SC-002:** For the fixed second representation and the fixed C11/C12
+  derived-operation/source extensions, the unchanged public mechanism works
+  without new transport machinery, saved construction data, a derived-operation
+  primitive port or edits accommodating the trial. For post-B C16/C17, C16 adds
+  no native primitive and C17 adds only genuine new-source primitive obligations
+  through generic structural transport; the additive native tuple retains the
+  exact frozen base and old consumers.
+- **SC-003:** The compatible published tuple, including the final additive
+  post-B tuple when T008 completes, is pinned and verified by cas-dsl T172; no
+  full downstream category version is claimed complete from this witness.
+- **SC-004:** T008 verifies that the final published formal/contract/native
+  tuple retains the exact tested base B plus only the allowed post-B additions;
+  any relevant base or mechanism change invalidates independence and requires a
+  fresh freeze and fresh independent C16/C17 choices/source fixation.
 
 ## Assumptions
 

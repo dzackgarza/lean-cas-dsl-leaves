@@ -11,7 +11,9 @@ not become an initial-core prerequisite.
 
 Bind the complete finite public constructor/map interface to the existing native engines, then verify an independent CAP
 representation and the frozen derived-operation/source extensions. The resulting release supplies the core gate before
-full downstream mathematical versions.
+full downstream mathematical versions. The receiving-owner successors T007/T008 qualify the final additive post-B tuple:
+only genuine new-source primitives for independently chosen C16/C17 and independent final-tuple verification preserving the
+exact tested base plus allowable additions.
 
 ## Technical context and reused public interfaces
 
@@ -41,8 +43,9 @@ frozen-extension scenarios to that procedure; no speculative CLI or duplicate ha
 
 **Performance and scale targets:** preserve the existing60-second focused-loop bound and complete triage from the sole feedback specification; no new limit is introduced. **Scope and constraints:** all objects/maps of the
 explicitly admitted finite witness restriction, independent native representations, actual selected points and map
-endpoints, public-only implementation and unchanged-source extension trials. No broader existing category version is
-closed by this work.
+endpoints, public-only implementation and unchanged-source extension trials, plus the post-B additive qualification
+(T007/T008) for independently chosen C16/C17 new-source primitives and final published-tuple verification. No broader
+existing category version is closed by this work.
 
 ## Constitution and ownership check
 
@@ -53,7 +56,7 @@ exception: formal mathematics stays upstream; generic composition and independen
 this repository provides actual native primitives through the released public contract. INP001 fixes separate source and
 implementation authors, MTH001 fixes the initial joint interface, ENG001/ENG002 require existing native routines and
 shared bindings, and DAT001/DAT002 preserve supplied selected data and explicit unsupported outcomes. The native worker
-receives no protected acceptance fixtures. T001–T006 must establish the full specified behavior; planning and framing
+receives no protected acceptance fixtures. T001–T008 must establish the full specified behavior; planning and framing
 checks do not count as execution acceptance.
 
 ## Separate implementers and dependencies
@@ -72,7 +75,9 @@ inheritance, or creating a packet of facts for later consumers.
 | Public native primitives | T001–T003 | cas-dsl T161's fixed independent literal source; formal 010 T001–T008/T011; completed contract002 T001 signatures and T007 generic binding | contract002 T002/T003, then cas-dsl T162/T164–T167 |
 | Representation independence | T004 | Local T001–T003; usable contract 002 T003 binding; cas-dsl T168 freeze | cas-dsl T169 |
 | Independent public-only invocation | T005 | Local T001–T004; cas-dsl T168 freeze; formal 010 T009/T010 and final T012; contract 002 T005 | cas-dsl T169–T170 |
-| Tested publication | T006 | Local T001–T005; formal 010 T012; published contract 002 T006 | cas-dsl T172 |
+| Tested publication | T006 | Local T001–T005; formal 010 T012; published contract002 T006 incorporating completed T008 evidence | cas-dsl T172 |
+| Post-B additive native qualification | T007 | Local T006 published base; cas-dsl T182 frozen B and T183 fixed protected source (fixed revision only, not protected contents); formal010 post-B additive public publication (not yet published at inspected formal origin/main `3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787`; resolve actual IDs/revision before execution); contract002 T009 post-B frozen-interface extension conformance/projection; base is published contract002 T006 incorporating completed T008 evidence | cas-dsl T184 and local T008 |
+| Final-tuple verification | T008 | Local T006/T007; cas-dsl T184 completed execution of both C16/C17 trials; final published formal/contract/native tuple | cas-dsl T172 final-tuple verification |
 
 The generic binding is complete at contract002 T007 before these native tasks run. The real native T001–T003 results
 then discharge contract002 T002/T003's distinct constructor/map conformance, before cas-dsl T162. These initial checks
@@ -80,9 +85,22 @@ assemble mathematical inputs with ordinary public primitive calls, including cop
 pointed map. Execution of the checked S.map/P.map/F derivation bodies follows at the common evaluator's cas-dsl
 T163/T165/T167; it is not a prerequisite of these primitive providers. The same full derived-action acceptance remains
 required. An opaque scenario reply at the contract peer does not establish these native obligations. Candidate
-integration precedes publication. Contract 002 T006 consumes leaves T005 candidate evidence and publishes the contract;
-leaves T006 then publishes its implementation against that contract. There is no release cycle. Cas-dsl T172 is the
+integration precedes publication. Contract 002 T008 supplies the actual mixed-engine typed conformance before T006
+publication; contract 002 T006 consumes leaves T005 candidate evidence and publishes the contract; leaves T006 then
+publishes its implementation against that contract. There is no release cycle. Cas-dsl T172 is the
 final core gate and does not precede any of this witness work.
+
+After cas-dsl T182 freezes the final compatible base B, the independent C16/C17 choices are made and cas-dsl T183 fixes
+their protected sources. The formal010 post-B additive public publication and contract002 T009 additive typed
+projection/conformance are public prerequisites to T007. T007 implements only genuine new-source primitive obligations
+(C16's derived construction adds no native primitive), preserves the frozen base and old consumers byte-for-byte, and
+publishes the additive native tuple. Cas-dsl T184 executes both trials; T008 then independently verifies the final
+published formal/contract/native tuple retains the exact tested base plus only the allowed additive publications.
+A relevant change to the base, mechanism, mathematical meaning, selection, invocation, retention, providers or
+consumers invalidates independence and requires corrected qualification, a fresh freeze and fresh independent choices
+and source fixation. No formal post-B task ID or revision is invented here: the formal owner's origin/main at inspected
+`3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787` does not publish those successor tasks, so the actual published task IDs and
+immutable revision must be resolved before T007 binds them.
 
 ## Implementation surfaces
 
@@ -113,9 +131,11 @@ before T001 begins; the native worker verifies that prerequisite's fixed revisio
 source, fixtures or expected answers.
 
 The implementation source layout is the existing `backends/` entrypoints and `leaves.json`, with the exact ordinary
-public conformance cases named in each task under `tests/public_contracts/`. Feedback routing remains in the existing
-`justfile` and feature000. No alternate semantic registry, schema, transport framework or acceptance answer source is
-introduced.
+public conformance cases named in each task under `tests/public_contracts/`. T007 publishes only additive new-source
+backends/manifest entries for the independently chosen C17 interface and no new primitive for C16; T008 verifies exact
+base-plus-additions tuple identity without editing protected source, old fixtures or base consumers. Feedback routing
+remains in the existing `justfile` and feature000. No alternate semantic registry, schema, transport framework or
+acceptance answer source is introduced.
 
 After T172, the existing category task files are the receiving decompositions for all downstream cas-dsl
 category/version integration tasks. Their constructor, arrow and full-version release tasks preserve the full source
@@ -156,8 +176,18 @@ native port.
 T006 first runs test_witness_release_candidate on the complete native candidate with the published contract/formal
 tuple, then publishes that exact native revision once. The fresh test_published_witness_tuple follows publication and
 repeats all five public cases on the actual manifest/revision. Only then does the separate cas-dsl T172 owner consume
-those pins for its complete independent C01–C14 acceptance. The full owner-local native conformance and all global
+those pins for its complete independent C01–C17 acceptance, including the T008-verified post-B tuple. The full owner-local native conformance and all global
 acceptance remain mandatory; neither publisher waits on its subsequent consumer.
+
+After cas-dsl T182 freezes the final compatible base B, C16/C17 independent choices and cas-dsl T183 source fixation,
+and the formal/contract post-B additive publications, T007 runs `test_post_b_new_source_primitives` on the additive
+native candidate and publishes the additive native tuple once. Contract002 T009 supplies the unchanged generated
+post-B typed projection/conformance; no codec/kernel/contract accommodation is allowed. Cas-dsl T184 executes both
+trials through the real runtime/public session. T008 then runs `test_final_tuple_base_and_additions` against the actual
+final published tuple, confirms the exact frozen base plus only the allowed additions, and applies the
+invalidation/fresh-choice rule. Purely mechanical publication changes pass only with independently verified identity of
+the tested executable and semantic inputs; any relevant change requires corrected qualification, a new base freeze and
+fresh independent choices/source fixation.
 
 ## Actual first checks and complete native correctness
 
@@ -231,4 +261,4 @@ port and invokes its returned map; the derived Arrow diagonal square
 remains at the full extension milestone. Their complete representation and extension matrices
 remain mandatory milestones, as does T006's full pre-publication qualification.
 
-The exact focused cases in T001–T005 select one genuine registered primitive and its returned-value continuation, as the sole feedback specification requires. The complete finite-map, selected-sum/product, pointed, representation and frozen-extension cases remain mandatory unit/release milestones. In particular, the derived Arrow diagonal runs through the common evaluator at that milestone; the focused leaf check uses its already qualified generic square-component port and introduces no derived forwarding port.
+The exact focused cases in T001–T005 select one genuine registered primitive and its returned-value continuation, as the sole feedback specification requires. The complete finite-map, selected-sum/product, pointed, representation and frozen-extension cases remain mandatory unit/release milestones. In particular, the derived Arrow diagonal runs through the common evaluator at that milestone; the focused leaf check uses its already qualified generic square-component port and introduces no derived forwarding port. T007's focused post-B case selects one genuine new-source primitive and its returned public continuation on the published additive interface; C16's derived operation carries no leaf port. T008's focused final-tuple case checks actual base identity and the additive manifest/revision; complete C16/C17 public acceptance remains at T007/T008 milestones and independent protected execution remains at cas-dsl T184/T172.

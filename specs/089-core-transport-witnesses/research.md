@@ -175,6 +175,51 @@ not introduce a new native accessor. No leaf authors a private derivation or
 forwarding method. The common consumer interprets the checked Lean bodies and
 only genuine primitive calls cross the contract boundary.
 
+### Post-B additive qualification and final-tuple verification
+
+Contract002 T008 adds the actual mixed-engine C10 typed conformance on the
+candidate providers before contract002 T006 publication and cas-dsl T182's
+freeze of the final compatible base B. It uses the existing C10 Sage/CAP
+continuation and public comparison equations in the contract specification; it
+adds no leaf primitive and does not make the kernel an engine translator. The
+base release identity therefore includes formal010 T012's fixed baseline,
+completed contract002 T008 mixed-engine conformance incorporated in the
+published T006 base and the published leaves089 T006 tuple.
+
+After B is frozen, independent authorities choose C16's new derived construction
+on old eligible objects and C17's new source category. Cas-dsl T183 fixes the
+protected literal sources and expected relations; those protected contents,
+fixtures and answers are not supplied to the leaf implementer. The formal010
+post-B additive public publication and contract002 T009's additive frozen-
+interface extension conformance/projection are the public inputs to T007. At
+the inspected formal origin/main `3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787`, no
+post-B successor task is published; the actual published task IDs and immutable
+revision must be resolved before binding them and must not be invented.
+
+T007 follows T006 and T183/T182 and those public post-B publications. It
+implements only genuine primitive obligations of the independently chosen new
+source C17, using existing native routines through the unchanged shared binding.
+C16's derived construction adds no new native primitive, no forwarding port and
+no old-object edit; C17 obtains inherited old operations through generic
+structural transport. The additive native tuple must retain the exact frozen B
+providers, kernel, contract source/codecs, old consumers and fixtures unchanged,
+with only the new-source primitive additions and additive manifest entries. Any
+frozen-base or contract accommodation invalidates B and both trials.
+
+After cas-dsl T184 executes both C16/C17 trials through the real runtime and
+public session, T008 independently verifies the final published
+formal/contract/native tuple. It checks the exact tested base B identities and
+the permitted additive formal publication, contract002 T009 projection and
+leaves T007 native tuple, and confirms C16 used no new primitive and both trials
+kept their public maps and continuations. A relevant change to kernel, binding,
+old leaves/providers, consumers, mathematical meaning, selection, invocation,
+retention or tested inputs invalidates independence and requires corrected
+qualification, a fresh B freeze and fresh independent choices/source fixation.
+Purely mechanical publication changes need independently verified identity of
+the tested executable and semantic inputs. Previously disclosed fixed controls
+remain mandatory regressions but cannot re-establish fresh choice. T008 leaves
+the protected questions, expected relations and old fixtures untouched.
+
 ## Alternatives and reasons
 
 - Completing broad Sets/PointedSets versions first would delay the requested
@@ -211,5 +256,10 @@ expected answer, or accepting an empty selector.
 
 Candidate native evidence is supplied before the contract release. Contract
 T006 publishes first, native T006 publishes against it, and cas-dsl T172 checks
-the complete compatible tuple. Native handles manage resource lifetime only;
+the complete compatible tuple. The final-core qualification successors T007/T008
+cover the post-B additive tuple: T007 publishes only genuine new-source
+primitives for the independently chosen C17 source and no primitive for C16;
+T008 verifies the final published tuple retains the exact frozen base plus only
+the allowed additions and applies the invalidation/fresh-choice rule. Native
+handles manage resource lifetime only;
 scope expiration cannot manufacture a new mathematical interpretation.

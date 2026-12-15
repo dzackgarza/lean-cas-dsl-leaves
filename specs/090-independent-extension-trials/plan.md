@@ -142,7 +142,7 @@ to the selected promised result does not replace its actual maps/comparisons.
 Use ordinary backend files under `backends/independent_trials/` and ordinary
 new tests under `tests/public_contracts/test_independent_*.py`.
 There is no test tree or public focused recipe at the inspected planning
-baseline: native089 T001–T006 first delivers shared public native cases and
+baseline: native089 T001–T008 first delivers shared public native cases and
 `tests/conftest.py`, and000 T001/T002/T004 delivers the actual adapter, hooks
 and current-core CI. T178 must qualify that completed infrastructure on B.
 The new090 files use it without altering the frozen shared fixture/runner. Use separate explicit manifest files
