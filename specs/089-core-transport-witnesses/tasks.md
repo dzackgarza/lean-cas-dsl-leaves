@@ -1,4 +1,6 @@
-# Tasks: native core transport witnesses
+# Tasks for [native core transport witnesses](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
+
+This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the tasks of this repository that precede it: the tasks that its description names as inputs or as earlier work, and the tasks that precede it through a task of another repository in the [checked core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/a733e94c91436a0536306de3338f32952aab20d6/specs/001-categorical-research-language/core-dependencies.dot). Prerequisites at other repositories stay in the description and in that graph. Run `speckit-flow assign dzackgarza/lean-cas-dsl-leaves` in this checkout: it gives the first ready unit and its start command.
 
 All tasks are assigned to a separate implementer in **lean-cas-dsl-leaves**.
 The mathematical and contract implementers are distinct owners. The task
@@ -34,6 +36,7 @@ After000 T001, the exact public grammar is
 same runner. Setup/install/synchronization/engine builds stay outside each
 focused check. Mathematical input fixtures and returned-value continuations retain their complete shared records. A focused case selects one actual registered primitive request; full constructor/domain/extension matrices stay at the mandatory unit milestone.
 
+<!-- itree-task-document:v1:start -->
 ### Unit 1: T001
 
 Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py, tests/conftest.py
@@ -62,28 +65,14 @@ this adoption when it publishes the local selector. Before closure publish
 the observed selected-core history through the normal shared route and
 verify its fresh-checkout reader. No first-run events are deferred.
 
-- [ ] T001 [US1] Bind finite objects and arbitrary total finite maps to existing
-  native routines through the generated public interface. Include empty and
-  singleton domains, arbitrary labels, evaluation, identity, composition and
-  the actual finite-domain access demanded by the source API. Include public
-  finite extent/count, selected finite isomorphisms with both inverse
-  conditions, the finite-cardinal constructor and cardinality action on
-  isomorphisms for the existing first-call regression. Reuse native values returned by other computations. **After:** cas-dsl T161's independently fixed
-  literal C01–C09/C13–C14 source, formal 010 T001/T011 and
-  completed contract002 T001 signatures and T007's usable sole
-  `cas-computation/3` generic binding. Contract002 T002/T003's real native
-  conformance follows this leaf work; it is not a prerequisite to its producer.
-  Keep direct primitive calls and reject v2 residual-method/raw-receiver forms.
-  **Acceptance:**
-  every admitted source object supports the same public methods, including a
-  returned object with no saved DSL constructor arguments. **Consumer:**
-  contract002 T002/T003, then cas-dsl T162/T164–T165.
-  Record the independent source's fixed revision as the prerequisite; the
-  separate leaf implementer must not receive its protected contents, fixtures
-  or expectations and works only from the public mathematical/native inputs.
-  Bind already generic parameterized arrow-domain and square-component
-  accessors wherever initial checked bodies need them; later formal T010's
-  FinPointed instance must run from this same initial primitive closure.
+- [ ] T001 id = "T001"
+    order = 0
+    prerequisites = []
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US1] Bind finite objects and arbitrary total finite maps to existing native routines through the generated public interface. Include empty and singleton domains, arbitrary labels, evaluation, identity, composition and the actual finite-domain access demanded by the source API. Include public finite extent/count, selected finite isomorphisms with both inverse conditions, the finite-cardinal constructor and cardinality action on isomorphisms for the existing first-call regression. Reuse native values returned by other computations. **After:** cas-dsl T161's independently fixed literal C01–C09/C13–C14 source, formal 010 T001/T011 and completed contract002 T001 signatures and T007's usable sole `cas-computation/3` generic binding. Contract002 T002/T003's real native conformance follows this leaf work; it is not a prerequisite to its producer. Keep direct primitive calls and reject v2 residual-method/raw-receiver forms. **Acceptance:** every admitted source object supports the same public methods, including a returned object with no saved DSL constructor arguments. **Consumer:** contract002 T002/T003, then cas-dsl T162/T164–T165. Record the independent source's fixed revision as the prerequisite; the separate leaf implementer must not receive its protected contents, fixtures or expectations and works only from the public mathematical/native inputs. Bind already generic parameterized arrow-domain and square-component accessors wherever initial checked bodies need them; later formal T010's FinPointed instance must run from this same initial primitive closure."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 2: T002
 
@@ -102,36 +91,14 @@ For actual public a:X→Z,b:Y→Z, call [a,b]:S(X,Y)→Z and subsequently evalua
 
 **Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_copair_returned_map --timeout 60`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
 
-- [ ] T002 [US1] Bind singleton, finite coproduct and finite product primitives with
-  their actual injections, projections, copairings and pairings, using existing
-  native routines from Sets/FiniteSets research. This task checks the primitives
-  by ordinary public calls. The declared S.map/P.map actions subsequently
-  execute through the common evaluator's checked public derivations at
-  cas-dsl T163/T165/T167; they require no new native forwarding port and their
-  later evaluator execution is not a prerequisite to these primitive providers.
-  Expose the exact parameterized S(X,Y)/P(X,Y) APIs fixed by formal T002/T006.
-  Source and target parameters come from the source map's public APIs; no
-  injection or projection is recovered from an arbitrary pointed result.
-  **After:** T001, formal 010 T002/T006, contract002 T001 signatures and
-  the complete generic binding T007. **Acceptance:** returned arrows have their actual
-  endpoints and remain callable in subsequent invocations; empty inputs and
-  nonidentity maps use those same public primitives. No leaf-specific
-  free-pointing or diagonal forwarding port is introduced. **Consumer:**
-  cas-dsl T165/T167.
-  Repeated parameterized construction calls preserve actual checked endpoints
-  by the formal public comparisons on this initial representation. T004 owns
-  the corresponding cross-representation checks after these providers exist;
-  its later completion is not this task's prerequisite.
-  Include actual q:{0,1}→X arrows and commuting maps for the fixed coslice
-  route-comparison control. Its object/arrow/projection API uses these public
-  finite arrows and formal T007/T008; no new coslice-specific primitive solver
-  or full category-version completion is introduced.
-  Its separating control is assembled through initial public calls:
-  K=S(1,1), i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1)
-  and e=[q,q∘i0]. Bind no precomputed fixture or hidden enumeration port.
-  Bind and check this fixed finite coslice boundary here, after the required
-  sum/cotupling primitives are usable. Its route-family comparison remains
-  cas-dsl T166's common-consumer acceptance after T003's pointed constructors.
+- [ ] T002 id = "T002"
+    order = 1
+    prerequisites = ["T001"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US1] Bind singleton, finite coproduct and finite product primitives with their actual injections, projections, copairings and pairings, using existing native routines from Sets/FiniteSets research. This task checks the primitives by ordinary public calls. The declared S.map/P.map actions subsequently execute through the common evaluator's checked public derivations at cas-dsl T163/T165/T167; they require no new native forwarding port and their later evaluator execution is not a prerequisite to these primitive providers. Expose the exact parameterized S(X,Y)/P(X,Y) APIs fixed by formal T002/T006. Source and target parameters come from the source map's public APIs; no injection or projection is recovered from an arbitrary pointed result. **After:** T001, formal 010 T002/T006, contract002 T001 signatures and the complete generic binding T007. **Acceptance:** returned arrows have their actual endpoints and remain callable in subsequent invocations; empty inputs and nonidentity maps use those same public primitives. No leaf-specific free-pointing or diagonal forwarding port is introduced. **Consumer:** cas-dsl T165/T167. Repeated parameterized construction calls preserve actual checked endpoints by the formal public comparisons on this initial representation. T004 owns the corresponding cross-representation checks after these providers exist; its later completion is not this task's prerequisite. Include actual q:{0,1}→X arrows and commuting maps for the fixed coslice route-comparison control. Its object/arrow/projection API uses these public finite arrows and formal T007/T008; no new coslice-specific primitive solver or full category-version completion is introduced. Its separating control is assembled through initial public calls: K=S(1,1), i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1) and e=[q,q∘i0]. Bind no precomputed fixture or hidden enumeration port. Bind and check this fixed finite coslice boundary here, after the required sum/cotupling primitives are usable. Its route-family comparison remains cas-dsl T166's common-consumer acceptance after T003's pointed constructors."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 3: T003
 
@@ -150,15 +117,14 @@ Construct Pointed.mk(S(X,1),inr(X,1)) from actual previous public results. Its p
 
 **Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_pointed_swap_map --timeout 60`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
 
-- [ ] T003 [US1] Bind the pointed object/map constructor and guaranteed public
-  underlying-carrier, selected-point and underlying-map APIs at the admitted
-  finite domain. **After:** T001–T002, formal 010 T003–T005/T008 and the complete
-  contract002 T001/T007 signatures/binding. **Acceptance:** the target constructor accepts exactly the public
-  coproduct carrier and global point inr(X,1):1→S(X,1);
-  different selected marks on one carrier remain distinct;
-  maps use the declared point-preservation admission and exact endpoints.
-  No class ancestry, defaults or historical constructor fields supply the mark.
-  **Consumer:** cas-dsl T164–T166.
+- [ ] T003 id = "T003"
+    order = 2
+    prerequisites = ["T001","T002"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US1] Bind the pointed object/map constructor and guaranteed public underlying-carrier, selected-point and underlying-map APIs at the admitted finite domain. **After:** T001–T002, formal 010 T003–T005/T008 and the complete contract002 T001/T007 signatures/binding. **Acceptance:** the target constructor accepts exactly the public coproduct carrier and global point inr(X,1):1→S(X,1); different selected marks on one carrier remain distinct; maps use the declared point-preservation admission and exact endpoints. No class ancestry, defaults or historical constructor fields supply the mark. **Consumer:** cas-dsl T164–T166."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 4: T004
 
@@ -190,27 +156,14 @@ Run the same constructor/map cases with the separately implemented labelled CAP 
 
 **Focused working-step command:** `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
 
-- [ ] T004 [US2] Bind the independent labelled GAP/CAP FinSets implementation
-  selected in `research.md`, using its pinned actual finite maps, singleton,
-  selected products/coproducts and given-apex legs/mediators through the
-  existing GAP/libgap process boundary. Supply the whole admitted finite
-  public interface, including the actual pointed constructor/underlying
-  singleton arrow and point-preserving maps, and a native-result construction
-  with no retained initialization recipe. A separate native author prepares
-  compatible CAP package dependencies outside focused/hook gates and exposes
-  the same generated primitive signatures. **After:** T001–T003, contract 002 T003 and
-  cas-dsl T168's frozen baseline for the unchanged-source trial. Independent
-  author preparation may precede the freeze in isolation, without exposing its
-  implementation or new declarations to the initial baseline consumer/pin.
-  **Acceptance:** ordinary public API compositions cross the implementation
-  boundary without private conversions or representation-aware functor code.
-  Actual public label-preserving comparisons satisfy both inverse laws and
-  commute with every compared map, each sum injection, each product projection
-  and the selected point. No private FinSetNC order, native-object equality,
-  serialization or cardinality establishes those equations. Arbitrary labels,
-  empty/singleton carriers and arbitrary total finite maps remain admitted;
-  the separate author neither narrows that domain nor calls the initial Sage
-  set implementation under a new manifest name. **Consumer:** cas-dsl T169.
+- [ ] T004 id = "T004"
+    order = 3
+    prerequisites = ["T001","T002","T003","dzackgarza/lean-cas-dsl-leaves#10:T001"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US2] Bind the independent labelled GAP/CAP FinSets implementation selected in `research.md`, using its pinned actual finite maps, singleton, selected products/coproducts and given-apex legs/mediators through the existing GAP/libgap process boundary. Supply the whole admitted finite public interface, including the actual pointed constructor/underlying singleton arrow and point-preserving maps, and a native-result construction with no retained initialization recipe. A separate native author prepares compatible CAP package dependencies outside focused/hook gates and exposes the same generated primitive signatures. **After:** T001–T003, contract 002 T003 and cas-dsl T168's frozen baseline for the unchanged-source trial. Independent author preparation may precede the freeze in isolation, without exposing its implementation or new declarations to the initial baseline consumer/pin. **Acceptance:** ordinary public API compositions cross the implementation boundary without private conversions or representation-aware functor code. Actual public label-preserving comparisons satisfy both inverse laws and commute with every compared map, each sum injection, each product projection and the selected point. No private FinSetNC order, native-object equality, serialization or cardinality establishes those equations. Arbitrary labels, empty/singleton carriers and arbitrary total finite maps remain admitted; the separate author neither narrows that domain nor calls the initial Sage set implementation under a new manifest name. **Consumer:** cas-dsl T169."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 5: T005
 
@@ -240,29 +193,14 @@ On the unchanged baseline binding, invoke the formal extension diagonal and chec
 
 **Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_arrow_square_left_component`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
 
-- [ ] T005 [US2] Complete public-only invocation and return the exact candidate
-  revision to the independent cas-dsl integration implementer. Exercise real
-  framed calls and returned maps using only the accepted declarations and
-  public binding. **After:** T001–T004, cas-dsl T168's frozen baseline, the
-  formal 010 T009/T010 extension declarations and final T012 release, and
-  contract 002 T005. **Acceptance:** the consumer's frozen diagonal and Arrow(FinPointed)
-  extensions require no accommodation in existing leaves; failures and scope
-  release do not invent a value, domain or operation. The initial generic
-  arrow-domain/square-component closure already suffices for T010; a new
-  native port cannot be hidden in the later FinPointed instance. Do not import the
-  consumer's acceptance fixtures or expected answers. **Consumer:**
-  cas-dsl T169–T170.
-  Consume formal010 T008/T011's actual method/functor alias controls through
-  the public binding: an exact-reference slot reaches its correct primitive;
-  an unresolved shared-head alias is rejected by the common consumer before
-  any native invocation. The leaf does not implement a Lean-name dispatcher
-  or a provider-specific alias choice.
-  The common consumer must reject old recursive action/component execution
-  requests before calling this leaf, while the formal owner's corresponding
-  derived free-pointing action and T010/T012 `arrowIdentityComparison FinPointed`
-  identity-square component succeed through the initial generic primitives.
-  This does not prohibit a genuine public category/functor parameter at an
-  independently declared primitive signature.
+- [ ] T005 id = "T005"
+    order = 4
+    prerequisites = ["T001","T002","T003","T004"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US2] Complete public-only invocation and return the exact candidate revision to the independent cas-dsl integration implementer. Exercise real framed calls and returned maps using only the accepted declarations and public binding. **After:** T001–T004, cas-dsl T168's frozen baseline, the formal 010 T009/T010 extension declarations and final T012 release, and contract 002 T005. **Acceptance:** the consumer's frozen diagonal and Arrow(FinPointed) extensions require no accommodation in existing leaves; failures and scope release do not invent a value, domain or operation. The initial generic arrow-domain/square-component closure already suffices for T010; a new native port cannot be hidden in the later FinPointed instance. Do not import the consumer's acceptance fixtures or expected answers. **Consumer:** cas-dsl T169–T170. Consume formal010 T008/T011's actual method/functor alias controls through the public binding: an exact-reference slot reaches its correct primitive; an unresolved shared-head alias is rejected by the common consumer before any native invocation. The leaf does not implement a Lean-name dispatcher or a provider-specific alias choice. The common consumer must reject old recursive action/component execution requests before calling this leaf, while the formal owner's corresponding derived free-pointing action and T010/T012 `arrowIdentityComparison FinPointed` identity-square component succeed through the initial generic primitives. This does not prohibit a genuine public category/functor parameter at an independently declared primitive signature."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 6: T006
 
@@ -292,21 +230,14 @@ Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(g
 `pytest tests/public_contracts/test_core_transport.py::test_published_witness_tuple`
 against the actual published revision in that environment.
 
-- [ ] T006 [US3] Complete the native candidate conformance, publish the exact
-  admitted witness restriction and compatible implementation revision, then
-  complete the fresh published-tuple check above. Use formal010 T012 and
-  published contract002 T006.
-  **After:** T001–T005, published contract002 T006 and successful candidate
-  execution. Contract publication is a strict prerequisite of this native
-  publication; the native task never waits for cas-dsl T172.
-  **Acceptance:** both exact cases pass at their stated boundaries, with the
-  entire owner-local finite object/map/constructor/composition and lifetime
-  conformance preserved. The published implementation/manifest is the tested
-  candidate and uses the exact published upstream tuple. The separate cas-dsl
-  T172 implementer pins it and completes every unchanged independent global
-  acceptance. No full existing category version is advertised on skeleton
-  evidence. **Consumer:** cas-dsl T172; subsequent full-version mathematics
-  starts only after that gate.
+- [ ] T006 id = "T006"
+    order = 5
+    prerequisites = ["T001","T002","T003","T004","T005"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US3] Complete the native candidate conformance, publish the exact admitted witness restriction and compatible implementation revision, then complete the fresh published-tuple check above. Use formal010 T012 and published contract002 T006. **After:** T001–T005, published contract002 T006 and successful candidate execution. Contract publication is a strict prerequisite of this native publication; the native task never waits for cas-dsl T172. **Acceptance:** both exact cases pass at their stated boundaries, with the entire owner-local finite object/map/constructor/composition and lifetime conformance preserved. The published implementation/manifest is the tested candidate and uses the exact published upstream tuple. The separate cas-dsl T172 implementer pins it and completes every unchanged independent global acceptance. No full existing category version is advertised on skeleton evidence. **Consumer:** cas-dsl T172; subsequent full-version mathematics starts only after that gate."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 7: T007
 
@@ -322,7 +253,14 @@ Paths: :(glob)backends/**, leaves.json, README.md, :(glob)specs/089-core-transpo
 
 **Fixed independent native control:** On the exact frozen B tuple and the published additive formal/contract interface, exercise every new-source constructor, actual map/action and public continuation on its admitted domain, including empty/degenerate or invalid boundaries that the chosen interface specifies. C16's independently chosen derived construction on old eligible objects adds no native primitive and must run through the unchanged public construction/evaluator. For C17's independently chosen new source, implement only the genuine new-source primitive obligations; inherited old operations must come from generic structural transport, with no forwarded method, saved initializer, private packet or reimplementation. Check the additive native manifest identifies the exact frozen base plus only those additions; reject stale base revisions, foreign/replayed handles, wrong source/target endpoints and any accommodation change to frozen base providers, old consumers, fixtures, kernel, contract source or codecs.
 
-- [ ] T007 [US4] Post-B additive implementation and conformance for the independently chosen C16/C17 new-source primitives. Consume completed T001–T006 (the published T006 base tuple), cas-dsl T182's frozen final compatible base and T183's fixed protected-source revision (existence/revision prerequisite only; no protected contents), the formal010 post-B additive public mathematical publication, and published contract002 T006 incorporating completed T008 mixed-engine evidence, plus its post-B additive frozen-interface extension conformance T009. **Acceptance:** only genuine new-source primitive obligations are implemented; C16 adds no new primitive or forwarding port; old eligible objects and frozen base providers, consumers and fixtures receive no accommodation edit; the additive native tuple is published against the exact frozen base plus the independently chosen new-source additions and passes the complete public conformance case. Independent protected C16/C17 acceptance remains with cas-dsl T184 and T172. **Consumer:** cas-dsl T184 and local T008.
+- [ ] T007 id = "T007"
+    order = 6
+    prerequisites = ["T001","T002","T003","T004","T005","T006","dzackgarza/lean-cas-dsl-leaves#10:T002","dzackgarza/lean-cas-dsl-leaves#10:T004"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US4] Post-B additive implementation and conformance for the independently chosen C16/C17 new-source primitives. Consume completed T001–T006 (the published T006 base tuple), cas-dsl T182's frozen final compatible base and T183's fixed protected-source revision (existence/revision prerequisite only; no protected contents), the formal010 post-B additive public mathematical publication, and published contract002 T006 incorporating completed T008 mixed-engine evidence, plus its post-B additive frozen-interface extension conformance T009. **Acceptance:** only genuine new-source primitive obligations are implemented; C16 adds no new primitive or forwarding port; old eligible objects and frozen base providers, consumers and fixtures receive no accommodation edit; the additive native tuple is published against the exact frozen base plus the independently chosen new-source additions and passes the complete public conformance case. Independent protected C16/C17 acceptance remains with cas-dsl T184 and T172. **Consumer:** cas-dsl T184 and local T008."
+    acceptance = "The complete requirement in the description."
 
 ### Unit 8: T008
 
@@ -336,7 +274,15 @@ Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(g
 
 **Fixed independent final-tuple control:** Resolve the final public formal publication, contract publication and native manifest/revision directly from their authorities. Compare against the exact frozen B identities recorded at cas-dsl T182 and the published leaves T006 base: kernel and generic evaluator, contract source/codecs and generated mechanism, old leaves/providers, old consumers, public inputs, fixtures, mathematical meaning, selection, invocation, retention and other relevant tested behavior must be byte/identity-identical except for the allowed post-B additive formal declarations, contract002 T009 additive projection/conformance and leaves T007 genuine new-source primitives. Verify C16 uses no new primitive and both C16/C17 run through the same generic runtime/public session with retained maps; reject missing, stale, superseded or mismatched revisions, non-additive manifest changes, old-consumer changes or invalid independence chronology. Purely mechanical publication changes are acceptable only with independently verified identity of the exact tested executable and semantic inputs; any relevant change invalidates independence, requires qualification of the corrected base and a fresh freeze, then fresh independent C16/C17 choices and protected-source fixation. Previously disclosed fixed C11/C12 controls remain mandatory regressions but cannot re-establish fresh choice.
 
-- [ ] T008 [US4] Independent final-tuple verification successor after cas-dsl T184 executes both C16/C17 trials through the real checked runtime/public session. Consume T006 and T007, the actual final published formal/contract/native tuple, and completed cas-dsl T184 evidence; do not edit protected questions, old fixtures, the frozen base or old consumers. **Acceptance:** the final published tuple retains the exact tested B base plus only the allowed additive formal, contract002 T009 and native T007 additions; the exact immutable revisions, manifests, executable/semantic identities and public conformance checks are recorded at the existing owner; the invalidation/fresh-choice rule above is enforced. Any relevant change invalidates independence and requires a corrected base, refreeze and fresh independent choices/source fixation before requalification. **Consumer:** cas-dsl T172 final-tuple verification and core gate.
+- [ ] T008 id = "T008"
+    order = 7
+    prerequisites = ["T006","T007"]
+    requirements = []
+    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "[US4] Independent final-tuple verification successor after cas-dsl T184 executes both C16/C17 trials through the real checked runtime/public session. Consume T006 and T007, the actual final published formal/contract/native tuple, and completed cas-dsl T184 evidence; do not edit protected questions, old fixtures, the frozen base or old consumers. **Acceptance:** the final published tuple retains the exact tested B base plus only the allowed additive formal, contract002 T009 and native T007 additions; the exact immutable revisions, manifests, executable/semantic identities and public conformance checks are recorded at the existing owner; the invalidation/fresh-choice rule above is enforced. Any relevant change invalidates independence and requires a corrected base, refreeze and fresh independent choices/source fixation before requalification. **Consumer:** cas-dsl T172 final-tuple verification and core gate."
+    acceptance = "The complete requirement in the description."
+<!-- itree-task-document:v1:end -->
 
 ## Exact external tasks
 

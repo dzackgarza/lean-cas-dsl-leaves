@@ -4,7 +4,7 @@
 **Implementation**: the [receiving tasks](tasks.md) must assign T001/T002/T004 to focused invocation, hooks and current-core CI before cas-dsl T172. T001 consumes the actual QC T009 selected-core timing/publication release before the first real core checks. T003 retains complete all-profile followthrough using that same route; its unrelated profiles do not block the core. These are required implementations, not evidence of completed task rows.
 **Status**: Baseline specification of the existing loop and its unmet requirements
 **Governing authority**: the [cas-dsl kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) (§VII, *Simplicity and fast feedback serve mathematical correctness*) governs this repository; [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) record that this repository has no constitution of its own. The ecosystem-wide five-layer workflow is owned by [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16). This spec states how that workflow applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`.
-Authority: [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12)
+Authority: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10) (T001); [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12) (T002, T004 and T003).
 
 ## Current state (measured from the repository at the commit that added this spec)
 
