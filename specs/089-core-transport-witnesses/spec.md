@@ -4,6 +4,7 @@
 category work. The [cas-dsl core gate](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), T172,
 requires this native witness as well as the actual common kernel and formal
 proofs. A separately commissioned leaf implementer works in this repository.
+Authority: [#11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
 
 ## User Scenarios & Testing
 
