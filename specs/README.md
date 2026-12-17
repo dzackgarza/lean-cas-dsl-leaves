@@ -393,6 +393,8 @@ No category-specific codec, ancestry lookup, saved initializer, provenance
 cache or transport packet fills an absent source API. Public selected objects,
 points and maps are ordinary typed results. A wholly formal or derived
 interface introduces no artificial provider; use its existing primitive path.
+The [candidate derived operations](derived-operation-candidates.md) are the
+bindings of the task lists that an inspection found derivable.
 
 A later version retains each previously published port on its declared
 admitted input domain and adds only the per-port domain extensions explicitly
