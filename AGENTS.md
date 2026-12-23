@@ -5,6 +5,10 @@ preserves historical design discussion, not a competing authority.
 
 This repository adopts the common programme-wide authority boundaries of [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29): mathematical definitions, typed declarations, comparisons and proofs belong to [lean-categories](https://github.com/dzackgarza/lean-categories); the published language-neutral typed interface belongs to [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts); the independent literal mathematical acceptance belongs to the cas-dsl kernel. Leaf `specs/<category>/spec.md` files state the supported computational domains and the complete required mathematical operations, result maps, continuations and conformance, and cite the formal owner instead of defining incompatible mathematics. Leaf `research.md` compares native routines, supported domains, conversions and result adequacy; leaf plans/tasks fix the selected algorithm, bindings, dependencies, tests and release. A missing mathematical requirement may be stated as a required upstream formal obligation, not settled locally; private storage, engine choice and algorithms remain at this implementation owner. Do not create a separate leaf constitution or another mathematical authority.
 
+## Owner requirements
+
+The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/main/docs/owner-requirements.md) in cas-dsl states what the project owner requires of this repository and of the other three cas-dsl repositories. Read it before you plan, specify or review work here. An owner requirement ranks above a specification clause, and a clause that contradicts one is corrected.
+
 ## Specify, plan and implement a category
 
 When specifying a category, derive its API backwards from the actual
