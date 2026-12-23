@@ -47,9 +47,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): the relative affine anti-equivalence with actual contravariant algebra/scheme action, structure arrows, natural unit/counit and coherence, not strict equality of geometric and coordinate models The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** An object retains its actual structure arrow to Spec R, obtained from the selected coefficient hom. A relative arrow must satisfy the actual triangle, not only have the same carrier and base label.
+**Selected native algorithm and complete binding correspondence:** An object retains its actual structure arrow to Spec R, obtained from the selected coefficient hom. A relative arrow must satisfy the actual triangle, not only have the same carrier and base label. Use the selected coordinate algebra and structure maps through the formal anti-equivalence. Native ring homs run opposite the scheme arrow, and the actual comparison and unit/counit components remain available for subsequent uses.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -76,7 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 0 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra. No distinct engine for the relative category.
+  **Native work:** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra. No distinct engine for the relative category. Use the selected coordinate algebra and structure maps through the formal anti-equivalence. Native ring homs run opposite the scheme arrow, and the actual comparison and unit/counit components remain available for subsequent uses.
   **After:** cas-dsl T172 and formal constructor/input child [T027](https://github.com/dzackgarza/lean-categories/blob/main/specs/007-scheme-and-stack-geometry/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -94,7 +94,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [035-algebras T002](../035-algebras/tasks.md), [036-schemes T002](../036-schemes/tasks.md), [037-schemes-over-ring T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** For the polynomial relative object, use a generator map preserving the given base and verify the triangle on t. Projection to Schemes returns precisely that underlying arrow.
+**Fixed map/continuation control:** For the polynomial relative object, use a generator map preserving the given base and verify the triangle on t. Projection to Schemes returns precisely that underlying arrow. Check the unit/counit actual inverse components and naturality for a nonidentity relative arrow using its actual base structure map; run the original base-change and scheme-arrow controls.
 
 **Single-request working case to implement:** `tests/public_contracts/test_037_schemes_over_ring_v0.py::test_working_action`. Admit the relative endomorphism induced by x↦−x on that prepared object once. Apply its retained coordinate map at x and require−x; its structure triangle still sends t to x². Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [037-schemes-over-ring T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Complete the registered relative polynomial/multivariate placements and actual computational continuations without adding an independent relative-scheme engine.
+**Fixed full release control:** Complete the registered relative polynomial/multivariate placements and actual computational continuations without adding an independent relative-scheme engine. Check the unit/counit actual inverse components and naturality for a nonidentity relative arrow using its actual base structure map; run the original base-change and scheme-arrow controls.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_037_schemes_over_ring_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_037_schemes_over_ring_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
@@ -169,9 +169,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): the relative affine anti-equivalence with actual contravariant algebra/scheme action, structure arrows, natural unit/counit and coherence, not strict equality of geometric and coordinate models The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** Use the actual algebra pushout and contravariant scheme maps for base change. The generic slice postcomposition/pullback adjunction supplies the comparison; retain the selected base morphism and both cartesian legs.
+**Selected native algorithm and complete binding correspondence:** Use the actual algebra pushout and contravariant scheme maps for base change. The generic slice postcomposition/pullback adjunction supplies the comparison; retain the selected base morphism and both cartesian legs. Use the selected coordinate algebra and structure maps through the formal anti-equivalence. Native ring homs run opposite the scheme arrow, and the actual comparison and unit/counit components remain available for subsequent uses.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-1). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -198,7 +198,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 1 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Reuse Sage Extensions relative_spec.py, relative_proj.py, base_change.py, families.py on admitted actual presentations. Compute tensor pushout of coordinate algebras, not a point sample; return actual cartesian square and residue maps from supplied point. Later geometry includes Legendre/A2 Picard–Fuchs and monodromy with actual integral/local-system maps, not merely indicial roots.
+  **Native work:** Reuse Sage Extensions relative_spec.py, relative_proj.py, base_change.py, families.py on admitted actual presentations. Compute tensor pushout of coordinate algebras, not a point sample; return actual cartesian square and residue maps from supplied point. Later geometry includes Legendre/A2 Picard–Fuchs and monodromy with actual integral/local-system maps, not merely indicial roots. Use the selected coordinate algebra and structure maps through the formal anti-equivalence. Native ring homs run opposite the scheme arrow, and the actual comparison and unit/counit components remain available for subsequent uses.
   **After:** cas-dsl T172 and formal constructor/input child [T030](https://github.com/dzackgarza/lean-categories/blob/main/specs/007-scheme-and-stack-geometry/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -216,7 +216,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [035-algebras T005](../035-algebras/tasks.md), [036-schemes T005](../036-schemes/tasks.md), [037-schemes-over-ring T002](tasks.md), [037-schemes-over-ring T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** On the square-zero fibre, x↦2x is a nonidentity endomorphism. Distinct maps x↦z and x↦-z into a target with z²=0 give distinct compatible mediators. Reject the identity between the two incompatible original structure maps.
+**Fixed map/continuation control:** On the square-zero fibre, x↦2x is a nonidentity endomorphism. Distinct maps x↦z and x↦-z into a target with z²=0 give distinct compatible mediators. Reject the identity between the two incompatible original structure maps. Check the unit/counit actual inverse components and naturality for a nonidentity relative arrow using its actual base structure map; run the original base-change and scheme-arrow controls.
 
 **Single-request working case to implement:** `tests/public_contracts/test_037_schemes_over_ring_v1.py::test_working_action`. Admit the relative fibre endomorphism x↦2x once and apply its returned coordinate map to[x], requiring2[x] in the same actual square-zero fibre. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -244,7 +244,7 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Actual public input prerequisites:** [037-schemes-over-ring T003](tasks.md), [037-schemes-over-ring T005](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Retain the full relative affine/open/closed/fibre/section and later family/cohomological scope. A supplied residue-field point is used through its actual ring map; no reconstructed reduced fibre or arbitrary section closes this version.
+**Fixed full release control:** Retain the full relative affine/open/closed/fibre/section and later family/cohomological scope. A supplied residue-field point is used through its actual ring map; no reconstructed reduced fibre or arbitrary section closes this version. Check the unit/counit actual inverse components and naturality for a nonidentity relative arrow using its actual base structure map; run the original base-change and scheme-arrow controls.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_037_schemes_over_ring_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_037_schemes_over_ring_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 

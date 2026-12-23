@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
+Use both native curries of the actual tensor pairing and actual kernels/cokernel projections as required at the admitted finite free field domain, using the existing module maps and Hom comparisons. In the integral symmetric lattice continuation @1 use x↦b_K(x,−) as in IntegralLattice@1; symmetry gives its equality with the right transpose. The metric dual embeds in V=L⊗K and the Hom comparison is not the bare Gram matrix; the discriminant quotient map is compared with coker(b_L) using those actual maps.
+
 **Required use and dependencies.** B0 formed hyperbolic pairings and RX08 actual carrier/value objects and maps. Requires Modules@0 and Sets@3 bilinear maps.
 
 **Selected computation.** Use the existing native Sage form and matrix pairing computation (sage_bilinear_lift.py); pairing with values W is the actual linear map from the tensor, represented by component matrices only in a selected basis. Formed map (f,α) retains both components and compares αb with b'(f⊗f) on the generating pairs. Native matrix operations and tensor comparison from Modules, not a second form algebra. Reuse Sage Extensions [form_modules.py](https://github.com/dzackgarza/sage-extensions/blob/576a2f3fc6f7328c7246135609f0a5ecef02cd1a/src/sage_extensions/categories/modules/framed/formed/form_modules.py) for actual variable/fixed value transformations on the admitted domain.

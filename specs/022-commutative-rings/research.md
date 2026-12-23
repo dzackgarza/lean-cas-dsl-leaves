@@ -10,6 +10,8 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 1
 
+The selected polynomial quotient map realizes R/I; only a maximal ideal admits the field refinement. For prime residue fields at @3, first use the selected localization at R\p, then the actual quotient by pR_p. The map R_p→Frac(R/p), a/s↦(a mod p)/(s mod p), is surjective since every nonzero denominator in R/p lifts to s∉p; its kernel is pR_p. It induces the required inverse comparison, without identifying R/p with a field or bypassing the localization map. The existing Oscar bridge is the @3 realization of those maps; Sage's domain-only fraction-field path does not replace it.
+
 **Required use and dependencies.** polynomials, RX07 F9 translation and spike factorization; requires Rings@1 and Fields@1.
 
 **Selected computation.** Use PolynomialRing, actual AdjoinRoot/quotient parents (Sage R.quotient(p,'a')), hom([image],target) with compatible coefficient map, actual inverse comparison by the specified generator images, p.factor() and roots. Reuse sage_presentations.py; equal field sizes do not determine the map. For integer polynomials factor unit/content separately via native Factorization.

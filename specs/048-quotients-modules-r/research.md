@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
+An actual module quotient has projection q and relation kernel inclusion. Compare q(m)=q(m′) via membership of m−m′ in ker q, by linearity; lift y only by the selected fibre q⁻¹(y) and verify its projection. Native normal forms implement equality of points in the selected quotient, not a conflation of relation membership, target admission and representative selection. The presentation algorithms at @1/@2 retain the same typed relation and quotient maps.
+
 **Required use and dependencies.** linear_algebra.cas and spike W04/W09 actual coimage/image and quotient, RX08 module maps. Requires Modules/Arrows/Subobjects@0.
 
 **Selected computation.** Use native Sage finite vector subspace quotient and actual projection, with source and relation submodule. A descendant sends class of v to class of f(v) when actual relation maps admit it. Native linear solve selects representative with actual fibre; no need to choose an unrelated complement.

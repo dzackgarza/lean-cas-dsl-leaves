@@ -47,7 +47,7 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): ideal sum as monoidal join with unit (0), distinct from identity morphism id_I in the ideal inclusion category; actual unit/composition laws and inclusion maps The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
 **Selected native algorithm and complete binding correspondence:** Use actual native ideals and inclusion/equality maps in the selected ring. A normalized principal generator is a chosen output with its declared convention; coefficient lifts belong to the actual free cover and retain the original family.
 
@@ -94,7 +94,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [022-commutative-rings T002](../022-commutative-rings/tasks.md), [025-modules-r T020](../025-modules-r/tasks.md), [047-ideals-r T001](tasks.md), [047-ideals-r T008](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** Return the actual ideal inclusion and factor of each generator. The restricted residue module Z/6 has Ann(1)=(6) and Ann(2)=(3), with the corresponding quotient/scalar-map equations. Compare principal generators with nonnegative normalization.
+**Fixed map/continuation control:** Return the actual ideal inclusion and factor of each generator. The restricted residue module Z/6 has Ann(1)=(6) and Ann(2)=(3), with the corresponding quotient/scalar-map equations. Compare principal generators with nonnegative normalization. For nonzero ideal (2)⊆ℤ, verify the unit law (0)+(2)=(2) with the selected comparison and separately compose id_(2) with its inclusion into ℤ. The object (0) is not that identity arrow.
 
 **Single-request working case to implement:** `tests/public_contracts/test_047_ideals_r_v0.py::test_working_action`. Request Ann([2]) in the prepared restricted ZZ-module ZZ/6 once. The returned ideal is(3), with its actual inclusion sending the selected generator to3. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [047-ideals-r T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Preserve the full selected finite-residue, polynomial-PID and nonprincipal ideal/refinement requirements wherever declared; a finite generating cover does not assert a basis, and divisibility gcd is not silently equated with ideal generation.
+**Fixed full release control:** Preserve the full selected finite-residue, polynomial-PID and nonprincipal ideal/refinement requirements wherever declared; a finite generating cover does not assert a basis, and divisibility gcd is not silently equated with ideal generation. For nonzero ideal (2)⊆ℤ, verify the unit law (0)+(2)=(2) with the selected comparison and separately compose id_(2) with its inclusion into ℤ. The object (0) is not that identity arrow.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_047_ideals_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_047_ideals_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 

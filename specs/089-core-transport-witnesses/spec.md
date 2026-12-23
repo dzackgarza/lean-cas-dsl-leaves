@@ -29,6 +29,26 @@ A separate author supplies a real second native representation, and the formal
 owner supplies the diagonal operation and Arrow(FinPointed) source on extension
 pins. The trials consume cas-dsl T168's frozen initial baseline. Isolated author
 preparation may occur earlier without exposing the extensions to that baseline.
+These are the mandatory fixed C11/C12 controls (and the second representation);
+they do not establish the independent choice of the examples.
+
+After the actual release candidate is frozen (following T170, T179, T171,
+and the tested publication T006), separate authorized mathematical authors
+independently select two *additional* finite-core extensions. One is a new
+derived construction on an already admitted finite domain, using only the
+frozen primitive interface. The other is a genuinely new source category
+with an independently specified structural functor making an already
+supported construction applicable. The mathematical scope and separation
+procedure are fixed in advance, but neither concrete choice, definition,
+nor protected acceptance input is disclosed to the baseline authors
+before that freeze. The selected new source may require its own genuine
+primitive obligations, never duplicates of inherited/derived operations.
+The formal owner fixes the mathematical definitions, actual nonidentity
+object/map actions and laws; the independent cas-dsl author fixes the
+source, expected answers and continued map equations before affected
+implementation. No accommodation in the frozen kernel, contract, old
+leaves or consumer is allowed. Native implementation, if necessary,
+receives only the accepted new interface and ordinary public conformance.
 
 **Why this priority:** the same public mechanism must support new computations
 without special forwarding edits to the frozen implementation.
@@ -36,7 +56,10 @@ without special forwarding edits to the frozen implementation.
 the unchanged common core and existing primitive bindings.
 **Acceptance scenarios:** selected endpoints use formal public comparisons;
 no injection is recovered from F(X); no product cone is inferred from an
-arbitrary pointed carrier; the two marked points on one carrier remain distinct.
+arbitrary pointed carrier; the two marked points on one carrier remain distinct. The independently
+chosen extensions must each support actual nonidentity map action,
+composition and continuation at the selected dependent endpoints, not
+merely a successful object construction. C11/C12 stay fixed regressions.
 
 ### User Story 3 — Consume the compatible release (Priority: P1)
 
@@ -141,13 +164,35 @@ no precomputed fixture or private enumeration defines them.
    reference aliasing before native invocation. A leaf does not choose an alias
    by name, equal type, priority or whichever provider is installed.
 
+- **FR-007:** Exercise actual mixed-engine object and map continuations:
+   independent Sage and CAP results cross through public mathematical
+   comparisons with actual endpoint types, both inverse laws, commuting
+   squares, both sum injections, both product projections and the selected
+   mark. A returned map from one representation must be usable, through
+   the declared comparison, with public inputs and subsequent calls in the
+   other; no private conversion or equality of handles decides the result.
+- **FR-008:** Preserve FR-005 and all fixed acceptance, and additionally
+   qualify the two independently chosen finite-core extensions described in
+   User Story 2 against the actual release candidate freeze. The fixed
+   T168 trial, later fresh-choice freeze and later full extension research
+   are distinct; none substitutes for another.
+- **FR-009:** The published T172 tuple must be the tested relevant executable
+   and semantic inputs from that fresh-choice freeze, including the exact
+   formal/contract/native/kernel/consumer pins and generated interfaces,
+   except separately published new-source additions allowed by FR-008
+   and demonstrably semantics-preserving mechanical publication changes.
+   A relevant change to mathematics, interpretation, dispatch, selected
+   endpoints, resource retention, invocation, or execution after disclosure
+   invalidates the affected fresh-choice trial. Repair and freeze the actual
+   revised tuple, then obtain a fresh independent choice and protected
+   acceptance before T172. Old examples remain required regressions; merely
+   rerunning them does not renew independence.
+
 ## Scope of the skeleton
 
 This feature names the complete **core witness domain** explicitly. It does
 not register or claim completion of any broader existing category version.
-All original obligations in the 88 category specs remain required and must
-receive owner-local `tasks.md` decompositions at the following planning gate.
-Those complete-version tasks wait for cas-dsl
+All original obligations in the 88 category specs and their existing owner-local `tasks.md` decompositions remain required. Those complete-version tasks wait for cas-dsl
 T172, then follow the actual mathematical dependencies and milestone order.
 Do not advertise Sets@1 or PointedSets@0 complete merely because the witness
 has their primitive constructors. Publish the exact checked computational
@@ -173,6 +218,13 @@ revision are a prerequisite, not an input granted to the leaf implementer.
   data, a derived-operation primitive port or edits accommodating the trial.
 - **SC-003:** The compatible published tuple is pinned by cas-dsl T172; no full
   downstream category version is claimed complete from this witness.
+- **SC-004:** Both new choices are independently selected only after the
+  actual candidate freeze, and their object/map continuations qualify
+  without changes accommodating them to the frozen baseline; the final
+  published T172 tuple has valid fresh-choice evidence. If relevant
+  changes occurred, use the newly frozen tuple and new independent
+  choices, with all old fixed cases still passing. Preserve the later
+  broader independent extension requirements in native090.
 
 ## Assumptions
 

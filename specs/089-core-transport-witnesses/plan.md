@@ -53,7 +53,7 @@ exception: formal mathematics stays upstream; generic composition and independen
 this repository provides actual native primitives through the released public contract. INP001 fixes separate source and
 implementation authors, MTH001 fixes the initial joint interface, ENG001/ENG002 require existing native routines and
 shared bindings, and DAT001/DAT002 preserve supplied selected data and explicit unsupported outcomes. The native worker
-receives no protected acceptance fixtures. T001–T006 must establish the full specified behavior; planning and framing
+receives no protected acceptance fixtures. T001–T008 must establish the full specified behavior; planning and framing
 checks do not count as execution acceptance.
 
 ## Separate implementers and dependencies
@@ -72,7 +72,9 @@ inheritance, or creating a packet of facts for later consumers.
 | Public native primitives | T001–T003 | cas-dsl T161's fixed independent literal source; formal 010 T001–T008/T011; completed contract002 T001 signatures and T007 generic binding | contract002 T002/T003, then cas-dsl T162/T164–T167 |
 | Representation independence | T004 | Local T001–T003; usable contract 002 T003 binding; cas-dsl T168 freeze | cas-dsl T169 |
 | Independent public-only invocation | T005 | Local T001–T004; cas-dsl T168 freeze; formal 010 T009/T010 and final T012; contract 002 T005 | cas-dsl T169–T170 |
-| Tested publication | T006 | Local T001–T005; formal 010 T012; published contract 002 T006 | cas-dsl T172 |
+| Tested base publication | T006 | Local T001–T005; formal 010 T012; published contract 002 T006 | cas-dsl release-candidate freeze |
+| Additional post-freeze native obligations | T007 | T006, actual cas-dsl T170/T179/T171 candidate freeze; separate post-freeze mathematical choice and fixed independent acceptance; exact formal declarations and generated additive contract | independent cas-dsl extension acceptance |
+| Release identity and valid independent choice | T008 | T007, published base/additive native and contract tuple, actual independent fresh-choice acceptance and unchanged fixed trials | cas-dsl T172 |
 
 The generic binding is complete at contract002 T007 before these native tasks run. The real native T001–T003 results
 then discharge contract002 T002/T003's distinct constructor/map conformance, before cas-dsl T162. These initial checks
@@ -83,6 +85,37 @@ required. An opaque scenario reply at the contract peer does not establish these
 integration precedes publication. Contract 002 T006 consumes leaves T005 candidate evidence and publishes the contract;
 leaves T006 then publishes its implementation against that contract. There is no release cycle. Cas-dsl T172 is the
 final core gate and does not precede any of this witness work.
+
+T168/T169 establish the fixed second-representation and C11/C12 trials.
+Do not wait for the final acceptance to publish T006. Freeze the actual
+compatible release candidate only after T170 lifecycle/atomic context,
+T179 current-consumer refresh and T171 feedback changes, on the tested
+T006/native/contract/formal baseline. Record the exact relevant revisions,
+generated interfaces, executable/manifest and semantic inputs using
+existing release-identity evidence. Only then may the separate authorized
+authors choose the two new finite extensions. The first has no new
+primitive. The second may have new, independently justified primitive
+declarations on the new source only; the formal owner publishes them and
+the contract owner generates and qualifies an additive binding, with the
+old interfaces and execution unmodified. T007 is the existing feature's
+receiving native work for those declarations if needed, not a registry
+of anticipated choices. The independent cas-dsl author fixes protected
+source and expected object/map continuations before affected work. Publish
+the additive native interface only after actual public conformance, with
+no changes to existing execution or source. The independent consumer tests
+the original frozen candidate and qualified extensions through the existing
+public contract. T008 verifies identity of the relevant executable and
+semantic inputs on the final published tuple before T172. A material
+post-choice change triggers a fresh freeze, new choice and new independent
+acceptance, not accommodation or requalification by old examples.
+Mechanical publication metadata alone is permitted only with identity
+evidence. T172 must wait for this qualification; T006 does not. The
+native090/T177 full extension program remains separately required.
+
+T004's native representation milestone supplies actual public mixed-engine
+map and object continuations, not just two separate same-engine examples.
+The independent cas-dsl workload owns the protected cross-engine execution;
+the public native conformance demonstrates the same interface closure.
 
 ## Implementation surfaces
 
@@ -155,8 +188,7 @@ native port.
 
 T006 first runs test_witness_release_candidate on the complete native candidate with the published contract/formal
 tuple, then publishes that exact native revision once. The fresh test_published_witness_tuple follows publication and
-repeats all five public cases on the actual manifest/revision. Only then does the separate cas-dsl T172 owner consume
-those pins for its complete independent C01–C14 acceptance. The full owner-local native conformance and all global
+repeats all five public cases on the actual manifest/revision. The separate cas-dsl owner consumes those pins for the complete independent C01–C14 acceptance and the final candidate freeze after T170/T179/T171. T172 also requires T007/T008 and valid independently chosen extension trials on that final tuple. The full owner-local native conformance and all global
 acceptance remain mandatory; neither publisher waits on its subsequent consumer.
 
 ## Actual first checks and complete native correctness
