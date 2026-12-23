@@ -15,6 +15,7 @@ test-commit: test
 
 [private]
 test-push: test
+    @ai-review-ci repo-sweep
 
 [doc("Run CI quality gate.")]
 [private]
