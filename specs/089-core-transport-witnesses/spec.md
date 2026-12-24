@@ -66,6 +66,8 @@ The empty set and maps from it; the empty product, which has one element; two di
 
 | Task | Content | Milestone |
 | --- | --- | --- |
+| T032 | The reader of files and manifest for the leaf rules | v1.1 |
+| T033 to T036 | The leaf rules 1 to 5, one file for each | v1.1 |
 | T010 | The five rules for a leaf, checked at each commit | v1.1 |
 | T009 | Cardinality through the contract; the compiled package | v1.2 |
 | T013 | The published protocol for the cardinality backend | v1.4a |
