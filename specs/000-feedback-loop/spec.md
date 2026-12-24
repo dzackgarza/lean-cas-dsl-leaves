@@ -1,17 +1,19 @@
 # Feature Specification: Development feedback loop for the computational leaves
 
 **Feature directory**: `specs/000-feedback-loop`
-**Implementation**: the [receiving tasks](tasks.md) must assign T001/T002/T004 to focused invocation, hooks and current-core CI before cas-dsl T172. T001 consumes the actual QC T009 selected-core timing/publication release before the first real core checks. T003 retains complete all-profile followthrough using that same route; its unrelated profiles do not block the core. These are required implementations, not evidence of completed task rows.
+**Implementation**: [tasks.md](tasks.md) and the task records in [records/](records/); the section [Order](#order) gives the milestones. A task counts as done by its commit and its checks, not by this text.
 **Status**: Baseline specification of the existing loop and its unmet requirements
-**Governing authority**: the [cas-dsl kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) (§VII, *Simplicity and fast feedback serve mathematical correctness*) governs this repository; [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) record that this repository has no constitution of its own. The ecosystem-wide five-layer workflow is owned by [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16). This spec states how that workflow applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`.
+**Governing rules**: [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) of this repository; it has no constitution of its own. This spec states how the workflow of edit, commit, push, CI and review applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`. A *client* is any program that starts a leaf and sends it requests of the published contract.
 Authority: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10) (T001); [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12) (T002, T004 and T003).
 
 ## Current state (measured from the repository at the commit that added this spec)
 
-- `just test`, `test-commit`, `test-push` and `test-ci` are one private recipe body: `python3 -m json.tool leaves.json`, `python3 -m py_compile backends/*.py`, and a grep that rejects `CasElaborator` or `tests/acceptance` references in `backends/`. CI (`.github/workflows/ci.yml`) runs `just test-ci` on Ubuntu without any engine installed.
+The notes "Current state" in this document describe that commit. T001, T002 and T004 change what they describe; the records of these tasks state the result.
+
+- `just test`, `test-commit`, `test-push` and `test-ci` are one private recipe body: `python3 -m json.tool leaves.json`, `python3 -m py_compile backends/*.py`, and a search that rejects references from `backends/` to the code or the tests of a client. CI (`.github/workflows/ci.yml`) runs `just test-ci` on Ubuntu without any engine installed.
 - The repository has no test directory and no public focused recipe. `just --list` shows only `default`.
 - No check launches a registered backend program, sends it a request through the published contract, or exercises a returned value or map. The gate therefore establishes manifest JSON syntax, Python byte-compilation and one boundary-hygiene rule; it establishes no computational behavior.
-- Independent literal mathematical acceptance is owned by the common kernel (AGENTS.md step 4; CONTRIBUTING INP001). The `specimens/` packages are deliberately bad replacement leaves for kernel protocol controls; they carry no tests or oracle.
+- Statements of mathematics that use several leaves are tested by the clients (AGENTS.md step 4; CONTRIBUTING INP001). The `specimens/` packages are deliberately bad replacement leaves that show how a client reacts to a violation of the protocol; they carry no tests or oracle.
 - No timing history is recorded for any recipe.
 
 ## User Scenarios & Testing
@@ -20,7 +22,7 @@ Authority: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10) (T
 
 An agent implementing a declared port in one backend file (for example `backends/sage_modules.py`) needs, within seconds, the actual result of invoking that one registered computation through the published contract on one concrete admitted input, with its full reply and any subsequent use of the returned map, before editing again.
 
-**Why this priority**: cas-dsl#16 identifies a slow or absent edit-to-result loop as the cause of the October 21–28 stall (lean-cas-dsl#73). The leaves are where native engine calls are wired; today an engine-call error is only discoverable through the kernel.
+**Why this priority**: the leaves are where native engine calls are wired; today an error in such a call is only discoverable through a client in another repository.
 
 **Independent Test**: Introduce a deliberate wrong-port binding in one backend, run the focused selector on that backend file and one exact case, and observe a red result naming the port and the native failure; restore the binding and observe green. *Current state: not met — no focused selector exists.*
 
@@ -38,7 +40,7 @@ A committer needs `test-commit` to check the staged index and `test-push` the ou
 
 ### User Story 3 — CI states its scope (Priority: P2)
 
-A reviewer reading a green CI run needs to know that it covers manifest syntax, byte-compilation and hygiene only, and that computational correctness is established by the kernel's acceptance run against these leaves.
+A reviewer reading a green CI run needs to know that it covers manifest syntax, byte-compilation and hygiene only, and that computational correctness is established by the tests that start the backends.
 
 **Independent Test**: Read the CI log; it names the checks performed. *Current state: met in substance (the recipe lines are echoed), with no statement that no computation ran.*
 
@@ -46,53 +48,44 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
 
 ### Functional Requirements
 
-- **FR-001** The repository MUST provide exactly the public focused selectors required by cas-dsl#16 Layer 1 (`test-file FILE [CASE]` or an equivalent `check-file FILE`), each with a `[doc(...)]` line; every other recipe stays private (justfile skill in `dzackgarza/ai`). *Current state: not met.*
-- **FR-002** The focused selector MUST exercise the actual registered program through the published leaf-contract binding (MTH001, ENG002), not a direct call into backend internals and not a kernel acceptance fixture (INP001: no provider may import acceptance fixtures or recognize test inputs). The input is an admitted value of the declared input form chosen by the leaf developer. *Current state: not met.*
+- **FR-001** The repository MUST provide one public focused command, `just test-file BACKEND_FILE TEST_FILE::CASE`: one existing file `backends/<name>.py` and one existing test function. It has a `[doc(...)]` line. The other public recipe is `conformance`, which sends the complete list of requests to the registered backends; every other recipe stays private (justfile skill in `dzackgarza/ai`). *Current state: not met.*
+- **FR-002** The focused selector MUST exercise the actual registered program through the published leaf-contract binding (MTH001, ENG002), not a direct call into backend internals and not a test file of a client (INP001: no provider may import acceptance fixtures or recognize test inputs). The input is an admitted value of the declared input form chosen by the leaf developer. The process is started with exactly the command and the ordered arguments of its entry in the manifest. `CAS_SAGE_PYTHON` and `CAS_GAP_PYTHON` each name one executable; an invalid value is an error and no other interpreter is used in its place. An unavailable engine, a violation of the protocol and a wrong value are reported as three different failures. *Current state: not met.*
 - **FR-003** The focused selector MUST be bounded at 60 s by default, kill the process group on timeout, and preserve stdout, stderr, exit status, elapsed time, the exact selector and the tested revision. *Current state: not met.*
-- **FR-004** `test-commit` MUST check only the staged index and `test-push` only the outgoing committed refs, using the shared hook input/base contract in `ai-review-ci`, and both MUST stay within their tier budgets; neither may run a full engine suite, an install or an engine build. *Current state: not met — both run the working-tree gate. They are cheap, so the budget part is met.*
+- **FR-004** `test-commit` MUST check only the staged index and `test-push` only the outgoing committed refs, using the shared hook input/base contract in `ai-review-ci`, and both MUST stay within their tier budgets. A check that reaches its limit prints "No result" and does not block; "No result" is never evidence. Neither may install or build an engine. *Current state: not met — both run the working-tree gate. They are cheap, so the budget part is met.*
 - **FR-005** Preparation (engine installation, the OpenMath OS worker tools via `setup-openmath-os`, contract binding installation) MUST stay in private preparation recipes and MUST NOT run inside a focused or hook check. *Current state: met — `setup-openmath-os` is separate and private.*
 - **FR-006** The CI gate MUST report what it establishes, and MUST NOT be described anywhere as evidence of computational correctness. *Current state: partially met (see US3).*
-- **FR-007** From the first actual feedback execution, use the shared
-  [AI feature000](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/spec.md) timing contract and
-  [QC feature000 T009](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md) complete selected-core release.
-  T001 consumes the exact producer revisions before initial setup/checks;
-  T009 requires AI T001 and QC T001/T002/T003/T006/T008, implemented separately
-  against existing native fixtures, without waiting for these leaves.
-  Capture actual Python/Sage/libgap preparation, tests, fixtures, primitive and
-  constructor/map calls, returned-map continuations, nested public services
-  and hook/CI work with run/parent/child, revision/dirty-input, environment,
-  operation/input, duration and outcome. Preserve native statuses and existing
-  bounds; preparation remains outside focused/hooks. Reuse the shared recorder,
-  never a local timing system. Normal authorized publication carries finalized
-  history in `records/timing/` at a finite evidence cut; later hook events remain
-  durable pending for the next publication. The recorder never commits/pushes,
-  fabricates nested events or reruns work to publish them. A fresh checkout
-  must retain those records after ignored captures/CI artifacts are unavailable.
-  Raw transport logs remain separate. T003 consumes QC T010 and AI T002–T003's
-  complete all-profile handoff through the same route, preserving first-core
-  coverage. [ai#84](https://github.com/dzackgarza/ai/issues/84) is source history,
-  not an unresolved location choice or a substitute for implemented producers.
-  *Current state: not met; the old shared local hook/pytest timers do not prove
-  revision-correlated, constituent, repository-carried history.*
+- **FR-007** (version 2) The times of preparation, tests, primitive calls and calls of returned maps are recorded with the shared recorder of
+  [AI feature 000](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/spec.md) and
+  [QC feature 000](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md), with run, parent, revision, environment,
+  operation, input, duration and outcome, and are published in `records/timing/`.
+  The repository has no recorder of its own. The recorder never commits, pushes, invents events or repeats work to publish them, and a fresh checkout can read the published records.
+  T003 implements this. No task of version 1 waits for it: until then `just test-file` prints the elapsed time of each case, and the commit and push checks print what had no result. *Current state: not met.*
 
 ### Key Entities
 
 - **Leaf**: an implementation of a category/version; a backend program may implement several leaves and each registration names a port.
 - **Focused case**: one exact admitted request to one registered port of one leaf.
-- **Tier**: edit, commit, push, CI, review, as tabled in cas-dsl#16 §3.
+- **Tier**: edit, commit, push, CI or review, each with its own time limit.
 
 ## Timing triage
 
-For any observed timing problem, first measure and retain the shared
-[runbook's](https://github.com/dzackgarza/ai/blob/7c57ecc7b8669ebaa945657e5e60df0f0761d3fb/spec-kit/workflows/README.md) triage burndown table before optimizing. Record the
-operation, cost per call, every actual multiplicative factor, aggregate cost,
-priority, proposed remedy and remaining measured cost. Price calls, examples,
-fixtures, repetitions and nested work using their real multiplicities.
-Consider both small costs that compound and individually large costs; choose
-the remedy from this table and update its measured remainder afterward.
-A focused-bound violation is not the only timing problem covered. Use the
-shared timing records already required by FR-007 and preserve mathematical
-acceptance; this adds neither a separate recorder nor an invented runtime target.
+For an observed timing problem, first write down the operation, the cost of one call,
+every factor by which it is multiplied, the total and the proposed change, as the
+[runbook](https://github.com/dzackgarza/ai/blob/7c57ecc7b8669ebaa945657e5e60df0f0761d3fb/spec-kit/workflows/README.md) describes. Small costs that are repeated often and single
+large costs both count. Choose the change from this table and enter the measured
+cost afterwards. A faster check never weakens a mathematical test.
+
+## Order
+
+| Task | Milestone | Result |
+| --- | --- | --- |
+| T001 | v1.3 | one case against one real backend process |
+| T002 | v1.3 | commit and push checks test the committed content |
+| T004 | v1.18 | the real engines run in CI |
+| T003 | version 2 | recorded and published times |
+
+T001 follows 089 T009, which registers the first backend that the contract admits.
+T001 and T002 precede 089 T001, so that every later backend is written with them.
 
 ## Success Criteria
 
@@ -101,14 +94,11 @@ acceptance; this adds neither a separate recorder nor an invented runtime target
 
 ## Assumptions
 
-- The Layer 1 selector's exact names and argument forms are decided under cas-dsl#16 for the whole ecosystem; this spec adopts that decision rather than choosing one locally.
-- Numerical acceptance continues to use actual registered leaves driven by the kernel; the focused selector is development feedback, not acceptance (cas-dsl#16 §5).
+- Clients test their own statements with the registered leaves; the focused selector is development feedback and does not replace these tests.
+- An engine is available in the research image or through `CAS_SAGE_PYTHON` and `CAS_GAP_PYTHON`, whose value can be a script that starts the engine in a container.
 
-## Open decisions
+## Settled questions
 
-- Focused selector design and shared runner: [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
-- Sage interpreter selection used by any engine-backed check: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10).
-- Shared timing implementation and publication: [AI feature000](https://github.com/dzackgarza/ai/blob/main/specs/000-feedback-loop/spec.md)
-  and [QC feature000](https://github.com/dzackgarza/ai-review-ci/blob/main/specs/000-feedback-loop/tasks.md), with the actual receiving releases in
-  FR-007. The former [ai#84](https://github.com/dzackgarza/ai/issues/84) conflict
-  remains provenance; it is not permission to omit first-run history.
+- The form of the focused command is that of FR-001. It uses `ai-test-focus` of ai-review-ci for the time limit, the process group and the rejection of empty and skipped selections.
+- The interpreter of an engine is chosen by FR-002; T001 implements it.
+- The recorder for times is that of FR-007 and belongs to version 2.

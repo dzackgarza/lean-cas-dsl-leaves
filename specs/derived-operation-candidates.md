@@ -8,7 +8,11 @@ This file records one inspection of the 91 specification directories at revision
 | A | Provider data that is not part of the stated mathematical interface. | 7 |
 | N | A binding of an operation that a different leaf owns or binds. | 32 |
 
-A row is a candidate. It is not a decision. The formal action task of the version decides each candidate at lean-categories. When that task publishes the checked derived body, the native task binds no port for the operation ([implementation task rules](README.md#implementation-task-rules)). A candidate with low confidence names what is uncertain. Each quoted text was compared with its line at that revision. The check is an acceptance criterion of [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29).
+A row is a candidate. It is not a decision. **The [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces) now decides:** an operation is derived exactly if its item has the field `origin: derived` with the items from which it is obtained, and then no program is written for it. This file remains as the record of the places in the task lists that the inspection found.
+
+The derivations below quote the specifications at the inspected revision. Three of the quoted statements have since been corrected in the specifications and are not to be used in the quoted form: the realized positions of an enumerated set (directory 046), the property of being finite free, there called `IsFiniteRank` (directory 059), and the finiteness hypothesis for tensor products of complexes (directory 081).
+
+At the time of the inspection the following procedure applied. The formal action task of the version decides each candidate at lean-categories. When that task publishes the checked derived body, the native task binds no port for the operation ([implementation task rules](README.md#implementation-task-rules)). A candidate with low confidence names what is uncertain. Each quoted text was compared with its line at that revision. The check is an acceptance criterion of [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29).
 
 Paths are relative to the directory of each section.
 

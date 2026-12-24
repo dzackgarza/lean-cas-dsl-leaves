@@ -1,291 +1,241 @@
-# Tasks for [native core transport witnesses](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
+# Tasks for [core transport witnesses](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
 
-This file is an [itree v1 task document](https://github.com/dzackgarza/itree/blob/e32c566/src/itree/tasks.py). The `prerequisites` of each record are the tasks of this repository that precede it: the tasks that its description names as inputs or as earlier work, and the tasks that precede it through a task of another repository in the [checked core dependency graph](https://github.com/dzackgarza/cas-dsl/blob/a733e94c91436a0536306de3338f32952aab20d6/specs/001-categorical-research-language/core-dependencies.dot). Prerequisites at other repositories stay in the description and in that graph. Run `speckit-flow assign dzackgarza/lean-cas-dsl-leaves` in this checkout: it gives the first ready unit and its start command.
-
-All tasks are assigned to a separate implementer in **lean-cas-dsl-leaves**.
-The mathematical and contract implementers are distinct owners. The task
-list is an implementation obligation, not evidence of implementation.
-
-Before the first preparation or check, consume the actual published AI000
-T001/QC000 T009 selected-core tuple. T001 below owns adoption of its existing
-ingress at this first test/native-call boundary before its first primitive
-invocation. Its own setup runs through the released outer command interface.
-The later000 T001 provides the complete local backend-file/exact-case and
-manifest-launch adapter; its completion is not required to produce its own
-first port. Full-profile followthrough stays at000 T003 after the complete
-AI/QC producers. The sole [feedback specification](../000-feedback-loop/spec.md)
-governs every actual setup/build/fixture/construction/nested event and normal
-durable publication from the start.
-
-**Initial executable check route:** on the qualified prepared Sage tuple use
-`ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_map_composition --timeout 60`.
-This existing shared command supplies exact-file/case selection, process-group
-timeout, complete output and nonzero-test enforcement before the local adapter
-exists. Other qualified tuples pass their actual prepared Python explicitly;
-no PATH guess or invalid-explicit-choice fallback is allowed. The driver
-interpreter and the manifest child executable/ordered argv are separate
-recorded inputs. Write each fixed ordinary case before its affected native
-implementation. Use only the public generated binding and actual registered
-subprocess; no backend import, scenario-fed reply or protected CAS expectation
-substitutes for the real native computation.
-
-Before000 T002 has published the actual focused hook integration, run the stated shared working command directly and run the unchanged then-existing normal commit/hygiene gate. Do not require that future hook or its adapter to implement its own initial089 T001 producer. Once000 T002 exists, the normal commit gate selects the corresponding exact case. This stage rule also applies to T002/T003 when they precede the local hook; every complete unit milestone remains due.
-
-After000 T001, the exact public grammar is
-`just test-file BACKEND_FILE TEST_FILE::EXACT_CASE`, a thin adapter to that
-same runner. Setup/install/synchronization/engine builds stay outside each
-focused check. Mathematical input fixtures and returned-value continuations retain their complete shared records. A focused case selects one actual registered primitive request; full constructor/domain/extension matrices stay at the mandatory unit milestone.
+The tasks below are the authority for the work of this feature. The first list was rendered from the records in [records/](records/), which hold the full text of each task. Boxes and evidence are changed by the workflow only; ids are never reused. The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) lists the milestones of all versions, and [plan/milestones.tsv](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/milestones.tsv) has one row for each milestone with its title, its features and its task counts. The repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.
 
 <!-- itree-task-document:v1:start -->
-### Unit 1: T001
+## Milestone v1.1: The five rules for a leaf are checked at each commit
+Deliverable: A check that refuses a backend which breaks one of the five rules, run by the commit recipe.
+Inspect: `CONTRIBUTING.md` gives the five rules with the reason for each; a reader can judge whether they separate the backends. After `sed -i '1i import sage_modules' backends/sage_symbolic.py` the command `python3 scripts/check_leaf_rules.py` prints `rule 1: backends/sage_symbolic.py uses backends/sage_modules.py`
+Acceptance: just test-ci
 
-Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py, tests/conftest.py
-
-**Complete-unit semantic case:** `tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps`. This entire case is mandatory at the unit milestone.
-
-**Exact focused case:** `tests/public_contracts/test_core_transport.py::test_finite_map_composition`. Use the fixed public f:X→Y and g:Y→Z below. The single focused request is composition; apply its returned map at the three supplied X points and require the fixed s,r,s results and exact endpoints. Identity, graph admission, cardinality, isomorphism and Arrow cases remain in the complete-unit case, outside this focused selector.
-
-For arbitrary total finite f:X→Y and g:Y→Z built through the public graph API, invoke id_X, f and g∘f on actual public points and check (g∘f)(x)=g(f(x)) with the exact X,Y,Z endpoints. Include X=∅ and a native-produced finite object with no retained DSL initializer. A selected isomorphism must satisfy both inverse equations; a wrong domain of equal cardinality must reject. The generic Arrow public projections must return their actual square component maps. The fixed-coslice boundary and selected-sum fixture are checked in T002 after its sum/cotupling primitives exist.
-
-**Commit check:** run the exact focused working-step command below and the unchanged then-existing normal `just test-commit` gate. The focused hook selects it after000 T002's actual publication; before then use the explicit shared command. Complete owner acceptance remains a separate mandatory milestone.
-**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
-
-**Fixed independent native control:** Fix X={"", "a b", "α"}, Y={"u","v"}, Z={"r","s"}. The total public graph f sends the first and third X points to u and the second to v; g(u)=s,g(v)=r. Require id_X(x)=x and g∘f=(s,r,s) at those three actual public points, with the exact X/Y/Z endpoints. A separately constructed X′={"p","q","t"} has the same size but cannot be substituted as f's source. Use the explicit bijection X→X′ in that order and its specified inverse; both composites are identities, while the constant proposed inverse rejects. The empty graph ∅→Y is admitted, a non-total or multivalued graph rejects, and repeated literal labels collapse only by actual Symbols equality. Cardinality of X is the finite cardinal3 and the isomorphism action has its actual discrete endpoint equality. Later public results are reused without a saved constructor recipe. This finite control supplements the arbitrary-domain graph/application proof, not replaces it.
-
-**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_finite_map_composition --timeout 60`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
-
-**Actual first-use adoption owned here:** consume the published QC009
-command/native-event interface in the test fixture and primitive call owner
-before the first actual port invocation. Run preceding setup/build through
-its already published outer interface. Record actual input/parent/process,
-source/environment, start/terminal, failure/interruption and nested native
-operations without a local timer or new record schema. Add the necessary
-shared fixture configuration in `tests/conftest.py`;000 T001 later reuses
-this adoption when it publishes the local selector. Before closure publish
-the observed selected-core history through the normal shared route and
-verify its fresh-checkout reader. No first-run events are deferred.
-
-- [ ] T001 id = "T001"
+### Unit 1: T010
+Paths: scripts/check_leaf_rules.py, contract.pin, justfile, CONTRIBUTING.md, specs/089-core-transport-witnesses/tasks.md
+Budget: 3h
+- [ ] T010 id = "T010"
     order = 0
     prerequisites = []
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    requirements = ["FR-001", "FR-006"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US1] Bind finite objects and arbitrary total finite maps to existing native routines through the generated public interface. Include empty and singleton domains, arbitrary labels, evaluation, identity, composition and the actual finite-domain access demanded by the source API. Include public finite extent/count, selected finite isomorphisms with both inverse conditions, the finite-cardinal constructor and cardinality action on isomorphisms for the existing first-call regression. Reuse native values returned by other computations. **After:** cas-dsl T161's independently fixed literal C01–C09/C13–C14 source, formal 010 T001/T011 and completed contract002 T001 signatures and T007's usable sole `cas-computation/3` generic binding. Contract002 T002/T003's real native conformance follows this leaf work; it is not a prerequisite to its producer. Keep direct primitive calls and reject v2 residual-method/raw-receiver forms. **Acceptance:** every admitted source object supports the same public methods, including a returned object with no saved DSL constructor arguments. **Consumer:** contract002 T002/T003, then cas-dsl T162/T164–T165. Record the independent source's fixed revision as the prerequisite; the separate leaf implementer must not receive its protected contents, fixtures or expectations and works only from the public mathematical/native inputs. Bind already generic parameterized arrow-domain and square-component accessors wherever initial checked bodies need them; later formal T010's FinPointed instance must run from this same initial primitive closure."
-    acceptance = "The complete requirement in the description."
+    description = "Check the five leaf rules at each commit. Role: leaf. Agent: frontier. Proves: a leaf reaches other leaves only through the published interface. Full text: [records/v1.1.md](records/v1.1.md), section T010."
+    acceptance = "```console\n$ python3 scripts/check_leaf_rules.py --self-test && python3 scripts/check_leaf_rules.py; echo $?\nleaf rules self-test: 8 cases ok\nleaf rules: 11 backends, 115 registrations, 0 findings\n0\n$ sed -i '1i import sage_modules' backends/sage_symbolic.py && just test-commit; echo $?\nrule 1: backends/sage_symbolic.py uses backends/sage_modules.py\n...\n1\n$ git checkout backends/sage_symbolic.py && just test-ci; echo $?\n...\n0\n```"
 
-### Unit 2: T002
+## Milestone v1.2: The Sage leaf answers cardinality through the contract
+Deliverable: A manifest that the pinned contract admits, and a Sage backend that answers the complete cardinality request for the six countable named sets, and a compiled package of the backends that other repositories run without their source.
+Inspect: `just conformance` prints one line for each request. Among them are `ok obj.sets.fin(3) = finite(3)`, `ok obj.sets.integers() = aleph0()` and `ok obj.sets.rationals() = aleph0()`: ℤ and ℚ have the same cardinality ℵ₀. The request for the real numbers is answered with an error and not with ℵ₀.
+Acceptance: just conformance
 
-Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Complete-unit semantic case:** `tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations`. This entire case is mandatory at the unit milestone.
-
-**Exact focused case:** `tests/public_contracts/test_core_transport.py::test_copair_returned_map`. Use the fixed public a_map:X→Z and b_map:Y→Z below. The single focused request is copairing; apply its returned map at inl(a), inl(b), inr(c) and require v,u,v. Product, empty-factor, relabeling, whole-leg and fixed-coslice cases remain in the complete-unit case.
-
-For actual public a:X→Z,b:Y→Z, call [a,b]:S(X,Y)→Z and subsequently evaluate [a,b]∘inl=a and [a,b]∘inr=b. Dually check fst∘⟨c,d⟩=c and snd∘⟨c,d⟩=d for c:W→X,d:W→Y. Exercise both empty-factor cases and nonidentity maps. Repeated parameterized constructions must preserve these equations at the selected endpoints using the public comparisons, without extracting a cone from a carrier.
-
-**Commit check:** run the exact focused working-step command below and the unchanged then-existing normal `just test-commit` gate. The focused hook selects it after000 T002's actual publication; before then use the explicit shared command. Complete owner acceptance remains a separate mandatory milestone.
-**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
-
-**Fixed independent native control:** Fix X={a,b},Y={c},Z={u,v}; a_map(a)=v,a_map(b)=u and b_map(c)=v. Evaluate the actual copair at inl(a),inl(b),inr(c), obtaining v,u,v, and check both whole leg equations. Also use equal displayed labels in separate singleton factors: their two coproduct injections remain distinct. For W={w0,w1}, c_map(w0)=b,c_map(w1)=a and d_map constantc, pair them into the actual selected product and check both projections, including subsequent returned-map application. Include S(∅,Y),S(X,∅),P(∅,Y), and arbitrary relabelings of each selected apex; comparisons commute with every leg instead of assuming native identity. Build the fixed coslice K=S(1,1), X0=S(K,1), q=inl, z=inr and e=[q,q∘i0] through these actual public calls, with its supplied triangle maps.
-
-**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_copair_returned_map --timeout 60`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
-
-- [ ] T002 id = "T002"
+### Unit 2: T009
+Paths: leaves.json, backends/sage_backend.py, tests/conformance/**, scripts/package.py, justfile
+Budget: 3h
+- [ ] T009 id = "T009"
     order = 1
-    prerequisites = ["T001"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T010"]
+    requirements = ["FR-006", "SC-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US1] Bind singleton, finite coproduct and finite product primitives with their actual injections, projections, copairings and pairings, using existing native routines from Sets/FiniteSets research. This task checks the primitives by ordinary public calls. The declared S.map/P.map actions subsequently execute through the common evaluator's checked public derivations at cas-dsl T163/T165/T167; they require no new native forwarding port and their later evaluator execution is not a prerequisite to these primitive providers. Expose the exact parameterized S(X,Y)/P(X,Y) APIs fixed by formal T002/T006. Source and target parameters come from the source map's public APIs; no injection or projection is recovered from an arbitrary pointed result. **After:** T001, formal 010 T002/T006, contract002 T001 signatures and the complete generic binding T007. **Acceptance:** returned arrows have their actual endpoints and remain callable in subsequent invocations; empty inputs and nonidentity maps use those same public primitives. No leaf-specific free-pointing or diagonal forwarding port is introduced. **Consumer:** cas-dsl T165/T167. Repeated parameterized construction calls preserve actual checked endpoints by the formal public comparisons on this initial representation. T004 owns the corresponding cross-representation checks after these providers exist; its later completion is not this task's prerequisite. Include actual q:{0,1}→X arrows and commuting maps for the fixed coslice route-comparison control. Its object/arrow/projection API uses these public finite arrows and formal T007/T008; no new coslice-specific primitive solver or full category-version completion is introduced. Its separating control is assembled through initial public calls: K=S(1,1), i0/i1 its injection points, X=S(K,1), q=inl(K,1), z=inr(K,1) and e=[q,q∘i0]. Bind no precomputed fixture or hidden enumeration port. Bind and check this fixed finite coslice boundary here, after the required sum/cotupling primitives are usable. Its route-family comparison remains cas-dsl T166's common-consumer acceptance after T003's pointed constructors."
-    acceptance = "The complete requirement in the description."
+    description = "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009."
+    acceptance = "```console\n$ just conformance\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ /sage/.venv/bin/python3 scripts/package.py /tmp/package\npackage 1 manifests, 2 compiled files\n$ find /tmp/package -name '*.py' | wc -l\n0\n$ python3 tests/conformance/run.py --root /tmp/package | tail -1\nconformance 13 cases  ok 13  mismatch 0\n$ python3 scripts/check_leaf_rules.py\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe third to fifth command are run in the research image."
 
-### Unit 3: T003
+## Milestone v1.4a: Finite sets and maps in Sage
+Deliverable: A published revision whose Sage backend answers the requests for finite sets, maps, isomorphisms and squares of maps, and accepts its own returned maps as arguments.
+Inspect: `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints the two maps of the test and the values 1, 0, 1 of their composite, which Sage computed; a reader can compose the two maps by hand and compare
+Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps
 
-Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Complete-unit semantic case:** `tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps`. This entire case is mandatory at the unit milestone.
-
-**Exact focused case:** `tests/public_contracts/test_core_transport.py::test_pointed_swap_map`. Use the two already supplied pointed objects on {a,b}, marked a and b, and their supplied public swap. The single focused request admits that pointed map; its returned underlying map sends a to b and b to a at the exact selected endpoints. The identity-map rejection, all selected-point constructors, free-pointing assembly and global-element comparisons remain in the complete-unit case.
-
-Construct Pointed.mk(S(X,1),inr(X,1)) from actual previous public results. Its point argument and selected-point accessor have type 1→S(X,1), exactly formal010 T003/T011. For star=id₁ the composite inr∘star is this same global point. The singleton element unitElt is used only in public application. An element-taking realization consumes the formal public equivalence h↦app(h,unitElt), its inverse a↦constant(a), both inverse laws and naturality; it does not relabel an element as a morphism. The public underlying and selected-point APIs return these actual typed values up to their declared public comparisons. For a supplied f:X→Y, assemble h=[inl_Y∘f,inr_Y] by ordinary public composition and copairing, check h∘inr_X=inr_Y, and invoke the resulting pointed map. This is direct primitive conformance; the checked S.map/F body is later common-evaluator acceptance. Two distinct marks on one carrier remain distinct, and a non-point-preserving map is rejected even when its carrier endpoints fit.
-
-**Commit check:** run the exact focused working-step command below and the unchanged then-existing normal `just test-commit` gate. The focused hook selects it after000 T002's actual publication; before then use the explicit shared command. Complete owner acceptance remains a separate mandatory milestone.
-**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
-
-**Fixed independent native control:** On a two-point carrier {a,b}, construct the two global marks k_a,k_b:1→{a,b}. The two pointed objects retain their different marks. The swap is an admitted pointed arrow from the a-marked object to the b-marked object; the underlying identity with those same endpoints rejects. Build the free-pointed target from T002's actual S(X,1) and its right injection, then assemble the nonidentity carrier action by public copairing and invoke it on both an old point and the new mark. Its selected-point equation must hold at the exact endpoints. An element-taking implementation uses the published global-element equivalence in both directions; no element is silently composed as an arrow.
-
-**Focused working-step command:** `ai-test-focus --runner pytest --python /sage/.venv/bin/python3 --file tests/public_contracts/test_core_transport.py --case test_pointed_swap_map --timeout 60`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
-
-- [ ] T003 id = "T003"
+### Unit 3: T013
+Paths: contract.pin, backends/sage_backend.py, tests/leaf_process.py, tests/conformance/cardinality.json, tests/conformance/run.py
+Budget: 2h
+- [ ] T013 id = "T013"
     order = 2
-    prerequisites = ["T001","T002"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T009", "dzackgarza/lean-cas-dsl-leaves#10:T002", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T010", "dzackgarza/cas-dsl#2:T303"]
+    requirements = ["FR-001", "FR-006"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US1] Bind the pointed object/map constructor and guaranteed public underlying-carrier, selected-point and underlying-map APIs at the admitted finite domain. **After:** T001–T002, formal 010 T003–T005/T008 and the complete contract002 T001/T007 signatures/binding. **Acceptance:** the target constructor accepts exactly the public coproduct carrier and global point inr(X,1):1→S(X,1); different selected marks on one carrier remain distinct; maps use the declared point-preservation admission and exact endpoints. No class ancestry, defaults or historical constructor fields supply the mark. **Consumer:** cas-dsl T164–T166."
-    acceptance = "The complete requirement in the description."
+    description = "Speak the published protocol with the cardinality backend. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: the same thirteen answers are given after a change of the protocol. Full text: [records/v1.4.md](records/v1.4.md), section T013."
+    acceptance = "- `just conformance` prints the lines of milestone v1.2 with the same values, except the line of the replaced case, and ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `grep -c 'method_invocation' backends/sage_backend.py` prints `0`.\n- `cas-peer run` of the contract checkout, with `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 6 registrations, 0 findings`."
 
-### Unit 4: T004
-
-Paths: :(glob)backends/**, leaves.json, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Exact focused case to implement:** `tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison`.
-
-Prepare actual public X={a,b}, Y={c,d}, relabeled X′={p,q}, Y′={r,s},
-a_X(a)=q,a_X(b)=p,a_Y(c)=s,a_Y(d)=r, f(a)=d,f(b)=c and
-f′(q)=r,f′(p)=s, with the independently supplied comparison inverses.
-Invoke the actual registered CAP map-application request f′(q) once
-and require the retained public point r at Y′. Use that returned point
-in the prepared public identity map of Y′ and require r again; it is the
-same fixed comparison value a_Y(f(a)). Every other point, both inverse
-equations, the commuting-square admission and full sum/product/selected-
-point matrix remain in the representation milestone.
-
-**Complete representation milestone:**
-`tests/public_contracts/test_core_transport.py::test_cap_representation_comparisons`
-runs every unchanged constructor/map and sum/product/point comparison below
-outside focused hooks.
-
-Run the same constructor/map cases with the separately implemented labelled CAP path. For each supplied public comparison a:X→X′ and its inverse, check both inverse equations and a_Y∘f=f′∘a_X; for sum and product comparisons check commutation with both injections or projections and the selected point. Include arbitrary labels and an empty carrier. No assertion may derive a comparison from FinSetNC order, native identity, serialization or equal cardinality.
-
-**Commit check:** run the exact focused working-step command below and the unchanged then-existing normal `just test-commit` gate. The focused hook selects it after000 T002's actual publication; before then use the explicit shared command. Complete owner acceptance remains a separate mandatory milestone.
-**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
-
-**Fixed independent native control:** Repeat T001-T003 through the independent labelled CAP implementation, with the supplied public label bijections and their explicit inverses. Deliberately permute the construction order of the labels on the CAP side. Check both inverse laws, every f comparison square, both sum injections, both product projections and the selected mark; include ∅ and equal labels in distinct summands. The equations, not internal FinSetNC order, decide the comparison. The CAP binding must implement the full arbitrary finite graph/selected-construction interface itself rather than call the Sage provider.
-
-**Focused working-step command:** `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
-
-- [ ] T004 id = "T004"
+### Unit 4: T001
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, tests/focus.tsv
+Budget: 3h
+- [ ] T001 id = "T001"
     order = 3
-    prerequisites = ["T001","T002","T003","dzackgarza/lean-cas-dsl-leaves#10:T001"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T013"]
+    requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "[US2] Bind the independent labelled GAP/CAP FinSets implementation selected in `research.md`, using its pinned actual finite maps, singleton, selected products/coproducts and given-apex legs/mediators through the existing GAP/libgap process boundary. Supply the whole admitted finite public interface, including the actual pointed constructor/underlying singleton arrow and point-preserving maps, and a native-result construction with no retained initialization recipe. A separate native author prepares compatible CAP package dependencies outside focused/hook gates and exposes the same generated primitive signatures. **After:** T001–T003, contract 002 T003 and cas-dsl T168's frozen baseline for the unchanged-source trial. Independent author preparation may precede the freeze in isolation, without exposing its implementation or new declarations to the initial baseline consumer/pin. **Acceptance:** ordinary public API compositions cross the implementation boundary without private conversions or representation-aware functor code. Actual public label-preserving comparisons satisfy both inverse laws and commute with every compared map, each sum injection, each product projection and the selected point. No private FinSetNC order, native-object equality, serialization or cardinality establishes those equations. Arbitrary labels, empty/singleton carriers and arbitrary total finite maps remain admitted; the separate author neither narrows that domain nor calls the initial Sage set implementation under a new manifest name. **Consumer:** cas-dsl T169."
-    acceptance = "The complete requirement in the description."
+    description = "Compute with finite sets and arbitrary maps between them. Role: leaf. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `002.iso`, `002.cardinality`, `005.cardinality`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: a map that the backend returned can be composed, evaluated and compared like any other. Full text: [records/v1.4.md](records/v1.4.md), section T001."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `just conformance` ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 22 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with the scenario `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`."
 
-### Unit 5: T005
+## Milestone v1.4b: Sums and products in Sage
+Deliverable: A published revision whose Sage backend computes disjoint unions and products of finite sets with their maps and their universal maps.
+Inspect: `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`; the report shows the values 1, 0, 1 of the copairing
+Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations
 
-Paths: README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Exact focused case to implement:** `tests/public_contracts/test_core_transport.py::test_arrow_square_left_component`.
-
-On the prepared public tuple use the explicit nonidentity square
-(h,h′,u,v) fixed below. The single focused request calls the already
-qualified generic square left-component port. Its returned actual pointed
-map is u:A→A′; use the public returned-map continuation at0 and a and
-require0 and d at those exact endpoints. The derived D(u,v) call remains
-the fixed `test_arrow_diagonal_nonidentity_square` subcase of the complete
-extension milestone; no composite program is advertised as a new leaf port.
-
-**Complete extension milestone:**
-`tests/public_contracts/test_core_transport.py::test_frozen_public_extensions`
-runs every unchanged extension/component/alias/legacy-form and frozen-source
-control below outside focused hooks.
-
-On the unchanged baseline binding, invoke the formal extension diagonal and check fst∘Δ_X=id_X=snd∘Δ_X. Invoke the exact source-composed diagonal D:Arrow(FinPointed)→Arrow(FinPointed): an arrow a:A→B maps to δ_A:A→Ppt(A,A), and a commuting square (u,v) maps to (u,Ppt.map(u,u)); check its square equation and identity/composition through the initial generic public Arrow APIs. Also invoke the exact arrowIdentityComparison component and check its left/right identity maps. Ppt is the selected pointed product, distinct from the finite-set product P. The exact-reference cardinality slot succeeds and the unresolved method/functor shared-head control fails before a native call. Canonical old action/component requests fail before dispatch; no new native forwarding port or edit to the frozen primitives is allowed.
-
-**Commit check:** run the exact focused working-step command below and the unchanged then-existing normal `just test-commit` gate. The focused hook selects it after000 T002's actual publication; before then use the explicit shared command. Complete owner acceptance remains a separate mandatory milestone.
-**Milestone push check:** `just test-push`; T006 additionally requires both exact native-release checks below.
-
-**Fixed independent native control:** Use pointed A={0,a},B={0,b,c},A′={0,d},B′={0,e}, all marked0. Let h(a)=b,h(0)=0, h′(d)=e,h′(0)=0, u(a)=d,u(0)=0 and v(b)=v(c)=e,v(0)=0. This is a nonidentity square. Through the unchanged public consumer invoke D(h)=δ_A and D(u,v)=(u,Ppt.map(u,u)); check the actual square equation, diagonal projections, identity and a nonidentity composable second square. Invoke the published Arrow identity-comparison component and evaluate both identity legs. Keep the exact-address cardinality positive and unresolved shared-head negative, and reject canonical old recursive action/component requests before any native call. These controls use only the checked formal extension and initial primitives, with no new native port or frozen-source edit.
-
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_arrow_square_left_component`. After000 T002, the commit gate selects this exact case on the prepared tuple; beforehand execute the stated shared command directly with unchanged normal hooks. All additional full-domain clauses remain mandatory at the complete unit milestone.
-
-- [ ] T005 id = "T005"
+### Unit 5: T002
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py
+Budget: 3h
+- [ ] T002 id = "T002"
     order = 4
-    prerequisites = ["T001","T002","T003","T004"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T001"]
+    requirements = ["FR-001", "FR-003", "FR-004", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "[US2] Complete public-only invocation and return the exact candidate revision to the independent cas-dsl integration implementer. Exercise real framed calls and returned maps using only the accepted declarations and public binding. **After:** T001–T004, cas-dsl T168's frozen baseline, the formal 010 T009/T010 extension declarations and final T012 release, and contract 002 T005. **Acceptance:** the consumer's frozen diagonal and Arrow(FinPointed) extensions require no accommodation in existing leaves; failures and scope release do not invent a value, domain or operation. The initial generic arrow-domain/square-component closure already suffices for T010; a new native port cannot be hidden in the later FinPointed instance. Do not import the consumer's acceptance fixtures or expected answers. **Consumer:** cas-dsl T169–T170. Consume formal010 T008/T011's actual method/functor alias controls through the public binding: an exact-reference slot reaches its correct primitive; an unresolved shared-head alias is rejected by the common consumer before any native invocation. The leaf does not implement a Lean-name dispatcher or a provider-specific alias choice. The common consumer must reject old recursive action/component execution requests before calling this leaf, while the formal owner's corresponding derived free-pointing action and T010/T012 `arrowIdentityComparison FinPointed` identity-square component succeed through the initial generic primitives. This does not prohibit a genuine public category/functor parameter at an independently declared primitive signature."
-    acceptance = "The complete requirement in the description."
+    description = "Compute sums and products with their universal maps. Role: leaf. Items: `001.terminal`, `001.product`, `001.coproduct`, `001.compose`, `001.equal-maps`, `002.cardinality`, `062.coslice-forget`. Agent: frontier. Proves: injections, projections and universal maps are values that later requests use. Full text: [records/v1.4.md](records/v1.4.md), section T002."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 37 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with each of the four files in `tests/scenarios/core/` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `just test-push` exits 0."
 
-### Unit 6: T006
+## Milestone v1.5: Pointed sets in Sage
+Deliverable: A published revision whose Sage backend builds sets with a chosen point and the maps between them that preserve it, and returns the point, the set and the underlying map.
+Inspect: `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` shows that the swap of {0, 1} is accepted as a map from (M, 0) to (M, 1) with the values 1, 0, and that the identity is refused for the same two pointed sets, because it does not send the point 0 to the point 1
+Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps
 
-Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Exact semantic cases to implement:**
-
-- `tests/public_contracts/test_core_transport.py::test_witness_release_candidate`:
-  re-run all five exact owner-local public cases using the actual native
-  candidate with the published contract and formal revisions. Complete its
-  finite object/map/constructor/composition, representation/extension and
-  lifetime conformance before native publication. Record the exact candidate
-  implementation, manifest and upstream tuple. Independent cas-dsl protected
-  answers are not inputs to these public native cases.
-- `tests/public_contracts/test_core_transport.py::test_published_witness_tuple`:
-  after ordinary native publication, a fresh public consumer pins the actual
-  published native manifest/revision and the same contract/formal tuple,
-  verifies their identity with the qualified candidate, and repeats all five
-  public cases. An unpublished candidate or a framing-only peer cannot close
-  this publication check. The complete independent cas-dsl C01–C14 consumer
-  follows this native release; its completion is not a prerequisite here.
-
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_finite_map_composition`, selected by `just test-commit`. On the actual candidate tuple make the one registered composition request from T001, retain its returned map, and apply it at α to obtain s at the exact selected codomain. Repeat this real native request on the actual published tuple after publication. A metadata-only check does not satisfy this working case.
-**Preserved release-identity milestone:** `tests/public_contracts/test_core_transport.py::test_witness_tuple_identity` still verifies the actual formal/contract/native revisions, generated interface/manifest and completed component qualifications; stale pins or a different manifest fail. It creates no new completion registry. Both complete release checks below remain mandatory.
-**Mandatory pre-publication milestone:** `tests/public_contracts/test_core_transport.py::test_witness_release_candidate` runs all unchanged owner-local cases and every required full-domain clause outside focused checkpoint hooks. A single aggregate selector is still broad acceptance.
-**Milestone push check:** `just test-push`, then
-`pytest tests/public_contracts/test_core_transport.py::test_published_witness_tuple`
-against the actual published revision in that environment.
-
-- [ ] T006 id = "T006"
+### Unit 6: T003
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py
+Budget: 3h
+- [ ] T003 id = "T003"
     order = 5
-    prerequisites = ["T001","T002","T003","T004","T005"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T002", "dzackgarza/cas-dsl#2:T304"]
+    requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "[US3] Complete the native candidate conformance, publish the exact admitted witness restriction and compatible implementation revision, then complete the fresh published-tuple check above. Use formal010 T012 and published contract002 T006. **After:** T001–T005, published contract002 T006 and successful candidate execution. Contract publication is a strict prerequisite of this native publication; the native task never waits for cas-dsl T172. **Acceptance:** both exact cases pass at their stated boundaries, with the entire owner-local finite object/map/constructor/composition and lifetime conformance preserved. The published implementation/manifest is the tested candidate and uses the exact published upstream tuple. The separate cas-dsl T172 implementer pins it and completes every unchanged independent global acceptance. No full existing category version is advertised on skeleton evidence. **Consumer:** cas-dsl T172; subsequent full-version mathematics starts only after that gate."
-    acceptance = "The complete requirement in the description."
+    description = "Build pointed sets and check that maps preserve the point. Role: leaf. Items: `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: the chosen point is part of the object, and a map that moves it is refused. Full text: [records/v1.5.md](records/v1.5.md), section T003."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 42 registrations, 0 findings`.\n- `just test-push` exits 0."
 
-### Unit 7: T007
+## Milestone v1.15: Values that a backend keeps follow the lifetime rules
+Deliverable: A published revision whose backends pass the scenarios on returned maps, on loss and release, and on the transfer of a finite set or map to another process.
+Inspect: `docs/releases/v1.15.md` shows for X = Fin 2 and Y = Fin 3 a map out of the sum X + Y that was returned by one request and is composed with the two injections in later ones, with the values of both composites; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` prints `5 passed`.
+Acceptance: just test-ci
 
-Paths: :(glob)backends/**, leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives`. This is the additive post-B native conformance case; its concrete public inputs, endpoints, defining-map equations and continuation checks come from the published formal post-B declarations and the unchanged contract002 T009 projection, not from protected C16/C17 expectations.
-
-**Scope:** After cas-dsl T182 freezes the exact final compatible base B and cas-dsl T183 fixes the protected C16/C17 sources, the separately authorized formal and contract owners publish the public mathematical inputs and additive typed projection/conformance required for the post-B trials. The native implementer consumes only those public interfaces and contract projections. It never receives the protected C16/C17 source, fixtures or expected answers.
-
-**Focused working-step command:** `just test-file BACKEND_FILE tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives`, using the actual new-source backend file selected by the published post-B interface (not fixed before the independent choice). Exercise one genuine new-source primitive request and its returned public continuation through the registered native process; the complete additive domain and conformance cases remain at the unit milestone.
-
-**Commit check:** the exact focused command above through `just test-commit`; before local support or the new-source backend exists, use the same explicit shared route authorized by feature000/089. **Milestone push check:** `just test-push`; complete additive-tuple conformance remains a mandatory milestone.
-
-**Fixed independent native control:** On the exact frozen B tuple and the published additive formal/contract interface, exercise every new-source constructor, actual map/action and public continuation on its admitted domain, including empty/degenerate or invalid boundaries that the chosen interface specifies. C16's independently chosen derived construction on old eligible objects adds no native primitive and must run through the unchanged public construction/evaluator. For C17's independently chosen new source, implement only the genuine new-source primitive obligations; inherited old operations must come from generic structural transport, with no forwarded method, saved initializer, private packet or reimplementation. Check the additive native manifest identifies the exact frozen base plus only those additions; reject stale base revisions, foreign/replayed handles, wrong source/target endpoints and any accommodation change to frozen base providers, old consumers, fixtures, kernel, contract source or codecs.
-
-- [ ] T007 id = "T007"
+### Unit 7: T012
+Paths: contract.pin, scripts/check_leaf_rules.py, tests/public_contracts/test_core_transport.py, docs/releases/v1.15.md, README.md
+Budget: 2h
+- [ ] T012 id = "T012"
     order = 6
-    prerequisites = ["T001","T002","T003","T004","T005","T006","dzackgarza/lean-cas-dsl-leaves#10:T002","dzackgarza/lean-cas-dsl-leaves#10:T004"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T012", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003", "dzackgarza/cas-dsl#2:T340"]
+    requirements = ["FR-003", "FR-006"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "[US4] Post-B additive implementation and conformance for the independently chosen C16/C17 new-source primitives. Consume completed T001–T006 (the published T006 base tuple), cas-dsl T182's frozen final compatible base and T183's fixed protected-source revision (existence/revision prerequisite only; no protected contents), the formal010 post-B additive public mathematical publication, and published contract002 T006 incorporating completed T008 mixed-engine evidence, plus its post-B additive frozen-interface extension conformance T009. **Acceptance:** only genuine new-source primitive obligations are implemented; C16 adds no new primitive or forwarding port; old eligible objects and frozen base providers, consumers and fixtures receive no accommodation edit; the additive native tuple is published against the exact frozen base plus the independently chosen new-source additions and passes the complete public conformance case. Independent protected C16/C17 acceptance remains with cas-dsl T184 and T172. **Consumer:** cas-dsl T184 and local T008."
-    acceptance = "The complete requirement in the description."
+    description = "Adopt the lifetime and transfer rules in all backends. Role: integration. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: weaker. Proves: a returned map is used in later requests and is never answered after it was lost. Full text: [records/v1.15.md](records/v1.15.md), section T012."
+    acceptance = "- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` exits 0 with 5 passed tests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `python3 scripts/check_leaf_rules.py --self-test` prints `leaf rules self-test: 14 cases ok`, and `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 20 registrations, 0 findings`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
-### Unit 8: T008
+## Milestone v1.16: A second engine for finite sets and pointed sets
+Deliverable: A backend that computes finite sets, maps, sums, products and pointed sets in GAP, and two further manifests: one that uses it for all of them, and one that divides the operations between Sage and GAP.
+Inspect: `docs/engines/gap-finsets.md` shows the product of {0, 1} and {0, 1, 2} as the engine lists it and as the backend publishes it, with (1, 0) at position 3 in the second list; `cas-peer audit leaves.gap.json` ends with the same summary as `cas-peer audit leaves.json`.
+Acceptance: just test-ci
 
-Paths: leaves.json, README.md, :(glob)specs/089-core-transport-witnesses/**, :(glob)records/timing/**, tests/public_contracts/test_core_transport.py
-
-**Exact semantic case to implement:** `tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions`. Verify the actual final published formal, contract and native tuple: the exact tested base B is preserved on every relevant input and the only changes are the allowed additive post-B formal publication, contract002 T009 typed projection/conformance and leaves T007 additive native tuple.
-
-**Focused working-step command:** `just test-file backends/sage_set_limits.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions`. On the actual final published tuple, resolve and check the recorded immutable revisions/manifests and run the base composition continuation plus the additive tuple identity check; complete both C16/C17 public acceptance checks remain mandatory at the unit milestone and independent protected execution remains cas-dsl T184/T172.
-
-**Commit check:** the exact focused command above through `just test-commit`. **Milestone push check:** `just test-push`, then repeat the verification against the actual final published tuple after any publication edit.
-
-**Fixed independent final-tuple control:** Resolve the final public formal publication, contract publication and native manifest/revision directly from their authorities. Compare against the exact frozen B identities recorded at cas-dsl T182 and the published leaves T006 base: kernel and generic evaluator, contract source/codecs and generated mechanism, old leaves/providers, old consumers, public inputs, fixtures, mathematical meaning, selection, invocation, retention and other relevant tested behavior must be byte/identity-identical except for the allowed post-B additive formal declarations, contract002 T009 additive projection/conformance and leaves T007 genuine new-source primitives. Verify C16 uses no new primitive and both C16/C17 run through the same generic runtime/public session with retained maps; reject missing, stale, superseded or mismatched revisions, non-additive manifest changes, old-consumer changes or invalid independence chronology. Purely mechanical publication changes are acceptable only with independently verified identity of the exact tested executable and semantic inputs; any relevant change invalidates independence, requires qualification of the corrected base and a fresh freeze, then fresh independent C16/C17 choices and protected-source fixation. Previously disclosed fixed C11/C12 controls remain mandatory regressions but cannot re-establish fresh choice.
-
-- [ ] T008 id = "T008"
+### Unit 8: T004
+Paths: backends/gap_backend.py, leaves.gap.json, tests/public_contracts/test_core_transport.py, docs/engines/gap-finsets.md
+Budget: 4h
+- [ ] T004 id = "T004"
     order = 7
-    prerequisites = ["T006","T007"]
-    requirements = []
-    evidence = {"pending":"Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    prerequisites = ["T012", "dzackgarza/cas-dsl#2:T221"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "[US4] Independent final-tuple verification successor after cas-dsl T184 executes both C16/C17 trials through the real checked runtime/public session. Consume T006 and T007, the actual final published formal/contract/native tuple, and completed cas-dsl T184 evidence; do not edit protected questions, old fixtures, the frozen base or old consumers. **Acceptance:** the final published tuple retains the exact tested B base plus only the allowed additive formal, contract002 T009 and native T007 additions; the exact immutable revisions, manifests, executable/semantic identities and public conformance checks are recorded at the existing owner; the invalidation/fresh-choice rule above is enforced. Any relevant change invalidates independence and requires a corrected base, refreeze and fresh independent choices/source fixation before requalification. **Consumer:** cas-dsl T172 final-tuple verification and core gate."
-    acceptance = "The complete requirement in the description."
+    description = "Bind the finite sets and maps of the GAP package FinSetsForCAP. Role: leaf. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.product`, `001.coproduct`, `002.cardinality`, `062.pointed-set`, `062.point`, `062.forget`. Agent: frontier. Proves: a second representation of finite sets satisfies the same equations at the same public interface. Full text: [records/v1.16.md](records/v1.16.md), section T004."
+    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k cap` exits 0 with 4 passed tests.\n- `python3 scripts/check_leaf_rules.py` exits 0; rule 1 finds no use of another backend.\n- `git diff --name-only HEAD~1 -- backends/` prints only `backends/gap_backend.py`."
+
+### Unit 9: T011
+Paths: leaves.gap.json, leaves.mixed.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.16.md, README.md
+Budget: 2h
+- [ ] T011 id = "T011"
+    order = 8
+    prerequisites = ["T004"]
+    requirements = ["FR-004", "SC-002"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Write the manifests for one engine and for two engines. Role: leaf. Items: `001.map`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: weaker. Proves: the choice of an engine is data in a manifest and appears in no program. Full text: [records/v1.16.md](records/v1.16.md), section T011."
+    acceptance = "- `cas-peer audit leaves.gap.json | tail -1` and `cas-peer audit leaves.mixed.json | tail -1` print `summary: obligations 24  complete 7  partial 17  none 0  cells 68  covered 39  in-progress 0  open 29  undetermined 0  doubly-covered 0`, as for `leaves.json`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py::test_manifests_cover_the_same` exits 0.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0. It reads the three manifests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+## Milestone v1.17: New constructions on unchanged backends
+Deliverable: A published revision in which the diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines without a new claim, handler or line of a backend.
+Inspect: `docs/releases/v1.17.md` shows the square (u, v) from h to k with its four maps, the two equal composites 0 ↦ 0, 1 ↦ 1, and its image under the diagonal functor at 1, computed by Sage and by GAP; `git diff --stat <commit of 091 T010> -- backends/ 'leaves*.json'` prints nothing.
+Acceptance: just test-ci
+
+### Unit 10: T005
+Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.17.md
+Budget: 3h
+- [ ] T005 id = "T005"
+    order = 9
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/cas-dsl#2:T223"]
+    requirements = ["FR-005", "FR-006", "SC-002"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Check that the existing backends serve the diagonal and the arrow category. Role: leaf. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`, `041.identity-functor`. Agent: frontier. Proves: a derived construction reaches a backend as requests that it already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005."
+    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_square_left_component` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+## Milestone v1.18a: The published backends of the core
+Deliverable: One published revision in which every claim of the three manifests passes its scenarios and the tests of this repository.
+Inspect: open `docs/releases/v1.18.md`; it lists each claim with its region, its engine and the scenarios that reach it.
+Acceptance: just test-ci
+
+### Unit 11: T030
+Paths: contract.pin
+Budget: 0.5h
+- [ ] T030 id = "T030"
+    order = 10
+    prerequisites = ["T005", "dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T006"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030."
+    acceptance = "- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0 with the summary of v1.17.\n- `just test-commit` exits 0."
+
+### Unit 12: T006
+Paths: docs/releases/v1.18.md, README.md
+Budget: 2h
+- [ ] T006 id = "T006"
+    order = 11
+    prerequisites = ["T030"]
+    requirements = ["FR-001", "FR-003", "FR-004", "FR-006", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Publish the backends of the core with their claims. Role: leaf. Agent: frontier. Proves: what the backends claim is stated exactly and has run on one revision. Full text: [records/v1.18.md](records/v1.18.md), section T006."
+    acceptance = "- `python3 -m pytest -q tests` exits 0.\n- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0, and `cas-peer run --manifest M` on the directories `core`, `laws`, `rankings` and `frames` below `tests/scenarios` of the contract checkout prints no line that begins with `failed`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n- `git diff --name-only HEAD~1` lists no file below `backends/` and no manifest."
+
+## Milestone v1.18b: The operations of the independent trial
+Deliverable: A published revision that serves the new requests of the construction C17 by added functions, while every older function and claim is unchanged.
+Inspect: `git diff <commit of T006> -- backends/ 'leaves*.json'` shows added lines only; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` prints only passed tests.
+Acceptance: just test-ci
+
+### Unit 13: T031
+Paths: contract.pin
+Budget: 0.5h
+- [ ] T031 id = "T031"
+    order = 12
+    prerequisites = ["T006", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T009"]
+    requirements = ["FR-003"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Full text: [records/v1.18.md](records/v1.18.md), section T031."
+    acceptance = "- `cas-peer audit leaves.json` exits 0. Each primitive of C17 has a block whose regions are all `open`, and the state of every older region is that of T006.\n- `just test-commit` exits 0."
+
+### Unit 14: T007
+Paths: backends/sage_backend.py, leaves.json, leaves.gap.json, leaves.mixed.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.18.md
+Budget: 4h
+- [ ] T007 id = "T007"
+    order = 13
+    prerequisites = ["T031", "dzackgarza/cas-dsl#2:T183"]
+    requirements = ["FR-005", "FR-006", "FR-007", "SC-003"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Serve the new requests of the construction C17. Role: leaf. Agent: weaker. Proves: an operation that was unknown when the backends were written is added without a change of an older one. Full text: [records/v1.18.md](records/v1.18.md), section T007."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` ends with `3 passed` and a number of deselected tests.\n- `git diff <commit of T006> -- backends/ 'leaves*.json' | grep -c '^-[^-]'` prints `0`, or the number of lines whose only change is an added comma in a manifest.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0, and `cas-peer audit M` exits 0 for the three manifests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
+## Milestone v1.18c: The verified final state of the core backends
+Deliverable: A record that the final revision differs from the one before the trial by additions only and passes every check from a fresh clone.
+Inspect: open `docs/releases/v1.18.md`, section "Verification".
+Acceptance: just test-ci
+
+### Unit 15: T008
+Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.18.md
+Budget: 1h
+- [ ] T008 id = "T008"
+    order = 14
+    prerequisites = ["T007", "dzackgarza/cas-dsl#2:T184"]
+    requirements = ["FR-008", "SC-004"]
+    evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
+    goals = []
+    description = "Verify the final revision against the one before the trial. Role: leaf. Agent: weaker. Proves: the independent trial changed nothing that existed. Full text: [records/v1.18.md](records/v1.18.md), section T008."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+
 <!-- itree-task-document:v1:end -->
-
-## Exact external tasks
-
-- [Formal feature 010](https://github.com/dzackgarza/lean-categories/blob/3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787/specs/010-public-api-functorial-transport/tasks.md): mathematical T001–T012 (the same published tasks file also contains software T013–T015) at the inspected baseline publication. Its post-B additive public publication is a prerequisite to T007; at inspected formal origin/main `3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787` no post-B successor task is published, so resolve the actual published task IDs and immutable revision before citing or executing it; do not invent task IDs or revisions.
-- [Contract feature 002](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/326ed8cb2bb536a99a62fdb043395b92d616e581/specs/002-core-functorial-transport/tasks.md): T001–T009 at published `326ed8cb2bb536a99a62fdb043395b92d616e581`; T007 supplies the initial usable binding, T008 the actual mixed-engine typed conformance before T006 final publication, and T009 the post-B frozen-interface extension conformance/projection.
-- [Cas-dsl core T160–T184](https://github.com/dzackgarza/cas-dsl/blob/7808627817f38b1cbb5e1ea38f6d9d950a11c23a/specs/001-categorical-research-language/tasks.md#core-transport-gate), including T172 and the final-base qualifications T182–T184; see the [final-core qualification receiving table](https://github.com/dzackgarza/cas-dsl/blob/7808627817f38b1cbb5e1ea38f6d9d950a11c23a/specs/001-categorical-research-language/owner-tasks.md#final-core-qualification-receiving-tasks).

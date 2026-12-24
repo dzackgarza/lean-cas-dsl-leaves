@@ -1,9 +1,9 @@
 # Computational leaves of cas-dsl
 
 The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
-preserves historical design discussion, not a competing authority.
+states the purpose of this repository.
 
-This repository adopts the common programme-wide authority boundaries of [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29): mathematical definitions, typed declarations, comparisons and proofs belong to [lean-categories](https://github.com/dzackgarza/lean-categories); the published language-neutral typed interface belongs to [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts); the independent literal mathematical acceptance belongs to the cas-dsl kernel. Leaf `specs/<category>/spec.md` files state the supported computational domains and the complete required mathematical operations, result maps, continuations and conformance, and cite the formal owner instead of defining incompatible mathematics. Leaf `research.md` compares native routines, supported domains, conversions and result adequacy; leaf plans/tasks fix the selected algorithm, bindings, dependencies, tests and release. A missing mathematical requirement may be stated as a required upstream formal obligation, not settled locally; private storage, engine choice and algorithms remain at this implementation owner. Do not create a separate leaf constitution or another mathematical authority.
+This repository adopts the common programme-wide authority boundaries of [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29): mathematical definitions, typed declarations, comparisons and proofs belong to [lean-categories](https://github.com/dzackgarza/lean-categories); the published language-neutral typed interface belongs to [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts); the independent mathematical tests belong to cas-dsl. Leaf `specs/<category>/spec.md` files state the computations that a category needs, their result maps and their later uses, and cite the formal owner instead of defining incompatible mathematics. Leaf `research.md` compares native routines, supported domains, conversions and result adequacy; leaf plans/tasks fix the selected algorithm, bindings, dependencies, tests and release. A missing mathematical requirement may be stated as a required upstream formal obligation, not settled locally; private storage, engine choice and algorithms remain at this implementation owner. Do not create a separate leaf constitution or another mathematical authority.
 
 ## Owner requirements
 
@@ -11,53 +11,86 @@ The [register of owner requirements](https://github.com/dzackgarza/cas-dsl/blob/
 
 ## Specify, plan and implement a category
 
-When specifying a category, derive its API backwards from the actual
-mathematical workloads and common-CAS constructions, closing their
-parameter, map, comparison and result dependencies. Read the
-[existing source research and specification procedure](specs/README.md#deriving-an-introduction-version-from-required-computations).
-Compare every credible native implementation on that concrete domain
-before selecting one; record the actual alternatives and source evidence
-in the category-local research. Keep planning distinct from implementation.
-For provider implementation, follow the independent interface and initial joint release requirements in [CONTRIBUTING.md](CONTRIBUTING.md).
+What a category must provide is specified in the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces) and published for you in `api/obligations` of the [contract repository](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts). A leaf specification does not restate it. The files of a category directory `specs/NNN-<name>/` contain:
 
-After cas-dsl T172, select the category's own Spec Kit directory from the [category specifications](specs/README.md). Its `spec.md` specifies the supported versions and version-tagged mathematical API, including the typed operations, their domains and complete dependent results. Its `research.md` identifies the existing native computations and conversions that realize those operations. Implement the specified mathematical API using the accepted declarations and contract under MTH001. Every input and output denotes the actual mathematical object, arrow or point in its selected category (for example a point of ℤ, not a host integer). The native CAS type is only its representation; bind it through the typed interface. Work in that feature directory.
+- `spec.md`: the computations of the category that need a native program, the forms of input on which they are demanded, and the mathematical source of each demand;
+- `research.md`: the comparison of the native routines. Compare every credible implementation on the concrete inputs before you select one, and record the alternatives with their sources. Start from the [engine survey](docs/engine-survey.md). The [specification index](specs/README.md) describes how computations are derived from the workloads;
+- `tasks.md`: earlier records with engine routines, bindings and values computed by hand. They assign no work; the tasks are in the features `094` to `097`.
 
-## Core-first execution order
+Every input and output denotes an actual mathematical object, arrow or point of its category, for example a point of ℤ and not a host integer. The value of the engine is only its representation. Bind it through the typed interface, as [CONTRIBUTING.md](CONTRIBUTING.md) MTH001 requires.
 
-Start with [089-core-transport-witnesses](specs/089-core-transport-witnesses/spec.md)
-and its [concrete tasks](specs/089-core-transport-witnesses/tasks.md), together
-with the generic kernel and the formal/contract owners. This minimal native
-domain proves constructor-bearing public-API transport. All full category
-versions below are scheduled after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
-Each category must receive its own tasks.md at the following planning gate,
-with exact version domains, native construction work, map/continuation work,
-dependencies and release acceptance. These specification-stage requirements
-do not assert that those task files already exist.
+## Role, inputs and order of work
 
-A functor obtains target-constructor inputs only by composing APIs guaranteed
-on its source domain. Leaves provide primitive native operations; no ancestor
-payload, remembered initializer, inheritance lookup, residual data packet or
-forwarding method supplies transport. Actual selected objects, points and maps
-are ordinary public results; scoped native handles own resources only.
+This repository contains the programs that compute, and the manifest that states what they compute. It connects existing mathematical software to a published interface with as little code as possible.
 
-The initial witness consumes the contract owner's planned sole
-`cas-computation/3` binding, with direct primitive invocation and no v2
-residual-method or raw-receiver fallback. Implement and test the compatible
-candidate before freezing it; this plan does not claim a current v3 executable.
+**Roles.** The leaf role works here. The integration role may update pins, tooling and documents outside `backends/`. No other role writes here.
 
-A leaf implements one version of a category's declared interface. The purpose
-is to expose existing mathematical software through that interface with
-minimal additional implementation code.
+**What you may read.**
 
-1. Read the actual accepted category and parameter declarations and the supported input/output domains in the category's spec. Identify the existing native routines and actual selected maps that realize that interface. The category version describes a mathematical computational domain, not an engine or a serial implementation stage.
-2. Develop the needed neighboring interfaces together (including input, parameter and result categories). For example, a module annihilator uses the actual scalar ring and ideal-valued result; an ordinary finite subset uses the selected ambient and its inclusion. Purely formal target interfaces do not require artificial executable leaves.
-3. Import the engine and the contract binding in its natural language (MTH001). Reuse native objects and existing adapters/codecs, bind the actual declared ports and register the supported category version. Keep actual results, maps and parameters available to later computations through the common interface.
-4. Exercise all declared supported computations and result fields, including subsequent map uses. The independent literal acceptance is owned by the common kernel. Grow the broad concrete category graph and deepen its versions with the actual mathematical consumers.
+- this repository;
+- of the contract repository, the directory `api/`, the document `docs/claims.md`, which defines the manifest, the Python binding `python/`, the scenarios `tests/scenarios/` and the `README.md`;
+- the program `cas-peer`;
+- the item files of the interface catalogue;
+- the documentation and the source of the engines.
 
-Use the selected category's own research to wire the native operations. If
-ordinary engine calls require extensive adapter machinery, improve the shared
-contract binding at its owner. The implementation language is a leaf-local
-choice.
+You do not read cas-dsl beyond the owner requirements, the constitution and the roadmap. You do not read its tests, and you do not read the Lean code of any repository. Nobody inspects the code of another role to decide what to write, and nobody inspects yours. Everything that you must provide is stated in `api/obligations`. If a statement there is missing, unclear or false, [report the defect](#reporting-a-defect).
+
+**What you hand over.** A pushed revision with programs in `backends/` and the manifest `leaves.json`, which `cas-peer audit leaves.json` admits.
+
+**Declare what you provide.** For each obligation, write a claim on the named region on which your program works; [README.md](README.md#what-a-leaf-declares) shows the format.
+
+- If the program works for finite objects only, claim the finite region.
+- If it computes values on objects and not the action on maps, set `arrows` to `none`.
+- Put a region on which you are working into `inProgress`. No request is sent there, and the audit prints it as in progress.
+- If a theorem of the formalization determines the values on a larger region from yours, name its extension row under `extensions` instead of claiming the larger region.
+- If your claim is the first one on a category, read `api/routes/<category>.txt`. It shows every pair of parallel routes from the category: two ways to regard one object as an object of another category. For each pair that has no published answer, write one entry under `answers`: a published comparison, a preferred route, or two names. Admission refuses a manifest without it (`E13`) and one that contradicts a published answer (`E14`).
+
+A leaf that covers a small region and says so is a correct leaf. The audit lists what is not covered; that list is information for planning and never an error. An answer on a claimed region must be the exact mathematical value. Never return a placeholder, an approximation, an empty value or a default for a claimed region, and never widen a claim to make a list shorter. A computation that fails on a claimed input answers with a declared failure class, and it is a defect of the leaf.
+
+**Trust.** Trust in a leaf comes only from the sealed test suite of cas-dsl. It consists of mathematical statements that are true for every correct implementation. For each claim it reports one of three results: a failing statement, no statement that reaches the claim, or no counterexample in a stated number of statements. You do not see these statements. You receive the failing statement when one fails. Nothing in this repository can express confidence in an answer.
+
+**Test your own claims.** `cas-peer run --manifest leaves.json <contract checkout>/tests/scenarios/laws` runs the conformance scenarios that reach a claim and prints the others as `skipped (unclaimed)`. `just test-commit` runs those that the staged change reaches. They check the form of the messages and the examples of the contract. Write your own tests below `tests/`: known values with a source, the laws printed in `api/obligations`, and the defects of the engine that the [survey](docs/engine-survey.md) lists. A round trip through your own encoder and decoder is not evidence of a value. `python3 scripts/check_leaf_rules.py` checks the source of the backends against the rules of this repository. It is run here, by the leaf role, and by no other repository.
+
+**Do not implement what is derived.** An operation that the catalogue derives from others has no obligation, and you write nothing for it. A forgetful functor is not leaf work. If a module leaf supplies the coordinates of a vector and the vector with given coordinates, the enumeration of the module follows from the enumeration of tuples of scalars, which a sets leaf supplies. Do not write an enumeration of modules.
+
+**Functors.** A constructor receives its inputs from public operations of the source category. No request contains an inheritance chain, the history of an object or a saved constructor call, and you do not add one. Selected objects, points and maps are ordinary results. Handles manage native resources only.
+
+**Order of work.** The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl orders the work of all repositories. A milestone has the same number in every repository, and a letter after the number marks the parts that this repository pushes separately. The complete task texts are the files `records/v1.N.md` of the feature.
+
+| Version | Feature directories in this repository | Milestones |
+| --- | --- | --- |
+| 1 | [000-feedback-loop](specs/000-feedback-loop/spec.md): the focused test command, the hooks, the check in CI | v1.3, v1.18 |
+| 1 | [089-core-transport-witnesses](specs/089-core-transport-witnesses/spec.md): cardinality through the contract, finite sets and their maps, pointed sets, a second engine, an enumeration of the rational numbers, the operations of the independent trial | v1.1, v1.2, v1.4, v1.5, v1.15 to v1.18 |
+| 1 | [091-enumeration-slice](specs/091-enumeration-slice/): enumerated sets, products of enumerated sets, coordinates of modules with a basis | v1.7, v1.9, v1.14, v1.17 |
+| 1 | [093-claims](specs/093-claims/): the manifest with claims, the audit in the commit check, the answers for parallel routes | v1.11, v1.12 |
+| 1 | [092-closing-category](specs/092-closing-category/): sets with injective maps | v1.19 |
+| 2 | `specs/094-version-2`: sets, orders, magmas to groups, rings, modules | v2 |
+| 3 | `specs/095-version-3`: algebras, presented groups, commutative algebra, topology, geometry | v3 |
+| 4 | `specs/096-version-4`: forms, lattices, the computations of research consumers | v4 |
+| 5 | `specs/097-version-5`: the remaining families and the comparison with Sage | v5 |
+
+Feature [090-independent-extension-trials](specs/090-independent-extension-trials/spec.md) belongs to version 3: it has the computations for nine additions of new mathematics and a second implementation of the Smith form. The directories `001` to `088` specify the computations of one category each. Their files `tasks.md` assign no work. The generated tasks of versions 2 to 5 refer to these directories, and to the [engine survey](docs/engine-survey.md), for the native routines.
+
+**Size of the work.** A task is one commit and at most 4 hours. Its record states a budget. If the work does not fit, hand the task back as too large; it is split, and its budget does not grow. The branch is pushed when the last task of a milestone is committed. The commands are `just test-file FILE` while you work, `just test-commit` before a commit and `just test-push` before a push. A run that ends with `No result` reached its time limit and is not evidence.
+
+**How to connect an engine.**
+
+1. Read the file of the obligation in `api/obligations`: inputs, complete result, laws, regions, wire forms.
+2. Select the native routine from the category's `research.md`. Check its hypotheses against the region that you claim.
+3. Import the engine and the contract binding in the engine's natural language. The binding supplies encoding, handles, dispatch and lifetime. If ordinary calls need much adapter code, the binding is deficient; report it.
+4. Return the complete result with every map that the result type requires, for example the projections of a product, so that later calls can use them.
+5. Write the claim, run the scenarios that reach it, and add your tests.
+
+## Reporting a defect
+
+If you cannot finish a task with what you were given, because a statement is false, a row is missing, a region that you need is not published, a value has no form in the contract, or you know an isomorphism of two parallel routes that is not published, do not work around it and do not read the other repositories to find out what was meant. Open one issue in the repository that owns the defect. Its title is `contract-defect: <item id>: <one line>`. Its body has four fields:
+
+- `Observed`: what happened, with the command and its output;
+- `Expected by`: the sentence of the specification, the catalogue item or the published interface that is violated;
+- `Smallest example`: one statement, one manifest line or one declaration;
+- `Proposed row or text`: the correction that you propose.
+
+The integration role turns the issue into a task in the owning repository, before the task that reported it. The time of the reporting task does not run while the issue is open. Continue with another task that is ready.
 
 > Source: `PR_GUIDANCE.md` in `ai`.
 
@@ -208,9 +241,3 @@ or a narrative of what did get done.
 Nuance belongs in the evidence and blocker analysis, not in softening the completion
 standard. The review should make it easy to finish the work, not easy to feel satisfied
 with less than the original contract required.
-
-A separate leaf implementer carries out the assigned receiving tasks here.
-Formal definitions are implemented by the lean-categories worker, and binding
-deficiencies by the contract worker. Do not treat a cas-dsl task's mention of
-another repository as a completed handoff: the receiving spec, task IDs,
-dependencies, committed implementation and consumer revision must exist.

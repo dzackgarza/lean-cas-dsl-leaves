@@ -1,27 +1,38 @@
 # Category implementation specifications
 
-`089-core-transport-witnesses` owns the finite mechanism demonstration; it is not a new mathematical category or a replacement for the complete category versions.
-
-Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
+This directory contains two kinds of specifications. The features `000`, `089` to `093` and the later version features hold the scheduled work with its tasks; the [version plan](../README.md#version-plan) orders them. The directories `001` to `088` each describe the computations of one category and compare the native routines for them.
 
 ## Ownership and authority of these specifications
 
-This repository adopts the kernel constitution and the programme-wide ownership model in [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29); it does not maintain a competing constitution. A category `spec.md` states which independently specified mathematical operations and supported version domains the leaf must realize, including complete typed results, selected structures, maps, continuations and producer conformance. It cites the authoritative lean-categories declarations and requirements rather than defining incompatible mathematics; when a required formal declaration or correction is missing, it states the requirement for the formal owner. `research.md` compares the concrete native routines, supported domains, conversions and full result adequacy. The category plan/tasks fix the selected algorithm, bindings, actual prerequisites, conformance tests and release. Private storage, engine choice and algorithms remain at this implementation owner. The generated interface and invocation contract belong to lean-cas-dsl-leaf-contracts; independent literal mathematical acceptance belongs to the kernel. No leaf specification or backend may determine expected answers or amend formal meaning.
+This repository adopts the constitution of cas-dsl and the common ownership model in [cas-dsl#29](https://github.com/dzackgarza/cas-dsl/issues/29); it does not maintain a competing constitution.
 
-## Selecting a version
+| Question | Where it is answered |
+| --- | --- |
+| Which operations does a category have, what do they mean, which laws hold? | the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces) and the declarations of lean-categories |
+| What exactly must a program accept and return, and which regions can it claim? | `api/obligations` and `api/regions` of the [contract repository](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts) |
+| Which computations of the category need a native program, and which workloads demand them? | `spec.md` of the category directory |
+| Which native routines exist, on which inputs are they correct, which one is selected? | `research.md` of the category directory and the [engine survey](../docs/engine-survey.md) |
+| What does this repository provide today? | `leaves.json`, through `cas-peer audit leaves.json` |
 
-The first scheduled implementation is [089-core-transport-witnesses](089-core-transport-witnesses/spec.md)
-with its [tasks](089-core-transport-witnesses/tasks.md). It proves the common
-mechanism using a deliberately bounded native domain. Complete the core gate
-[cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate) before implementing the full
-category versions below. Each of the 88 category directories owns a tasks.md
-decomposition of every version, with the separate receiving implementer,
-mathematical dependencies, constructor/primitive task, arrow/continuation task
-and complete-version publication task. The version's whole original API remains
-binding. Skeleton execution never closes a full-version task.
+If a statement in a category directory differs from the catalogue, the catalogue applies, and the difference is a defect to correct here. No leaf specification or program may determine expected answers or change a formal meaning.
 
-The following broad construction order applies **after that core gate**.
+## Reading the version numbers
 
+A category specification lists its operations under version numbers `@0`, `@1` and so on. **These numbers group obligations; they do not describe domains of objects that a leaf completes, and they are not the program versions 1 to 5.** Three rules apply.
+
+1. Every operation is defined on the full category for which it is true. The inputs named under a version number are the inputs for which a computation was demanded.
+2. A leaf covers a region of one obligation by a [claim](../README.md#what-a-leaf-declares). Nothing requires one leaf to cover all operations of a number or of a category, and the regions of one operation may be covered by different programs.
+3. The milestone of each operation is determined by its catalogue item, through the [allocation rules](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/plan/allocation-rules.tsv) of cas-dsl, and not by its number here.
+
+Where a category specification or its tasks speak of completing or publishing a version, the obligation is this: every operation listed there is either covered by a claim, derived according to the catalogue, or printed by the audit as open or in progress. An open cell is never described as finished work.
+
+## Order of work
+
+Version 1 consists of the features [000](000-feedback-loop/spec.md), [089](089-core-transport-witnesses/spec.md), [091](091-enumeration-slice/), [093](093-claims/) and [092](092-closing-category/). It covers a few operations of finite sets, pointed sets, enumerated sets and modules with a basis, and it ends with one small category added by an author who knows the published interface only. Work on whole categories begins after version 1, which cas-dsl 001 T353 publishes. The categories are then implemented by family: sets, orders, magmas to groups, rings and modules in version 2; algebras, presented groups, commutative algebra, topology and geometry in version 3; forms and lattices in version 4; the remaining families in version 5. The tasks for them are generated from the catalogue, at most 4 hours each, and are recorded in the feature of their version. The task lists in the category directories give the native routines, the pitfalls and the test examples that the generated tasks use.
+
+Within a category the simple total computations come first, and a region that is hard to compute is left open and visible.
+
+## Deriving the computations of a category
 
 Begin with the **ordinary categorical construction calculus** at the
 elementary mathematical categories. It is a product requirement in its
@@ -49,7 +60,7 @@ working foundation; they do not determine its first set of basic
 constructions. A formal construction or an existing mathematical
 composite does not imply a new provider port.
 
-The [earlier category-scope analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md), [workload routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.md), [spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) and [comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) are existing demand and implementation research. Re-read the actual current sources; the archived V1/V2 and route heuristic are not current category-version assignments. Local specs identify the concrete source workload and mutual dependencies for each operation and its first required domain. Local research must compare every credible alternative before selecting native calls: inspect its actual APIs, supported objects/maps, exactness, complete dependent outputs, continuation behavior, existing adapters and conversion costs against the same requirements. Consult the archived survey and upstream native sources, including Sage/passagemath, SymPy, GAP/CAP, Julia/Oscar/Catlab, Macaulay2/Singular, Sagebrush, Symox, Symplex and maintained research implementations wherever relevant to that domain. A candidate need not be relevant to every operation, but its exclusion or selection must follow from the actual required interface, not a default language or CAS preference. Resolve unanswered material comparisons before treating a backend decision as settled. Preserve the source-backed comparison, rationale, limitations and superseding decisions in the category's research.md; a passing example is not a mathematical API specification. The comparative analysis of a shared native computation lives with the category that demands it; dependent categories identify the actual objects and maps they reuse and link to that analysis. For example, the [module comparison](025-modules-r/research.md#comparative-selection-actual-maps-and-presentations) selects the existing Singular-backed Sage Extensions presentation maps rather than a second Oscar implementation for the same polynomial presentation domain, while the [commutative-ring research](022-commutative-rings/research.md#version-3) retains the existing Oscar-backed prime-localization map. These are different mathematical operations, not competing commitments to a universal CAS.
+The [earlier category-scope analysis](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md), [workload routes](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/workload-routes.md), [spike inventory](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/spike-inventory.md) and [comparative engine survey](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/engine-survey.md) are existing demand and implementation research. Re-read the actual current sources; the version labels and the route heuristic of the archived documents have no meaning for the current plan. Local specs identify the concrete source workload and mutual dependencies for each operation and its first required domain. Local research must compare every credible alternative before selecting native calls: inspect its actual APIs, supported objects/maps, exactness, complete dependent outputs, continuation behavior, existing adapters and conversion costs against the same requirements. Consult the archived survey and upstream native sources, including Sage/passagemath, SymPy, GAP/CAP, Julia/Oscar/Catlab, Macaulay2/Singular, Sagebrush, Symox, Symplex and maintained research implementations wherever relevant to that domain. A candidate need not be relevant to every operation, but its exclusion or selection must follow from the actual required interface, not a default language or CAS preference. Resolve unanswered material comparisons before treating a backend decision as settled. Preserve the source-backed comparison, rationale, limitations and superseding decisions in the category's research.md; a passing example is not a mathematical API specification. The comparative analysis of a shared native computation lives with the category that demands it; dependent categories identify the actual objects and maps they reuse and link to that analysis. For example, the [module comparison](025-modules-r/research.md#comparative-selection-actual-maps-and-presentations) selects the existing Singular-backed Sage Extensions presentation maps rather than a second Oscar implementation for the same polynomial presentation domain, while the [commutative-ring research](022-commutative-rings/research.md#version-3) retains the existing Oscar-backed prime-localization map. These are different mathematical operations, not competing commitments to a universal CAS.
 
 The old full B0 and broad parity scope and research-consumer issues #7–#9
 remain required beyond the basic frontiers. Prioritize the ordinary
@@ -58,7 +69,7 @@ do not turn this priority into a new global implementation gate. Do not spend th
 Picard–Fuchs algorithm or an indefinite cusp enumeration when quotient
 maps, tensor mediators or scalar change are still unspecified.
 
-### Deriving an introduction version from required computations
+### Deriving required computations
 
 The [original operation-level category scope](https://github.com/dzackgarza/lean-cas-dsl/blob/db211fb/specs/001-categorical-research-language/research/category-scope.md)
 is the existing backward derivation of the original fixed and recovered
@@ -134,8 +145,8 @@ does not replace it. It is the foundation to work on now.
 ## Mathematical API notation
 
 Each category specification states **categorical signatures** with the
-first required version of each operation and later extensions of its
-supported domain. The category and every object, arrow and mathematical
+number under which each operation was first demanded and the later extensions
+of the demanded inputs. The category and every object, arrow and mathematical
 value in a signature have the meaning of the actual selected
 lean-categories declarations. These are mathematical interface
 requirements, not implementation types or a second catalogue.
@@ -259,11 +270,10 @@ dependent data demanded by the planned workloads. Include mapping
 objects, evaluation, classifiers, universal mediators, invariants
 and presentation fibres where those workloads or their mathematical
 dependencies require them.
-A chosen computational domain restricts a mathematical operation
-without changing its codomain or laws. The table's introduction
-version is binding for the full mathematical interface in that domain;
-the version narrative specifies its concrete input presentations and
-the supported refinements. In particular, a free construction on a
+A claimed region restricts a mathematical operation
+without changing its codomain or laws. The text under a version number
+names the concrete input presentations for which the operation is
+demanded and their refinements. In particular, a free construction on a
 finite generator family does not require enumerating the generally
 infinite free object, and a formal quotient construction need not
 promise arbitrary word-problem or isomorphism decisions.
@@ -378,69 +388,29 @@ These names are mathematical family expressions, not registry identifiers. The a
 
 ## Implementation task rules
 
-These rules apply to every category tasks.md. A separate native implementer
-owns the local tasks; separate mathematical and contract implementers own
-external dependencies. Their exact task IDs and source revisions are required,
-not only a request or a cas-dsl-side description. The formal owner matrix
-states every version's constructor-input, arrow-action and law/release scope;
-a checked earlier task does not establish a later, wider computational domain.
+These rules apply to every task that implements an operation of a category.
 
-Consume the published core contract (feature 002 T006), then the existing
-feature 001 T014/T015 exporter and binding for newly accepted signatures.
-Where one of feature 001 T021's value forms is needed, complete that form and
-its named mathematical prerequisite before releasing a port that uses it.
-No category-specific codec, ancestry lookup, saved initializer, provenance
-cache or transport packet fills an absent source API. Public selected objects,
-points and maps are ordinary typed results. A wholly formal or derived
-interface introduces no artificial provider; use its existing primitive path.
-The [candidate derived operations](derived-operation-candidates.md) are the
-bindings of the task lists that an inspection found derivable.
-
-A later version retains each previously published port on its declared
-admitted input domain and adds only the per-port domain extensions explicitly
-required by that version. A newly admitted carrier does not automatically
-enlarge every earlier port's domain. A functor F:C→D may call a public
-operation only when that operation's declared preconditions hold for every
-admitted input in C; otherwise its source must be restricted to the
-corresponding declared subcategory. Retaining a finite-only port does not
-make it guaranteed on a larger source, and a partial-method fallback cannot
-establish whole-source transport.
-
-Neighboring mathematical interfaces can co-develop compatible candidates;
-finish their actually used prerequisites, not unrelated entire libraries.
-Native construction, arrow action and publication are separate implementation
-children of that complete obligation. Do not mark a full version complete
-from a skeleton, one example, an invariant alone, or an inventory of gaps.
-The cas-dsl consumer owns independent mathematical expectations and executes
-the full version and its returned-map continuations; the native implementer
-neither reads protected expectations nor imports their fixtures.
+- **Inputs.** Use the published signature of the obligation in the pinned contract revision. If the obligation, a region or a value form is missing there, report the defect; do not add a form for one category, and do not reconstruct the missing information from another source.
+- **Derived operations.** An operation that the catalogue marks as derived receives no program. The [candidate derived operations](derived-operation-candidates.md) list places in the task lists that name such operations. The catalogue item decides.
+- **Claims.** A claim states the region on which the program was shown to be correct, and not a larger one. If a wider region becomes available, the claim is changed or a second one is added; the claims of other operations are not widened with it. An existing claim keeps its region.
+- **Maps.** A claim for a functor states separately whether it includes the action on maps. An implementation on finite objects does not provide the maps between finite and infinite objects.
+- **Functors.** A functor may use a public operation only if the operation is defined for every object of its source category. Otherwise its source is the smaller category. A program does not supply a partial method in its place.
+- **Neighbouring categories.** Operations that need parameters or results in other categories use the published forms of those categories. Only the operations that are actually used must exist first.
+- **Reporting.** Object computations, action on maps and the statement of the claims may be separate tasks. Do not describe a category as complete because one example works. The audit output is the report.
 
 ### Native algorithm and binding correctness
 
-For every primitive assigned to this unit, identify the selected existing native routine and its exact supported mathematical input domain from the linked native research/source. State the public-to-native interpretation of each ordered argument, selected endpoint, object, scalar parent and returned map. Establish for every admitted input that the native operation under those interpretations equals the declared public operation, with the specified error/admission boundary. For map-valued outputs prove the application equation at an arbitrary admitted point and preserve both endpoints; for chosen constructions prove their leg/mediator equations and stated uniqueness from the selected algorithm. Cite the source's correctness argument where it applies, and justify the wrapper's actual conversions, orientation and admission separately. A formal API theorem, successful native import, finite collection of examples or native class label is insufficient. Finite enumeration arguments must prove all of the actual finite domain is visited; infinite/symbolic domains use the selected algorithm's actual hypotheses and exact representation. No scope is reduced to the tested sample, no second checker/framework is introduced, and derived public bodies do not acquire native forwarding ports.
+For every operation that a task assigns, identify the selected existing native routine and its exact supported mathematical input domain from the linked native research/source. State the public-to-native interpretation of each ordered argument, selected endpoint, object, scalar parent and returned map. Establish for every admitted input that the native operation under those interpretations equals the declared public operation, with the specified error/admission boundary. For map-valued outputs prove the application equation at an arbitrary admitted point and preserve both endpoints; for chosen constructions prove their leg/mediator equations and stated uniqueness from the selected algorithm. Cite the source's correctness argument where it applies, and justify the wrapper's actual conversions, orientation and admission separately. A formal API theorem, successful native import, finite collection of examples or native class label is insufficient. Finite enumeration arguments must prove all of the actual finite domain is visited; infinite/symbolic domains use the selected algorithm's actual hypotheses and exact representation. No scope is reduced to the tested sample, no second checker/framework is introduced, and derived public bodies do not acquire native forwarding ports.
 
-The exact file/case grammar is `just test-file BACKEND_FILE TEST_FILE::EXACT_CASE`
-through feature000's existing shared runner. Before that local adapter exists,
-core089 uses the already published `ai-test-focus --runner pytest` route with
-its explicit prepared interpreter, exact file/case and existing timeout.
-Neither command installs, synchronizes, builds an engine or imports backend
-code instead of making the real registered process call. Formal statements
-remain upstream, and CAS's protected expected answers remain unavailable to
-native implementers. Each complete native producer publishes before its
-consumer pins it; the consumer does not block its own input release.
+The command `just test-file FILE` runs one test file. `just test-commit` runs the scenarios that the staged change reaches. Neither command installs or builds an engine, and neither imports the code of a program instead of calling it through the contract protocol. Expected values in the tests of this repository are written by hand with their mathematical source, and never copied from the output of the program.
 
-## Concrete owner task index
+## Index of the category directories
 
-Each version requires three implementation children: native constructors/primitives,
-arrow actions and public continuations, then complete-version publication.
-The linked task files must contain the exact domains and parent/formal task IDs
-before the planning contribution is published. All
-full-version work waits for the core gate; feature 089 is the sole minimal
-native witness exception. Feature 000 T001/T002/T004 supply its focused
-invocation, staged/outgoing hooks and current-core CI; independent feedback
-engineering is not delayed by the substantive mathematics gate.
+The files `tasks.md` in the second column assign no work. They are kept for the engine routines, the bindings and the values computed by hand that they name. The tasks of a category are in the features `094-version-2` to `097-version-5`.
 
-| Category specification | Implementation tasks | Versions |
+The last column lists the version numbers used in the specification, in the sense of [Reading the version numbers](#reading-the-version-numbers).
+
+| Category specification | Earlier task records | Versions |
 | --- | --- | --- |
 | [Sets category implementation](001-sets/spec.md) | [tasks](001-sets/tasks.md) | @0, @1, @2, @3, @4, @5, @6 |
 | [Core Sets category implementation](002-core-sets/spec.md) | [tasks](002-core-sets/tasks.md) | @0, @1, @2 |

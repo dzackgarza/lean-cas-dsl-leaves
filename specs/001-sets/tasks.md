@@ -1,11 +1,13 @@
 # Tasks: Sets category implementation
 
+> **These tasks are not implemented from this file.** The work on this category is in the generated tasks of the features [094](../094-version-2/spec.md), [095](../095-version-3/spec.md), [096](../096-version-4/spec.md) and [097](../097-version-5/spec.md), one task for each group of catalogue items. The records below are kept because they name the engine routines, the bindings and the hand-computed cases of this category, which a generated task uses as its source. The old tasks of the other repositories that they cite are listed with their successors in [earlier-task-records.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) of cas-dsl and in the files `replaced-tasks.md` of lean-categories.
+
 **Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
 [shared task rules](../README.md#implementation-task-rules), this category's
 [specification](spec.md) and [native research](research.md). Formal and contract
 work uses separate implementers at the exact receiving tasks below.
 
-**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
 these tasks. Reuse valid code; a wholly formal/derived interface needs no
 fabricated native port. Each version owes every API row through that version
@@ -32,11 +34,11 @@ working-step command selects only its fixed case on the prepared tuple.
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T004](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@0`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T365/T366/T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T366](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T004](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@0`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T365/T366/T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T366](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -77,7 +79,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Sage Set for extensional finite atoms and FiniteSetMaps(A,B).from_dict for a total graph, with actual decoded points (not JSON strings). For non-endomap composition use the actual callable composite in FiniteSetMaps(A,C); same-endpoint maps admit native multiplication with selected action convention. Evaluate both maps in the inverse equations. The finite-map manual explicitly documents from_dict, domain, codomain and action.
-  **After:** cas-dsl T172 and formal constructor/input child [T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -104,7 +106,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@0`, including `mor.sets.equality`, `fun.sets.whole_subset`, `mor.sets.terminal`, `cmp.sets.singleton_terminal`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
-  them. **After:** T001 and formal map/action child [T366](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  them. **After:** T001 and formal map/action child [T366](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -132,7 +134,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 - [ ] T003 Publish and integrate the complete `cat.sets@0`.
   **After:** T001, T002, the exact formal law/release child
-  [T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T367](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T004.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -154,11 +156,11 @@ Run the complete public contract for this exact Version 0: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T007](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@1`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T368/T369/T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T368](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T369](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T007](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@1`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T368/T369/T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T368](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T369](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -200,7 +202,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   exact category registrations; derived compositions require no extra port.
   **Native work:** Reuse Sage cartesian_product, cartesian_projection, DisjointUnionEnumeratedSets(Family(...),keepkey=True), Subsets and native Set operations. For finite explicit values requiring native point construction, use the existing distinct-value FiniteEnumeratedSet parent and Subsets(X) for its power object, not an unordered Set wrapper as a Cartesian factor to be called.
   **Additional exact prerequisite:** native001 T024's complete finite cone/cocone/image/factor public release.
-  **After:** cas-dsl T172 and formal constructor/input child [T368](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T368](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -228,7 +230,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 1](spec.md#version-1) requires
   them. **Additional exact prerequisite:** native006 T003's complete Subobjects@0 public release for the adjunction continuation; the separate CAS Subobjects acceptance remains with its parent.
-  **After:** T004 and formal map/action child [T369](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** T004 and formal map/action child [T369](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -256,7 +258,7 @@ Run the complete public contract for this exact Version 1: every API row through
 
 - [ ] T006 Publish and integrate the complete `cat.sets@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
-  [T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T370](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T007.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -278,11 +280,11 @@ Run the complete public contract for this exact Version 1: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T010](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@2`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T371/T372/T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T371](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T372](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T010](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@2`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T371/T372/T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T371](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T372](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 **Contract implementer:** [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
@@ -325,7 +327,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use ZZ, QQ, NN, Zmod, IntegerRange and the named parent maps. For RX04 restrict IntegerRange(-isqrt(B),isqrt(B)+1) for nonnegative B and use the empty extent otherwise; retain the subtype inclusion into ZZ. The square-bound equivalence follows by integer order. Cardinality of a named countable carrier uses its actual declared countability, not any Infinity value as a universal cardinal.
-  **After:** cas-dsl T172 and formal constructor/input child [T371](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T371](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -352,7 +354,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@2`, including `fun.sets.list`, `mor.sets.cyclic_quotient_map`, `mor.sets.divide`, `fun.monoids.units`, `mor.sets.automorphism_forward`, `mor.sets.automorphism_backward`, `mor.sets.automorphism_evaluation`, `mor.sets.automorphism_inverse_evaluation`, `mor.sets.integer_square_bound_subset`, `mor.sets.integer_square_bound_admitted`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 2](spec.md#version-2) requires
-  them. **After:** T007 and formal map/action child [T372](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  them. **After:** T007 and formal map/action child [T372](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -380,7 +382,7 @@ Run the complete public contract for this exact Version 2: every API row through
 
 - [ ] T009 Publish and integrate the complete `cat.sets@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
-  [T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T373](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T010.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -402,11 +404,11 @@ Run the complete public contract for this exact Version 2: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T032](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@3`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T374/T375/T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T374](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T375](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T032](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@3`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T374/T375/T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T374](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T375](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 **Contract implementer:** [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
@@ -449,7 +451,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** For integer gcd use ZZ.ideal(family).gen() with nonnegative normalization or the native gcd(family) under the proved ideal comparison; polynomial gcd is the normalized divisibility meet and not generally an ideal generator. Integer factor returns unit and (factor,exponent) pairs, not support alone. Use PolynomialRing, p.degree(), p(a), p.map_coefficients with the selected coefficient map, p.factor(), F.unit(), F.value(), p.roots(multiplicities=True) on the admitted coefficient/root domain, obtaining own-ring roots with multiplicity. Preserve zero-degree bottom, distinct factor support versus repeated-factor multiset (support is the support projection of the multiplicity multiset, not an unrelated primitive), and the formal general pointwise multiplicity/support; do not infer arbitrary finite root enumeration or splitting from the integral-domain hypothesis on other coefficient rings. The coefficient-change map on factorization-presentation data maps unit and multiset, retains reconstruction, and does not automatically land in a normalized target factorization fibre; refactorize only after checking the mapped polynomial is nonzero and lies in the admitted target factorization domain.
-  **After:** cas-dsl T172 and formal constructor/input child [T374](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T374](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -476,7 +478,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@3`, including `mor.sets.gcd`, `mor.sets.nat_is_prime`, `mor.sets.nat_prime_factors`, `mor.sets.nat_multiplicity`, `mor.sets.polynomial_degree`, `mor.sets.polynomial_own_evaluation`, `mor.sets.polynomial_selected_evaluation`, `mor.sets.polynomial_map`, `mor.sets.polynomial_factors`, `mor.sets.polynomial_factorization`, `mor.sets.polynomial_factorization_unit`, `mor.sets.polynomial_factorization_factors`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 3](spec.md#version-3) requires
-  them. **After:** T010 and formal map/action child [T375](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  them. **After:** T010 and formal map/action child [T375](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -504,7 +506,7 @@ Run the complete public contract for this exact Version 3: every API row through
 
 - [ ] T012 Publish and integrate the complete `cat.sets@3`.
   **After:** T010, T011 and the complete previous-version release T009, the exact formal law/release child
-  [T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T376](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T032.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -526,11 +528,11 @@ Run the complete public contract for this exact Version 3: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T048](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@4`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T377/T378/T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T377](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T378](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T048](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@4`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T377/T378/T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T377](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T378](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 **Contract implementer:** [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
@@ -573,7 +575,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use AA and QQbar for exact algebraic values, rational embeddings, conjugation, re/im, abs; implement the corrected real square-root inverse on the nonnegative domain, the complex square-root relation/root multiset, and any separately authorized branch-selected operation with its retained choice data. For approximation use RealIntervalField(p)(AA value), exact rational endpoints via exact_rational(), choose rational in the interval and increase p until the required strict error relation holds.
-  **After:** cas-dsl T172 and formal constructor/input child [T377](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T377](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -600,7 +602,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@4`, including `mor.sets.complex_re`, `mor.sets.complex_im`, `mor.sets.complex_bar`, `mor.sets.complex_abs`, `mor.sets.real_sqrt`, `mor.sets.complex_i`, `mor.sets.mv_total_degree`, `mor.sets.krull_dimension`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 4](spec.md#version-4) requires
-  them. **After:** T013 and formal map/action child [T378](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  them. **After:** T013 and formal map/action child [T378](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -628,7 +630,7 @@ Run the complete public contract for this exact Version 4: every API row through
 
 - [ ] T015 Publish and integrate the complete `cat.sets@4`.
   **After:** T013, T014 and the complete previous-version release T012, the exact formal law/release child
-  [T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T379](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T048.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -650,11 +652,11 @@ Run the complete public contract for this exact Version 4: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T091](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@5`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T380/T381/T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T380](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T381](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T091](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@5`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T380/T381/T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T380](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T381](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 **Contract implementer:** [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
@@ -697,7 +699,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use QQ[x].derivative()/.integral() to realize the coefficient observation and fibre computations on the selected ℚ polynomial domain, while the universal derivation and P_R-linear Ω¹ comparison are the mathematical input; retain the full primitive fibre and its affine kernel coset/singleton normalization, not merely a coordinate. Reuse backends/sage_symbolic.py's function_of/binder construction for elementary analytic expressions.
-  **After:** cas-dsl T172 and formal constructor/input child [T380](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T380](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -724,7 +726,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@5`, including `mor.sets.polynomial_differential`, `mor.sets.kaehler_dx`, `mor.sets.kaehler_scale`, `mor.sets.kaehler_primitives`, `mor.sets.real_sin`, `mor.sets.real_cos`, `mor.sets.real_exp`, `mor.sets.real_pi`, `mor.sets.smooth_derivative`. `mor.sets.kaehler_coordinate` and `mor.sets.kaehler_from_coordinate` (the forgetful functor applied to the P_R-linear comparison and its inverse) and `mor.sets.polynomial_derivative`=coordinate∘d are kernel-evaluated composites with no native handler. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 5](spec.md#version-5) requires
-  them. **After:** T016 and formal map/action child [T381](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  them. **After:** T016 and formal map/action child [T381](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -752,7 +754,7 @@ Run the complete public contract for this exact Version 5: every API row through
 
 - [ ] T018 Publish and integrate the complete `cat.sets@5`.
   **After:** T016, T017 and the complete previous-version release T015, the exact formal law/release child
-  [T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T382](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T091.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -774,11 +776,11 @@ Run the complete public contract for this exact Version 5: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T051](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.sets@6`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T383/T384/T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T383](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T384](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T051](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.sets@6`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T383/T384/T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T383](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T384](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 **Contract implementer:** [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md). A separate contract worker completes these exact generated layouts and real-frame checks; consume the compatible published revision here. Reuse a previously validated generic form when it already satisfies that complete child acceptance. Do not invent a category-specific SDK or make the leaf worker implement contract code.
@@ -821,7 +823,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Sage LazyPowerSeriesRing(R,'t')(callable,valuation=0), coefficient(n), truncate(n) and change_ring are documented lazy-series calls. A finite observation in R[[t]]/(t^n) uses those coefficients and the actual quotient map; O(t^n) alone is not an exact series. RX09 support has a single contributing degree per term; compute its coefficient via that declared support, not finite sampling as proof of summability.
-  **After:** cas-dsl T172 and formal constructor/input child [T383](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T383](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract forms [T023: Non-integral rational points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T024: Exact real and complex points](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T025: Bottom-valued polynomial degree](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T026: Kähler differential values](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T027: Matrix values and row maps](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T028: Infinite subsets and spans](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T029: Finite binder requests](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T030: Analytic points and binder callables](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md), [T031: Products with an infinite factor](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -848,7 +850,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.sets@6`, including `mor.sets.power_series_of_coefficients`, `mor.sets.power_series_coefficient`, `mor.sets.taylor_expansion`, `mor.sets.successor_power_series_terms`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 6](spec.md#version-6) requires
-  them. **After:** T019 and formal map/action child [T384](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  them. **After:** T019 and formal map/action child [T384](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and the published contract map forms [T032: Closed points in morphism positions](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -876,7 +878,7 @@ Run the complete public contract for this exact Version 6: every API row through
 
 - [ ] T021 Publish and integrate the complete `cat.sets@6`.
   **After:** T019, T020 and the complete previous-version release T018, the exact formal law/release child
-  [T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T385](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T051.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -893,7 +895,7 @@ Run the complete public contract for this exact Version 6: every API row through
 
 ## Complete finite cone, cocone and image interface
 
-This interface supplies [cas-dsl T175](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md) after the mono/Arrow/Over
+This interface supplies [cas-dsl T175](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) after the mono/Arrow/Over
 interface [006 T010–T012](../006-subobjects-sets/tasks.md). It preserves the
 actual selected finite limits, colimits, image corestrictions and
 containment-admitted factors already required by Sets@1, including the
@@ -1029,7 +1031,7 @@ The complete fixed controls above and every linked constructor/action clause rem
 **Actual public input prerequisites:** [006-subobjects-sets T012](../006-subobjects-sets/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T025 Bind the actual Symbols/literal and finite-subset inputs published by formal001 T365/A01 before admitting them here. Reuse core089 finite objects/maps and native006 T012 selected mono/square machinery. Supply the finite extent and its actual inclusion into the selected ambient, including Symbols, and the genuine public predicate objects/evaluation boundaries. Preserve the distinction between a finite-subset point, its extent object and its mono inclusion. Generic Core/Elements objects and whole/domain actions execute their checked public bodies; add no packet or special Contains forwarding port.
-  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [005-catalogue-foundation-and-release T195](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [006-subobjects-sets T012](../006-subobjects-sets/tasks.md), [001-catalogue-inputs-for-the-cas T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core), [005-catalogue-foundation-and-release T195](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md), [006-subobjects-sets T012](../006-subobjects-sets/tasks.md), [001-catalogue-inputs-for-the-cas T365](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims

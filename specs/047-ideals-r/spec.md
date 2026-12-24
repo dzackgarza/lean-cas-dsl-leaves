@@ -1,10 +1,12 @@
 # Ideals of a fixed commutative ring
 
-The [concrete implementation tasks](tasks.md) must decompose every version below into
-native construction, arrow/continuation and complete-version publication work.
-Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+> **Reading the versions.** The versions below are groups of obligations with the inputs for which they were demanded. A leaf covers a region of an obligation by a [claim](../../README.md#what-a-leaf-declares); nothing here requires one leaf to cover a whole version. The milestone of an operation is that of its item in the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). See [Reading the version numbers](../README.md#reading-the-version-numbers).
+
+The [task list](tasks.md) records the native constructions, the actions on maps, the
+pitfalls and the test examples for the obligations below. The work on them starts
+after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
-bounded computational restriction and does not establish this version's completion.
+bounded computational restriction and does not provide the obligations below.
 Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
 no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
 
@@ -41,6 +43,19 @@ PrincipalIdealCat and FinitelyGeneratedIdealCat. The fixed
 ring is selected by the point h_R:*→CommutativeRings and
 pullback of the actual ideal family, not by identifying its
 elements with ring endomorphisms.
+
+**Row numbers.** The rows of this table are counted from the top as r01, r02, …. The statements of the
+formal owner, [api-obligations.md](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/api-obligations.md),
+list the same rows in another order. The correspondence is fixed and must be used in every citation:
+
+| Row here | Subject | Row `047-ideals-r-Axx` |
+| --- | --- | --- |
+| r04 | extension and contraction along a ring map | A08 |
+| r05 | sum of ideals | A04 |
+| r06 | finite free cover of a generated ideal | A05 |
+| r07 | principal generator | A06 |
+| r08 | generator of a greatest common divisor | A07 |
+| r01–r03 and r09–r18 | every other row | the row with the same number |
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |

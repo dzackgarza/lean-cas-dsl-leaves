@@ -1,11 +1,13 @@
 # Tasks: Modules R category implementation
 
+> **These tasks are not implemented from this file.** The work on this category is in the generated tasks of the features [094](../094-version-2/spec.md), [095](../095-version-3/spec.md), [096](../096-version-4/spec.md) and [097](../097-version-5/spec.md), one task for each group of catalogue items. The records below are kept because they name the engine routines, the bindings and the hand-computed cases of this category, which a generated task uses as its source. The old tasks of the other repositories that they cite are listed with their successors in [earlier-task-records.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) of cas-dsl and in the files `replaced-tasks.md` of lean-categories.
+
 **Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
 [shared task rules](../README.md#implementation-task-rules), this category's
 [specification](spec.md) and [native research](research.md). Formal and contract
 work uses separate implementers at the exact receiving tasks below.
 
-**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
 these tasks. Reuse valid code; a wholly formal/derived interface needs no
 fabricated native port. Each version owes every API row through that version
@@ -32,11 +34,11 @@ working-step command selects only its fixed case on the prepared tuple.
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T033](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.modules_r@0`. **Formal implementer:** [009-algebraic-category-catalogue T060/T061/T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-Its separate constructor/input task is [T060](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md),
-map/action task is [T061](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and full-law release task is
-[T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T033](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.modules_r@0`. **Formal implementer:** [009-algebraic-category-catalogue T060/T061/T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
+Its separate constructor/input task is [T060](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md),
+map/action task is [T061](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and full-law release task is
+[T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -77,7 +79,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use Sage FreeModule(R,n), vector, matrix, V.span(gens), matrix.right_kernel(), column_space(), basis_matrix(), solve_right, and native module hom by images of generators. Fix the row/column convention at the selected two-frame comparison: Sage row-module morphisms and our column coordinates are related by transpose, not by changing the abstract map.
-  **After:** cas-dsl T172 and formal constructor/input child [T060](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T060](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -104,7 +106,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.modules_r@0`, including `mor.modules.matrix_linear_map`, `mor.modules.row_linear_map`, `fun.modules.fibre_inclusion`, `mor.modules.linear_kernel_inclusion`, `mor.modules.kernel_inclusion`, `mor.modules.kernel_to_linear_kernel`, `mor.modules.linear_kernel_to_kernel`, `mor.modules.coimage_projection`, `mor.modules.image_inclusion`, `mor.modules.coimage_to_image`, `mor.modules.image_to_coimage`, `mor.modules.factor_thru_image`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
-  them. **After:** T001 and formal map/action child [T061](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  them. **After:** T001 and formal map/action child [T061](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -132,7 +134,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 - [ ] T003 Publish and integrate the complete `cat.modules_r@0`.
   **After:** T001, T002, the exact formal law/release child
-  [T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
+  [T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T033.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -154,11 +156,11 @@ Run the complete public contract for this exact Version 0: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T087](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.modules_r@1`. **Formal implementer:** [009-algebraic-category-catalogue T063/T064/T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-Its separate constructor/input task is [T063](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md),
-map/action task is [T064](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and full-law release task is
-[T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T087](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.modules_r@1`. **Formal implementer:** [009-algebraic-category-catalogue T063/T064/T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
+Its separate constructor/input task is [T063](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md),
+map/action task is [T064](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and full-law release task is
+[T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -199,7 +201,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Use native QQ[x] and its derivative and constants map. For integral selected finite presentations use the existing Sage Extensions presentation implementation, including cokernel_morphism, cokernel_projection, presentation_matrix, subobject_on, free_resolution and its PID kernel/preimage implementation. Built-in Sage FGP_Module supports integer presentations; the selected presentation implementation extends the actual interface beyond it. Implement rank as the formal cardinal-valued module rank and compare it with fraction-field dimension only on its stated domain hypotheses.
-  **After:** cas-dsl T172 and formal constructor/input child [T063](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T063](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -226,7 +228,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.modules_r@1`, including `mor.modules.formed_carrier_map`, `mor.modules.formed_value_map`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 1](spec.md#version-1) requires
-  them. **After:** T004 and formal map/action child [T064](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  them. **After:** T004 and formal map/action child [T064](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -254,7 +256,7 @@ Run the complete public contract for this exact Version 1: every API row through
 
 - [ ] T006 Publish and integrate the complete `cat.modules_r@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
-  [T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
+  [T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T087.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -276,11 +278,11 @@ Run the complete public contract for this exact Version 1: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T117](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.modules_r@2`. **Formal implementer:** [009-algebraic-category-catalogue T066/T067/T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
-Its separate constructor/input task is [T066](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md),
-map/action task is [T067](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and full-law release task is
-[T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T117](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.modules_r@2`. **Formal implementer:** [009-algebraic-category-catalogue T066/T067/T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
+Its separate constructor/input task is [T066](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md),
+map/action task is [T067](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and full-law release task is
+[T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -321,7 +323,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Select Sage Extensions existing presentation module: torsion_submodule(), torsion_free_quotient_projection(), annihilator_of(x), free_resolution(steps), presentation_matrix(), and its existing Hom/dual/evaluation and tensor operations in pure/modules.py. Use the actual selected presentation and module_generator labels, not an isomorphic module picked by invariant factors. A finite steps resolution is an adequate finite-range model where its actual maps/hypotheses apply, not a claim that every module has a bounded resolution; preserve the separate intrinsic invariant-factor operation independent of matrix storage.
-  **After:** cas-dsl T172 and formal constructor/input child [T066](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T066](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -348,7 +350,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.modules_r@2`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 2](spec.md#version-2) requires
-  them. **After:** T007 and formal map/action child [T067](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  them. **After:** T007 and formal map/action child [T067](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -376,7 +378,7 @@ Run the complete public contract for this exact Version 2: every API row through
 
 - [ ] T009 Publish and integrate the complete `cat.modules_r@2`.
   **After:** T007, T008 and the complete previous-version release T006, the exact formal law/release child
-  [T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), and every exact published contract form named
+  [T068](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T117.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -401,7 +403,7 @@ full category version complete and do not wait for a consuming CAS task.
 
 **Admitted native domain:** The exact initial scalar/coordinate/supplied-map domains of Sets@3 and Modules@0: rational finite-dimensional modules, integer regular/finite-free modules and the admitted finite-residue regular modules, including zero dimensions. A supplied group or linear map keeps its declared domain, codomain and preservation evidence. No full tensor, power, free-algebra, module-version or group-version algorithm is required.
 
-**Exact mathematical source:** [009-algebraic-category-catalogue T174/T175/T176](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md),
+**Exact mathematical source:** [009-algebraic-category-catalogue T174/T175/T176](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md),
 with the complete [typed values, actions and laws](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/declaration-producers.md#selected-linear-inputs). The public
 families include `obj.modules.regular`, `obj.modules.vectors`, `op.modules.zero`, `op.modules.scalar_action`, `obj.sets.module_morphisms`, `obj.sets.group_morphisms`, `mor.modules.matrix_linear_map`, `mor.modules.rectangular_linear_map`, `mor.modules.row_linear_map`, `fun.modules.underlying`, `fun.modules.additive_group`, `fun.modules.fibre_inclusion`. Those are mathematical public families; a checked
 derived family is evaluated by the common kernel, not given a synthetic native
@@ -429,7 +431,7 @@ Construct V_0(Q), V_3(Q), Regular(Z), and the regular residue module Z/6 restric
 The complete fixed controls above and every linked constructor/action clause remain mandatory at this unit's full milestone. The working selector performs only its separate single request and dependent continuation.
 
 - [ ] T010 Bind the actual law-bearing scalar/group input objects and operations in formal009 T174, Regular(R), V_n(R), and restrictedRegular(R,S,q) with r•s=q(r)s. Bind zero_M:1→U(M), scalar action and the actual underlying/additive/fibre-inclusion projections. Bind the genuine module/group morphism object, application and admission of a supplied map, and the rectangular, square and row-map constructor inputs. Zero is an element-producing operation; it is not Sage’s unrelated is_zero parent predicate and does not wait for that repair or algebra powers. The exact restricted-regular input is obj.modules_r.restricted_regular, CasCatalogue.Modules.IntegerResidueModules.restrictedRegularModule : (R S : RingCat) → (R ⟶ S) → ModuleCat R. Its public q is an actual ring morphism, with the existing reindex/map comparison.
-  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [009-algebraic-category-catalogue T174](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), [contract001 T023/T027/T032/T033](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core), [009-algebraic-category-catalogue T174](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), [contract001 T023/T027/T032/T033](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -454,7 +456,7 @@ The complete fixed controls above and every linked constructor/action clause rem
 **Actual public input prerequisites:** [025-modules-r T010](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T011 For A with m rows and n columns, return the actual linear map V_n(R)→V_m(R), v↦A.mulVec(v); the one-row specialization has Regular(R) as its declared target and uses the published comparison. Return actual linear/group maps, not their coordinate summaries. Check zero/scalar naturality and restriction along q, identity/composition, application and both vector-coordinate comparison inverses. Admission retains the supplied function only with its actual additive/scalar or group-law preservation.
-  **After:** T010, [009-algebraic-category-catalogue T175](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** T010, [009-algebraic-category-catalogue T175](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -479,7 +481,7 @@ The mandatory release-identity milestone checks the actual formal/contract/nativ
 **Actual public input prerequisites:** [025-modules-r T011](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T012 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
-  **After:** T011, [009-algebraic-category-catalogue T176](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** T011, [009-algebraic-category-catalogue T176](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -500,7 +502,7 @@ full category version complete and do not wait for a consuming CAS task.
 
 **Admitted native domain:** The selected exact finite matrix/submodule domain required by Sets@3, with rational finite generating families and the stated scalar hypotheses. Preserve the Nontrivial scalar assumption of the current natural-rank observation and the field hypothesis of span dimension. This is a complete narrow kernel/image/span interface, not the whole quotient, tensor, Hom or presented-module version.
 
-**Exact mathematical source:** [009-algebraic-category-catalogue T177/T178/T179](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md),
+**Exact mathematical source:** [009-algebraic-category-catalogue T177/T178/T179](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md),
 with the complete [typed values, actions and laws](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/declaration-producers.md#selected-module-constructions). The public
 families include `obj.modules.linear_kernel`, `mor.modules.linear_kernel_inclusion`, `mor.modules.kernel_inclusion`, `mor.modules.kernel_to_linear_kernel`, `mor.modules.linear_kernel_to_kernel`, `fun.arrows_modules.image`, `fun.arrows_modules.kernel`, `fun.modules.rank`, `obj.modules.subobject_domain`, `obj.modules.subobject_ambient`, `mor.sets.matrix_ker`, `mor.sets.span`, `mor.sets.span_dim`, `mor.sets.matrix_rank`. Those are mathematical public families; a checked
 derived family is evaluated by the common kernel, not given a synthetic native
@@ -532,7 +534,7 @@ The complete fixed controls above and every linked constructor/action clause rem
 **Actual public input prerequisites:** [001-sets T027](../001-sets/tasks.md), [025-modules-r T012](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T013 Use the actual selected linear map to construct its kernel with inclusion, image with epi corestriction and mono inclusion, and the span of an actual finite generating family with its selected inclusion. Return domain and ambient as actual module objects. Keep both endpoints of the existing categorical-kernel/linearKernel comparison and both comparison maps. Bind native Sage kernel/column-space/span routines and their actual inclusions; do not return only dimension or a basis list.
-  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [009-algebraic-category-catalogue T177](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md), [025-modules-r T012](../025-modules-r/tasks.md), [contract001 T028](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core), [009-algebraic-category-catalogue T177](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md), [025-modules-r T012](../025-modules-r/tasks.md), [contract001 T028](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/main/specs/001-released-contract-v2/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -557,7 +559,7 @@ The complete fixed controls above and every linked constructor/action clause rem
 **Actual public input prerequisites:** [025-modules-r T013](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T014 For a commuting square (a,b), return the kernel map k with i_g∘k=a∘i_f and the image map with j_g∘imMap=b∘j_f, retaining their actual corestrictions. Supply the factor of every admitted zero composite through the chosen kernel and the required span restrictions. Check the two selected-kernel comparison inverses and inclusion equations. Compute rank through the published image/span→domain→core-rank composition; no separate cardinality proxy or matrix-rank forwarding port replaces it.
-  **After:** T013, [009-algebraic-category-catalogue T178](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** T013, [009-algebraic-category-catalogue T178](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -582,7 +584,7 @@ The mandatory release-identity milestone checks the actual formal/contract/nativ
 **Actual public input prerequisites:** [025-modules-r T014](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T015 Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.
-  **After:** T014, [009-algebraic-category-catalogue T179](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
+  **After:** T014, [009-algebraic-category-catalogue T179](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
@@ -596,7 +598,7 @@ The mandatory release-identity milestone checks the actual formal/contract/nativ
 ## Narrow public interface: selected-closed-module-inputs
 
 **Owner and scope:** a separate native implementer completes T016–T018 after
-CAS T172 against [formal009 T180/T181/T182](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md)
+CAS T172 against [formal009 T180/T181/T182](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md)
 and its exact [closed-module input/action/law scope](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/declaration-producers.md#selected-closed-module-inputs).
 The native domain is finite-dimensional QQ and finite-free ZZ modules with
 actual selected frames, including rank0. It does not close presented/torsion
@@ -724,8 +726,8 @@ This complete input interface realizes the existing [Modules@0](spec.md#version-
 and [indexed free-cover](../051-free-cover-indexed/spec.md#version-0) public
 families before their broader version continuations. A separate native
 implementer owns T019–T021; the actual formal counterparts are
-[formal009 T060/T061/T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md)
-and [formal005 T120/T121/T122](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/tasks.md).
+[formal009 T060/T061/T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/replaced-tasks.md)
+and [formal005 T120/T121/T122](https://github.com/dzackgarza/lean-categories/blob/main/specs/005-catalogue-foundation-and-release/replaced-tasks.md).
 All are after CAS T172. These tasks do not complete any whole category version.
 
 **Complete admitted domain and selected binding:** ZZ, QQ and the admitted
