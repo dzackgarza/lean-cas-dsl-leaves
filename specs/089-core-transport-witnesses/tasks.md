@@ -153,7 +153,7 @@ Acceptance: just test-ci
 
 ### Unit 10: T005
 Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.17.md
-Budget: 3h
+Budget: 2h
 - [ ] T005 id = "T005"
     order = 9
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/cas-dsl#2:T223"]
@@ -161,7 +161,7 @@ Budget: 3h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check that the existing backends serve the diagonal and the arrow category. Role: leaf. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`, `041.identity-functor`. Agent: frontier. Proves: a derived construction reaches a backend as requests that it already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005."
-    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_square_left_component` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_diagonal_nonidentity_square` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0 with 4 passed tests: the two tests for each of the two manifests.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
 
 ## Milestone v1.18a: The published backends of the core
 Deliverable: One published revision in which every claim of the three manifests passes its scenarios and the tests of this repository.
