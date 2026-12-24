@@ -521,7 +521,7 @@ Run the complete public contract for this exact Version 3: every API row through
 
 ## Version 4
 
-**Domain:** **exact algebraic numbers and symbolic set/function domains.** Extend to the selected exact real-algebraic and complex-algebraic points of the actual reals/complexes and their polynomials. Retain the independently declared inclusions, exact algebraic value representation and chosen embeddings. Use NumberSystems mor.sets.complex_re/im/bar/abs, real_sqrt and complex_i, plus the admitted principal complex square root. The complete [Version 4](spec.md#version-4) and
+**Domain:** **exact algebraic numbers and symbolic set/function domains.** Extend to the selected exact real-algebraic and complex-algebraic points of the actual reals/complexes and their polynomials. Retain the independently declared inclusions, exact algebraic value representation and chosen embeddings. Use NumberSystems mor.sets.complex_re/im/bar/abs, real_sqrt and complex_i, plus the admitted explicit principal complex square root and separate unqualified complex radical multiset, with corrected nonnegative-real admission. The complete [Version 4](spec.md#version-4) and
 [mathematical API](spec.md#mathematical-api) are binding. Preserve every earlier
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.

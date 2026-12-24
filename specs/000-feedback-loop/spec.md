@@ -41,6 +41,23 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
 
 **Independent Test**: Read the CI log; it names the checks performed. *Current state: met in substance (the recipe lines are echoed), with no statement that no computation ran.*
 
+## Independent workflow ownership (superseding owner directives)
+
+All preparation and every focused, commit-time, push, broader, conformance,
+export and independent acceptance invocation are owned exclusively by the
+authorized Spec Kit/QC workflow, including the first invocation. The native
+adapter implementer receives the actual mathematical/interface obligation and
+opaque authorized diagnostics, not evaluator sources, case selection, test
+runners, fixtures, expected results or scoring. The existing workflow's
+evaluator workspace isolation and role-scoped permissions must enforce this;
+a prose injunction is not a substitute for isolation. The independently
+allocated planning/acceptance owners supply the exact selected case and
+expectations to the evaluator. Preserve complete first-use and constituent
+recording, timing, setup, failure and nested invocation requirements at the
+actual workflow boundaries. AI/QC supplies the existing shared mechanism;
+ai#102/#119/#120/#134 supersede earlier manual focused-check language.
+There is no pre-hook or emergency manual-test exception.
+
 ## Requirements
 
 ### Functional Requirements
