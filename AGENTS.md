@@ -1,7 +1,13 @@
 # Computational leaves of cas-dsl
 
-The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
+The common [cas-dsl constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs this repository. [INTENT.md](INTENT.md)
 preserves historical design discussion, not a competing authority.
+Apply its mathematics-first and independent-author principles through the
+[local artifact ownership and specification conventions](specs/README.md#artifact-ownership-and-mathematical-authority).
+No leaf-local constitution or mathematical declaration registry is created.
+Use the native Spec Kit specification, plan, tasks and analyze workflow on
+the actual feature; review corrected mathematical types and source-scope
+preservation independently before publication.
 
 ## Specify, plan and implement a category
 
@@ -23,10 +29,7 @@ and its [concrete tasks](specs/089-core-transport-witnesses/tasks.md), together
 with the generic kernel and the formal/contract owners. This minimal native
 domain proves constructor-bearing public-API transport. All full category
 versions below are scheduled after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
-Each category must receive its own tasks.md at the following planning gate,
-with exact version domains, native construction work, map/continuation work,
-dependencies and release acceptance. These specification-stage requirements
-do not assert that those task files already exist.
+Each category has its own tasks.md with exact version domains, native construction work, map/continuation work, dependencies and release acceptance. Correct those operative tasks together with the source specification and research; do not replace them with a plan to plan.
 
 A functor obtains target-constructor inputs only by composing APIs guaranteed
 on its source domain. Leaves provide primitive native operations; no ancestor

@@ -47,7 +47,7 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): the precise finite-free property corresponding to the historical IsFiniteRank R M/FiniteRankModuleCat identifiers, distinct from finite cardinal rank and finite projectivity; basis choice is a separate requested lift The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
 **Selected native algorithm and complete binding correspondence:** Use the actual finite-free property and chosen frame only when requested. The formal predicate is not arbitrary finite numerical Module.rank, and native recognition must match that exact locus.
 
@@ -63,7 +63,7 @@ Exercise the actual public constructor or primitive family below at each newly a
 
 **Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Fixed constructor/admission control:** Admit Z² with finite-free rank2 and the zero module with rank0. Reject Z/2: its torsion-free rank0 does not make it free. Compare two frames of Z² using the actual shear and inverse.
+**Fixed constructor/admission control:** Admit Z² with finite-free rank2 and the zero module with rank0. Reject Z/2: its torsion-free rank0 does not make it free. Compare two frames of Z² using the actual shear and inverse. Reject ℤ/2 for finite-free admission although rank_ℤ(ℤ/2)=0; no selected basis follows merely from the property.
 
 **Single-request working case to implement:** `tests/public_contracts/test_059_finite_rank_modules_v0.py::test_working_constructor`. Request admission of the actual ZZ-module ZZ² into the finite-free-rank category. Retain its returned rank2 object and point(1,2); addition with its zero returns(1,2), without choosing a frame from rank alone. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -94,7 +94,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [059-finite-rank-modules T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** Apply an arbitrary abstract rectangular linear map between admitted objects through both forgetful routes. If a frame is requested, retain both maps and actual finite index; equal rank alone does not choose the frame.
+**Fixed map/continuation control:** Apply an arbitrary abstract rectangular linear map between admitted objects through both forgetful routes. If a frame is requested, retain both maps and actual finite index; equal rank alone does not choose the frame. When a frame is requested return both actual maps and both inverse laws; preserve property-only admission without manufacturing a frame.
 
 **Single-request working case to implement:** `tests/public_contracts/test_059_finite_rank_modules_v0.py::test_working_action`. Request the admitted abstract rectangular linear map ZZ²→ZZ with matrix[1,2]. Apply it to(1,1), retain the actual target result3 and add target zero, obtaining3; both forgetful routes must name that same map/value. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [059-finite-rank-modules T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Retain all original field/PID finite presentation recognition and exact coefficient domains. General projectives or finitely generated modules are not silently declared finite-free.
+**Fixed full release control:** Retain all original field/PID finite presentation recognition and exact coefficient domains. General projectives or finitely generated modules are not silently declared finite-free. When a frame is requested return both actual maps and both inverse laws; preserve property-only admission without manufacturing a frame.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_059_finite_rank_modules_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_059_finite_rank_modules_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 

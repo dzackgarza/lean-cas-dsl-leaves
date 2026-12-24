@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The following
 
 ## Version 0
 
+Use actual group-map composition with exact dependent endpoints: a native hom G→H is not an endomorphism unless G=H at the selected objects. Existing generator-image maps are admitted by their relation checks; the composite is evaluated at the actual generators, pre/postcomposition is ordinary composition, and the inverse subobject of End(G) is the actual Aut(G). On C₂→C₄→C₂, 1↦2↦0 separates dependent composition from an endomorphism-only multiplication convention.
+
 **Required use and dependencies.** algebra-v0 group table, RX03 cyclic-quotient automorphisms, fractions/inverses, B0 sign/trivial/id kernels and Alt(3). Requires Monoids@0, Core(Groups)@0, Arrows(Groups)@0 and Subobjects(Groups)@0.
 
 **Selected computation.** Reuse gap_groups.py with GAP CyclicGroup, SymmetricGroup, GroupHomomorphismByImages, Image, Kernel, Size, IsAbelian, InverseGeneralMapping, actual generator image encoding. For supplied table use MagmaByMultiplicationTable then AsGroup on admitted group; same label bijection. For cyclic quotient/residue comparison retain actual selected generator image and inverse, not merely cyclic size. For scalar units use the native ring units presentation and its actual conversion to GAP group. [GAP homomorphisms](https://docs.gap-system.org/doc/ref/chap40.html) explicitly supplies source/range and inverse/preimage routines.

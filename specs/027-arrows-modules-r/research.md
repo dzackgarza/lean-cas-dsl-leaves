@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
+Compute the image-to-kernel factor using the selected native mono maps and their existing lift/factor operations, not equality of the native submodule objects. The factor is unique since the kernel inclusion is monic; it is invertible exactly when the two monos represent the same subobject class. Its cokernel supplies homology with its actual quotient and induced maps. Preserve the two selected inclusions and inverse comparisons at every extended domain.
+
 **Required use and dependencies.** linear_algebra.cas, spike W04–W09 and RX08, ideal rank comparison: actual kernel/image and induced maps; determinant and rank comparisons consume image domain. Depends on Modules@0, Subobjects/Quotients@0.
 
 **Selected computation.** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation.

@@ -47,9 +47,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): quotient-point equality, relation-submodule membership on the source, point admission and separately requested subset membership and representative lift fibre; no untyped quotient-membership primitive The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** Use the actual selected relation submodule and native quotient projection. Descent is defined by the relation-killing equation and must retain its exact source/codomain, not a reconstructed isomorphic quotient.
+**Selected native algorithm and complete binding correspondence:** Use the actual selected relation submodule and native quotient projection. Descent is defined by the relation-killing equation and must retain its exact source/codomain, not a reconstructed isomorphic quotient. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -63,7 +63,7 @@ Exercise the actual public constructor or primitive family below at each newly a
 
 **Complete fixed case obligations:** Implement every linked A-row value/input telescope, dependent parameter, constructor admission and defining projection at its stated native domain. Check all constructor clauses at the complete unit milestone; all fixed constructor/admission controls below remain mandatory at that milestone; the separate working case selects only its stated request. An actual field is checked by its public API even when the family is derived. Do not treat the later formal proof as a native execution result.
 
-**Fixed constructor/admission control:** For Q²/Qe1, the projection is pi2 in the selected comparison. The map(a,b)↦2b descends to multiplication by2; (a,b)↦a does not. Include the zero quotient and the integer quotient Z→Z/n for n=1 and n=4.
+**Fixed constructor/admission control:** For Q²/Qe1, the projection is pi2 in the selected comparison. The map(a,b)↦2b descends to multiplication by2; (a,b)↦a does not. Include the zero quotient and the integer quotient Z→Z/n for n=1 and n=4. For ℤ→ℤ/4 on the admitted cyclic quotient domain compare q(1)=q(5), q(1)≠q(2), and membership of 4 versus 1 in the relation submodule; keep the distinct source and target points.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_working_constructor`. Request the quotient QQ²/QQe₁ once. Its retained projection sends e₂ to the selected nonzero quotient generator. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -76,7 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 0 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use native Sage finite vector subspace quotient and actual projection, with source and relation submodule. A descendant sends class of v to class of f(v) when actual relation maps admit it. Native linear solve selects representative with actual fibre; no need to choose an unrelated complement.
+  **Native work:** Use native Sage finite vector subspace quotient and actual projection, with source and relation submodule. A descendant sends class of v to class of f(v) when actual relation maps admit it. Native linear solve selects representative with actual fibre; no need to choose an unrelated complement. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
   **After:** cas-dsl T172 and formal constructor/input child [T132](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -94,7 +94,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [025-modules-r T020](../025-modules-r/tasks.md), [048-quotients-modules-r T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** For Z/4, send its generator to2 in Z/8: the relation4*2=0 makes a valid induced map. Sending it to1 in Z/8 rejects. Apply the returned map and compare with the original cover equation.
+**Fixed map/continuation control:** For Z/4, send its generator to2 in Z/8: the relation4*2=0 makes a valid induced map. Sending it to1 in Z/8 rejects. Apply the returned map and compare with the original cover equation. Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_working_action`. Request the induced map ZZ/4→ZZ/8 determined by[1]↦[2] once. Apply that returned map to[3] and require[6] at the exact target. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [048-quotients-modules-r T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Complete all finite-dimensional rational and named residue quotient, mediator, coimage and cyclic-module continuations with actual rank-one cover and selected representatives.
+**Fixed full release control:** Complete all finite-dimensional rational and named residue quotient, mediator, coimage and cyclic-module continuations with actual rank-one cover and selected representatives. Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_048_quotients_modules_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
@@ -169,9 +169,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): quotient-point equality, relation-submodule membership on the source, point admission and separately requested subset membership and representative lift fibre; no untyped quotient-membership primitive The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** Use actual presented integer quotient maps and exact Smith transformations. A chosen section is required only where supplied or justified; torsion does not admit an arbitrary free splitting.
+**Selected native algorithm and complete binding correspondence:** Use actual presented integer quotient maps and exact Smith transformations. A chosen section is required only where supplied or justified; torsion does not admit an arbitrary free splitting. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-1). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -187,7 +187,7 @@ Exercise the actual public constructor or primitive family below at each newly a
 
 **Actual public input prerequisites:** [025-modules-r T004](../025-modules-r/tasks.md), [025-modules-r T005](../025-modules-r/tasks.md), [048-quotients-modules-r T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed constructor/admission control:** For M=Z²/<(4,4)>, use comparison[a,b]↦(a-b,[b]_4), inverse(k,[t])↦[k+t,t]. Both are well-defined and inverse by the relation. The map[a,b]↦[2a+b]_6 is admitted; generator images(2,2) reject since16 is nonzero mod6.
+**Fixed constructor/admission control:** For M=Z²/<(4,4)>, use comparison[a,b]↦(a-b,[b]_4), inverse(k,[t])↦[k+t,t]. Both are well-defined and inverse by the relation. The map[a,b]↦[2a+b]_6 is admitted; generator images(2,2) reject since16 is nonzero mod6. For ℤ→ℤ/4 on the admitted cyclic quotient domain compare q(1)=q(5), q(1)≠q(2), and membership of 4 versus 1 in the relation submodule; keep the distinct source and target points.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v1.py::test_working_constructor`. Request the quotient ZZ²/⟨(4,4)⟩ once. Its retained comparison sends[1,1] to(0,[1]₄), a nonzero order-four point. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -198,7 +198,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 1 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For the later exact polynomial-coefficient presentations use the existing Sage Extensions quotient and relation maps (Modules@2), not another subquotient representation. Compute two directions of the comparison using actual relations, not only invariant factors.
+  **Native work:** Use Sage FGP_Module actual V/W and lift, and Sage Extensions cokernel_projection()/cokernel_morphism() for selected presentations. For the later exact polynomial-coefficient presentations use the existing Sage Extensions quotient and relation maps (Modules@2), not another subquotient representation. Compute two directions of the comparison using actual relations, not only invariant factors. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
   **After:** cas-dsl T172 and formal constructor/input child [T135](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -216,7 +216,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [025-modules-r T005](../025-modules-r/tasks.md), [048-quotients-modules-r T002](tasks.md), [048-quotients-modules-r T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** Its kernel is Z⊕Z/2 via(s,[c])↦[3s+2c,2c], image all Z/6. The actual coimage comparison sends class[a,b]↦[2a+b]_6, inverse[1]↦class[0,1]. For diag(2,0):Z²→Z², (1,0) has no lift and all lifts of(2,0) are(1,t).
+**Fixed map/continuation control:** Its kernel is Z⊕Z/2 via(s,[c])↦[3s+2c,2c], image all Z/6. The actual coimage comparison sends class[a,b]↦[2a+b]_6, inverse[1]↦class[0,1]. For diag(2,0):Z²→Z², (1,0) has no lift and all lifts of(2,0) are(1,t). Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v1.py::test_working_action`. Request the admitted descent [a,b]↦[2a+b]₆ once. Apply the returned map at[1,1] and require[3]₆, using the actual source relation. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -244,7 +244,7 @@ Run the complete public contract for this exact Version 1: every API row through
 
 **Actual public input prerequisites:** [048-quotients-modules-r T003](tasks.md), [048-quotients-modules-r T005](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Retain full mixed free/torsion, invariant/coinvariant, torsion-free quotient and supplied splitting scope. No rational half may enter integral admission, and finite group invariants alone do not satisfy the map equations.
+**Fixed full release control:** Retain full mixed free/torsion, invariant/coinvariant, torsion-free quotient and supplied splitting scope. No rational half may enter integral admission, and finite group invariants alone do not satisfy the map equations. Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_048_quotients_modules_r_v1.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_048_quotients_modules_r_v1.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
@@ -291,9 +291,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): quotient-point equality, relation-submodule membership on the source, point admission and separately requested subset membership and representative lift fibre; no untyped quotient-membership primitive The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** Use the selected exact polynomial-presentation quotient/descent algorithms and actual chain maps for derived observations. Preserve scalar parents and relation modules.
+**Selected native algorithm and complete binding correspondence:** Use the selected exact polynomial-presentation quotient/descent algorithms and actual chain maps for derived observations. Preserve scalar parents and relation modules. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-2). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -309,7 +309,7 @@ Exercise the actual public constructor or primitive family below at each newly a
 
 **Actual public input prerequisites:** [025-modules-r T007](../025-modules-r/tasks.md), [025-modules-r T008](../025-modules-r/tasks.md), [048-quotients-modules-r T004](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed constructor/admission control:** For R=Q[x], M=R/(x²), relation submodule xM gives quotientR/(x). Multiplication by x descends to zero; multiplication by1+x descends to identity although it was nonidentity on M.
+**Fixed constructor/admission control:** For R=Q[x], M=R/(x²), relation submodule xM gives quotientR/(x). Multiplication by x descends to zero; multiplication by1+x descends to identity although it was nonidentity on M. For ℤ→ℤ/4 on the admitted cyclic quotient domain compare q(1)=q(5), q(1)≠q(2), and membership of 4 versus 1 in the relation submodule; keep the distinct source and target points.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v2.py::test_working_constructor`. Request (QQ[x]/(x²))/x(QQ[x]/(x²)) once. Its retained projection sends[1] to1 in the actual QQ[x]/(x) quotient. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -320,7 +320,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 2 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use the existing Sage Extensions exact polynomial-presentation quotient and induced-map operations described in Modules@2, including the actual relation maps and lift/descent. The later homology quotient uses actual kernel and image inclusion in the selected complex and its native quotient map.
+  **Native work:** Use the existing Sage Extensions exact polynomial-presentation quotient and induced-map operations described in Modules@2, including the actual relation maps and lift/descent. The later homology quotient uses actual kernel and image inclusion in the selected complex and its native quotient map. For q(m),q(m′) compare m−m′ by actual relation membership. For a chosen representative use the actual fibre of q over the specified target point and verify q(m)=y; preserve maps, not raw representatives.
   **After:** cas-dsl T172 and formal constructor/input child [T138](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -338,7 +338,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [025-modules-r T008](../025-modules-r/tasks.md), [048-quotients-modules-r T005](tasks.md), [048-quotients-modules-r T007](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** Check the actual projection equations and representatives, and reject a proposed descendant that does not kill the specified relation. For a selected complex, form homology from its actual kernel/image inclusion and quotient projection.
+**Fixed map/continuation control:** Check the actual projection equations and representatives, and reject a proposed descendant that does not kill the specified relation. For a selected complex, form homology from its actual kernel/image inclusion and quotient projection. Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Single-request working case to implement:** `tests/public_contracts/test_048_quotients_modules_r_v2.py::test_working_action`. Request the descent of multiplication by1+x through that prepared quotient once. Apply the returned map at the class of1 and require1; the original ambient map remains nonidentity. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -366,7 +366,7 @@ Run the complete public contract for this exact Version 2: every API row through
 
 **Actual public input prerequisites:** [048-quotients-modules-r T006](tasks.md), [048-quotients-modules-r T008](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Retain all original affine/polynomial and later module/derived continuations; ordinary mixed-integral splitting remains the earlier complete domain and is not delayed behind this version.
+**Fixed full release control:** Retain all original affine/polynomial and later module/derived continuations; ordinary mixed-integral splitting remains the earlier complete domain and is not delayed behind this version. Lift q(1) by the selected fibre operation and check the projection equation; neither a canonical lift nor an unspecified quotient-membership predicate follows from equality.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_048_quotients_modules_r_v2.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_048_quotients_modules_r_v2.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 

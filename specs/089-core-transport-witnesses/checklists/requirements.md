@@ -26,8 +26,8 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
   implementations, invalid dependent endpoints and scope failures are covered.
 - [x] The fixed finite coslice control distinguishes the three agreeing carrier
   routes from the two disagreeing pointed routes without comparing only one value.
-- [x] Independent extension preparation may occur in isolation; separate public
-  pins and unchanged kernel/old-leaf trials establish the frozen-core requirement.
+- [ ] Fixed C11/C12 and the independent second representation remain required; the two freshly chosen finite extensions are selected only after the actual final baseline freeze. Separate pins, unchanged-old-executable trials and final release-identity verification (or fresh choice and retrial) establish the frozen-core requirement.
+- [ ] Mixed-engine continuation uses typed public realization of actual returned objects/maps, preserving endpoint comparisons, composition and lifetime requirements.
 - [x] The original finite Core(Sets)/Cardinals regression and all mandatory
   common-protocol facilities remain required alongside the stronger witness.
 - [x] The protocol-3 migration is prospective, preserves unchanged facility
@@ -37,10 +37,8 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 
 - [x] The specification identifies separate mathematical, contract, native and
   cas-dsl owners and their consumer responsibilities.
-- [x] The specification requires exact owner-local receiving tasks and their
-  complete decomposition at the subsequent native planning gate. This
-  specification-stage check does not assert that plan/task files already exist.
-- [x] Success criteria name observable core computation and independent
+- [ ] The existing plan and tasks give exact owner-local receiving work for the fixed core and final qualification; receiving tasks for the independently chosen extensions are linked only after their mathematical choices are made. No guessed declaration or case preempts independent choice.
+- [ ] Success criteria name observable core computation and independent
   acceptance; generated declarations and framing checks alone do not prove it.
 - [x] Skeleton coverage cannot close a complete existing category version.
 - [x] No unresolved clarification marker or invented performance threshold is

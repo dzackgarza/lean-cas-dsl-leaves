@@ -1,4 +1,4 @@
-# Finite free rank property category
+# Finite-free module property category
 
 The [concrete implementation tasks](tasks.md) must decompose every version below into
 native construction, arrow/continuation and complete-version publication work.
@@ -23,7 +23,7 @@ Use the [higher-categorical API notation](../README.md#mathematical-api-notation
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | The actual predicate IsFiniteRank R M is freeness with a finite basis index, as defined at the formal owner. Its full subcategory has abstract linear maps and forgets to FreeModuleCat and Mod_R. It is not the locus of arbitrary modules with finite cardinal rank, nor all finitely generated modules. | Modules/Mathlib.IsFiniteRank, FiniteRankModuleCat. |
+| @0 | The mathematical category is the finite-free property locus: freeness with a finite basis index, as described by the existing formal IsFiniteRank R M predicate. The formal owner must justify this exact correspondence and reconcile the historical identifier FiniteRankModuleCat with the finite-free meaning; do not rename stable category/version IDs locally. Its full subcategory has abstract linear maps and forgets to FreeModuleCat and Mod_R. It is not the locus of arbitrary modules with finite cardinal rank (ℤ/2 has rank zero but is not free), nor all finitely generated or finite-projective modules. Recognizing the property does not itself choose a basis. | Modules/Mathlib.IsFiniteRank, FiniteRankModuleCat. |
 | @0 | At a selected ring with the admitted rank comparison (in particular ℤ and fields), rank is card of the basis index; choose a Fin(n)-indexed actual framing if requested, with inverse. Use the finite-cardinal observation for n and compare two selected frames using the actual Coord operations. | Core(Mod_R), BasedModule and Coord; actual rank theorem, not a second numerical rank. |
 
 ## Version 0

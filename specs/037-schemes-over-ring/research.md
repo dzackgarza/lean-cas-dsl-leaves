@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
+Relative Spec acts contravariantly on algebra homomorphisms preserving R→A; the geometric global-sections functor acts in the opposite direction on relative arrows. The formal owner supplies actual natural isomorphisms X≅Spec Γ(X) on affine X and A≅Γ(Spec A), compatible with the structure arrows (in the opposite algebra category with the corresponding orientations), and their triangular laws. Native data realize the coordinate algebras and homomorphisms, not equality of the two categories.
+
 **Required use and dependencies.** algebras_schemes.cas schemes.affine_line and affine_space. Depends on Schemes@0, Algebras@0.
 
 **Selected computation.** Use actual Spec of the coefficient hom and relative Over object; Lean formal placement suffices with the native coefficient data from the algebra. No distinct engine for the relative category.

@@ -180,6 +180,7 @@ point matrix remain in the representation milestone.
 `tests/public_contracts/test_core_transport.py::test_cap_representation_comparisons`
 runs every unchanged constructor/map and sum/product/point comparison below
 outside focused hooks.
+For the mixed-engine continuation, obtain a Sage-produced finite map’s actual public source, target, finite extent and evaluations. Realize the transported map in CAP through the declared public finite-map constructor and selected endpoint isomorphisms (for a_X:X→X′, a_Y:Y→Y′, the map is a_Y∘f∘a_X⁻¹); check both inverse laws and the commutative square. Apply and compose the resulting CAP map, then transfer a returned CAP object and map back through the same typed public realization/evaluation boundary and continue in Sage. Compare the actual continued maps by their values at every admitted point and the endpoint comparisons. Raw cross-engine handles and two separate scalar observations do not establish this obligation.
 
 Run the same constructor/map cases with the separately implemented labelled CAP path. For each supplied public comparison a:X→X′ and its inverse, check both inverse equations and a_Y∘f=f′∘a_X; for sum and product comparisons check commutation with both injections or projections and the selected point. Include arbitrary labels and an empty carrier. No assertion may derive a comparison from FinSetNC order, native identity, serialization or equal cardinality.
 
@@ -204,6 +205,14 @@ Run the same constructor/map cases with the separately implemented labelled CAP 
   implementation or new declarations to the initial baseline consumer/pin.
   **Acceptance:** ordinary public API compositions cross the implementation
   boundary without private conversions or representation-aware functor code.
+  In the complete representation milestone use the returned Sage map or
+  point through the actual public comparisons in a later CAP invocation,
+  and a returned CAP map or point in a later Sage invocation, checking
+  a_Y∘f=f′∘a_X at actual endpoints, both inverse laws and the continued
+  maps at the two selected engines. Include cross-engine use of the sum
+  injections, product projections and mark. Two separate same-engine
+  computations followed by equality of scalars do not meet this requirement.
+  The independent mixed-engine source and expectations stay with cas-dsl.
   Actual public label-preserving comparisons satisfy both inverse laws and
   commute with every compared map, each sum injection, each product projection
   and the selected point. No private FinSetNC order, native-object equality,
@@ -305,9 +314,75 @@ against the actual published revision in that environment.
   candidate and uses the exact published upstream tuple. The separate cas-dsl
   T172 implementer pins it and completes every unchanged independent global
   acceptance. No full existing category version is advertised on skeleton
-  evidence. **Consumer:** cas-dsl T172; subsequent full-version mathematics
-  starts only after that gate.
+  evidence. **Consumer:** the cas-dsl base qualification and final candidate freeze; T172 additionally requires T007/T008 and the independent final acceptance. Subsequent full-version mathematics starts only after T172.
 
+
+### Unit 7: T007 — Independently chosen finite extensions (native receiving work)
+
+Paths: existing feature research/plan/tasks, native backends and leaves.json
+only for genuine new-source primitives, public contract tests, existing
+timing records. No modifications to the frozen old executable, interface,
+or acceptance consumer are permitted.
+
+- [ ] T007 [US2] Receive the actual separately chosen post-freeze extensions
+  under FR-008 after T006 and the cas-dsl T170/T179/T171 actual final
+  candidate freeze. The separate mathematical authors choose a derived
+  construction on already admitted finite objects and a new source category
+  with a structural functor to an existing admitted construction only
+  after freeze; the independent cas-dsl author fixes protected source,
+  expectations and nonidentity object/map continuations before the affected
+  implementation. The formal owner publishes exact definitions, types,
+  laws and checked derived bodies; the contract owner publishes the
+  generated additive interface for any genuinely new source primitive.
+  Link those actual receiving tasks when the independent choice is made;
+  do not preselect examples or invent new formal IDs now.
+  **Native work:** for the new derived operation no leaf work/port is
+  allowed. For the new source, research and select existing native
+  realizations on its actual finite domain, implement only genuinely
+  necessary new primitive obligations in a separately qualified addition,
+  and use the existing generic mechanism for inherited operations. If no
+  new primitive is needed, provide the public conformance with the
+  unchanged leaf. Never edit the frozen old leaf or shared binding to
+  accommodate either choice.
+  **Acceptance:** separate native public conformance checks the complete
+  actual new interface, constructor inputs, map action, composition,
+  exact endpoints and nontrivial returned-map continuations, including
+  defining comparisons and invalid inputs. Before affected native work
+  fix the ordinary public separating cases and exact focused selector in
+  this feature, without importing protected CAS acceptance; use feature000's
+  existing focused and complete-milestone routes. Test and publish the
+  compatible additive native tuple after its required contract publication.
+  Independent CAS extension acceptance uses the unchanged relevant
+  baseline and these separately published additions. Preserve T004/T005
+  and C11/C12; no substitution by this additional trial.
+  **Consumer:** independent cas-dsl finite-core extension qualification.
+
+### Unit 8: T008 — Verify actual final published tuple
+
+Paths: existing release qualification, public contract tests and timing
+records. No new registry or provider-specific transport.
+
+- [ ] T008 [US3] After T007 and the separate independent cas-dsl acceptance,
+  verify the final published relevant formal/contract/native/kernel/consumer
+  tuple against the tested frozen candidate using T006's existing
+  release-identity checks extended to the actual independently chosen
+  additions. Retain the complete original public cases and all fixed
+  C01–C14 acceptance in the separate cas-dsl owner. Preserve the actual
+  mixed-engine execution, dependent object/map continuations, second
+  representation, and lifetime controls. Purely mechanical publication
+  changes require proof of identity of the relevant executable and
+  semantic inputs. If any relevant input, semantics, selection, dispatch,
+  resource behavior or execution changed after either choice was disclosed,
+  repair and freeze the actual revised tuple, repeat the affected T007
+  obligations with a new independently selected extension and freshly fixed
+  protected acceptance, and verify T008 again. Previously disclosed
+  examples remain regressions, never fresh-choice evidence.
+  **Acceptance:** the exact final published tuple has valid independent
+  fresh-choice evidence for both extension directions; no broader category
+  version is qualified by this. **Consumer:** cas-dsl T172, which waits for
+  this completed verification and the independent final acceptance; T006
+  publication never waits for T172. Native090 and all original full-version
+  obligations remain unchanged.
 
 ## Exact external tasks
 

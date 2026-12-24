@@ -1,5 +1,7 @@
 # Pointed sets — implementation research
 
+A point x:1→X and the object (X,x) are distinct; the native constructor consumes both X and its actual selected point. The generic point/element comparison is the evaluation at the unique singleton point and its inverse constant map. The selected terminal coslice/ordinary category of elements comparison retains both maps, and the projection forgets only the mark, not its separate public accessor.
+
 ## Version 0
 
 **Required native computations.** Pointed sets are the selected coslice over 1, so use

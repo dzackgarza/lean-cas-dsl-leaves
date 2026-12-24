@@ -2,7 +2,14 @@
 
 `089-core-transport-witnesses` owns the finite mechanism demonstration; it is not a new mathematical category or a replacement for the complete category versions.
 
-Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
+The [common constitution](https://github.com/dzackgarza/cas-dsl/blob/1fcf7ddb5dda276e05c6ffe6694240f06f4ae41a/.specify/memory/constitution.md) (v3.14.0 or its authoritative successor) governs this repository. There is no separate leaf constitution. Each directory owns one category's versioned computational specification and research. A version states supported concrete port domains; mathematical dependencies can co-develop and the category graph is not a serial schedule. Mathematical declarations are maintained in lean-categories; the released public interface comes from lean-cas-dsl-leaf-contracts. The kernel owns independent source acceptance. Select the actual category directory when using Spec Kit. [`000-feedback-loop`](000-feedback-loop/spec.md) is not a category: it specifies the repository's development feedback loop under the kernel constitution §VII and [cas-dsl#16](https://github.com/dzackgarza/cas-dsl/issues/16).
+
+## Artifact ownership and mathematical authority
+
+- The common constitution governs enduring principles across owners. This repository's AGENTS.md and CONTRIBUTING.md govern local procedure, never the mathematics or another owner's implementation. The category spec.md fixes the independently required mathematical construction, exact typed input/output and selected comparisons, hypotheses and the supported version domain, with its original source and formal declaration references. Do not specify a native algorithm in that normative API.
+- The formal owner, lean-categories, owns FOUNDATIONS.md, mathematical definitions, laws, checked correspondences with the intended mathematics, and exact dependent declarations. In case of a mathematical discrepancy, settle the intended construction from the original mathematical sources and require correction at the existing linked formal value/action/law task before binding. A formal-library identifier is not justification for a different meaning. Record the corrected receiving requirements at the affected category and its existing task links; do not maintain a second declaration registry. Contract generation and any compatibility alias belong to lean-cas-dsl-leaf-contracts. The independently selected mathematical meaning of the DSL, source/expected results, generic evaluation and acceptance belong to cas-dsl.
+- The category-local research.md compares native computations on those exact admitted domains, including the actual maps and dependent results; plan.md (where used) and tasks.md fix the selected implementation, interfaces, prerequisites, controls and publication. If a shared primitive belongs to a different category or repository, use its actual public result and receiving owner task; only research its realization at that owner. Move implementation decisions out of the mathematical spec, not mathematical requirements out of scope.
+- The requirements/specification author may inspect the independently authored source demand. A separate native implementer receives only the accepted mathematical interface, native research and public conformance requirements, not the protected source answers or acceptance implementation. The separate formal, contract, and cas-dsl authors retain their own authorities. A separate reviewer checks source/spec/research/task alignment and actual proofs or counterexamples before publication; repeat existing Spec Kit analysis after mathematical or domain changes. Provider-local controls are public separating equations, not a replacement for the independent acceptance. Preserve all previous correct version/task/source requirements and the frozen acceptance rules; no result, proof or expected answer is changed merely to match implementation.
 
 ## Selecting a version
 
@@ -108,7 +115,7 @@ an additional dispatch registry.
 | IsomorphicObjects | Core and isomorphism fibres with both actions: [Core(Sets)](002-core-sets/spec.md), [Core(Groups)](024-core-groups/spec.md), [Core(Mod_R)](030-core-modules-r/spec.md). |
 | Subobjects | Actual mono arrows and their fixed-ambient fibres: [Sets](006-subobjects-sets/spec.md), [Groups](040-subobjects-groups/spec.md), [Modules](028-subobjects-modules-r/spec.md). |
 | Quotients | Actual epi arrows, projections and descents: [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md), [Groups](013-groups/spec.md). |
-| Subquotients | Selected mono followed by selected epi, with the actual comparison/mediators; [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md). |
+| Subquotients | Selected span M ←(i)— L —(q)→ Q with mono i and epi q sharing source L, with actual commuting comparisons and mediators (not an epi out of M); [Sets](073-quotients-sets/spec.md), [Modules](048-quotients-modules-r/spec.md). |
 | Realizations, WithRealizations | Chosen object and presentation/equivalence fibres, preserving forward and inverse maps: [Core(Sets)](002-core-sets/spec.md), [FreeCover](051-free-cover-indexed/spec.md), [BasedModule](053-based-module-indexed/spec.md), [Coord](055-coord-indexed/spec.md). Sage's names are presentation evidence; no universal mathematical category called Realizations is assumed. |
 | Algebras | Free linearization on the actual structured source; [associative algebras](075-associative-unital-algebras/spec.md), [monoid/group bialgebras](076-bialgebras-and-hopf-algebras/spec.md). Distinct from the [commutative under-category](035-algebras/spec.md). |
 | TensorProducts | Actual monoidal tensor and universal maps: [Modules](025-modules-r/spec.md), [Bimodules](077-bimodules/spec.md), [Graded](078-graded-modules/spec.md). |
@@ -183,9 +190,13 @@ semantics. A finite family has a selected index object,
 with tuples as the specialization Fin(n).
 
 Cardinality:Core(Sets)→Cardinals is an invariant functor.
-Module rank is likewise cardinal-valued; matrix rank and
-span dimension are obtained from the actual linear-map image
-or generated submodule followed by that same rank. Use the
+Module rank is likewise cardinal-valued on its formally declared
+hypotheses; matrix rank and subobject rank are obtained from the actual
+linear-map image or subobject domain followed by that same rank. On
+vector spaces it agrees with cardinal dimension; on integral domains
+use the proved fraction-field comparison. On finitely generated PID
+modules it counts the free basis index, not the carrier. Dimension of
+a residue fibre and local freeness are separate constructions. Use the
 explicit comparison n↦card(Fin(n)) from discrete naturals to
 finite cardinal objects, and its inverse only on finite
 cardinals. Native integer outputs are representations,
@@ -217,9 +228,13 @@ specified directly; the existing formal judgement and its computation
 remain distinct.
 
 A selected limit is its actual cone over the specified diagram;
-a selected colimit is its actual cocone. A subobject is the actual
+a selected colimit is its actual cocone. A selected subobject is the actual
 mono-arrow object in the corresponding full subcategory; a quotient
-is the epi-arrow object. An isomorphism retains its two actual
+is the epi-arrow object. At a fixed ambient, selected monos form a thin
+category; their isomorphism classes form the subobject poset. A selected
+subquotient is the span M←L→Q of a mono into M and epi out of L.
+For a map between spans with ambient map a:M→M′, middle map b:L→L′ and quotient map c:Q→Q′ require a∘i=i′∘b and c∘q=q′∘b. Over fixed M take a=id_M. Retain all endpoint objects
+and actual mediators. Neither span leg is recovered from an invariant. An isomorphism retains its two actual
 arrows and the formal inverse laws. A cartesian lift retains its
 actual dependent object and all defining/comparison maps, with its
 factorization map on the actual admitted domain. The API can demand

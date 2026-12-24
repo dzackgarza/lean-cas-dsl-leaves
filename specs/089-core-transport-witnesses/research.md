@@ -175,6 +175,34 @@ not introduce a new native accessor. No leaf authors a private derivation or
 forwarding method. The common consumer interprets the checked Lean bodies and
 only genuine primitive calls cross the contract boundary.
 
+The fixed C11/C12 examples were known before the T168 freeze. They test
+unchanged implementation, not the independent *choice* of a new
+construction. After the actual release candidate is frozen following
+T170/T179/T171 and T006, use the existing formal/public contract/native
+owner sequence for two independently chosen additional finite extensions.
+No concrete extension, code, protected input or expected answer is selected
+for the baseline authors before freeze. A new derived operation has no
+new primitive; a new source with a structural functor may need only its
+genuinely new primitive interface. Reuse the finite native operations
+already researched here when they realize that interface; any further
+required native choice is researched against the actual newly chosen
+mathematical domain at T007, not guessed now. Separate additions must not
+change the old executable, public interface or semantics. T008 compares
+the exact tested and published tuple with existing release-identity
+evidence, and requires a new independent choice against any materially
+changed frozen baseline. The later broad independent extension experiment
+is not replaced.
+
+For mixed-engine execution the public label bijection and inverse are
+actual mathematical arrows. For a Sage-produced f:X→Y and a CAP realization
+of X′,Y′, use a_Y∘f∘a_X⁻¹ as the typed transferred map through ordinary
+public comparisons; the equation a_Y∘f=f′∘a_X is the independent comparison
+condition, not a private native conversion. Invoke the returned point or
+map subsequently at its actual target/source. Products, coproducts and
+marks use their defining public legs; selected objects that are isomorphic
+are not interchangeable without those maps. The protected mixed-engine
+workload remains owned by cas-dsl.
+
 ## Alternatives and reasons
 
 - Completing broad Sets/PointedSets versions first would delay the requested

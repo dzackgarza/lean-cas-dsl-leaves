@@ -4,6 +4,8 @@ The [category specification](spec.md) states the mathematical API. The decisions
 
 ## Version 0
 
+The native Submodule model supplies a canonical extent, but a selected mono carries its domain and map. In the selected over-M category two parallel factors agree by monicity. The class-level order is therefore the usual subobject poset, while distinct representatives retain their actual over-M isomorphisms. For rational @0 use id and −id over ℚ; integral comparisons extend at @1. Compute rank of the domain through the actual module functor; dimension agrees on vector spaces, not on general residue fibres.
+
 **Required use and dependencies.** spike W04–W09 spans, redundancy, different planes, zero span and rational kernel; RX08 actual ordinary kernel restriction. Requires Modules@0 and selected underlying Subobjects(Sets).
 
 **Selected computation.** Sage V.span(gens), subspace/submodule inclusion, basis_matrix(), native containment/equality and linear-system lift through generator matrix; compare submodules in the selected ambient, not their dimension or basis lists. Sum/intersection are native submodule operations at same ambient. Reuse sage_symbolic.py span implementation and actual linear map representations.

@@ -47,9 +47,9 @@ binds the corresponding `Axx.values`, `Axx.actions` and `Axx.laws` assertions.
 The complete owner-local milestone checks every clause through the actual
 public binding on that port's declared admitted inputs. The fixed working
 cases below do not replace any row or enlarge a port's domain. The mathematical
-statements and exact parameter types stay at the linked formal owner.
+statements and exact parameter types stay at the linked formal owner. Each linked formal value/action/law child publishes its corrected part at the existing corresponding native-unit prerequisite (not a new wait for every formal child before the constructor task): the actual image-to-kernel factor j satisfying k∘j=i, its inverse precisely when exact, and the induced quotient/homology maps; class equality is not selected object equality The generated contract consumes that publication; do not implement an incompatible old declaration or create another registry.
 
-**Selected native algorithm and complete binding correspondence:** An arrow is the actual module map with public domain/codomain; a morphism is a supplied commuting square. Validate the equation on a generating family with all relations, then use componentwise composition.
+**Selected native algorithm and complete binding correspondence:** An arrow is the actual module map with public domain/codomain; a morphism is a supplied commuting square. Validate the equation on a generating family with all relations, then use componentwise composition. Factor the actual image inclusion through the actual kernel inclusion; use the existing native kernel/image and lift maps. Check k∘j=i, and check both inverse laws when exact; equality of rank is never exactness.
 
 Use the actual routines/source and admitted domains in [native research](research.md) and [the full specification](spec.md#version-0). Apply the [complete native binding requirement](../README.md#implementation-task-rules), including the full-domain argument for this selected algorithm and the actual wrapper conversions. The independent cases below are required separating controls, not a replacement for that argument.
 
@@ -65,7 +65,7 @@ Exercise the actual public constructor or primitive family below at each newly a
 
 **Actual public input prerequisites:** [025-modules-r T011](../025-modules-r/tasks.md), [025-modules-r T012](../025-modules-r/tasks.md), [025-modules-r T015](../025-modules-r/tasks.md), [025-modules-r T021](../025-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed constructor/admission control:** Construct h=×2:Z→Z and h′=×4:Z→Z. The square (id,×2):h→h′ commutes; (id,id) does not.
+**Fixed constructor/admission control:** Construct h=×2:Z→Z and h′=×4:Z→Z. The square (id,×2):h→h′ commutes; (id,id) does not. Use an exact pair with selected image and kernel represented by different isomorphic bases; retain the two selected inclusions.
 
 **Single-request working case to implement:** `tests/public_contracts/test_027_arrows_modules_r_v0.py::test_working_constructor`. Admit the supplied square(id,×2):(×2:ZZ→ZZ)→(×4:ZZ→ZZ) once through the actual arrow API. Its returned target component sends1↦2 with the displayed endpoints. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -76,7 +76,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   Version 0 input domain. Preserve previous admitted inputs and implement
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
-  **Native work:** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation.
+  **Native work:** Use the native linear-map kernel/image (or exact right_kernel/column_space at its coordinate comparison), and native quotient N/im(f), M/ker(f). Keep actual inclusions and projections; form coimage→image by f on cosets with the actual inverse by a preimage lift. Induced square uses restriction of a,b and descent through the quotient. The native finite cardinal of the image gives rank; no separate integer rank operation. Factor the actual image inclusion through the actual kernel inclusion; use the existing native kernel/image and lift maps. Check k∘j=i, and check both inverse laws when exact; equality of rank is never exactness.
   **After:** cas-dsl T172 and formal constructor/input child [T075](https://github.com/dzackgarza/lean-categories/blob/main/specs/009-algebraic-category-catalogue/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
@@ -94,7 +94,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
 
 **Actual public input prerequisites:** [025-modules-r T020](../025-modules-r/tasks.md), [027-arrows-modules-r T001](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed map/continuation control:** Its cokernel action sends[1] in Z/2 to[2] in Z/4. The reverse square(×2,id) induces the quotient Z/4→Z/2; composing yields the zero map on Z/2. Check actual domain/codomain projections.
+**Fixed map/continuation control:** Its cokernel action sends[1] in Z/2 to[2] in Z/4. The reverse square(×2,id) induces the quotient Z/4→Z/2; composing yields the zero map on Z/2. Check actual domain/codomain projections. Compute j from k∘j=i and both inverse equations on the actual selected endpoints; use the induced homology quotient maps, including a nonexact pair. Compare class equality separately from selected representatives.
 
 **Single-request working case to implement:** `tests/public_contracts/test_027_arrows_modules_r_v0.py::test_working_action`. Apply the cokernel functor to that admitted square once. The returned map sends[1] in ZZ/2 to[2] in ZZ/4. Prepare the actual public inputs and qualified manifest/interpreter before this check; its result/map applications are dependent continuations of this one request. This is a future ordinary test, not an executed result. Every other constructor/action/domain/invalid control remains in the complete unit/version milestone.
 
@@ -122,7 +122,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 **Actual public input prerequisites:** [027-arrows-modules-r T002](tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
-**Fixed full release control:** Identity and composition must agree both as squares and through kernel/image/cokernel continuations. Independently constructed equal-endpoint maps cannot replace the specified square.
+**Fixed full release control:** Identity and composition must agree both as squares and through kernel/image/cokernel continuations. Independently constructed equal-endpoint maps cannot replace the specified square. Compute j from k∘j=i and both inverse equations on the actual selected endpoints; use the induced homology quotient maps, including a nonexact pair. Compare class equality separately from selected representatives.
 
 **Mandatory release identity control:** implement `tests/public_contracts/test_027_arrows_modules_r_v0.py::test_version_identity` to check the actual current formal/contract/native revisions, generated domain/port identity and already completed component qualification for this candidate. A stale revision, different manifest or missing qualified component fails. It does not re-execute version conformance and creates no completion registry. The entire `tests/public_contracts/test_027_arrows_modules_r_v0.py::test_version_contract` qualification, all preceding constructor/action cases and every additional A-row/domain continuation remain a mandatory pre-publication milestone. Publish only that qualified tuple, then verify its identity from the actual release before the separate CAS consumer pins it.
 
