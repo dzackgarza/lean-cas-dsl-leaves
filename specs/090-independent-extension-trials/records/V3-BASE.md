@@ -1,4 +1,4 @@
-# Milestone v3.116: Sage serves the nine additions, and GAP a second Smith form
+# Milestone v3.117: Sage serves the nine additions, and GAP a second Smith form
 Deliverable: A published revision that computes with quandles, Heisenberg groups, double covers, disjoint families and lifts, and in which the Smith form can be taken from Sage or from GAP.
 Inspect: `python3 -m pytest -q tests/conformance/test_additions.py -k heisenberg -s` prints `(1,0,0)·(0,1,0) = (1,1,1)` and `(0,1,0)·(1,0,0) = (1,1,0)` modulo 2; `python3 -m pytest -q tests/conformance/test_smith_exchange.py -s` prints the transformations of both programs for one matrix, which differ, and the common diagonal 2, 2, 156.
 Acceptance: just test-ci

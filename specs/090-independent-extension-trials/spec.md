@@ -1,6 +1,6 @@
 # Computations for nine additions and a second Smith form
 
-**Status:** required in version 3, milestone v3.116. **Depends on:** lean-cas-dsl-leaf-contracts 007 v3.116 and cas-dsl 003 v3.116.
+**Status:** required in version 3, milestone v3.117. **Depends on:** lean-cas-dsl-leaf-contracts 007 v3.117 and cas-dsl 003 v3.117.
 
 After version 3 has fixed one combination of revisions on which everything passes, nine additions of new mathematics are published. This feature supplies their computations. It also supplies a second implementation of an operation that a leaf has served since version 2, the Smith form of an integer matrix with its transformations. Both show the same property from two sides: mathematics can be added, and an implementation can be exchanged, without a change of an old file.
 
