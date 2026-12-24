@@ -9,7 +9,7 @@ Inspect: `CONTRIBUTING.md` gives the five rules with the reason for each; a read
 Acceptance: just test-ci
 
 ### Unit 1: T010
-Paths: scripts/check_leaf_rules.py, contract.pin, justfile, CONTRIBUTING.md, specs/089-core-transport-witnesses/tasks.md
+Paths: scripts/check_leaf_rules.py, contract.pin, .gitignore, justfile, CONTRIBUTING.md, specs/089-core-transport-witnesses/tasks.md
 Budget: 3h
 - [ ] T010 id = "T010"
     order = 0

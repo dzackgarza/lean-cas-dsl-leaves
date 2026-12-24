@@ -3400,9 +3400,9 @@ Budget: 0.75h
     description = "Implement Representations of symmetric groups with combinatorial models (symmetric-group-representations). Role: leaf. Items: `symmetric-group-representations.restriction-maps` (Sage: sage.combinat.symmetric_group_algebra …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [symmetric-group-representations](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/symmetric-group-representations.md) names the domain and the method. Answer the requests of each item in `backends/sage_symmetric_group_representations.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_symmetric_group_representations.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/symmetric-group-representations.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/symmetric-group-representations.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.55: Graphs (1 of 4)
-Deliverable: programs with claims for 19 obligations of `graphs`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/graphs.graph`; it asks the program for the example (K_n has n(n−1)/2 edges) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.55: Hyperplane arrangements; Propositional logic; Satisfiability problems; and 1 more category
+Deliverable: programs with claims for 13 obligations of `hyperplane-arrangements`, `complex-reflection-groups`, `propositional-logic` and `sat-problems`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/hyperplane-arrangements.from-normals`; it asks the program for the example (Braid A_2: x=y, y=z, x=z) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 262: T50262
@@ -3410,7 +3410,7 @@ Paths: contract.pin
 Budget: 0.25h
 - [ ] T50262 id = "T50262"
     order = 261
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50191"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50192"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3418,7 +3418,7 @@ Budget: 0.25h
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
 ### Unit 263: T50263
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Paths: backends/*_hyperplane_arrangements.py, leaves.json, audits/hyperplane-arrangements.txt, tests/**
 Budget: 3h
 - [ ] T50263 id = "T50263"
     order = 262
@@ -3426,35 +3426,35 @@ Budget: 3h
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 1 of 5. Role: leaf. Items: `graphs.graph` (Sage: sage.graphs.graph Graph, sage.graphs.generic_graph GenericGraph.vertices …), `graphs.simplicial-complex` (Sage: sage.graphs.graph Graph.clique_complex), `graphs.homomorphisms` (Sage: sage.graphs.generic_graph GenericGraph.subgraph_search, subgraph_search_count …), `graphs.isomorphism` (Sage: sage.graphs.generic_graph GenericGraph.is_isomorphic, automorphism_group …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Hyperplane arrangements (hyperplane-arrangements), part 1 of 2. Role: leaf. Items: `hyperplane-arrangements.from-normals` (Sage: HyperplaneArrangementElement, HyperplaneArrangementElement.essentialization …), `hyperplane-arrangements.to-lattice` (Sage: HyperplaneArrangementElement.intersection_poset …), `hyperplane-arrangements.characteristic-polynomial` (Sage: HyperplaneArrangementElement.characteristic_polynomial …), `hyperplane-arrangements.regions` (Sage: HyperplaneArrangementElement.regions …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hyperplane-arrangements](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperplane-arrangements.md) names the domain and the method. Answer the requests of each item in `backends/sage_hyperplane_arrangements.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hyperplane_arrangements.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hyperplane-arrangements.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hyperplane-arrangements.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 264: T50264
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 3h
+Paths: backends/*_hyperplane_arrangements.py, leaves.json, audits/hyperplane-arrangements.txt, tests/**
+Budget: 1.5h
 - [ ] T50264 id = "T50264"
     order = 263
-    prerequisites = ["T50262", "dzackgarza/cas-dsl#33:T50296", "dzackgarza/cas-dsl#33:T50297"]
+    prerequisites = ["T50262", "dzackgarza/cas-dsl#33:T50296"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 2 of 5. Role: leaf. Items: `graphs.subgraphs` (Sage: sage.graphs.generic_graph GenericGraph.subgraph, delete_vertex, delete_edge …), `graphs.minors` (Sage: sage.graphs.generic_graph GenericGraph.contract_edge, contract_edges …), `graphs.operations` (Sage: sage.graphs.generic_graph GenericGraph.disjoint_union, union, complement …), `graphs.connected-components` (Sage: sage.graphs.connectivity connected_components, number_of_connected_components …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Hyperplane arrangements (hyperplane-arrangements), part 2 of 2. Role: leaf. Items: `hyperplane-arrangements.restriction` (Sage: HyperplaneArrangementElement.restriction …), `hyperplane-arrangements.freeness` (Sage: HyperplaneArrangementElement.is_free …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hyperplane-arrangements](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperplane-arrangements.md) names the domain and the method. Answer the requests of each item in `backends/sage_hyperplane_arrangements.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hyperplane_arrangements.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hyperplane-arrangements.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hyperplane-arrangements.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 265: T50265
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 3h
+Paths: backends/*_complex_reflection_groups.py, leaves.json, audits/complex-reflection-groups.txt, tests/**
+Budget: 0.75h
 - [ ] T50265 id = "T50265"
     order = 264
     prerequisites = ["T50262", "dzackgarza/cas-dsl#33:T50297"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 3 of 5. Role: leaf. Items: `graphs.connectivity` (Sage: sage.graphs.connectivity vertex_connectivity, edge_connectivity, bridges …), `graphs.trees` (Sage: sage.graphs.graph Graph.is_tree, is_forest, arboricity, is_cactus …), `graphs.cycle-space` (Sage: sage.graphs.generic_graph GenericGraph.cycle_basis, minimum_cycle_basis, girth …), `graphs.distances` (Sage: sage.graphs.generic_graph GenericGraph.distance, distance_all_pairs …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Complex reflection groups (complex-reflection-groups). Role: leaf. Items: `complex-reflection-groups.parabolic-subgroups` (Sage: sage.combinat.root_system.reflection_group_real RealReflectionGroup). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [complex-reflection-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/complex-reflection-groups.md) names the domain and the method. Answer the requests of each item in `backends/sage_complex_reflection_groups.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_complex_reflection_groups.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/complex-reflection-groups.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/complex-reflection-groups.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 266: T50266
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Paths: backends/*_propositional_logic.py, leaves.json, audits/propositional-logic.txt, tests/**
 Budget: 3h
 - [ ] T50266 id = "T50266"
     order = 265
@@ -3462,24 +3462,24 @@ Budget: 3h
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 4 of 5. Role: leaf. Items: `graphs.paths` (Sage: sage.graphs.path_enumeration all_paths, shortest_simple_paths …), `graphs.eulerian` (Sage: sage.graphs.generic_graph GenericGraph.is_eulerian, eulerian_circuit …), `graphs.searches` (Sage: sage.graphs.generic_graph GenericGraph.breadth_first_search …), `graphs.colorings` (Sage: sage.graphs.graph Graph.chromatic_number, coloring, chromatic_index …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Propositional logic (propositional-logic). Role: leaf. Items: `propositional-logic.formula` (Sage: sage.logic.propcalc formula, sage.logic.boolformula BooleanFormula …), `propositional-logic.semantics` (Sage: sage.logic.booleval eval_formula, eval_f, sage.logic.boolformula …), `propositional-logic.normal-forms` (Sage: sage.logic.boolformula BooleanFormula.convert_cnf, convert_cnf_table …), `propositional-logic.consequence` (Sage: sage.logic.boolformula BooleanFormula.is_satisfiable, is_tautology …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [propositional-logic](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/propositional-logic.md) names the domain and the method. Answer the requests of each item in `backends/sage_propositional_logic.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_propositional_logic.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/propositional-logic.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/propositional-logic.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 267: T50267
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 2.25h
+Paths: backends/*_sat_problems.py, leaves.json, audits/sat-problems.txt, tests/**
+Budget: 1.5h
 - [ ] T50267 id = "T50267"
     order = 266
-    prerequisites = ["T50262", "dzackgarza/cas-dsl#33:T50298", "dzackgarza/cas-dsl#33:T50299"]
+    prerequisites = ["T50262", "dzackgarza/cas-dsl#33:T50299"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 5 of 5. Role: leaf. Items: `graphs.cliques-and-independent-sets` (Sage: sage.graphs.graph Graph.clique_maximum, cliques_maximal, clique_number …), `graphs.matchings` (Sage: sage.graphs.matching matching, perfect_matchings, has_perfect_matching …), `graphs.dominating-sets` (Sage: sage.graphs.domination dominating_set, minimal_dominating_sets …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Satisfiability problems (sat-problems). Role: leaf. Items: `sat-problems.satisfiability` (Sage: sage.sat.solvers.satsolver SAT, SatSolver, sage.sat.solvers.satsolver …), `sat-problems.polynomial-encoding` (Sage: sage.sat.converters.polybori CNFEncoder, sage.sat.converters.polybori …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [sat-problems](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/sat-problems.md) names the domain and the method. Answer the requests of each item in `backends/sage_sat_problems.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_sat_problems.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/sat-problems.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/sat-problems.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.56: Graphs (2 of 4)
-Deliverable: programs with claims for 13 obligations of `graphs`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/graphs.bipartite`; it asks the program for the example (a graph is bipartite iff it has no odd cycle) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.56: Boolean and vectorial Boolean functions; Encryption maps and commuting actions (1 of 3); Ribbon graphs
+Deliverable: programs with claims for 15 obligations of `boolean-functions`, `cryptographic-actions` and `ribbon-graphs`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/boolean-functions.function`; it asks the program for the example (there are 2^{2^n} Boolean functions in n variables) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 268: T50268
@@ -3487,7 +3487,7 @@ Paths: contract.pin
 Budget: 0.25h
 - [ ] T50268 id = "T50268"
     order = 267
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50194"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50196"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3495,7 +3495,7 @@ Budget: 0.25h
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
 ### Unit 269: T50269
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Paths: backends/*_boolean_functions.py, leaves.json, audits/boolean-functions.txt, tests/**
 Budget: 3h
 - [ ] T50269 id = "T50269"
     order = 268
@@ -3503,197 +3503,209 @@ Budget: 3h
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 1 of 4. Role: leaf. Items: `graphs.bipartite` (Sage: sage.graphs.generic_graph GenericGraph.is_bipartite, sage.graphs.graph …), `graphs.planarity` (Sage: sage.graphs.generic_graph GenericGraph.is_planar, get_embedding, faces …), `graphs.genus` (Sage: sage.graphs.generic_graph GenericGraph.genus, sage.graphs.genus …), `graphs.spectral` (Sage: sage.graphs.generic_graph GenericGraph.spectrum, characteristic_polynomial …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Boolean and vectorial Boolean functions (boolean-functions), part 1 of 2. Role: leaf. Items: `boolean-functions.function` (Sage: sage.crypto.boolean_function BooleanFunction, sage.crypto.sbox SBox …), `boolean-functions.algebraic-degree` (Sage: sage.crypto.boolean_function BooleanFunction.algebraic_degree …), `boolean-functions.walsh-spectrum` (Sage: sage.crypto.boolean_function BooleanFunction.walsh_hadamard_transform …), `boolean-functions.differential-properties` (Sage: sage.crypto.boolean_function BooleanFunction.derivative, autocorrelation …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [boolean-functions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/boolean-functions.md) names the domain and the method. Answer the requests of each item in `backends/sage_boolean_functions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_boolean_functions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/boolean-functions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/boolean-functions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 270: T50270
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 3h
+Paths: backends/*_boolean_functions.py, leaves.json, audits/boolean-functions.txt, tests/**
+Budget: 1.5h
 - [ ] T50270 id = "T50270"
     order = 269
-    prerequisites = ["T50268", "dzackgarza/cas-dsl#33:T50302", "dzackgarza/cas-dsl#33:T50303"]
+    prerequisites = ["T50268", "dzackgarza/cas-dsl#33:T50302"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 2 of 4. Role: leaf. Items: `graphs.polynomials` (Sage: sage.graphs.tutte_polynomial tutte_polynomial, sage.graphs.chrompoly …), `graphs.chordal-and-perfect` (Sage: sage.graphs.generic_graph GenericGraph.is_chordal, is_interval …), `graphs.decompositions` (Sage: sage.graphs.graph Graph.modular_decomposition, is_prime, is_module …), `graphs.regularity` (Sage: sage.graphs.generic_graph GenericGraph.is_regular, degree_sequence …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Boolean and vectorial Boolean functions (boolean-functions), part 2 of 2. Role: leaf. Items: `boolean-functions.power-and-named-functions` (Sage: sage.crypto.sboxes monomial_function, gold, kasami, welch, niho, inversion …), `boolean-functions.implicit-equations` (Sage: sage.crypto.sbox SBox.polynomials, cnf, solutions, ring). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [boolean-functions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/boolean-functions.md) names the domain and the method. Answer the requests of each item in `backends/sage_boolean_functions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_boolean_functions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/boolean-functions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/boolean-functions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 271: T50271
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 3h
+Paths: backends/*_cryptographic_actions.py, leaves.json, audits/cryptographic-actions.txt, tests/**
+Budget: 2.25h
 - [ ] T50271 id = "T50271"
     order = 270
     prerequisites = ["T50268", "dzackgarza/cas-dsl#33:T50303"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 3 of 4. Role: leaf. Items: `graphs.centrality` (Sage: sage.graphs.generic_graph GenericGraph.centrality_betweenness …), `graphs.families` (Sage: sage.graphs.generators.basic CompleteGraph, CycleGraph, PathGraph …), `graphs.enumeration` (Sage: sage.graphs.graph_generators GraphGenerators, sage.graphs.graph_generators …), `graphs.weights-to-polytopes` (Sage: sage.graphs.generic_graph GenericGraph.edge_polytope, symmetric_edge_polytope). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Encryption maps and commuting actions (cryptographic-actions). Role: leaf. Items: `cryptographic-actions.keyed-permutation` (Sage: sage.crypto.classical ShiftCryptosystem, AffineCryptosystem …), `cryptographic-actions.iterated-round-maps` (Sage: sage.crypto.block_cipher.present PRESENT, sage.crypto.block_cipher.des DES …), `cryptographic-actions.residuosity` (Sage: sage.crypto.stream blum_blum_shub, sage.crypto.public_key.blum_goldwasser …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [cryptographic-actions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/cryptographic-actions.md) names the domain and the method. Answer the requests of each item in `backends/sage_cryptographic_actions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_cryptographic_actions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/cryptographic-actions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/cryptographic-actions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 272: T50272
-Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 0.75h
+Paths: backends/*_ribbon_graphs.py, leaves.json, audits/ribbon-graphs.txt, tests/**
+Budget: 3h
 - [ ] T50272 id = "T50272"
     order = 271
     prerequisites = ["T50268", "dzackgarza/cas-dsl#33:T50304"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs), part 4 of 4. Role: leaf. Items: `graphs.layouts` (Sage: sage.graphs.generic_graph GenericGraph.layout, layout_circular, layout_spring …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.57: Directed graphs; Graphs (3 of 4)
-Deliverable: programs with claims for 13 obligations of `digraphs` and `graphs`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/digraphs.digraph`; it asks the program for the example (Σ in-degrees = Σ out-degrees = |A| for finite D) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
-Acceptance: just test-push
+    description = "Implement Ribbon graphs (ribbon-graphs), part 1 of 2. Role: leaf. Items: `ribbon-graphs.ribbon-graph` (Sage: RibbonGraph, RibbonGraph.mu, RibbonGraph.reduced), `ribbon-graphs.to-graphs` (own algorithm), `ribbon-graphs.surface` (Sage: RibbonGraph.genus, RibbonGraph.number_boundaries, RibbonGraph.homology_basis), `ribbon-graphs.contract-extrude` (Sage: RibbonGraph.contract_edge, RibbonGraph.extrude_edge, RibbonGraph.normalize …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [ribbon-graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ribbon-graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_ribbon_graphs.py` and `backends/python_ribbon_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_ribbon_graphs.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/ribbon-graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/ribbon-graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 273: T50273
-Paths: contract.pin
-Budget: 0.25h
+Paths: backends/*_ribbon_graphs.py, leaves.json, audits/ribbon-graphs.txt, tests/**
+Budget: 1.5h
 - [ ] T50273 id = "T50273"
     order = 272
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50198"]
+    prerequisites = ["T50268", "dzackgarza/cas-dsl#33:T50304"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Ribbon graphs (ribbon-graphs), part 2 of 2. Role: leaf. Items: `ribbon-graphs.duality` (own algorithm), `ribbon-graphs.standard` (Sage: sage.geometry.ribbon_graph make_ribbon). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [ribbon-graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ribbon-graphs.md) names the domain and the method. Answer the requests of each item in `backends/python_ribbon_graphs.py` and `backends/sage_ribbon_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_ribbon_graphs.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/ribbon-graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/ribbon-graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+## Milestone v5.57: Graphs (1 of 5)
+Deliverable: programs with claims for 19 obligations of `graphs`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/graphs.graph`; it asks the program for the example (K_n has n(n−1)/2 edges) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+Acceptance: just test-push
+
+### Unit 274: T50274
+Paths: contract.pin
+Budget: 0.25h
+- [ ] T50274 id = "T50274"
+    order = 273
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50200"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the contract revision to milestone v5.57. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.57. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
-### Unit 274: T50274
-Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
-Budget: 3h
-- [ ] T50274 id = "T50274"
-    order = 273
-    prerequisites = ["T50273", "dzackgarza/cas-dsl#33:T50307"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Directed graphs (digraphs), part 1 of 3. Role: leaf. Items: `digraphs.digraph` (Sage: sage.graphs.digraph DiGraph, sage.graphs.digraph DiGraph.neighbors_in …), `digraphs.symmetrization` (Sage: sage.graphs.digraph DiGraph.reverse, to_undirected, sage.graphs.graph …), `digraphs.strong-components` (Sage: sage.graphs.connectivity strongly_connected_components_digraph …), `digraphs.acyclic` (Sage: sage.graphs.digraph DiGraph.is_directed_acyclic, topological_sort …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
 ### Unit 275: T50275
-Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
 Budget: 3h
 - [ ] T50275 id = "T50275"
     order = 274
-    prerequisites = ["T50273", "dzackgarza/cas-dsl#33:T50307", "dzackgarza/cas-dsl#33:T50308"]
+    prerequisites = ["T50274", "dzackgarza/cas-dsl#33:T50307"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Directed graphs (digraphs), part 2 of 3. Role: leaf. Items: `digraphs.transitive-closure` (Sage: sage.graphs.generic_graph GenericGraph.transitive_closure …), `digraphs.branchings` (Sage: sage.graphs.digraph DiGraph.out_branchings, in_branchings), `digraphs.feedback` (Sage: sage.graphs.digraph DiGraph.feedback_edge_set, sage.graphs.generic_graph …), `digraphs.tournaments` (Sage: sage.graphs.digraph DiGraph.is_tournament, sage.graphs.digraph_generators …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Graphs (graphs), part 1 of 5. Role: leaf. Items: `graphs.graph` (Sage: sage.graphs.graph Graph, sage.graphs.generic_graph GenericGraph.vertices …), `graphs.simplicial-complex` (Sage: sage.graphs.graph Graph.clique_complex), `graphs.homomorphisms` (Sage: sage.graphs.generic_graph GenericGraph.subgraph_search, subgraph_search_count …), `graphs.isomorphism` (Sage: sage.graphs.generic_graph GenericGraph.is_isomorphic, automorphism_group …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 276: T50276
-Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
 Budget: 3h
 - [ ] T50276 id = "T50276"
     order = 275
-    prerequisites = ["T50273", "dzackgarza/cas-dsl#33:T50308"]
+    prerequisites = ["T50274", "dzackgarza/cas-dsl#33:T50307", "dzackgarza/cas-dsl#33:T50308"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Directed graphs (digraphs), part 3 of 3. Role: leaf. Items: `digraphs.families` (Sage: sage.graphs.digraph_generators DiGraphGenerators …), `digraphs.path-category` (Sage: sage.graphs.digraph DiGraph.path_semigroup, sage.combinat.graph_path …), `digraphs.eulerian-counts` (Sage: sage.graphs.generic_graph GenericGraph.eulerian_circuit), `digraphs.auslander-reiten` (Sage: sage.graphs.digraph DiGraph.auslander_reiten_quiver, flow_polytope). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Graphs (graphs), part 2 of 5. Role: leaf. Items: `graphs.subgraphs` (Sage: sage.graphs.generic_graph GenericGraph.subgraph, delete_vertex, delete_edge …), `graphs.minors` (Sage: sage.graphs.generic_graph GenericGraph.contract_edge, contract_edges …), `graphs.operations` (Sage: sage.graphs.generic_graph GenericGraph.disjoint_union, union, complement …), `graphs.connected-components` (Sage: sage.graphs.connectivity connected_components, number_of_connected_components …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 277: T50277
 Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
-Budget: 0.75h
+Budget: 3h
 - [ ] T50277 id = "T50277"
     order = 276
-    prerequisites = ["T50273", "dzackgarza/cas-dsl#33:T50309"]
+    prerequisites = ["T50274", "dzackgarza/cas-dsl#33:T50308"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Graphs (graphs). Role: leaf. Items: `graphs.orientations` (Sage: sage.graphs.orientations orientations, acyclic_orientations …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Graphs (graphs), part 3 of 5. Role: leaf. Items: `graphs.connectivity` (Sage: sage.graphs.connectivity vertex_connectivity, edge_connectivity, bridges …), `graphs.trees` (Sage: sage.graphs.graph Graph.is_tree, is_forest, arboricity, is_cactus …), `graphs.cycle-space` (Sage: sage.graphs.generic_graph GenericGraph.cycle_basis, minimum_cycle_basis, girth …), `graphs.distances` (Sage: sage.graphs.generic_graph GenericGraph.distance, distance_all_pairs …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.58: Matroids (1 of 2)
-Deliverable: programs with claims for 19 obligations of `matroids`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/matroids.matroid`; it asks the program for the example (all bases of a matroid have the same cardinality when one is finite) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
-Acceptance: just test-push
-
 ### Unit 278: T50278
-Paths: contract.pin
-Budget: 0.25h
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Budget: 3h
 - [ ] T50278 id = "T50278"
     order = 277
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50202"]
+    prerequisites = ["T50274", "dzackgarza/cas-dsl#33:T50309"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Graphs (graphs), part 4 of 5. Role: leaf. Items: `graphs.paths` (Sage: sage.graphs.path_enumeration all_paths, shortest_simple_paths …), `graphs.eulerian` (Sage: sage.graphs.generic_graph GenericGraph.is_eulerian, eulerian_circuit …), `graphs.searches` (Sage: sage.graphs.generic_graph GenericGraph.breadth_first_search …), `graphs.colorings` (Sage: sage.graphs.graph Graph.chromatic_number, coloring, chromatic_index …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 279: T50279
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Budget: 2.25h
+- [ ] T50279 id = "T50279"
+    order = 278
+    prerequisites = ["T50274", "dzackgarza/cas-dsl#33:T50309", "dzackgarza/cas-dsl#33:T50310"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Graphs (graphs), part 5 of 5. Role: leaf. Items: `graphs.cliques-and-independent-sets` (Sage: sage.graphs.graph Graph.clique_maximum, cliques_maximal, clique_number …), `graphs.matchings` (Sage: sage.graphs.matching matching, perfect_matchings, has_perfect_matching …), `graphs.dominating-sets` (Sage: sage.graphs.domination dominating_set, minimal_dominating_sets …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+## Milestone v5.58: Graphs (2 of 5)
+Deliverable: programs with claims for 14 obligations of `graphs`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/graphs.bipartite`; it asks the program for the example (a graph is bipartite iff it has no odd cycle) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+Acceptance: just test-push
+
+### Unit 280: T50280
+Paths: contract.pin
+Budget: 0.25h
+- [ ] T50280 id = "T50280"
+    order = 279
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50203"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the contract revision to milestone v5.58. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.58. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
-### Unit 279: T50279
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
-Budget: 3h
-- [ ] T50279 id = "T50279"
-    order = 278
-    prerequisites = ["T50278", "dzackgarza/cas-dsl#33:T50312"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Matroids (matroids), part 1 of 5. Role: leaf. Items: `matroids.matroid` (Sage: sage.matroids.constructor Matroid, sage.matroids.matroid Matroid …), `matroids.independence` (Sage: sage.matroids.matroid Matroid.is_independent, is_dependent, is_basis …), `matroids.rank` (Sage: sage.matroids.matroid Matroid.rank, corank, full_rank, full_corank, connectivity), `matroids.circuits` (Sage: sage.matroids.matroid Matroid.circuit, circuits, is_circuit …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 280: T50280
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
-Budget: 3h
-- [ ] T50280 id = "T50280"
-    order = 279
-    prerequisites = ["T50278", "dzackgarza/cas-dsl#33:T50312", "dzackgarza/cas-dsl#33:T50313"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Matroids (matroids), part 2 of 5. Role: leaf. Items: `matroids.closure-and-flats` (Sage: sage.matroids.matroid Matroid.closure, flats, hyperplanes, is_closed …), `matroids.duality` (Sage: sage.matroids.matroid Matroid.dual, cobasis, is_cobasis, is_coindependent …), `matroids.minors` (Sage: sage.matroids.matroid Matroid.delete, contract, minor, has_minor …), `matroids.sums-and-unions` (Sage: sage.matroids.matroid Matroid.direct_sum, union, partition …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
 ### Unit 281: T50281
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
 Budget: 3h
 - [ ] T50281 id = "T50281"
     order = 280
-    prerequisites = ["T50278", "dzackgarza/cas-dsl#33:T50313"]
+    prerequisites = ["T50280", "dzackgarza/cas-dsl#33:T50313", "dzackgarza/cas-dsl#33:T50314"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Matroids (matroids), part 3 of 5. Role: leaf. Items: `matroids.connectivity` (Sage: sage.matroids.matroid Matroid.components, is_connected, is_kconnected …), `matroids.loops-and-simplicity` (Sage: sage.matroids.matroid Matroid.loops, coloops, is_simple, is_cosimple …), `matroids.isomorphism` (Sage: sage.matroids.matroid Matroid.is_isomorphic, isomorphism, is_isomorphism …), `matroids.represented` (Sage: sage.matroids.linear_matroid LinearMatroid, sage.matroids.linear_matroid …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Graphs (graphs), part 1 of 4. Role: leaf. Items: `graphs.bipartite` (Sage: sage.graphs.generic_graph GenericGraph.is_bipartite, sage.graphs.graph …), `graphs.planarity` (Sage: sage.graphs.generic_graph GenericGraph.is_planar, get_embedding, layout_planar), `graphs.projective-planarity` (Sage: sage.graphs.graph Graph.is_projective_planar), `graphs.genus` (Sage: sage.graphs.generic_graph GenericGraph.genus, sage.graphs.genus …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 282: T50282
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
 Budget: 3h
 - [ ] T50282 id = "T50282"
     order = 281
-    prerequisites = ["T50278", "dzackgarza/cas-dsl#33:T50314"]
+    prerequisites = ["T50280", "dzackgarza/cas-dsl#33:T50314"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Matroids (matroids), part 4 of 5. Role: leaf. Items: `matroids.representability` (Sage: sage.matroids.matroid Matroid.is_binary, is_ternary, is_quaternary, is_regular …), `matroids.graphic` (Sage: sage.matroids.graphic_matroid GraphicMatroid, sage.matroids.graphic_matroid …), `matroids.transversal-and-gammoids` (Sage: sage.matroids.transversal_matroid TransversalMatroid …), `matroids.extensions` (Sage: sage.matroids.matroid Matroid.extension, extensions, coextension, coextensions …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Graphs (graphs), part 2 of 4. Role: leaf. Items: `graphs.spectral` (Sage: sage.graphs.generic_graph GenericGraph.spectrum, characteristic_polynomial …), `graphs.polynomials` (Sage: sage.graphs.tutte_polynomial tutte_polynomial, sage.graphs.chrompoly …), `graphs.chordal-and-perfect` (Sage: sage.graphs.generic_graph GenericGraph.is_chordal, is_interval …), `graphs.decompositions` (Sage: sage.graphs.graph Graph.modular_decomposition, is_prime, is_module …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 283: T50283
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
-Budget: 2.25h
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Budget: 3h
 - [ ] T50283 id = "T50283"
     order = 282
-    prerequisites = ["T50278", "dzackgarza/cas-dsl#33:T50314", "dzackgarza/cas-dsl#33:T50315"]
+    prerequisites = ["T50280", "dzackgarza/cas-dsl#33:T50314", "dzackgarza/cas-dsl#33:T50315"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Matroids (matroids), part 5 of 5. Role: leaf. Items: `matroids.weighted-basis` (Sage: sage.matroids.matroid Matroid.max_weight_independent, max_weight_coindependent …), `matroids.characteristic-polynomial` (Sage: sage.matroids.matroid Matroid.characteristic_polynomial, whitney_numbers …), `matroids.tutte-polynomial` (Sage: sage.matroids.matroid Matroid.tutte_polynomial). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.59: Matroids (2 of 2); Orlik-Solomon and Orlik-Terao algebras; Cartan matrices (3 of 3); and 2 more categories
-Deliverable: programs with claims for 12 obligations of `matroids`, `arrangement-algebras`, `cartan-types` and `coxeter-systems`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/matroids.chow-ring`; it asks the program for the example (for U_{3,3} the ranks are 1, 4, 1) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
-Acceptance: just test-push
+    description = "Implement Graphs (graphs), part 3 of 4. Role: leaf. Items: `graphs.regularity` (Sage: sage.graphs.generic_graph GenericGraph.is_regular, degree_sequence …), `graphs.centrality` (Sage: sage.graphs.generic_graph GenericGraph.centrality_betweenness …), `graphs.families` (Sage: sage.graphs.generators.basic CompleteGraph, CycleGraph, PathGraph …), `graphs.enumeration` (Sage: sage.graphs.graph_generators GraphGenerators, sage.graphs.graph_generators …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 284: T50284
-Paths: contract.pin
-Budget: 0.25h
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Budget: 1.5h
 - [ ] T50284 id = "T50284"
     order = 283
+    prerequisites = ["T50280", "dzackgarza/cas-dsl#33:T50315"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Graphs (graphs), part 4 of 4. Role: leaf. Items: `graphs.weights-to-polytopes` (Sage: sage.graphs.generic_graph GenericGraph.edge_polytope, symmetric_edge_polytope), `graphs.layouts` (Sage: sage.graphs.generic_graph GenericGraph.layout, layout_circular, layout_spring …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+## Milestone v5.59: Directed graphs; Graphs (3 of 5)
+Deliverable: programs with claims for 14 obligations of `digraphs` and `graphs`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/digraphs.digraph`; it asks the program for the example (Σ in-degrees = Σ out-degrees = |A| for finite D) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+Acceptance: just test-push
+
+### Unit 285: T50285
+Paths: contract.pin
+Budget: 0.25h
+- [ ] T50285 id = "T50285"
+    order = 284
     prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50207"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -3701,69 +3713,57 @@ Budget: 0.25h
     description = "Set the contract revision to milestone v5.59. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.59. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
-### Unit 285: T50285
-Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
-Budget: 3h
-- [ ] T50285 id = "T50285"
-    order = 284
-    prerequisites = ["T50284", "dzackgarza/cas-dsl#33:T50318"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Matroids (matroids). Role: leaf. Items: `matroids.chow-ring` (Sage: sage.matroids.matroid Matroid.chow_ring, sage.matroids.chow_ring ChowRing …), `matroids.complexes-and-polytopes` (Sage: sage.matroids.matroid Matroid.broken_circuit_complex, bergman_complex …), `matroids.families` (Sage: sage.matroids.database_matroids Uniform, PG, AG, Wheel, Whirl, Fano, Vamos …), `matroids.zonotopal-algebras` (Sage: sage.matroids.linear_matroid LinearMatroid.central_zonotopal_algebra …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
 ### Unit 286: T50286
-Paths: backends/*_arrangement_algebras.py, leaves.json, audits/arrangement-algebras.txt, tests/**
+Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
 Budget: 3h
 - [ ] T50286 id = "T50286"
     order = 285
-    prerequisites = ["T50284", "dzackgarza/cas-dsl#33:T50319"]
+    prerequisites = ["T50285", "dzackgarza/cas-dsl#33:T50318"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Orlik-Solomon and Orlik-Terao algebras (arrangement-algebras), part 1 of 2. Role: leaf. Items: `arrangement-algebras.orlik-solomon` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra, sage.algebras.orlik_solomon …), `arrangement-algebras.orlik-terao` (Sage: sage.algebras.orlik_terao OrlikTeraoAlgebra, sage.algebras.orlik_terao …), `arrangement-algebras.aomoto-complex` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra.aomoto_complex), `arrangement-algebras.boundary-and-reduced` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [arrangement-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/arrangement-algebras.md) names the domain and the method. Answer the requests of each item in `backends/sage_arrangement_algebras.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_arrangement_algebras.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/arrangement-algebras.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/arrangement-algebras.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Directed graphs (digraphs), part 1 of 3. Role: leaf. Items: `digraphs.digraph` (Sage: sage.graphs.digraph DiGraph, sage.graphs.digraph DiGraph.neighbors_in …), `digraphs.symmetrization` (Sage: sage.graphs.digraph DiGraph.reverse, to_undirected, sage.graphs.graph …), `digraphs.strong-components` (Sage: sage.graphs.connectivity strongly_connected_components_digraph …), `digraphs.acyclic` (Sage: sage.graphs.digraph DiGraph.is_directed_acyclic, topological_sort …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 287: T50287
-Paths: backends/*_arrangement_algebras.py, leaves.json, audits/arrangement-algebras.txt, tests/**
-Budget: 1.5h
+Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
+Budget: 3h
 - [ ] T50287 id = "T50287"
     order = 286
-    prerequisites = ["T50284", "dzackgarza/cas-dsl#33:T50319"]
+    prerequisites = ["T50285", "dzackgarza/cas-dsl#33:T50318", "dzackgarza/cas-dsl#33:T50319"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Orlik-Solomon and Orlik-Terao algebras (arrangement-algebras), part 2 of 2. Role: leaf. Items: `arrangement-algebras.invariant-subalgebra` (Sage: sage.algebras.orlik_solomon OrlikSolomonInvariantAlgebra …), `arrangement-algebras.derivations-and-freeness` (Macaulay2: der). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [arrangement-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/arrangement-algebras.md) names the domain and the method. Answer the requests of each item in `backends/sage_arrangement_algebras.py` and `backends/macaulay2_arrangement_algebras.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_arrangement_algebras.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/arrangement-algebras.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/arrangement-algebras.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Directed graphs (digraphs), part 2 of 3. Role: leaf. Items: `digraphs.transitive-closure` (Sage: sage.graphs.generic_graph GenericGraph.transitive_closure …), `digraphs.branchings` (Sage: sage.graphs.digraph DiGraph.out_branchings, in_branchings), `digraphs.feedback` (Sage: sage.graphs.digraph DiGraph.feedback_edge_set, sage.graphs.generic_graph …), `digraphs.tournaments` (Sage: sage.graphs.digraph DiGraph.is_tournament, sage.graphs.digraph_generators …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 288: T50288
-Paths: backends/*_cartan_types.py, leaves.json, audits/cartan-types.txt, tests/**
-Budget: 0.75h
+Paths: backends/*_digraphs.py, leaves.json, audits/digraphs.txt, tests/**
+Budget: 3h
 - [ ] T50288 id = "T50288"
     order = 287
-    prerequisites = ["T50284", "dzackgarza/cas-dsl#33:T50321"]
+    prerequisites = ["T50285", "dzackgarza/cas-dsl#33:T50319"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Cartan matrices (cartan-types). Role: leaf. Items: `cartan-types.subdiagram-and-components` (Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.subtype …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [cartan-types](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/cartan-types.md) names the domain and the method. Answer the requests of each item in `backends/sage_cartan_types.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_cartan_types.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/cartan-types.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/cartan-types.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Directed graphs (digraphs), part 3 of 3. Role: leaf. Items: `digraphs.families` (Sage: sage.graphs.digraph_generators DiGraphGenerators …), `digraphs.path-category` (Sage: sage.graphs.digraph DiGraph.path_semigroup, sage.combinat.graph_path …), `digraphs.eulerian-counts` (Sage: sage.graphs.generic_graph GenericGraph.eulerian_circuit), `digraphs.auslander-reiten` (Sage: sage.graphs.digraph DiGraph.auslander_reiten_quiver, flow_polytope). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [digraphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/digraphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_digraphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_digraphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/digraphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/digraphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 289: T50289
-Paths: backends/*_coxeter_systems.py, leaves.json, audits/coxeter-systems.txt, tests/**
-Budget: 0.75h
+Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
+Budget: 1.5h
 - [ ] T50289 id = "T50289"
     order = 288
-    prerequisites = ["T50284", "dzackgarza/cas-dsl#33:T50322"]
+    prerequisites = ["T50285", "dzackgarza/cas-dsl#33:T50320"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Coxeter systems (coxeter-systems). Role: leaf. Items: `coxeter-systems.irreducible-components` (Sage: sage.categories.complex_reflection_or_generalized_coxeter_groups …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [coxeter-systems](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/coxeter-systems.md) names the domain and the method. Answer the requests of each item in `backends/sage_coxeter_systems.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_coxeter_systems.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/coxeter-systems.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/coxeter-systems.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Graphs (graphs). Role: leaf. Items: `graphs.orientations` (Sage: sage.graphs.orientations orientations, acyclic_orientations …), `graphs.schnyder-woods` (Sage: sage.graphs.schnyder minimal_schnyder_wood). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_graphs.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.60: Incidence structures and block designs (1 of 2); Latin squares and quasigroup arrays (1 of 2)
-Deliverable: programs with claims for 17 obligations of `incidence-structures` and `latin-squares`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/incidence-structures.incidence-structure`; it asks the program for the example (the incidence matrix M satisfies row sums = point degrees) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.60: Matroids (1 of 2)
+Deliverable: programs with claims for 19 obligations of `matroids`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/matroids.matroid`; it asks the program for the example (all bases of a matroid have the same cardinality when one is finite) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 290: T50290
@@ -3779,68 +3779,68 @@ Budget: 0.25h
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
 ### Unit 291: T50291
-Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
 Budget: 3h
 - [ ] T50291 id = "T50291"
     order = 290
-    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50326"]
+    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50323"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Incidence structures and block designs (incidence-structures), part 1 of 4. Role: leaf. Items: `incidence-structures.incidence-structure` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure …), `incidence-structures.duality` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.dual, complement …), `incidence-structures.isomorphism` (Sage: sage.combinat.designs.incidence_structures …), `incidence-structures.packing-and-coloring` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.packing …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Matroids (matroids), part 1 of 5. Role: leaf. Items: `matroids.matroid` (Sage: sage.matroids.constructor Matroid, sage.matroids.matroid Matroid …), `matroids.independence` (Sage: sage.matroids.matroid Matroid.is_independent, is_dependent, is_basis …), `matroids.rank` (Sage: sage.matroids.matroid Matroid.rank, corank, full_rank, full_corank, connectivity), `matroids.circuits` (Sage: sage.matroids.matroid Matroid.circuit, circuits, is_circuit …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 292: T50292
-Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
 Budget: 3h
 - [ ] T50292 id = "T50292"
     order = 291
-    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50326", "dzackgarza/cas-dsl#33:T50327"]
+    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50323", "dzackgarza/cas-dsl#33:T50324"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Incidence structures and block designs (incidence-structures), part 2 of 4. Role: leaf. Items: `incidence-structures.t-designs` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.is_t_design …), `incidence-structures.balanced-designs` (Sage: sage.combinat.designs.bibd balanced_incomplete_block_design …), `incidence-structures.projective-planes` (Sage: sage.combinat.designs.block_design projective_plane …), `incidence-structures.group-divisible` (Sage: sage.combinat.designs.group_divisible_designs GroupDivisibleDesign …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Matroids (matroids), part 2 of 5. Role: leaf. Items: `matroids.closure-and-flats` (Sage: sage.matroids.matroid Matroid.closure, flats, hyperplanes, is_closed …), `matroids.duality` (Sage: sage.matroids.matroid Matroid.dual, cobasis, is_cobasis, is_coindependent …), `matroids.minors` (Sage: sage.matroids.matroid Matroid.delete, contract, minor, has_minor …), `matroids.sums-and-unions` (Sage: sage.matroids.matroid Matroid.direct_sum, union, partition …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 293: T50293
-Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
 Budget: 3h
 - [ ] T50293 id = "T50293"
     order = 292
-    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50327"]
+    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50324"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Incidence structures and block designs (incidence-structures), part 3 of 4. Role: leaf. Items: `incidence-structures.orthogonal-arrays` (Sage: sage.combinat.designs.orthogonal_arrays orthogonal_array …), `incidence-structures.covering` (Sage: sage.combinat.designs.covering_design CoveringDesign, schonheim …), `incidence-structures.difference-families` (Sage: sage.combinat.designs.difference_family difference_family …), `incidence-structures.generalized-quadrangles` (Sage: sage.combinat.designs.incidence_structures …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Matroids (matroids), part 3 of 5. Role: leaf. Items: `matroids.connectivity` (Sage: sage.matroids.matroid Matroid.components, is_connected, is_kconnected …), `matroids.loops-and-simplicity` (Sage: sage.matroids.matroid Matroid.loops, coloops, is_simple, is_cosimple …), `matroids.isomorphism` (Sage: sage.matroids.matroid Matroid.is_isomorphic, isomorphism, is_isomorphism …), `matroids.represented` (Sage: sage.matroids.linear_matroid LinearMatroid, sage.matroids.linear_matroid …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 294: T50294
-Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
-Budget: 0.75h
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
+Budget: 3h
 - [ ] T50294 id = "T50294"
     order = 293
-    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50328"]
+    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50325"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Incidence structures and block designs (incidence-structures), part 4 of 4. Role: leaf. Items: `incidence-structures.two-graphs` (Sage: sage.combinat.designs.twographs TwoGraph, is_twograph, taylor_twograph …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Matroids (matroids), part 4 of 5. Role: leaf. Items: `matroids.representability` (Sage: sage.matroids.matroid Matroid.is_binary, is_ternary, is_quaternary, is_regular …), `matroids.graphic` (Sage: sage.matroids.graphic_matroid GraphicMatroid, sage.matroids.graphic_matroid …), `matroids.transversal-and-gammoids` (Sage: sage.matroids.transversal_matroid TransversalMatroid …), `matroids.extensions` (Sage: sage.matroids.matroid Matroid.extension, extensions, coextension, coextensions …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 295: T50295
-Paths: backends/*_latin_squares.py, leaves.json, audits/latin-squares.txt, tests/**
-Budget: 3h
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
+Budget: 2.25h
 - [ ] T50295 id = "T50295"
     order = 294
-    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50329"]
+    prerequisites = ["T50290", "dzackgarza/cas-dsl#33:T50325", "dzackgarza/cas-dsl#33:T50326"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Latin squares and quasigroup arrays (latin-squares). Role: leaf. Items: `latin-squares.latin-square` (Sage: sage.combinat.matrices.latin LatinSquare, group_to_LatinSquare, back_circulant …), `latin-squares.conjugates` (Sage: sage.combinat.matrices.latin isotopism, next_conjugate, direct_product …), `latin-squares.orthogonality` (Sage: sage.combinat.designs.latin_squares mutually_orthogonal_latin_squares …), `latin-squares.bitrades` (Sage: sage.combinat.matrices.latin bitrade, is_bitrade, is_primary_bitrade, genus …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [latin-squares](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/latin-squares.md) names the domain and the method. Answer the requests of each item in `backends/sage_latin_squares.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_latin_squares.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/latin-squares.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/latin-squares.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Matroids (matroids), part 5 of 5. Role: leaf. Items: `matroids.weighted-basis` (Sage: sage.matroids.matroid Matroid.max_weight_independent, max_weight_coindependent …), `matroids.characteristic-polynomial` (Sage: sage.matroids.matroid Matroid.characteristic_polynomial, whitney_numbers …), `matroids.tutte-polynomial` (Sage: sage.matroids.matroid Matroid.tutte_polynomial). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.61: Exact cover problems and tilings; Games in normal and coalition form (1 of 2); Hadamard; and 3 more categories
-Deliverable: programs with claims for 18 obligations of `exact-covers`, `incidence-structures`, `latin-squares`, `finite-selections`, `games` and `hadamard-matrices`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/exact-covers.exact-cover`; it asks the program for the example ({{1,2},{3},{2,3}} on {1,2,3} has the unique solution {{1,2},{3}}) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.61: Matroids (2 of 2); Orlik-Solomon and Orlik-Terao algebras; Cartan matrices (3 of 3); and 2 more categories
+Deliverable: programs with claims for 12 obligations of `matroids`, `arrangement-algebras`, `cartan-types` and `coxeter-systems`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/matroids.chow-ring`; it asks the program for the example (for U_{3,3} the ranks are 1, 4, 1) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 296: T50296
@@ -3848,7 +3848,7 @@ Paths: contract.pin
 Budget: 0.25h
 - [ ] T50296 id = "T50296"
     order = 295
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50218"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50216"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3856,258 +3856,258 @@ Budget: 0.25h
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
 ### Unit 297: T50297
-Paths: backends/*_exact_covers.py, leaves.json, audits/exact-covers.txt, tests/**
+Paths: backends/*_matroids.py, leaves.json, audits/matroids.txt, tests/**
 Budget: 3h
 - [ ] T50297 id = "T50297"
     order = 296
+    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50329"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Matroids (matroids). Role: leaf. Items: `matroids.chow-ring` (Sage: sage.matroids.matroid Matroid.chow_ring, sage.matroids.chow_ring ChowRing …), `matroids.complexes-and-polytopes` (Sage: sage.matroids.matroid Matroid.broken_circuit_complex, bergman_complex …), `matroids.families` (Sage: sage.matroids.database_matroids Uniform, PG, AG, Wheel, Whirl, Fano, Vamos …), `matroids.zonotopal-algebras` (Sage: sage.matroids.linear_matroid LinearMatroid.central_zonotopal_algebra …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [matroids](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/matroids.md) names the domain and the method. Answer the requests of each item in `backends/sage_matroids.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_matroids.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/matroids.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/matroids.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 298: T50298
+Paths: backends/*_arrangement_algebras.py, leaves.json, audits/arrangement-algebras.txt, tests/**
+Budget: 3h
+- [ ] T50298 id = "T50298"
+    order = 297
+    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50330"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Orlik-Solomon and Orlik-Terao algebras (arrangement-algebras), part 1 of 2. Role: leaf. Items: `arrangement-algebras.orlik-solomon` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra, sage.algebras.orlik_solomon …), `arrangement-algebras.orlik-terao` (Sage: sage.algebras.orlik_terao OrlikTeraoAlgebra, sage.algebras.orlik_terao …), `arrangement-algebras.aomoto-complex` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra.aomoto_complex), `arrangement-algebras.boundary-and-reduced` (Sage: sage.algebras.orlik_solomon OrlikSolomonAlgebra). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [arrangement-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/arrangement-algebras.md) names the domain and the method. Answer the requests of each item in `backends/sage_arrangement_algebras.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_arrangement_algebras.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/arrangement-algebras.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/arrangement-algebras.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 299: T50299
+Paths: backends/*_arrangement_algebras.py, leaves.json, audits/arrangement-algebras.txt, tests/**
+Budget: 1.5h
+- [ ] T50299 id = "T50299"
+    order = 298
+    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50330"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Orlik-Solomon and Orlik-Terao algebras (arrangement-algebras), part 2 of 2. Role: leaf. Items: `arrangement-algebras.invariant-subalgebra` (Sage: sage.algebras.orlik_solomon OrlikSolomonInvariantAlgebra …), `arrangement-algebras.derivations-and-freeness` (Macaulay2: der). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [arrangement-algebras](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/arrangement-algebras.md) names the domain and the method. Answer the requests of each item in `backends/sage_arrangement_algebras.py` and `backends/macaulay2_arrangement_algebras.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_arrangement_algebras.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/arrangement-algebras.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/arrangement-algebras.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 300: T50300
+Paths: backends/*_cartan_types.py, leaves.json, audits/cartan-types.txt, tests/**
+Budget: 0.75h
+- [ ] T50300 id = "T50300"
+    order = 299
     prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50332"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Exact cover problems and tilings (exact-covers). Role: leaf. Items: `exact-covers.exact-cover` (Sage: sage.combinat.dlx DLXMatrix, OneExactCover, AllExactCovers …), `exact-covers.polyomino` (Sage: sage.combinat.tiling Polyomino, sage.combinat.tiling Polyomino.canonical …), `exact-covers.tilings` (Sage: sage.combinat.tiling TilingSolver, sage.combinat.tiling …), `exact-covers.puzzles` (Sage: sage.games.sudoku Sudoku, sudoku, sage.games.quantumino QuantuminoSolver …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [exact-covers](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/exact-covers.md) names the domain and the method. Answer the requests of each item in `backends/sage_exact_covers.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_exact_covers.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/exact-covers.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/exact-covers.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Cartan matrices (cartan-types). Role: leaf. Items: `cartan-types.subdiagram-and-components` (Sage: sage.combinat.root_system.cartan_matrix CartanMatrix.subtype …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [cartan-types](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/cartan-types.md) names the domain and the method. Answer the requests of each item in `backends/sage_cartan_types.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_cartan_types.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/cartan-types.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/cartan-types.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 298: T50298
-Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+### Unit 301: T50301
+Paths: backends/*_coxeter_systems.py, leaves.json, audits/coxeter-systems.txt, tests/**
 Budget: 0.75h
-- [ ] T50298 id = "T50298"
-    order = 297
+- [ ] T50301 id = "T50301"
+    order = 300
     prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50333"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Incidence structures and block designs (incidence-structures). Role: leaf. Items: `incidence-structures.resolvable` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.is_resolvable …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Coxeter systems (coxeter-systems). Role: leaf. Items: `coxeter-systems.irreducible-components` (Sage: sage.categories.complex_reflection_or_generalized_coxeter_groups …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [coxeter-systems](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/coxeter-systems.md) names the domain and the method. Answer the requests of each item in `backends/sage_coxeter_systems.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_coxeter_systems.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/coxeter-systems.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/coxeter-systems.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 299: T50299
-Paths: backends/*_latin_squares.py, leaves.json, audits/latin-squares.txt, tests/**
-Budget: 0.75h
-- [ ] T50299 id = "T50299"
-    order = 298
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50334"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Latin squares and quasigroup arrays (latin-squares). Role: leaf. Items: `latin-squares.completion` (Sage: sage.combinat.matrices.latin LatinSquare.is_completable …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [latin-squares](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/latin-squares.md) names the domain and the method. Answer the requests of each item in `backends/sage_latin_squares.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_latin_squares.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/latin-squares.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/latin-squares.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 300: T50300
-Paths: backends/*_finite_selections.py, leaves.json, audits/finite-selections.txt, tests/**
-Budget: 0.75h
-- [ ] T50300 id = "T50300"
-    order = 299
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50335"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Finite selections (finite-selections). Role: leaf. Items: `finite-selections.de-bruijn-sequences` (Sage: sage.combinat.debruijn_sequence debruijn_sequence, is_debruijn_sequence …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [finite-selections](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-selections.md) names the domain and the method. Answer the requests of each item in `backends/sage_finite_selections.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finite_selections.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/finite-selections.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/finite-selections.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 301: T50301
-Paths: backends/*_games.py, leaves.json, audits/games.txt, tests/**
-Budget: 3h
-- [ ] T50301 id = "T50301"
-    order = 300
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50336"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Games in normal and coalition form (games), part 1 of 2. Role: leaf. Items: `games.normal-form-game` (Sage: sage.game_theory.normal_form_game NormalFormGame …), `games.nash-equilibria` (Sage: sage.game_theory.normal_form_game NormalFormGame.obtain_nash), `games.cooperative` (Sage: sage.game_theory.cooperative_game CooperativeGame …), `games.stable-matchings` (Sage: sage.game_theory.matching_game MatchingGame, sage.game_theory.matching_game …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [games](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/games.md) names the domain and the method. Answer the requests of each item in `backends/sage_games.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_games.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/games.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/games.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 302: T50302
-Paths: backends/*_games.py, leaves.json, audits/games.txt, tests/**
-Budget: 0.75h
-- [ ] T50302 id = "T50302"
-    order = 301
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50336"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Games in normal and coalition form (games), part 2 of 2. Role: leaf. Items: `games.combinatorial-games` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [games](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/games.md) names the domain and the method. Answer the requests of each item in `backends/python_games.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_games.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/games.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/games.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 303: T50303
-Paths: backends/*_hadamard_matrices.py, leaves.json, audits/hadamard-matrices.txt, tests/**
-Budget: 3h
-- [ ] T50303 id = "T50303"
-    order = 302
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50337"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Hadamard (hadamard-matrices), part 1 of 2. Role: leaf. Items: `hadamard-matrices.hadamard` (Sage: sage.combinat.matrices.hadamard_matrix is_hadamard_matrix, normalise_hadamard), `hadamard-matrices.constructions` (Sage: sage.combinat.matrices.hadamard_matrix hadamard_matrix, hadamard_matrix_paleyI …), `hadamard-matrices.skew-and-regular` (Sage: sage.combinat.matrices.hadamard_matrix skew_hadamard_matrix …), `hadamard-matrices.conference-matrices` (Sage: sage.combinat.matrices.hadamard_matrix symmetric_conference_matrix …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hadamard-matrices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hadamard-matrices.md) names the domain and the method. Answer the requests of each item in `backends/sage_hadamard_matrices.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hadamard_matrices.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hadamard-matrices.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hadamard-matrices.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 304: T50304
-Paths: backends/*_hadamard_matrices.py, leaves.json, audits/hadamard-matrices.txt, tests/**
-Budget: 1.5h
-- [ ] T50304 id = "T50304"
-    order = 303
-    prerequisites = ["T50296", "dzackgarza/cas-dsl#33:T50337"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Hadamard (hadamard-matrices), part 2 of 2. Role: leaf. Items: `hadamard-matrices.designs` (Sage: sage.combinat.designs.block_design HadamardDesign, Hadamard3Design), `hadamard-matrices.weighing-matrices` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hadamard-matrices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hadamard-matrices.md) names the domain and the method. Answer the requests of each item in `backends/sage_hadamard_matrices.py` and `backends/python_hadamard_matrices.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hadamard_matrices.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hadamard-matrices.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hadamard-matrices.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.62: Regular and highest weight crystals (2 of 3); Crystals for affine types without highest weight (2 of 3); Hyperplane arrangements; and 1 more category
-Deliverable: programs with claims for 17 obligations of `highest-weight-crystals`, `affine-crystals`, `hyperplane-arrangements` and `complex-reflection-groups`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/highest-weight-crystals.highest-weight-elements`; it asks the program for the example (u_λ⊗b is highest weight iff ε_i(b) ≤ <α_i^∨,λ> for all i) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.62: Incidence structures and block designs (1 of 2); Latin squares and quasigroup arrays (1 of 2)
+Deliverable: programs with claims for 17 obligations of `incidence-structures` and `latin-squares`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/incidence-structures.incidence-structure`; it asks the program for the example (the incidence matrix M satisfies row sums = point degrees) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
-### Unit 305: T50305
+### Unit 302: T50302
 Paths: contract.pin
 Budget: 0.25h
-- [ ] T50305 id = "T50305"
-    order = 304
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50223"]
+- [ ] T50302 id = "T50302"
+    order = 301
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50220"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the contract revision to milestone v5.62. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.62. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
-### Unit 306: T50306
-Paths: backends/*_highest_weight_crystals.py, leaves.json, audits/highest-weight-crystals.txt, tests/**
-Budget: 1.5h
-- [ ] T50306 id = "T50306"
-    order = 305
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50340"]
+### Unit 303: T50303
+Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Budget: 3h
+- [ ] T50303 id = "T50303"
+    order = 302
+    prerequisites = ["T50302", "dzackgarza/cas-dsl#33:T50337"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Regular and highest weight crystals (highest-weight-crystals). Role: leaf. Items: `highest-weight-crystals.highest-weight-elements` (Sage: sage.categories.highest_weight_crystals …), `highest-weight-crystals.lusztig-involution` (Sage: sage.categories.classical_crystals …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [highest-weight-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/highest-weight-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_highest_weight_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_highest_weight_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/highest-weight-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/highest-weight-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Incidence structures and block designs (incidence-structures), part 1 of 4. Role: leaf. Items: `incidence-structures.incidence-structure` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure …), `incidence-structures.duality` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.dual, complement …), `incidence-structures.isomorphism` (Sage: sage.combinat.designs.incidence_structures …), `incidence-structures.packing-and-coloring` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.packing …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 304: T50304
+Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Budget: 3h
+- [ ] T50304 id = "T50304"
+    order = 303
+    prerequisites = ["T50302", "dzackgarza/cas-dsl#33:T50337", "dzackgarza/cas-dsl#33:T50338"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Incidence structures and block designs (incidence-structures), part 2 of 4. Role: leaf. Items: `incidence-structures.t-designs` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.is_t_design …), `incidence-structures.balanced-designs` (Sage: sage.combinat.designs.bibd balanced_incomplete_block_design …), `incidence-structures.projective-planes` (Sage: sage.combinat.designs.block_design projective_plane …), `incidence-structures.group-divisible` (Sage: sage.combinat.designs.group_divisible_designs GroupDivisibleDesign …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 305: T50305
+Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Budget: 3h
+- [ ] T50305 id = "T50305"
+    order = 304
+    prerequisites = ["T50302", "dzackgarza/cas-dsl#33:T50338"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Incidence structures and block designs (incidence-structures), part 3 of 4. Role: leaf. Items: `incidence-structures.orthogonal-arrays` (Sage: sage.combinat.designs.orthogonal_arrays orthogonal_array …), `incidence-structures.covering` (Sage: sage.combinat.designs.covering_design CoveringDesign, schonheim …), `incidence-structures.difference-families` (Sage: sage.combinat.designs.difference_family difference_family …), `incidence-structures.generalized-quadrangles` (Sage: sage.combinat.designs.incidence_structures …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 306: T50306
+Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Budget: 0.75h
+- [ ] T50306 id = "T50306"
+    order = 305
+    prerequisites = ["T50302", "dzackgarza/cas-dsl#33:T50339"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Incidence structures and block designs (incidence-structures), part 4 of 4. Role: leaf. Items: `incidence-structures.two-graphs` (Sage: sage.combinat.designs.twographs TwoGraph, is_twograph, taylor_twograph …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 307: T50307
-Paths: backends/*_affine_crystals.py, leaves.json, audits/affine-crystals.txt, tests/**
+Paths: backends/*_latin_squares.py, leaves.json, audits/latin-squares.txt, tests/**
 Budget: 3h
 - [ ] T50307 id = "T50307"
     order = 306
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50341"]
+    prerequisites = ["T50302", "dzackgarza/cas-dsl#33:T50340"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Crystals for affine types without highest weight (affine-crystals), part 1 of 2. Role: leaf. Items: `affine-crystals.classical-restriction` (Sage: sage.combinat.crystals.kirillov_reshetikhin KirillovReshetikhinGenericCrystal …), `affine-crystals.from-promotion` (Sage: sage.combinat.crystals.affine AffineCrystalFromClassicalAndPromotion …), `affine-crystals.kirillov-reshetikhin` (Sage: sage.combinat.crystals.kirillov_reshetikhin KirillovReshetikhinCrystal …), `affine-crystals.level-and-perfectness` (Sage: sage.categories.loop_crystals …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [affine-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/affine-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_affine_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_affine_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/affine-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/affine-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Latin squares and quasigroup arrays (latin-squares). Role: leaf. Items: `latin-squares.latin-square` (Sage: sage.combinat.matrices.latin LatinSquare, group_to_LatinSquare, back_circulant …), `latin-squares.conjugates` (Sage: sage.combinat.matrices.latin isotopism, next_conjugate, direct_product …), `latin-squares.orthogonality` (Sage: sage.combinat.designs.latin_squares mutually_orthogonal_latin_squares …), `latin-squares.bitrades` (Sage: sage.combinat.matrices.latin bitrade, is_bitrade, is_primary_bitrade, genus …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [latin-squares](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/latin-squares.md) names the domain and the method. Answer the requests of each item in `backends/sage_latin_squares.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_latin_squares.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/latin-squares.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/latin-squares.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 308: T50308
-Paths: backends/*_affine_crystals.py, leaves.json, audits/affine-crystals.txt, tests/**
-Budget: 3h
-- [ ] T50308 id = "T50308"
-    order = 307
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50341", "dzackgarza/cas-dsl#33:T50342"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Crystals for affine types without highest weight (affine-crystals), part 2 of 2. Role: leaf. Items: `affine-crystals.combinatorial-r-matrix` (Sage: sage.categories.loop_crystals KirillovReshetikhinCrystals.ParentMethods.R_matrix), `affine-crystals.energy-function` (Sage: sage.categories.loop_crystals LocalEnergyFunction …), `affine-crystals.projected-level-zero-paths` (Sage: sage.combinat.crystals.littelmann_path CrystalOfProjectedLevelZeroLSPaths), `affine-crystals.kyoto-path-model` (Sage: sage.combinat.crystals.kyoto_path_model KyotoPathModel). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [affine-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/affine-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_affine_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_affine_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/affine-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/affine-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 309: T50309
-Paths: backends/*_hyperplane_arrangements.py, leaves.json, audits/hyperplane-arrangements.txt, tests/**
-Budget: 3h
-- [ ] T50309 id = "T50309"
-    order = 308
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50343"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Hyperplane arrangements (hyperplane-arrangements), part 1 of 2. Role: leaf. Items: `hyperplane-arrangements.from-normals` (Sage: HyperplaneArrangementElement, HyperplaneArrangementElement.essentialization …), `hyperplane-arrangements.to-lattice` (Sage: HyperplaneArrangementElement.intersection_poset …), `hyperplane-arrangements.characteristic-polynomial` (Sage: HyperplaneArrangementElement.characteristic_polynomial …), `hyperplane-arrangements.regions` (Sage: HyperplaneArrangementElement.regions …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hyperplane-arrangements](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperplane-arrangements.md) names the domain and the method. Answer the requests of each item in `backends/sage_hyperplane_arrangements.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hyperplane_arrangements.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hyperplane-arrangements.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hyperplane-arrangements.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 310: T50310
-Paths: backends/*_hyperplane_arrangements.py, leaves.json, audits/hyperplane-arrangements.txt, tests/**
-Budget: 1.5h
-- [ ] T50310 id = "T50310"
-    order = 309
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50343"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Hyperplane arrangements (hyperplane-arrangements), part 2 of 2. Role: leaf. Items: `hyperplane-arrangements.restriction` (Sage: HyperplaneArrangementElement.restriction …), `hyperplane-arrangements.freeness` (Sage: HyperplaneArrangementElement.is_free …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hyperplane-arrangements](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hyperplane-arrangements.md) names the domain and the method. Answer the requests of each item in `backends/sage_hyperplane_arrangements.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hyperplane_arrangements.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hyperplane-arrangements.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hyperplane-arrangements.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 311: T50311
-Paths: backends/*_complex_reflection_groups.py, leaves.json, audits/complex-reflection-groups.txt, tests/**
-Budget: 0.75h
-- [ ] T50311 id = "T50311"
-    order = 310
-    prerequisites = ["T50305", "dzackgarza/cas-dsl#33:T50344"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Complex reflection groups (complex-reflection-groups). Role: leaf. Items: `complex-reflection-groups.parabolic-subgroups` (Sage: sage.combinat.root_system.reflection_group_real RealReflectionGroup). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [complex-reflection-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/complex-reflection-groups.md) names the domain and the method. Answer the requests of each item in `backends/sage_complex_reflection_groups.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_complex_reflection_groups.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/complex-reflection-groups.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/complex-reflection-groups.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.63: Linear codes with Hamming metric (1 of 2)
-Deliverable: programs with claims for 15 obligations of `linear-codes`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/linear-codes.linear-code`; it asks the program for the example (a k-dimensional code over F_q has q^k words) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.63: Exact cover problems and tilings; Games in normal and coalition form (1 of 2); Hadamard; and 3 more categories
+Deliverable: programs with claims for 18 obligations of `exact-covers`, `incidence-structures`, `latin-squares`, `finite-selections`, `games` and `hadamard-matrices`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/exact-covers.exact-cover`; it asks the program for the example ({{1,2},{3},{2,3}} on {1,2,3} has the unique solution {{1,2},{3}}) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
-### Unit 312: T50312
+### Unit 308: T50308
 Paths: contract.pin
 Budget: 0.25h
-- [ ] T50312 id = "T50312"
-    order = 311
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50226"]
+- [ ] T50308 id = "T50308"
+    order = 307
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50227"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the contract revision to milestone v5.63. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.63. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
+### Unit 309: T50309
+Paths: backends/*_exact_covers.py, leaves.json, audits/exact-covers.txt, tests/**
+Budget: 3h
+- [ ] T50309 id = "T50309"
+    order = 308
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50343"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Exact cover problems and tilings (exact-covers). Role: leaf. Items: `exact-covers.exact-cover` (Sage: sage.combinat.dlx DLXMatrix, OneExactCover, AllExactCovers …), `exact-covers.polyomino` (Sage: sage.combinat.tiling Polyomino, sage.combinat.tiling Polyomino.canonical …), `exact-covers.tilings` (Sage: sage.combinat.tiling TilingSolver, sage.combinat.tiling …), `exact-covers.puzzles` (Sage: sage.games.sudoku Sudoku, sudoku, sage.games.quantumino QuantuminoSolver …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [exact-covers](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/exact-covers.md) names the domain and the method. Answer the requests of each item in `backends/sage_exact_covers.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_exact_covers.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/exact-covers.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/exact-covers.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 310: T50310
+Paths: backends/*_incidence_structures.py, leaves.json, audits/incidence-structures.txt, tests/**
+Budget: 0.75h
+- [ ] T50310 id = "T50310"
+    order = 309
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50344"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Incidence structures and block designs (incidence-structures). Role: leaf. Items: `incidence-structures.resolvable` (Sage: sage.combinat.designs.incidence_structures IncidenceStructure.is_resolvable …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [incidence-structures](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/incidence-structures.md) names the domain and the method. Answer the requests of each item in `backends/sage_incidence_structures.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_incidence_structures.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/incidence-structures.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/incidence-structures.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 311: T50311
+Paths: backends/*_latin_squares.py, leaves.json, audits/latin-squares.txt, tests/**
+Budget: 0.75h
+- [ ] T50311 id = "T50311"
+    order = 310
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50345"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Latin squares and quasigroup arrays (latin-squares). Role: leaf. Items: `latin-squares.completion` (Sage: sage.combinat.matrices.latin LatinSquare.is_completable …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [latin-squares](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/latin-squares.md) names the domain and the method. Answer the requests of each item in `backends/sage_latin_squares.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_latin_squares.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/latin-squares.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/latin-squares.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 312: T50312
+Paths: backends/*_finite_selections.py, leaves.json, audits/finite-selections.txt, tests/**
+Budget: 0.75h
+- [ ] T50312 id = "T50312"
+    order = 311
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50346"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Finite selections (finite-selections). Role: leaf. Items: `finite-selections.de-bruijn-sequences` (Sage: sage.combinat.debruijn_sequence debruijn_sequence, is_debruijn_sequence …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [finite-selections](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-selections.md) names the domain and the method. Answer the requests of each item in `backends/sage_finite_selections.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finite_selections.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/finite-selections.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/finite-selections.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
 ### Unit 313: T50313
-Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
+Paths: backends/*_games.py, leaves.json, audits/games.txt, tests/**
 Budget: 3h
 - [ ] T50313 id = "T50313"
     order = 312
-    prerequisites = ["T50312", "dzackgarza/cas-dsl#33:T50347"]
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50347"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Linear codes with Hamming metric (linear-codes), part 1 of 4. Role: leaf. Items: `linear-codes.linear-code` (Sage: sage.coding.linear_code LinearCode, sage.coding.code_constructions …), `linear-codes.encoder` (Sage: sage.coding.encoder Encoder, sage.coding.encoder Encoder.encode, unencode …), `linear-codes.hamming-metric` (Sage: sage.coding.linear_code AbstractLinearCode.minimum_distance, relative_distance …), `linear-codes.duality` (Sage: sage.coding.linear_code_no_metric AbstractLinearCodeNoMetric.dual_code …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Games in normal and coalition form (games), part 1 of 2. Role: leaf. Items: `games.normal-form-game` (Sage: sage.game_theory.normal_form_game NormalFormGame …), `games.nash-equilibria` (Sage: sage.game_theory.normal_form_game NormalFormGame.obtain_nash), `games.cooperative` (Sage: sage.game_theory.cooperative_game CooperativeGame …), `games.stable-matchings` (Sage: sage.game_theory.matching_game MatchingGame, sage.game_theory.matching_game …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [games](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/games.md) names the domain and the method. Answer the requests of each item in `backends/sage_games.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_games.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/games.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/games.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 314: T50314
-Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
-Budget: 3h
+Paths: backends/*_games.py, leaves.json, audits/games.txt, tests/**
+Budget: 0.75h
 - [ ] T50314 id = "T50314"
     order = 313
-    prerequisites = ["T50312", "dzackgarza/cas-dsl#33:T50347", "dzackgarza/cas-dsl#33:T50348"]
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50347"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Linear codes with Hamming metric (linear-codes), part 2 of 4. Role: leaf. Items: `linear-codes.weight-enumerator` (Sage: sage.coding.linear_code AbstractLinearCode.weight_enumerator …), `linear-codes.equivalence` (Sage: sage.coding.linear_code AbstractLinearCode.canonical_representative …), `linear-codes.operations` (Sage: sage.coding.punctured_code PuncturedCode, sage.coding.extended_code …), `linear-codes.bounds` (Sage: sage.coding.code_bounds codesize_upper_bound, dimension_upper_bound …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Games in normal and coalition form (games), part 2 of 2. Role: leaf. Items: `games.combinatorial-games` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [games](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/games.md) names the domain and the method. Answer the requests of each item in `backends/python_games.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_games.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/games.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/games.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 315: T50315
-Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
+Paths: backends/*_hadamard_matrices.py, leaves.json, audits/hadamard-matrices.txt, tests/**
 Budget: 3h
 - [ ] T50315 id = "T50315"
     order = 314
-    prerequisites = ["T50312", "dzackgarza/cas-dsl#33:T50348"]
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50348"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Linear codes with Hamming metric (linear-codes), part 3 of 4. Role: leaf. Items: `linear-codes.classical-families` (Sage: sage.coding.hamming_code HammingCode, sage.coding.golay_code GolayCode …), `linear-codes.reed-solomon` (Sage: sage.coding.grs_code GeneralizedReedSolomonCode, ReedSolomonCode …), `linear-codes.cyclic-codes` (Sage: sage.coding.cyclic_code CyclicCode, bch_bound, find_generator_polynomial …), `linear-codes.algebraic-geometry-codes` (Sage: sage.coding.ag_code EvaluationAGCode, DifferentialAGCode, CartierCode …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Hadamard (hadamard-matrices), part 1 of 2. Role: leaf. Items: `hadamard-matrices.hadamard` (Sage: sage.combinat.matrices.hadamard_matrix is_hadamard_matrix, normalise_hadamard), `hadamard-matrices.constructions` (Sage: sage.combinat.matrices.hadamard_matrix hadamard_matrix, hadamard_matrix_paleyI …), `hadamard-matrices.skew-and-regular` (Sage: sage.combinat.matrices.hadamard_matrix skew_hadamard_matrix …), `hadamard-matrices.conference-matrices` (Sage: sage.combinat.matrices.hadamard_matrix symmetric_conference_matrix …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hadamard-matrices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hadamard-matrices.md) names the domain and the method. Answer the requests of each item in `backends/sage_hadamard_matrices.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hadamard_matrices.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hadamard-matrices.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hadamard-matrices.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 316: T50316
-Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
-Budget: 2.25h
+Paths: backends/*_hadamard_matrices.py, leaves.json, audits/hadamard-matrices.txt, tests/**
+Budget: 1.5h
 - [ ] T50316 id = "T50316"
     order = 315
-    prerequisites = ["T50312", "dzackgarza/cas-dsl#33:T50349"]
+    prerequisites = ["T50308", "dzackgarza/cas-dsl#33:T50348"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Linear codes with Hamming metric (linear-codes), part 4 of 4. Role: leaf. Items: `linear-codes.decoding` (Sage: sage.coding.decoder Decoder, sage.coding.decoder Decoder.decode_to_code …), `linear-codes.source-coding` (Sage: sage.coding.source_coding.huffman Huffman, frequency_table …), `linear-codes.binary-codes-as-lattices` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py` and `backends/python_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Hadamard (hadamard-matrices), part 2 of 2. Role: leaf. Items: `hadamard-matrices.designs` (Sage: sage.combinat.designs.block_design HadamardDesign, Hadamard3Design), `hadamard-matrices.weighing-matrices` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [hadamard-matrices](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/hadamard-matrices.md) names the domain and the method. Answer the requests of each item in `backends/sage_hadamard_matrices.py` and `backends/python_hadamard_matrices.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_hadamard_matrices.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/hadamard-matrices.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/hadamard-matrices.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.64: Weighted graphs and flow networks; Propositional logic; Satisfiability problems
-Deliverable: programs with claims for 12 obligations of `networks`, `propositional-logic` and `sat-problems`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/networks.weighted-graph`; it asks the program for the example (weights identically one recover the graph metric) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.64: Regular and highest weight crystals (2 of 3); Crystals for affine types without highest weight (2 of 3)
+Deliverable: programs with claims for 10 obligations of `highest-weight-crystals` and `affine-crystals`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/highest-weight-crystals.highest-weight-elements`; it asks the program for the example (u_λ⊗b is highest weight iff ε_i(b) ≤ <α_i^∨,λ> for all i) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 317: T50317
@@ -4123,152 +4123,116 @@ Budget: 0.25h
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
 ### Unit 318: T50318
-Paths: backends/*_networks.py, leaves.json, audits/networks.txt, tests/**
-Budget: 3h
+Paths: backends/*_highest_weight_crystals.py, leaves.json, audits/highest-weight-crystals.txt, tests/**
+Budget: 1.5h
 - [ ] T50318 id = "T50318"
     order = 317
-    prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50352"]
+    prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50351"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Weighted graphs and flow networks (networks), part 1 of 2. Role: leaf. Items: `networks.weighted-graph` (Sage: sage.graphs.generic_graph GenericGraph.weighted, weighted_adjacency_matrix …), `networks.shortest-paths` (Sage: sage.graphs.generic_graph GenericGraph.shortest_path, shortest_paths …), `networks.minimum-spanning-tree` (Sage: sage.graphs.generic_graph GenericGraph.min_spanning_tree …), `networks.maximum-flow` (Sage: sage.graphs.generic_graph GenericGraph.flow, edge_cut, multicommodity_flow …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [networks](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/networks.md) names the domain and the method. Answer the requests of each item in `backends/sage_networks.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_networks.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/networks.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/networks.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Regular and highest weight crystals (highest-weight-crystals). Role: leaf. Items: `highest-weight-crystals.highest-weight-elements` (Sage: sage.categories.highest_weight_crystals …), `highest-weight-crystals.lusztig-involution` (Sage: sage.categories.classical_crystals …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [highest-weight-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/highest-weight-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_highest_weight_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_highest_weight_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/highest-weight-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/highest-weight-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 319: T50319
-Paths: backends/*_networks.py, leaves.json, audits/networks.txt, tests/**
-Budget: 1.5h
+Paths: backends/*_affine_crystals.py, leaves.json, audits/affine-crystals.txt, tests/**
+Budget: 3h
 - [ ] T50319 id = "T50319"
     order = 318
     prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50352"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Weighted graphs and flow networks (networks), part 2 of 2. Role: leaf. Items: `networks.group-flows` (Sage: sage.graphs.generic_graph GenericGraph.nowhere_zero_flow), `networks.steiner-tree` (Sage: sage.graphs.generic_graph GenericGraph.steiner_tree, traveling_salesman_problem). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [networks](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/networks.md) names the domain and the method. Answer the requests of each item in `backends/sage_networks.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_networks.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/networks.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/networks.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Crystals for affine types without highest weight (affine-crystals), part 1 of 2. Role: leaf. Items: `affine-crystals.classical-restriction` (Sage: sage.combinat.crystals.kirillov_reshetikhin KirillovReshetikhinGenericCrystal …), `affine-crystals.from-promotion` (Sage: sage.combinat.crystals.affine AffineCrystalFromClassicalAndPromotion …), `affine-crystals.kirillov-reshetikhin` (Sage: sage.combinat.crystals.kirillov_reshetikhin KirillovReshetikhinCrystal …), `affine-crystals.level-and-perfectness` (Sage: sage.categories.loop_crystals …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [affine-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/affine-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_affine_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_affine_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/affine-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/affine-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 320: T50320
-Paths: backends/*_propositional_logic.py, leaves.json, audits/propositional-logic.txt, tests/**
+Paths: backends/*_affine_crystals.py, leaves.json, audits/affine-crystals.txt, tests/**
 Budget: 3h
 - [ ] T50320 id = "T50320"
     order = 319
-    prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50353"]
+    prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50352", "dzackgarza/cas-dsl#33:T50353"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Propositional logic (propositional-logic). Role: leaf. Items: `propositional-logic.formula` (Sage: sage.logic.propcalc formula, sage.logic.boolformula BooleanFormula …), `propositional-logic.semantics` (Sage: sage.logic.booleval eval_formula, eval_f, sage.logic.boolformula …), `propositional-logic.normal-forms` (Sage: sage.logic.boolformula BooleanFormula.convert_cnf, convert_cnf_table …), `propositional-logic.consequence` (Sage: sage.logic.boolformula BooleanFormula.is_satisfiable, is_tautology …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [propositional-logic](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/propositional-logic.md) names the domain and the method. Answer the requests of each item in `backends/sage_propositional_logic.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_propositional_logic.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/propositional-logic.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/propositional-logic.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Crystals for affine types without highest weight (affine-crystals), part 2 of 2. Role: leaf. Items: `affine-crystals.combinatorial-r-matrix` (Sage: sage.categories.loop_crystals KirillovReshetikhinCrystals.ParentMethods.R_matrix), `affine-crystals.energy-function` (Sage: sage.categories.loop_crystals LocalEnergyFunction …), `affine-crystals.projected-level-zero-paths` (Sage: sage.combinat.crystals.littelmann_path CrystalOfProjectedLevelZeroLSPaths), `affine-crystals.kyoto-path-model` (Sage: sage.combinat.crystals.kyoto_path_model KyotoPathModel). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [affine-crystals](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/affine-crystals.md) names the domain and the method. Answer the requests of each item in `backends/sage_affine_crystals.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_affine_crystals.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/affine-crystals.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/affine-crystals.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 321: T50321
-Paths: backends/*_sat_problems.py, leaves.json, audits/sat-problems.txt, tests/**
-Budget: 1.5h
-- [ ] T50321 id = "T50321"
-    order = 320
-    prerequisites = ["T50317", "dzackgarza/cas-dsl#33:T50354"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Satisfiability problems (sat-problems). Role: leaf. Items: `sat-problems.satisfiability` (Sage: sage.sat.solvers.satsolver SAT, SatSolver, sage.sat.solvers.satsolver …), `sat-problems.polynomial-encoding` (Sage: sage.sat.converters.polybori CNFEncoder, sage.sat.converters.polybori …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [sat-problems](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/sat-problems.md) names the domain and the method. Answer the requests of each item in `backends/sage_sat_problems.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_sat_problems.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/sat-problems.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/sat-problems.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.65: Boolean and vectorial Boolean functions; Encryption maps and commuting actions (1 of 3); Ribbon graphs; and 1 more category
-Deliverable: programs with claims for 17 obligations of `boolean-functions`, `cryptographic-actions`, `rank-metric-codes` and `ribbon-graphs`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/boolean-functions.function`; it asks the program for the example (there are 2^{2^n} Boolean functions in n variables) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.65: Linear codes with Hamming metric (1 of 2)
+Deliverable: programs with claims for 15 obligations of `linear-codes`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/linear-codes.linear-code`; it asks the program for the example (a k-dimensional code over F_q has q^k words) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
-### Unit 322: T50322
+### Unit 321: T50321
 Paths: contract.pin
 Budget: 0.25h
-- [ ] T50322 id = "T50322"
-    order = 321
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50235"]
+- [ ] T50321 id = "T50321"
+    order = 320
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50233"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Set the contract revision to milestone v5.65. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.65. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
+### Unit 322: T50322
+Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
+Budget: 3h
+- [ ] T50322 id = "T50322"
+    order = 321
+    prerequisites = ["T50321", "dzackgarza/cas-dsl#33:T50356"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Linear codes with Hamming metric (linear-codes), part 1 of 4. Role: leaf. Items: `linear-codes.linear-code` (Sage: sage.coding.linear_code LinearCode, sage.coding.code_constructions …), `linear-codes.encoder` (Sage: sage.coding.encoder Encoder, sage.coding.encoder Encoder.encode, unencode …), `linear-codes.hamming-metric` (Sage: sage.coding.linear_code AbstractLinearCode.minimum_distance, relative_distance …), `linear-codes.duality` (Sage: sage.coding.linear_code_no_metric AbstractLinearCodeNoMetric.dual_code …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
 ### Unit 323: T50323
-Paths: backends/*_boolean_functions.py, leaves.json, audits/boolean-functions.txt, tests/**
+Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
 Budget: 3h
 - [ ] T50323 id = "T50323"
     order = 322
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50357"]
+    prerequisites = ["T50321", "dzackgarza/cas-dsl#33:T50356", "dzackgarza/cas-dsl#33:T50357"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Boolean and vectorial Boolean functions (boolean-functions), part 1 of 2. Role: leaf. Items: `boolean-functions.function` (Sage: sage.crypto.boolean_function BooleanFunction, sage.crypto.sbox SBox …), `boolean-functions.algebraic-degree` (Sage: sage.crypto.boolean_function BooleanFunction.algebraic_degree …), `boolean-functions.walsh-spectrum` (Sage: sage.crypto.boolean_function BooleanFunction.walsh_hadamard_transform …), `boolean-functions.differential-properties` (Sage: sage.crypto.boolean_function BooleanFunction.derivative, autocorrelation …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [boolean-functions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/boolean-functions.md) names the domain and the method. Answer the requests of each item in `backends/sage_boolean_functions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_boolean_functions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/boolean-functions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/boolean-functions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Linear codes with Hamming metric (linear-codes), part 2 of 4. Role: leaf. Items: `linear-codes.weight-enumerator` (Sage: sage.coding.linear_code AbstractLinearCode.weight_enumerator …), `linear-codes.equivalence` (Sage: sage.coding.linear_code AbstractLinearCode.canonical_representative …), `linear-codes.operations` (Sage: sage.coding.punctured_code PuncturedCode, sage.coding.extended_code …), `linear-codes.bounds` (Sage: sage.coding.code_bounds codesize_upper_bound, dimension_upper_bound …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 324: T50324
-Paths: backends/*_boolean_functions.py, leaves.json, audits/boolean-functions.txt, tests/**
-Budget: 1.5h
+Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
+Budget: 3h
 - [ ] T50324 id = "T50324"
     order = 323
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50357"]
+    prerequisites = ["T50321", "dzackgarza/cas-dsl#33:T50357"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Boolean and vectorial Boolean functions (boolean-functions), part 2 of 2. Role: leaf. Items: `boolean-functions.power-and-named-functions` (Sage: sage.crypto.sboxes monomial_function, gold, kasami, welch, niho, inversion …), `boolean-functions.implicit-equations` (Sage: sage.crypto.sbox SBox.polynomials, cnf, solutions, ring). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [boolean-functions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/boolean-functions.md) names the domain and the method. Answer the requests of each item in `backends/sage_boolean_functions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_boolean_functions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/boolean-functions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/boolean-functions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Linear codes with Hamming metric (linear-codes), part 3 of 4. Role: leaf. Items: `linear-codes.classical-families` (Sage: sage.coding.hamming_code HammingCode, sage.coding.golay_code GolayCode …), `linear-codes.reed-solomon` (Sage: sage.coding.grs_code GeneralizedReedSolomonCode, ReedSolomonCode …), `linear-codes.cyclic-codes` (Sage: sage.coding.cyclic_code CyclicCode, bch_bound, find_generator_polynomial …), `linear-codes.algebraic-geometry-codes` (Sage: sage.coding.ag_code EvaluationAGCode, DifferentialAGCode, CartierCode …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 325: T50325
-Paths: backends/*_cryptographic_actions.py, leaves.json, audits/cryptographic-actions.txt, tests/**
+Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/**
 Budget: 2.25h
 - [ ] T50325 id = "T50325"
     order = 324
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50358"]
+    prerequisites = ["T50321", "dzackgarza/cas-dsl#33:T50358"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Encryption maps and commuting actions (cryptographic-actions). Role: leaf. Items: `cryptographic-actions.keyed-permutation` (Sage: sage.crypto.classical ShiftCryptosystem, AffineCryptosystem …), `cryptographic-actions.iterated-round-maps` (Sage: sage.crypto.block_cipher.present PRESENT, sage.crypto.block_cipher.des DES …), `cryptographic-actions.residuosity` (Sage: sage.crypto.stream blum_blum_shub, sage.crypto.public_key.blum_goldwasser …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [cryptographic-actions](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/cryptographic-actions.md) names the domain and the method. Answer the requests of each item in `backends/sage_cryptographic_actions.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_cryptographic_actions.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/cryptographic-actions.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/cryptographic-actions.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+    description = "Implement Linear codes with Hamming metric (linear-codes), part 4 of 4. Role: leaf. Items: `linear-codes.decoding` (Sage: sage.coding.decoder Decoder, sage.coding.decoder Decoder.decode_to_code …), `linear-codes.source-coding` (Sage: sage.coding.source_coding.huffman Huffman, frequency_table …), `linear-codes.binary-codes-as-lattices` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [linear-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/linear-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_linear_codes.py` and `backends/python_linear_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_linear_codes.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/linear-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/linear-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 326: T50326
-Paths: backends/*_rank_metric_codes.py, leaves.json, audits/rank-metric-codes.txt, tests/**
-Budget: 1.5h
-- [ ] T50326 id = "T50326"
-    order = 325
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50359"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Rank metric codes (rank-metric-codes). Role: leaf. Items: `rank-metric-codes.rank-metric` (Sage: sage.coding.linear_rank_metric LinearRankMetricCode, rank_weight …), `rank-metric-codes.gabidulin` (Sage: sage.coding.gabidulin_code GabidulinCode, GabidulinGaoDecoder …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [rank-metric-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/rank-metric-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_rank_metric_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_rank_metric_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/rank-metric-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/rank-metric-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 327: T50327
-Paths: backends/*_ribbon_graphs.py, leaves.json, audits/ribbon-graphs.txt, tests/**
-Budget: 3h
-- [ ] T50327 id = "T50327"
-    order = 326
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50360"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Ribbon graphs (ribbon-graphs), part 1 of 2. Role: leaf. Items: `ribbon-graphs.ribbon-graph` (Sage: RibbonGraph, RibbonGraph.mu, RibbonGraph.reduced), `ribbon-graphs.to-graphs` (own algorithm), `ribbon-graphs.surface` (Sage: RibbonGraph.genus, RibbonGraph.number_boundaries, RibbonGraph.homology_basis), `ribbon-graphs.contract-extrude` (Sage: RibbonGraph.contract_edge, RibbonGraph.extrude_edge, RibbonGraph.normalize …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [ribbon-graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ribbon-graphs.md) names the domain and the method. Answer the requests of each item in `backends/sage_ribbon_graphs.py` and `backends/python_ribbon_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_ribbon_graphs.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/ribbon-graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/ribbon-graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-### Unit 328: T50328
-Paths: backends/*_ribbon_graphs.py, leaves.json, audits/ribbon-graphs.txt, tests/**
-Budget: 1.5h
-- [ ] T50328 id = "T50328"
-    order = 327
-    prerequisites = ["T50322", "dzackgarza/cas-dsl#33:T50360"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Ribbon graphs (ribbon-graphs), part 2 of 2. Role: leaf. Items: `ribbon-graphs.duality` (own algorithm), `ribbon-graphs.standard` (Sage: sage.geometry.ribbon_graph make_ribbon). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [ribbon-graphs](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/ribbon-graphs.md) names the domain and the method. Answer the requests of each item in `backends/python_ribbon_graphs.py` and `backends/sage_ribbon_graphs.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_ribbon_graphs.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/ribbon-graphs.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/ribbon-graphs.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v5.66: Rigged configurations (2 of 2); Abelian sandpiles and chip firing
-Deliverable: programs with claims for 8 obligations of `rigged-configurations` and `sandpiles`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/rigged-configurations.charge-cocharge`; it asks the program for the example (cocharge of the empty configuration is 0) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+## Milestone v5.66: Weighted graphs and flow networks; Rigged configurations (2 of 2); Abelian sandpiles and chip firing; and 1 more category
+Deliverable: programs with claims for 16 obligations of `networks`, `rank-metric-codes`, `rigged-configurations` and `sandpiles`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/networks.weighted-graph`; it asks the program for the example (weights identically one recover the graph metric) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
-### Unit 329: T50329
+### Unit 326: T50326
 Paths: contract.pin
 Budget: 0.25h
-- [ ] T50329 id = "T50329"
-    order = 328
+- [ ] T50326 id = "T50326"
+    order = 325
     prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#23:T50238"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -4276,12 +4240,48 @@ Budget: 0.25h
     description = "Set the contract revision to milestone v5.66. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 009 v5.66. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
+### Unit 327: T50327
+Paths: backends/*_networks.py, leaves.json, audits/networks.txt, tests/**
+Budget: 3h
+- [ ] T50327 id = "T50327"
+    order = 326
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50361"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Weighted graphs and flow networks (networks), part 1 of 2. Role: leaf. Items: `networks.weighted-graph` (Sage: sage.graphs.generic_graph GenericGraph.weighted, weighted_adjacency_matrix …), `networks.shortest-paths` (Sage: sage.graphs.generic_graph GenericGraph.shortest_path, shortest_paths …), `networks.minimum-spanning-tree` (Sage: sage.graphs.generic_graph GenericGraph.min_spanning_tree …), `networks.maximum-flow` (Sage: sage.graphs.generic_graph GenericGraph.flow, edge_cut, multicommodity_flow …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [networks](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/networks.md) names the domain and the method. Answer the requests of each item in `backends/sage_networks.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_networks.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/networks.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/networks.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 328: T50328
+Paths: backends/*_networks.py, leaves.json, audits/networks.txt, tests/**
+Budget: 1.5h
+- [ ] T50328 id = "T50328"
+    order = 327
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50361"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Weighted graphs and flow networks (networks), part 2 of 2. Role: leaf. Items: `networks.group-flows` (Sage: sage.graphs.generic_graph GenericGraph.nowhere_zero_flow), `networks.steiner-tree` (Sage: sage.graphs.generic_graph GenericGraph.steiner_tree, traveling_salesman_problem). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [networks](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/networks.md) names the domain and the method. Answer the requests of each item in `backends/sage_networks.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_networks.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/networks.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/networks.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 329: T50329
+Paths: backends/*_rank_metric_codes.py, leaves.json, audits/rank-metric-codes.txt, tests/**
+Budget: 1.5h
+- [ ] T50329 id = "T50329"
+    order = 328
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50362"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Rank metric codes (rank-metric-codes). Role: leaf. Items: `rank-metric-codes.rank-metric` (Sage: sage.coding.linear_rank_metric LinearRankMetricCode, rank_weight …), `rank-metric-codes.gabidulin` (Sage: sage.coding.gabidulin_code GabidulinCode, GabidulinGaoDecoder …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [rank-metric-codes](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/rank-metric-codes.md) names the domain and the method. Answer the requests of each item in `backends/sage_rank_metric_codes.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_rank_metric_codes.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/rank-metric-codes.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/rank-metric-codes.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
 ### Unit 330: T50330
 Paths: backends/*_rigged_configurations.py, leaves.json, audits/rigged-configurations.txt, tests/**
 Budget: 2.25h
 - [ ] T50330 id = "T50330"
     order = 329
-    prerequisites = ["T50329", "dzackgarza/cas-dsl#33:T50363"]
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50363"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4293,7 +4293,7 @@ Paths: backends/*_sandpiles.py, leaves.json, audits/sandpiles.txt, tests/**
 Budget: 3h
 - [ ] T50331 id = "T50331"
     order = 330
-    prerequisites = ["T50329", "dzackgarza/cas-dsl#33:T50364"]
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50364"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4305,7 +4305,7 @@ Paths: backends/*_sandpiles.py, leaves.json, audits/sandpiles.txt, tests/**
 Budget: 0.75h
 - [ ] T50332 id = "T50332"
     order = 331
-    prerequisites = ["T50329", "dzackgarza/cas-dsl#33:T50364"]
+    prerequisites = ["T50326", "dzackgarza/cas-dsl#33:T50364"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5383,7 +5383,7 @@ Budget: 0.75h
     description = "Implement Weyl groups of root data (weyl-groups). Role: leaf. Items: `weyl-groups.stanley-symmetric-function` (Sage: sage.categories.weyl_groups …). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [weyl-groups](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/weyl-groups.md) names the domain and the method. Answer the requests of each item in `backends/sage_weyl_groups.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_weyl_groups.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/weyl-groups.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/weyl-groups.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v5.82: Commutative monoids (5 of 5); Convex polyhedra over ordered fields (2 of 2); Point configurations (1 of 2)
+## Milestone v5.82: Commutative monoids (5 of 5); Convex polyhedra over ordered fields (2 of 2); Graphs (4 of 5); and 1 more category
 Deliverable: programs with claims for 15 obligations of `021-commutative-monoids`, `convex-polyhedra` and `point-configurations`, and the audit that shows which regions are covered and which are open
 Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/021.affine-monoid`; it asks the program for the example (⟨(2,0),(1,1),(0,2)⟩ is normal in its own group) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
@@ -5453,7 +5453,7 @@ Paths: backends/*_point_configurations.py, leaves.json, audits/point-configurati
 Budget: 1.5h
 - [ ] T50421 id = "T50421"
     order = 420
-    prerequisites = ["T50416", "dzackgarza/cas-dsl#33:T50451"]
+    prerequisites = ["T50416", "dzackgarza/cas-dsl#33:T50452"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5482,7 +5482,7 @@ Paths: backends/*_rational_cones.py, leaves.json, audits/rational-cones.txt, tes
 Budget: 3h
 - [ ] T50423 id = "T50423"
     order = 422
-    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50454"]
+    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50455"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5494,7 +5494,7 @@ Paths: backends/*_rational_cones.py, leaves.json, audits/rational-cones.txt, tes
 Budget: 1.5h
 - [ ] T50424 id = "T50424"
     order = 423
-    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50454"]
+    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50455"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5506,7 +5506,7 @@ Paths: backends/*_lattice_polytopes.py, leaves.json, audits/lattice-polytopes.tx
 Budget: 3h
 - [ ] T50425 id = "T50425"
     order = 424
-    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50455"]
+    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50456"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5518,7 +5518,7 @@ Paths: backends/*_lattice_polytopes.py, leaves.json, audits/lattice-polytopes.tx
 Budget: 2.25h
 - [ ] T50426 id = "T50426"
     order = 425
-    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50455", "dzackgarza/cas-dsl#33:T50456"]
+    prerequisites = ["T50422", "dzackgarza/cas-dsl#33:T50456", "dzackgarza/cas-dsl#33:T50457"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5547,7 +5547,7 @@ Paths: backends/*_linear_programs.py, leaves.json, audits/linear-programs.txt, t
 Budget: 3h
 - [ ] T50428 id = "T50428"
     order = 427
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50459"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50460"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5559,7 +5559,7 @@ Paths: backends/*_linear_programs.py, leaves.json, audits/linear-programs.txt, t
 Budget: 3h
 - [ ] T50429 id = "T50429"
     order = 428
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50459", "dzackgarza/cas-dsl#33:T50460"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50460", "dzackgarza/cas-dsl#33:T50461"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5571,7 +5571,7 @@ Paths: backends/*_linear_programs.py, leaves.json, audits/linear-programs.txt, t
 Budget: 1.5h
 - [ ] T50430 id = "T50430"
     order = 429
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50460"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50461"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5583,7 +5583,7 @@ Paths: backends/*_conic_programs.py, leaves.json, audits/conic-programs.txt, tes
 Budget: 3h
 - [ ] T50431 id = "T50431"
     order = 430
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50461"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50462"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5595,7 +5595,7 @@ Paths: backends/*_conic_programs.py, leaves.json, audits/conic-programs.txt, tes
 Budget: 0.75h
 - [ ] T50432 id = "T50432"
     order = 431
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50461"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50462"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5607,7 +5607,7 @@ Paths: backends/*_games.py, leaves.json, audits/games.txt, tests/**
 Budget: 0.75h
 - [ ] T50433 id = "T50433"
     order = 432
-    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50462"]
+    prerequisites = ["T50427", "dzackgarza/cas-dsl#33:T50463"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5636,7 +5636,7 @@ Paths: backends/*_polyhedral_fans.py, leaves.json, audits/polyhedral-fans.txt, t
 Budget: 3h
 - [ ] T50435 id = "T50435"
     order = 434
-    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50465"]
+    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50466"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5648,7 +5648,7 @@ Paths: backends/*_polyhedral_fans.py, leaves.json, audits/polyhedral-fans.txt, t
 Budget: 3h
 - [ ] T50436 id = "T50436"
     order = 435
-    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50465", "dzackgarza/cas-dsl#33:T50466"]
+    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50466", "dzackgarza/cas-dsl#33:T50467"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5660,7 +5660,7 @@ Paths: backends/*_polyhedral_fans.py, leaves.json, audits/polyhedral-fans.txt, t
 Budget: 2.25h
 - [ ] T50437 id = "T50437"
     order = 436
-    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50466", "dzackgarza/cas-dsl#33:T50467"]
+    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50467", "dzackgarza/cas-dsl#33:T50468"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5672,7 +5672,7 @@ Paths: backends/*_berkovich_spaces.py, leaves.json, audits/berkovich-spaces.txt,
 Budget: 0.75h
 - [ ] T50438 id = "T50438"
     order = 437
-    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50468"]
+    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50469"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5684,7 +5684,7 @@ Paths: backends/*_lorentzian_lattices.py, leaves.json, audits/lorentzian-lattice
 Budget: 0.75h
 - [ ] T50439 id = "T50439"
     order = 438
-    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50469"]
+    prerequisites = ["T50434", "dzackgarza/cas-dsl#33:T50470"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5713,7 +5713,7 @@ Paths: backends/*_arithmetic_subgroups.py, leaves.json, audits/arithmetic-subgro
 Budget: 3h
 - [ ] T50441 id = "T50441"
     order = 440
-    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50472"]
+    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50473"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5725,7 +5725,7 @@ Paths: backends/*_arithmetic_subgroups.py, leaves.json, audits/arithmetic-subgro
 Budget: 3h
 - [ ] T50442 id = "T50442"
     order = 441
-    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50472", "dzackgarza/cas-dsl#33:T50473"]
+    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50473", "dzackgarza/cas-dsl#33:T50474"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5737,7 +5737,7 @@ Paths: backends/*_drinfeld_modules.py, leaves.json, audits/drinfeld-modules.txt,
 Budget: 3h
 - [ ] T50443 id = "T50443"
     order = 442
-    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50474"]
+    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50475"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5749,7 +5749,7 @@ Paths: backends/*_drinfeld_modules.py, leaves.json, audits/drinfeld-modules.txt,
 Budget: 2.25h
 - [ ] T50444 id = "T50444"
     order = 443
-    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50474", "dzackgarza/cas-dsl#33:T50475"]
+    prerequisites = ["T50440", "dzackgarza/cas-dsl#33:T50475", "dzackgarza/cas-dsl#33:T50476"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5778,7 +5778,7 @@ Paths: backends/*_anderson_motives.py, leaves.json, audits/anderson-motives.txt,
 Budget: 3h
 - [ ] T50446 id = "T50446"
     order = 445
-    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50478"]
+    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50479"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5790,7 +5790,7 @@ Paths: backends/*_anderson_motives.py, leaves.json, audits/anderson-motives.txt,
 Budget: 0.75h
 - [ ] T50447 id = "T50447"
     order = 446
-    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50478"]
+    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50479"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5802,7 +5802,7 @@ Paths: backends/*_drinfeld_modular_forms.py, leaves.json, audits/drinfeld-modula
 Budget: 1.5h
 - [ ] T50448 id = "T50448"
     order = 447
-    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50479"]
+    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50480"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5814,7 +5814,7 @@ Paths: backends/*_heights.py, leaves.json, audits/heights.txt, tests/**
 Budget: 1.5h
 - [ ] T50449 id = "T50449"
     order = 448
-    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50480"]
+    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50481"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5826,7 +5826,7 @@ Paths: backends/*_multiple_zeta_values.py, leaves.json, audits/multiple-zeta-val
 Budget: 2.25h
 - [ ] T50450 id = "T50450"
     order = 449
-    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50481"]
+    prerequisites = ["T50445", "dzackgarza/cas-dsl#33:T50482"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5855,7 +5855,7 @@ Paths: backends/*_weierstrass_curves.py, leaves.json, audits/weierstrass-curves.
 Budget: 3h
 - [ ] T50452 id = "T50452"
     order = 451
-    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50484"]
+    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50485"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5867,7 +5867,7 @@ Paths: backends/*_weierstrass_curves.py, leaves.json, audits/weierstrass-curves.
 Budget: 3h
 - [ ] T50453 id = "T50453"
     order = 452
-    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50484", "dzackgarza/cas-dsl#33:T50485"]
+    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50485", "dzackgarza/cas-dsl#33:T50486"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5879,7 +5879,7 @@ Paths: backends/*_weierstrass_curves.py, leaves.json, audits/weierstrass-curves.
 Budget: 0.75h
 - [ ] T50454 id = "T50454"
     order = 453
-    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50485"]
+    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50486"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5891,7 +5891,7 @@ Paths: backends/*_elliptic_curves.py, leaves.json, audits/elliptic-curves.txt, t
 Budget: 0.75h
 - [ ] T50455 id = "T50455"
     order = 454
-    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50486"]
+    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50487"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5903,7 +5903,7 @@ Paths: backends/*_dirichlet_characters.py, leaves.json, audits/dirichlet-charact
 Budget: 3h
 - [ ] T50456 id = "T50456"
     order = 455
-    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50487"]
+    prerequisites = ["T50451", "dzackgarza/cas-dsl#33:T50488"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5932,7 +5932,7 @@ Paths: backends/*_hecke_modules.py, leaves.json, audits/hecke-modules.txt, tests
 Budget: 3h
 - [ ] T50458 id = "T50458"
     order = 457
-    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50490"]
+    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50491"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5944,7 +5944,7 @@ Paths: backends/*_hecke_modules.py, leaves.json, audits/hecke-modules.txt, tests
 Budget: 2.25h
 - [ ] T50459 id = "T50459"
     order = 458
-    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50490", "dzackgarza/cas-dsl#33:T50491"]
+    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50491", "dzackgarza/cas-dsl#33:T50492"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5956,7 +5956,7 @@ Paths: backends/*_modular_forms.py, leaves.json, audits/modular-forms.txt, tests
 Budget: 3h
 - [ ] T50460 id = "T50460"
     order = 459
-    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50492"]
+    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50493"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5968,7 +5968,7 @@ Paths: backends/*_modular_forms.py, leaves.json, audits/modular-forms.txt, tests
 Budget: 3h
 - [ ] T50461 id = "T50461"
     order = 460
-    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50492", "dzackgarza/cas-dsl#33:T50493"]
+    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50493", "dzackgarza/cas-dsl#33:T50494"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5980,7 +5980,7 @@ Paths: backends/*_modular_forms.py, leaves.json, audits/modular-forms.txt, tests
 Budget: 1.5h
 - [ ] T50462 id = "T50462"
     order = 461
-    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50493"]
+    prerequisites = ["T50457", "dzackgarza/cas-dsl#33:T50494"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6009,7 +6009,7 @@ Paths: backends/*_l_functions.py, leaves.json, audits/l-functions.txt, tests/**
 Budget: 1.5h
 - [ ] T50464 id = "T50464"
     order = 463
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50496"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50497"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6021,7 +6021,7 @@ Paths: backends/*_dirichlet_characters.py, leaves.json, audits/dirichlet-charact
 Budget: 0.75h
 - [ ] T50465 id = "T50465"
     order = 464
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50497"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50498"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6033,7 +6033,7 @@ Paths: backends/*_modular_forms.py, leaves.json, audits/modular-forms.txt, tests
 Budget: 1.5h
 - [ ] T50466 id = "T50466"
     order = 465
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50498"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50499"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6045,7 +6045,7 @@ Paths: backends/*_brandt_modules.py, leaves.json, audits/brandt-modules.txt, tes
 Budget: 1.5h
 - [ ] T50467 id = "T50467"
     order = 466
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50499"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50500"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6057,7 +6057,7 @@ Paths: backends/*_bruhat_tits_quotients.py, leaves.json, audits/bruhat-tits-quot
 Budget: 3h
 - [ ] T50468 id = "T50468"
     order = 467
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50500"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50501"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6069,7 +6069,7 @@ Paths: backends/*_hecke_triangle_groups.py, leaves.json, audits/hecke-triangle-g
 Budget: 2.25h
 - [ ] T50469 id = "T50469"
     order = 468
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50501"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50502"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6081,7 +6081,7 @@ Paths: backends/*_hypergeometric_motives.py, leaves.json, audits/hypergeometric-
 Budget: 1.5h
 - [ ] T50470 id = "T50470"
     order = 469
-    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50502"]
+    prerequisites = ["T50463", "dzackgarza/cas-dsl#33:T50503"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6110,7 +6110,7 @@ Paths: backends/*_modular_symbols.py, leaves.json, audits/modular-symbols.txt, t
 Budget: 3h
 - [ ] T50472 id = "T50472"
     order = 471
-    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50505"]
+    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50506"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6122,7 +6122,7 @@ Paths: backends/*_modular_symbols.py, leaves.json, audits/modular-symbols.txt, t
 Budget: 3h
 - [ ] T50473 id = "T50473"
     order = 472
-    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50505", "dzackgarza/cas-dsl#33:T50506"]
+    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50506", "dzackgarza/cas-dsl#33:T50507"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6134,7 +6134,7 @@ Paths: backends/*_local_components.py, leaves.json, audits/local-components.txt,
 Budget: 2.25h
 - [ ] T50474 id = "T50474"
     order = 473
-    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50507"]
+    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50508"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6146,7 +6146,7 @@ Paths: backends/*_overconvergent_modular_forms.py, leaves.json, audits/overconve
 Budget: 2.25h
 - [ ] T50475 id = "T50475"
     order = 474
-    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50508"]
+    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50509"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6158,7 +6158,7 @@ Paths: backends/*_sums_of_squares.py, leaves.json, audits/sums-of-squares.txt, t
 Budget: 0.75h
 - [ ] T50476 id = "T50476"
     order = 475
-    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50509"]
+    prerequisites = ["T50471", "dzackgarza/cas-dsl#33:T50510"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6187,7 +6187,7 @@ Paths: backends/*_dynamical_systems.py, leaves.json, audits/dynamical-systems.tx
 Budget: 3h
 - [ ] T50478 id = "T50478"
     order = 477
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50512"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50513"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6199,7 +6199,7 @@ Paths: backends/*_dynamical_systems.py, leaves.json, audits/dynamical-systems.tx
 Budget: 3h
 - [ ] T50479 id = "T50479"
     order = 478
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50512", "dzackgarza/cas-dsl#33:T50513"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50513", "dzackgarza/cas-dsl#33:T50514"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6211,7 +6211,7 @@ Paths: backends/*_affine_crystals.py, leaves.json, audits/affine-crystals.txt, t
 Budget: 0.75h
 - [ ] T50480 id = "T50480"
     order = 479
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50514"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50515"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6223,7 +6223,7 @@ Paths: backends/*_arithmetic_dynamical_systems.py, leaves.json, audits/arithmeti
 Budget: 3h
 - [ ] T50481 id = "T50481"
     order = 480
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50515"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50516"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6235,7 +6235,7 @@ Paths: backends/*_arithmetic_dynamical_systems.py, leaves.json, audits/arithmeti
 Budget: 3h
 - [ ] T50482 id = "T50482"
     order = 481
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50515", "dzackgarza/cas-dsl#33:T50516"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50516", "dzackgarza/cas-dsl#33:T50517"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6247,7 +6247,7 @@ Paths: backends/*_arithmetic_dynamical_systems.py, leaves.json, audits/arithmeti
 Budget: 1.5h
 - [ ] T50483 id = "T50483"
     order = 482
-    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50516"]
+    prerequisites = ["T50477", "dzackgarza/cas-dsl#33:T50517"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6276,7 +6276,7 @@ Paths: backends/*_probability.py, leaves.json, audits/probability.txt, tests/**
 Budget: 3h
 - [ ] T50485 id = "T50485"
     order = 484
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50519"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50520"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6288,7 +6288,7 @@ Paths: backends/*_probability.py, leaves.json, audits/probability.txt, tests/**
 Budget: 3h
 - [ ] T50486 id = "T50486"
     order = 485
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50519", "dzackgarza/cas-dsl#33:T50520"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50520", "dzackgarza/cas-dsl#33:T50521"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6300,7 +6300,7 @@ Paths: backends/*_probability.py, leaves.json, audits/probability.txt, tests/**
 Budget: 3h
 - [ ] T50487 id = "T50487"
     order = 486
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50520"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50521"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6312,7 +6312,7 @@ Paths: backends/*_automata.py, leaves.json, audits/automata.txt, tests/**
 Budget: 0.75h
 - [ ] T50488 id = "T50488"
     order = 487
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50522"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50523"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6324,7 +6324,7 @@ Paths: backends/*_cryptographic_actions.py, leaves.json, audits/cryptographic-ac
 Budget: 0.75h
 - [ ] T50489 id = "T50489"
     order = 488
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50523"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50524"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6336,7 +6336,7 @@ Paths: backends/*_graphs.py, leaves.json, audits/graphs.txt, tests/**
 Budget: 0.75h
 - [ ] T50490 id = "T50490"
     order = 489
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50524"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50525"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6348,7 +6348,7 @@ Paths: backends/*_linear_codes.py, leaves.json, audits/linear-codes.txt, tests/*
 Budget: 0.75h
 - [ ] T50491 id = "T50491"
     order = 490
-    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50525"]
+    prerequisites = ["T50484", "dzackgarza/cas-dsl#33:T50526"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6377,7 +6377,7 @@ Paths: backends/*_special_functions.py, leaves.json, audits/special-functions.tx
 Budget: 3h
 - [ ] T50493 id = "T50493"
     order = 492
-    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50528"]
+    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50529"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6389,7 +6389,7 @@ Paths: backends/*_special_functions.py, leaves.json, audits/special-functions.tx
 Budget: 3h
 - [ ] T50494 id = "T50494"
     order = 493
-    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50528", "dzackgarza/cas-dsl#33:T50529"]
+    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50529", "dzackgarza/cas-dsl#33:T50530"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6401,7 +6401,7 @@ Paths: backends/*_special_functions.py, leaves.json, audits/special-functions.tx
 Budget: 3h
 - [ ] T50495 id = "T50495"
     order = 494
-    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50529"]
+    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50530"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6413,7 +6413,7 @@ Paths: backends/*_special_functions.py, leaves.json, audits/special-functions.tx
 Budget: 2.25h
 - [ ] T50496 id = "T50496"
     order = 495
-    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50530"]
+    prerequisites = ["T50492", "dzackgarza/cas-dsl#33:T50531"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6442,7 +6442,7 @@ Paths: backends/*_hypergeometric_functions.py, leaves.json, audits/hypergeometri
 Budget: 3h
 - [ ] T50498 id = "T50498"
     order = 497
-    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50533"]
+    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50534"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6454,7 +6454,7 @@ Paths: backends/*_hypergeometric_functions.py, leaves.json, audits/hypergeometri
 Budget: 3h
 - [ ] T50499 id = "T50499"
     order = 498
-    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50533", "dzackgarza/cas-dsl#33:T50534"]
+    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50534", "dzackgarza/cas-dsl#33:T50535"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6466,7 +6466,7 @@ Paths: backends/*_integral_transforms.py, leaves.json, audits/integral-transform
 Budget: 3h
 - [ ] T50500 id = "T50500"
     order = 499
-    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50535"]
+    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50536"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6478,7 +6478,7 @@ Paths: backends/*_integral_transforms.py, leaves.json, audits/integral-transform
 Budget: 3h
 - [ ] T50501 id = "T50501"
     order = 500
-    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50535", "dzackgarza/cas-dsl#33:T50536"]
+    prerequisites = ["T50497", "dzackgarza/cas-dsl#33:T50536", "dzackgarza/cas-dsl#33:T50537"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6507,7 +6507,7 @@ Paths: backends/*_asymptotic_expansions.py, leaves.json, audits/asymptotic-expan
 Budget: 3h
 - [ ] T50503 id = "T50503"
     order = 502
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50539"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50540"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6519,7 +6519,7 @@ Paths: backends/*_asymptotic_expansions.py, leaves.json, audits/asymptotic-expan
 Budget: 3h
 - [ ] T50504 id = "T50504"
     order = 503
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50539", "dzackgarza/cas-dsl#33:T50540"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50540", "dzackgarza/cas-dsl#33:T50541"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6531,7 +6531,7 @@ Paths: backends/*_asymptotic_expansions.py, leaves.json, audits/asymptotic-expan
 Budget: 1.5h
 - [ ] T50505 id = "T50505"
     order = 504
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50540"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50541"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6543,7 +6543,7 @@ Paths: backends/*_l_functions.py, leaves.json, audits/l-functions.txt, tests/**
 Budget: 1.5h
 - [ ] T50506 id = "T50506"
     order = 505
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50541"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50542"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6555,7 +6555,7 @@ Paths: backends/*_modular_forms.py, leaves.json, audits/modular-forms.txt, tests
 Budget: 0.75h
 - [ ] T50507 id = "T50507"
     order = 506
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50542"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50543"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6567,7 +6567,7 @@ Paths: backends/*_multivariate_generating_functions.py, leaves.json, audits/mult
 Budget: 0.75h
 - [ ] T50508 id = "T50508"
     order = 507
-    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50543"]
+    prerequisites = ["T50502", "dzackgarza/cas-dsl#33:T50544"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6596,7 +6596,7 @@ Paths: backends/*_quadrature_and_approximation.py, leaves.json, audits/quadratur
 Budget: 3h
 - [ ] T50510 id = "T50510"
     order = 509
-    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50546"]
+    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50547"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6608,7 +6608,7 @@ Paths: backends/*_quadrature_and_approximation.py, leaves.json, audits/quadratur
 Budget: 1.5h
 - [ ] T50511 id = "T50511"
     order = 510
-    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50546"]
+    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50547"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6620,7 +6620,7 @@ Paths: backends/*_real_enclosures.py, leaves.json, audits/real-enclosures.txt, t
 Budget: 0.75h
 - [ ] T50512 id = "T50512"
     order = 511
-    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50548"]
+    prerequisites = ["T50509", "dzackgarza/cas-dsl#33:T50549"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6649,7 +6649,7 @@ Paths: backends/*_symbolic_expressions.py, leaves.json, audits/symbolic-expressi
 Budget: 3h
 - [ ] T50514 id = "T50514"
     order = 513
-    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50551"]
+    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50552"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6661,7 +6661,7 @@ Paths: backends/*_symbolic_expressions.py, leaves.json, audits/symbolic-expressi
 Budget: 3h
 - [ ] T50515 id = "T50515"
     order = 514
-    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50551", "dzackgarza/cas-dsl#33:T50552"]
+    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50552", "dzackgarza/cas-dsl#33:T50553"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6673,7 +6673,7 @@ Paths: backends/*_symbolic_expressions.py, leaves.json, audits/symbolic-expressi
 Budget: 3h
 - [ ] T50516 id = "T50516"
     order = 515
-    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50552"]
+    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50553"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6685,7 +6685,7 @@ Paths: backends/*_symbolic_expressions.py, leaves.json, audits/symbolic-expressi
 Budget: 2.25h
 - [ ] T50517 id = "T50517"
     order = 516
-    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50553"]
+    prerequisites = ["T50513", "dzackgarza/cas-dsl#33:T50554"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6714,7 +6714,7 @@ Paths: backends/*_differential_equations.py, leaves.json, audits/differential-eq
 Budget: 3h
 - [ ] T50519 id = "T50519"
     order = 518
-    prerequisites = ["T50518", "dzackgarza/cas-dsl#33:T50556"]
+    prerequisites = ["T50518", "dzackgarza/cas-dsl#33:T50557"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6726,7 +6726,7 @@ Paths: backends/*_differential_equations.py, leaves.json, audits/differential-eq
 Budget: 2.25h
 - [ ] T50520 id = "T50520"
     order = 519
-    prerequisites = ["T50518", "dzackgarza/cas-dsl#33:T50556", "dzackgarza/cas-dsl#33:T50557"]
+    prerequisites = ["T50518", "dzackgarza/cas-dsl#33:T50557", "dzackgarza/cas-dsl#33:T50558"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6755,7 +6755,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 3h
 - [ ] T50522 id = "T50522"
     order = 521
-    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50560"]
+    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50561"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6767,7 +6767,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 3h
 - [ ] T50523 id = "T50523"
     order = 522
-    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50560", "dzackgarza/cas-dsl#33:T50561"]
+    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50561", "dzackgarza/cas-dsl#33:T50562"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6779,7 +6779,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 3h
 - [ ] T50524 id = "T50524"
     order = 523
-    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50561", "dzackgarza/cas-dsl#33:T50562"]
+    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50562", "dzackgarza/cas-dsl#33:T50563"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6791,7 +6791,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 0.75h
 - [ ] T50525 id = "T50525"
     order = 524
-    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50562"]
+    prerequisites = ["T50521", "dzackgarza/cas-dsl#33:T50563"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6820,7 +6820,7 @@ Paths: backends/*_abelian_varieties.py, leaves.json, audits/abelian-varieties.tx
 Budget: 3h
 - [ ] T50527 id = "T50527"
     order = 526
-    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50565"]
+    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50566"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6832,7 +6832,7 @@ Paths: backends/*_abelian_varieties.py, leaves.json, audits/abelian-varieties.tx
 Budget: 3h
 - [ ] T50528 id = "T50528"
     order = 527
-    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50565", "dzackgarza/cas-dsl#33:T50566"]
+    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50566", "dzackgarza/cas-dsl#33:T50567"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6844,7 +6844,7 @@ Paths: backends/*_abelian_varieties.py, leaves.json, audits/abelian-varieties.tx
 Budget: 2.25h
 - [ ] T50529 id = "T50529"
     order = 528
-    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50566", "dzackgarza/cas-dsl#33:T50567"]
+    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50567", "dzackgarza/cas-dsl#33:T50568"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6856,7 +6856,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 2.25h
 - [ ] T50530 id = "T50530"
     order = 529
-    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50568"]
+    prerequisites = ["T50526", "dzackgarza/cas-dsl#33:T50569"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6885,7 +6885,7 @@ Paths: backends/*_algebraic_stacks.py, leaves.json, audits/algebraic-stacks.txt,
 Budget: 3h
 - [ ] T50532 id = "T50532"
     order = 531
-    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50571"]
+    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50572"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6897,7 +6897,7 @@ Paths: backends/*_algebraic_stacks.py, leaves.json, audits/algebraic-stacks.txt,
 Budget: 3h
 - [ ] T50533 id = "T50533"
     order = 532
-    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50571", "dzackgarza/cas-dsl#33:T50572"]
+    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50572", "dzackgarza/cas-dsl#33:T50573"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6909,7 +6909,7 @@ Paths: backends/*_algebraic_stacks.py, leaves.json, audits/algebraic-stacks.txt,
 Budget: 3h
 - [ ] T50534 id = "T50534"
     order = 533
-    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50572", "dzackgarza/cas-dsl#33:T50573"]
+    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50573", "dzackgarza/cas-dsl#33:T50574"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6921,7 +6921,7 @@ Paths: backends/*_algebraic_stacks.py, leaves.json, audits/algebraic-stacks.txt,
 Budget: 3h
 - [ ] T50535 id = "T50535"
     order = 534
-    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50573", "dzackgarza/cas-dsl#33:T50574"]
+    prerequisites = ["T50531", "dzackgarza/cas-dsl#33:T50574", "dzackgarza/cas-dsl#33:T50575"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6950,7 +6950,7 @@ Paths: backends/*_algebraic_stacks.py, leaves.json, audits/algebraic-stacks.txt,
 Budget: 1.5h
 - [ ] T50537 id = "T50537"
     order = 536
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50577"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50578"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6962,7 +6962,7 @@ Paths: backends/*_berkovich_spaces.py, leaves.json, audits/berkovich-spaces.txt,
 Budget: 0.75h
 - [ ] T50538 id = "T50538"
     order = 537
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50578"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50579"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6974,7 +6974,7 @@ Paths: backends/*_elliptic_curves.py, leaves.json, audits/elliptic-curves.txt, t
 Budget: 3h
 - [ ] T50539 id = "T50539"
     order = 538
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50579", "dzackgarza/cas-dsl#33:T50580"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50580", "dzackgarza/cas-dsl#33:T50581"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6986,7 +6986,7 @@ Paths: backends/*_elliptic_curves.py, leaves.json, audits/elliptic-curves.txt, t
 Budget: 3h
 - [ ] T50540 id = "T50540"
     order = 539
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50580"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50581"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -6998,7 +6998,7 @@ Paths: backends/*_elliptic_curves.py, leaves.json, audits/elliptic-curves.txt, t
 Budget: 1.5h
 - [ ] T50541 id = "T50541"
     order = 540
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50580", "dzackgarza/cas-dsl#33:T50581"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50581", "dzackgarza/cas-dsl#33:T50582"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7010,7 +7010,7 @@ Paths: backends/*_brandt_modules.py, leaves.json, audits/brandt-modules.txt, tes
 Budget: 0.75h
 - [ ] T50542 id = "T50542"
     order = 541
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50582"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50583"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7022,7 +7022,7 @@ Paths: backends/*_cryptographic_actions.py, leaves.json, audits/cryptographic-ac
 Budget: 0.75h
 - [ ] T50543 id = "T50543"
     order = 542
-    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50583"]
+    prerequisites = ["T50536", "dzackgarza/cas-dsl#33:T50584"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7051,7 +7051,7 @@ Paths: backends/*_hodge_structures.py, leaves.json, audits/hodge-structures.txt,
 Budget: 3h
 - [ ] T50545 id = "T50545"
     order = 544
-    prerequisites = ["T50544", "dzackgarza/cas-dsl#33:T50586"]
+    prerequisites = ["T50544", "dzackgarza/cas-dsl#33:T50587"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7063,7 +7063,7 @@ Paths: backends/*_hodge_structures.py, leaves.json, audits/hodge-structures.txt,
 Budget: 3h
 - [ ] T50546 id = "T50546"
     order = 545
-    prerequisites = ["T50544", "dzackgarza/cas-dsl#33:T50587"]
+    prerequisites = ["T50544", "dzackgarza/cas-dsl#33:T50588"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7092,7 +7092,7 @@ Paths: backends/*_algebraic_surfaces.py, leaves.json, audits/algebraic-surfaces.
 Budget: 3h
 - [ ] T50548 id = "T50548"
     order = 547
-    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50590"]
+    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50591"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7104,7 +7104,7 @@ Paths: backends/*_algebraic_surfaces.py, leaves.json, audits/algebraic-surfaces.
 Budget: 3h
 - [ ] T50549 id = "T50549"
     order = 548
-    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50591"]
+    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50592"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7116,7 +7116,7 @@ Paths: backends/*_algebraic_surfaces.py, leaves.json, audits/algebraic-surfaces.
 Budget: 3h
 - [ ] T50550 id = "T50550"
     order = 549
-    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50591", "dzackgarza/cas-dsl#33:T50592"]
+    prerequisites = ["T50547", "dzackgarza/cas-dsl#33:T50592", "dzackgarza/cas-dsl#33:T50593"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7145,7 +7145,7 @@ Paths: backends/*_log_pairs.py, leaves.json, audits/log-pairs.txt, tests/**
 Budget: 3h
 - [ ] T50552 id = "T50552"
     order = 551
-    prerequisites = ["T50551", "dzackgarza/cas-dsl#33:T50595"]
+    prerequisites = ["T50551", "dzackgarza/cas-dsl#33:T50596"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7157,7 +7157,7 @@ Paths: backends/*_log_pairs.py, leaves.json, audits/log-pairs.txt, tests/**
 Budget: 2.25h
 - [ ] T50553 id = "T50553"
     order = 552
-    prerequisites = ["T50551", "dzackgarza/cas-dsl#33:T50596"]
+    prerequisites = ["T50551", "dzackgarza/cas-dsl#33:T50597"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7186,7 +7186,7 @@ Paths: backends/*_toric_varieties.py, leaves.json, audits/toric-varieties.txt, t
 Budget: 3h
 - [ ] T50555 id = "T50555"
     order = 554
-    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50599"]
+    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50600"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7198,7 +7198,7 @@ Paths: backends/*_toric_varieties.py, leaves.json, audits/toric-varieties.txt, t
 Budget: 3h
 - [ ] T50556 id = "T50556"
     order = 555
-    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50599", "dzackgarza/cas-dsl#33:T50600"]
+    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50600", "dzackgarza/cas-dsl#33:T50601"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7210,7 +7210,7 @@ Paths: backends/*_toric_varieties.py, leaves.json, audits/toric-varieties.txt, t
 Budget: 3h
 - [ ] T50557 id = "T50557"
     order = 556
-    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50600", "dzackgarza/cas-dsl#33:T50601"]
+    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50601", "dzackgarza/cas-dsl#33:T50602"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7222,7 +7222,7 @@ Paths: backends/*_toric_varieties.py, leaves.json, audits/toric-varieties.txt, t
 Budget: 0.75h
 - [ ] T50558 id = "T50558"
     order = 557
-    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50601"]
+    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50602"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7234,7 +7234,7 @@ Paths: backends/*_kahler_package_algebras.py, leaves.json, audits/kahler-package
 Budget: 0.75h
 - [ ] T50559 id = "T50559"
     order = 558
-    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50602"]
+    prerequisites = ["T50554", "dzackgarza/cas-dsl#33:T50603"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7263,7 +7263,7 @@ Paths: backends/*_vector_bundles.py, leaves.json, audits/vector-bundles.txt, tes
 Budget: 3h
 - [ ] T50561 id = "T50561"
     order = 560
-    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50605"]
+    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50606"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7275,7 +7275,7 @@ Paths: backends/*_vector_bundles.py, leaves.json, audits/vector-bundles.txt, tes
 Budget: 1.5h
 - [ ] T50562 id = "T50562"
     order = 561
-    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50605", "dzackgarza/cas-dsl#33:T50606"]
+    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50606", "dzackgarza/cas-dsl#33:T50607"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7287,7 +7287,7 @@ Paths: backends/*_weierstrass_curves.py, leaves.json, audits/weierstrass-curves.
 Budget: 1.5h
 - [ ] T50563 id = "T50563"
     order = 562
-    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50607"]
+    prerequisites = ["T50560", "dzackgarza/cas-dsl#33:T50608"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7316,7 +7316,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50565 id = "T50565"
     order = 564
-    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50610"]
+    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50611"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7328,7 +7328,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50566 id = "T50566"
     order = 565
-    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50610", "dzackgarza/cas-dsl#33:T50611"]
+    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50611", "dzackgarza/cas-dsl#33:T50612"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7340,7 +7340,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50567 id = "T50567"
     order = 566
-    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50611"]
+    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50612"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7352,7 +7352,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50568 id = "T50568"
     order = 567
-    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50612"]
+    prerequisites = ["T50564", "dzackgarza/cas-dsl#33:T50613"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7381,7 +7381,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50570 id = "T50570"
     order = 569
-    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50615"]
+    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50616"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7393,7 +7393,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 3h
 - [ ] T50571 id = "T50571"
     order = 570
-    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50615", "dzackgarza/cas-dsl#33:T50616"]
+    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50616", "dzackgarza/cas-dsl#33:T50617"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7405,7 +7405,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 1.5h
 - [ ] T50572 id = "T50572"
     order = 571
-    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50616"]
+    prerequisites = ["T50569", "dzackgarza/cas-dsl#33:T50617"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7434,7 +7434,7 @@ Paths: backends/*_topological_manifolds.py, leaves.json, audits/topological-mani
 Budget: 3h
 - [ ] T50574 id = "T50574"
     order = 573
-    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50619"]
+    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50620"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7446,7 +7446,7 @@ Paths: backends/*_topological_manifolds.py, leaves.json, audits/topological-mani
 Budget: 3h
 - [ ] T50575 id = "T50575"
     order = 574
-    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50619", "dzackgarza/cas-dsl#33:T50620"]
+    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50620", "dzackgarza/cas-dsl#33:T50621"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7458,7 +7458,7 @@ Paths: backends/*_topological_manifolds.py, leaves.json, audits/topological-mani
 Budget: 3h
 - [ ] T50576 id = "T50576"
     order = 575
-    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50620", "dzackgarza/cas-dsl#33:T50621"]
+    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50621", "dzackgarza/cas-dsl#33:T50622"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7470,7 +7470,7 @@ Paths: backends/*_topological_manifolds.py, leaves.json, audits/topological-mani
 Budget: 0.75h
 - [ ] T50577 id = "T50577"
     order = 576
-    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50621"]
+    prerequisites = ["T50573", "dzackgarza/cas-dsl#33:T50622"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7499,7 +7499,7 @@ Paths: backends/*_cw_complexes.py, leaves.json, audits/cw-complexes.txt, tests/*
 Budget: 3h
 - [ ] T50579 id = "T50579"
     order = 578
-    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50624"]
+    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50625"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7511,7 +7511,7 @@ Paths: backends/*_cw_complexes.py, leaves.json, audits/cw-complexes.txt, tests/*
 Budget: 3h
 - [ ] T50580 id = "T50580"
     order = 579
-    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50624", "dzackgarza/cas-dsl#33:T50625"]
+    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50625", "dzackgarza/cas-dsl#33:T50626"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7523,7 +7523,7 @@ Paths: backends/*_cw_complexes.py, leaves.json, audits/cw-complexes.txt, tests/*
 Budget: 1.5h
 - [ ] T50581 id = "T50581"
     order = 580
-    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50625"]
+    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50626"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7535,7 +7535,7 @@ Paths: backends/*_simplicial_complexes.py, leaves.json, audits/simplicial-comple
 Budget: 1.5h
 - [ ] T50582 id = "T50582"
     order = 581
-    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50626"]
+    prerequisites = ["T50578", "dzackgarza/cas-dsl#33:T50627"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7564,7 +7564,7 @@ Paths: backends/*_simplicial_sets.py, leaves.json, audits/simplicial-sets.txt, t
 Budget: 3h
 - [ ] T50584 id = "T50584"
     order = 583
-    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50629"]
+    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50630"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7576,7 +7576,7 @@ Paths: backends/*_simplicial_sets.py, leaves.json, audits/simplicial-sets.txt, t
 Budget: 3h
 - [ ] T50585 id = "T50585"
     order = 584
-    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50629", "dzackgarza/cas-dsl#33:T50630"]
+    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50630", "dzackgarza/cas-dsl#33:T50631"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7588,7 +7588,7 @@ Paths: backends/*_simplicial_sets.py, leaves.json, audits/simplicial-sets.txt, t
 Budget: 3h
 - [ ] T50586 id = "T50586"
     order = 585
-    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50630"]
+    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50631"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7600,7 +7600,7 @@ Paths: backends/*_simplicial_sets.py, leaves.json, audits/simplicial-sets.txt, t
 Budget: 2.25h
 - [ ] T50587 id = "T50587"
     order = 586
-    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50631"]
+    prerequisites = ["T50583", "dzackgarza/cas-dsl#33:T50632"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7629,7 +7629,7 @@ Paths: backends/*_pointed_simplicial_sets.py, leaves.json, audits/pointed-simpli
 Budget: 3h
 - [ ] T50589 id = "T50589"
     order = 588
-    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50634"]
+    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50635"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7641,7 +7641,7 @@ Paths: backends/*_pointed_simplicial_sets.py, leaves.json, audits/pointed-simpli
 Budget: 3h
 - [ ] T50590 id = "T50590"
     order = 589
-    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50634", "dzackgarza/cas-dsl#33:T50635"]
+    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50635", "dzackgarza/cas-dsl#33:T50636"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7653,7 +7653,7 @@ Paths: backends/*_pointed_simplicial_sets.py, leaves.json, audits/pointed-simpli
 Budget: 3h
 - [ ] T50591 id = "T50591"
     order = 590
-    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50635", "dzackgarza/cas-dsl#33:T50636"]
+    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50636", "dzackgarza/cas-dsl#33:T50637"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7665,7 +7665,7 @@ Paths: backends/*_cw_complexes.py, leaves.json, audits/cw-complexes.txt, tests/*
 Budget: 0.75h
 - [ ] T50592 id = "T50592"
     order = 591
-    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50637"]
+    prerequisites = ["T50588", "dzackgarza/cas-dsl#33:T50638"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7694,7 +7694,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 3h
 - [ ] T50594 id = "T50594"
     order = 593
-    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50640"]
+    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50641"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7706,7 +7706,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 3h
 - [ ] T50595 id = "T50595"
     order = 594
-    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50640", "dzackgarza/cas-dsl#33:T50641"]
+    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50641", "dzackgarza/cas-dsl#33:T50642"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7718,7 +7718,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 3h
 - [ ] T50596 id = "T50596"
     order = 595
-    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50641", "dzackgarza/cas-dsl#33:T50642"]
+    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50642", "dzackgarza/cas-dsl#33:T50643"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7730,7 +7730,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 3h
 - [ ] T50597 id = "T50597"
     order = 596
-    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50642"]
+    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50643"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7742,7 +7742,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 0.75h
 - [ ] T50598 id = "T50598"
     order = 597
-    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50642"]
+    prerequisites = ["T50593", "dzackgarza/cas-dsl#33:T50643"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7771,7 +7771,7 @@ Paths: backends/*_lie_groups.py, leaves.json, audits/lie-groups.txt, tests/**
 Budget: 3h
 - [ ] T50600 id = "T50600"
     order = 599
-    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50645"]
+    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50646"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7783,7 +7783,7 @@ Paths: backends/*_lie_groups.py, leaves.json, audits/lie-groups.txt, tests/**
 Budget: 3h
 - [ ] T50601 id = "T50601"
     order = 600
-    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50645", "dzackgarza/cas-dsl#33:T50646"]
+    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50646", "dzackgarza/cas-dsl#33:T50647"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7795,7 +7795,7 @@ Paths: backends/*_lie_groups.py, leaves.json, audits/lie-groups.txt, tests/**
 Budget: 2.25h
 - [ ] T50602 id = "T50602"
     order = 601
-    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50646"]
+    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50647"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7807,7 +7807,7 @@ Paths: backends/*_smooth_manifolds.py, leaves.json, audits/smooth-manifolds.txt,
 Budget: 0.75h
 - [ ] T50603 id = "T50603"
     order = 602
-    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50647"]
+    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50648"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7819,7 +7819,7 @@ Paths: backends/*_point_configurations.py, leaves.json, audits/point-configurati
 Budget: 2.25h
 - [ ] T50604 id = "T50604"
     order = 603
-    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50648"]
+    prerequisites = ["T50599", "dzackgarza/cas-dsl#33:T50649"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7848,7 +7848,7 @@ Paths: backends/*_smooth_maps.py, leaves.json, audits/smooth-maps.txt, tests/**
 Budget: 3h
 - [ ] T50606 id = "T50606"
     order = 605
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50651", "dzackgarza/cas-dsl#33:T50652"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50652", "dzackgarza/cas-dsl#33:T50653"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7860,7 +7860,7 @@ Paths: backends/*_smooth_maps.py, leaves.json, audits/smooth-maps.txt, tests/**
 Budget: 0.75h
 - [ ] T50607 id = "T50607"
     order = 606
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50652"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50653"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7872,7 +7872,7 @@ Paths: backends/*_optimization_problems.py, leaves.json, audits/optimization-pro
 Budget: 3h
 - [ ] T50608 id = "T50608"
     order = 607
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50653"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50654"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7884,7 +7884,7 @@ Paths: backends/*_planar_domains.py, leaves.json, audits/planar-domains.txt, tes
 Budget: 2.25h
 - [ ] T50609 id = "T50609"
     order = 608
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50654"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50655"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7896,7 +7896,7 @@ Paths: backends/*_quadrature_and_approximation.py, leaves.json, audits/quadratur
 Budget: 0.75h
 - [ ] T50610 id = "T50610"
     order = 609
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50655"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50656"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7908,7 +7908,7 @@ Paths: backends/*_toric_varieties.py, leaves.json, audits/toric-varieties.txt, t
 Budget: 0.75h
 - [ ] T50611 id = "T50611"
     order = 610
-    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50656"]
+    prerequisites = ["T50605", "dzackgarza/cas-dsl#33:T50657"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7937,7 +7937,7 @@ Paths: backends/*_vector_bundles.py, leaves.json, audits/vector-bundles.txt, tes
 Budget: 3h
 - [ ] T50613 id = "T50613"
     order = 612
-    prerequisites = ["T50612", "dzackgarza/cas-dsl#33:T50659"]
+    prerequisites = ["T50612", "dzackgarza/cas-dsl#33:T50660"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7949,7 +7949,7 @@ Paths: backends/*_vector_bundles.py, leaves.json, audits/vector-bundles.txt, tes
 Budget: 2.25h
 - [ ] T50614 id = "T50614"
     order = 613
-    prerequisites = ["T50612", "dzackgarza/cas-dsl#33:T50659", "dzackgarza/cas-dsl#33:T50660"]
+    prerequisites = ["T50612", "dzackgarza/cas-dsl#33:T50660", "dzackgarza/cas-dsl#33:T50661"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7978,7 +7978,7 @@ Paths: backends/*_riemannian_manifolds.py, leaves.json, audits/riemannian-manifo
 Budget: 3h
 - [ ] T50616 id = "T50616"
     order = 615
-    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50663"]
+    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50664"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -7990,7 +7990,7 @@ Paths: backends/*_riemannian_manifolds.py, leaves.json, audits/riemannian-manifo
 Budget: 3h
 - [ ] T50617 id = "T50617"
     order = 616
-    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50663", "dzackgarza/cas-dsl#33:T50664"]
+    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50664", "dzackgarza/cas-dsl#33:T50665"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8002,7 +8002,7 @@ Paths: backends/*_riemannian_manifolds.py, leaves.json, audits/riemannian-manifo
 Budget: 3h
 - [ ] T50618 id = "T50618"
     order = 617
-    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50664"]
+    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50665"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8014,7 +8014,7 @@ Paths: backends/*_riemannian_manifolds.py, leaves.json, audits/riemannian-manifo
 Budget: 3h
 - [ ] T50619 id = "T50619"
     order = 618
-    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50665"]
+    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50666"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8026,7 +8026,7 @@ Paths: backends/*_riemannian_manifolds.py, leaves.json, audits/riemannian-manifo
 Budget: 0.75h
 - [ ] T50620 id = "T50620"
     order = 619
-    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50665"]
+    prerequisites = ["T50615", "dzackgarza/cas-dsl#33:T50666"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8055,7 +8055,7 @@ Paths: backends/*_complex_manifolds.py, leaves.json, audits/complex-manifolds.tx
 Budget: 3h
 - [ ] T50622 id = "T50622"
     order = 621
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50668"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50669"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8067,7 +8067,7 @@ Paths: backends/*_complex_manifolds.py, leaves.json, audits/complex-manifolds.tx
 Budget: 3h
 - [ ] T50623 id = "T50623"
     order = 622
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50668", "dzackgarza/cas-dsl#33:T50669"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50669", "dzackgarza/cas-dsl#33:T50670"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8079,7 +8079,7 @@ Paths: backends/*_complex_manifolds.py, leaves.json, audits/complex-manifolds.tx
 Budget: 2.25h
 - [ ] T50624 id = "T50624"
     order = 623
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50669"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50670"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8091,7 +8091,7 @@ Paths: backends/*_algebraic_varieties.py, leaves.json, audits/algebraic-varietie
 Budget: 0.75h
 - [ ] T50625 id = "T50625"
     order = 624
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50670"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50671"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8103,7 +8103,7 @@ Paths: backends/*_abelian_varieties.py, leaves.json, audits/abelian-varieties.tx
 Budget: 1.5h
 - [ ] T50626 id = "T50626"
     order = 625
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50671"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50672"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8115,7 +8115,7 @@ Paths: backends/*_algebraic_curves.py, leaves.json, audits/algebraic-curves.txt,
 Budget: 1.5h
 - [ ] T50627 id = "T50627"
     order = 626
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50672"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50673"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8127,7 +8127,7 @@ Paths: backends/*_elliptic_curves.py, leaves.json, audits/elliptic-curves.txt, t
 Budget: 0.75h
 - [ ] T50628 id = "T50628"
     order = 627
-    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50673"]
+    prerequisites = ["T50621", "dzackgarza/cas-dsl#33:T50674"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8156,7 +8156,7 @@ Paths: backends/*_hyperbolic_manifolds.py, leaves.json, audits/hyperbolic-manifo
 Budget: 3h
 - [ ] T50630 id = "T50630"
     order = 629
-    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50676"]
+    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50677"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8168,7 +8168,7 @@ Paths: backends/*_hyperbolic_manifolds.py, leaves.json, audits/hyperbolic-manifo
 Budget: 3h
 - [ ] T50631 id = "T50631"
     order = 630
-    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50676", "dzackgarza/cas-dsl#33:T50677"]
+    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50677", "dzackgarza/cas-dsl#33:T50678"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8180,7 +8180,7 @@ Paths: backends/*_hyperbolic_spaces.py, leaves.json, audits/hyperbolic-spaces.tx
 Budget: 0.75h
 - [ ] T50632 id = "T50632"
     order = 631
-    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50678"]
+    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50679"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8192,7 +8192,7 @@ Paths: backends/*_link_diagrams.py, leaves.json, audits/link-diagrams.txt, tests
 Budget: 3h
 - [ ] T50633 id = "T50633"
     order = 632
-    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50679"]
+    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50680"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8204,7 +8204,7 @@ Paths: backends/*_link_diagrams.py, leaves.json, audits/link-diagrams.txt, tests
 Budget: 1.5h
 - [ ] T50634 id = "T50634"
     order = 633
-    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50679"]
+    prerequisites = ["T50629", "dzackgarza/cas-dsl#33:T50680"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8233,7 +8233,7 @@ Paths: backends/*_knots_links.py, leaves.json, audits/knots-links.txt, tests/**
 Budget: 3h
 - [ ] T50636 id = "T50636"
     order = 635
-    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50682"]
+    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50683"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8245,7 +8245,7 @@ Paths: backends/*_knots_links.py, leaves.json, audits/knots-links.txt, tests/**
 Budget: 3h
 - [ ] T50637 id = "T50637"
     order = 636
-    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50682", "dzackgarza/cas-dsl#33:T50683"]
+    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50683", "dzackgarza/cas-dsl#33:T50684"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8257,7 +8257,7 @@ Paths: backends/*_knots_links.py, leaves.json, audits/knots-links.txt, tests/**
 Budget: 1.5h
 - [ ] T50638 id = "T50638"
     order = 637
-    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50683"]
+    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50684"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8269,7 +8269,7 @@ Paths: backends/*_link_diagrams.py, leaves.json, audits/link-diagrams.txt, tests
 Budget: 3h
 - [ ] T50639 id = "T50639"
     order = 638
-    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50684"]
+    prerequisites = ["T50635", "dzackgarza/cas-dsl#33:T50685"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8298,7 +8298,7 @@ Paths: backends/*_knots_links.py, leaves.json, audits/knots-links.txt, tests/**
 Budget: 3h
 - [ ] T50641 id = "T50641"
     order = 640
-    prerequisites = ["T50640", "dzackgarza/cas-dsl#33:T50687"]
+    prerequisites = ["T50640", "dzackgarza/cas-dsl#33:T50688"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8310,7 +8310,7 @@ Paths: backends/*_knots_links.py, leaves.json, audits/knots-links.txt, tests/**
 Budget: 2.25h
 - [ ] T50642 id = "T50642"
     order = 641
-    prerequisites = ["T50640", "dzackgarza/cas-dsl#33:T50687", "dzackgarza/cas-dsl#33:T50688"]
+    prerequisites = ["T50640", "dzackgarza/cas-dsl#33:T50688", "dzackgarza/cas-dsl#33:T50689"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8339,7 +8339,7 @@ Paths: backends/*_period_domains.py, leaves.json, audits/period-domains.txt, tes
 Budget: 3h
 - [ ] T50644 id = "T50644"
     order = 643
-    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50691"]
+    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50692"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8351,7 +8351,7 @@ Paths: backends/*_period_domains.py, leaves.json, audits/period-domains.txt, tes
 Budget: 3h
 - [ ] T50645 id = "T50645"
     order = 644
-    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50692"]
+    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50693"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8363,7 +8363,7 @@ Paths: backends/*_period_domains.py, leaves.json, audits/period-domains.txt, tes
 Budget: 3h
 - [ ] T50646 id = "T50646"
     order = 645
-    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50692", "dzackgarza/cas-dsl#33:T50693"]
+    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50693", "dzackgarza/cas-dsl#33:T50694"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8375,7 +8375,7 @@ Paths: backends/*_period_domains.py, leaves.json, audits/period-domains.txt, tes
 Budget: 1.5h
 - [ ] T50647 id = "T50647"
     order = 646
-    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50693"]
+    prerequisites = ["T50643", "dzackgarza/cas-dsl#33:T50694"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8404,7 +8404,7 @@ Paths: backends/*_algebraic_surfaces.py, leaves.json, audits/algebraic-surfaces.
 Budget: 3h
 - [ ] T50649 id = "T50649"
     order = 648
-    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50696"]
+    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50697"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8416,7 +8416,7 @@ Paths: backends/*_algebraic_surfaces.py, leaves.json, audits/algebraic-surfaces.
 Budget: 2.25h
 - [ ] T50650 id = "T50650"
     order = 649
-    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50696", "dzackgarza/cas-dsl#33:T50697"]
+    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50697", "dzackgarza/cas-dsl#33:T50698"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -8428,7 +8428,7 @@ Paths: backends/*_log_pairs.py, leaves.json, audits/log-pairs.txt, tests/**
 Budget: 0.75h
 - [ ] T50651 id = "T50651"
     order = 650
-    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50698"]
+    prerequisites = ["T50648", "dzackgarza/cas-dsl#33:T50699"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

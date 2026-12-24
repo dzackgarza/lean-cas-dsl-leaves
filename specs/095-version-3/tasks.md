@@ -170,8 +170,8 @@ Budget: 0.75h
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/004-cardinalities.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ## Milestone v3.5: Finite sets (3 of 4); Partially ordered sets (5 of 5)
-Deliverable: programs with claims for 16 obligations of `005-finite-sets` and `008-partial-orders`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/005.skeleton`; it asks the program for the example ([2] and [3] are not isomorphic in the skeleton) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+Deliverable: programs with claims for 17 obligations of `005-finite-sets` and `008-partial-orders`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/005.uniform-element`; it asks the program for the example (n=3, b=2: the blocks 00,01,10 return x_0,x_1,x_2, and 11 asks for the next block) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 14: T30014
@@ -188,14 +188,14 @@ Budget: 0.25h
 
 ### Unit 15: T30015
 Paths: backends/*_finite_sets.py, leaves.json, audits/005-finite-sets.txt, tests/**
-Budget: 1.5h
+Budget: 2.25h
 - [ ] T30015 id = "T30015"
     order = 14
     prerequisites = ["T30014", "dzackgarza/cas-dsl#31:T30016"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Finite sets (005-finite-sets). Role: leaf. Items: `005.skeleton` (CAP: FinSet), `005.extremum-by` (GAP: MinimumList MaximumList PositionMaximum). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [005-finite-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/005-finite-sets.md) names the domain and the method. Answer the requests of each item in `backends/gap_finite_sets.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finite_sets.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/005-finite-sets.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Finite sets (005-finite-sets). Role: leaf. Items: `005.uniform-element` (Sage: random_element of finite enumerated sets), `005.skeleton` (CAP: FinSet), `005.extremum-by` (GAP: MinimumList MaximumList PositionMaximum). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [005-finite-sets](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/005-finite-sets.md) names the domain and the method. Answer the requests of each item in `backends/sage_finite_sets.py` and `backends/gap_finite_sets.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finite_sets.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/005-finite-sets.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/005-finite-sets.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 16: T30016
@@ -2849,7 +2849,7 @@ Budget: 3h
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/025-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ## Milestone v3.44: Left modules over a ring (8 of 9)
-Deliverable: programs with claims for 15 obligations of `025-modules-r`, and the audit that shows which regions are covered and which are open
+Deliverable: programs with claims for 14 obligations of `025-modules-r`, and the audit that shows which regions are covered and which are open
 Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/025.semisimple`; it asks the program for the example (Z/6 is semisimple over Z and Z/4 is not) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
@@ -2882,7 +2882,7 @@ Paths: backends/*_modules_r.py, leaves.json, audits/025-modules-r.txt, tests/**
 Budget: 3h
 - [ ] T30223 id = "T30223"
     order = 222
-    prerequisites = ["T30221", "dzackgarza/cas-dsl#31:T30267", "dzackgarza/cas-dsl#31:T30268"]
+    prerequisites = ["T30221", "dzackgarza/cas-dsl#31:T30268"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2903,19 +2903,19 @@ Budget: 3h
 
 ### Unit 225: T30225
 Paths: backends/*_modules_r.py, leaves.json, audits/025-modules-r.txt, tests/**
-Budget: 2.25h
+Budget: 1.5h
 - [ ] T30225 id = "T30225"
     order = 224
-    prerequisites = ["T30221", "dzackgarza/cas-dsl#31:T30269", "dzackgarza/cas-dsl#31:T30270"]
+    prerequisites = ["T30221", "dzackgarza/cas-dsl#31:T30269"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Left modules over a ring (025-modules-r), part 4 of 4. Role: leaf. Items: `025.generator` (QPA: TraceOfModule), `025.double-centralizer` (own algorithm), `025.injective-hull` (QPA: InjectiveEnvelope). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/gap_modules_r.py` and `backends/python_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Left modules over a ring (025-modules-r), part 4 of 4. Role: leaf. Items: `025.generator` (QPA: TraceOfModule), `025.double-centralizer` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/gap_modules_r.py` and `backends/python_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/025-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ## Milestone v3.45: Left modules over a ring (9 of 9); Submodules and monomorphisms (4 of 4)
-Deliverable: programs with claims for 11 obligations of `025-modules-r` and `028-subobjects-modules-r`, and the audit that shows which regions are covered and which are open
-Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/025.is-flat`; it asks the program for the example (Q is flat and not projective over Z) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
+Deliverable: programs with claims for 12 obligations of `025-modules-r` and `028-subobjects-modules-r`, and the audit that shows which regions are covered and which are open
+Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/025.injective-hull`; it asks the program for the example (E(Z)=Q and E(Z/p)=Z[1/p]/Z) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
 ### Unit 226: T30226
@@ -2939,19 +2939,19 @@ Budget: 3h
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Left modules over a ring (025-modules-r), part 1 of 2. Role: leaf. Items: `025.is-flat` (Singular: isFlat), `025.free-resolution` (Sage: resolution), `025.ext` (QPA: ExtOverAlgebra), `025.tor` (Singular: Tor). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/singular_modules_r.py`, `backends/sage_modules_r.py` and `backends/gap_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Left modules over a ring (025-modules-r), part 1 of 2. Role: leaf. Items: `025.injective-hull` (QPA: InjectiveEnvelope), `025.is-flat` (Singular: isFlat), `025.free-resolution` (Sage: resolution), `025.ext` (QPA: ExtOverAlgebra). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/gap_modules_r.py`, `backends/singular_modules_r.py` and `backends/sage_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/025-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 228: T30228
 Paths: backends/*_modules_r.py, leaves.json, audits/025-modules-r.txt, tests/**
-Budget: 2.25h
+Budget: 3h
 - [ ] T30228 id = "T30228"
     order = 227
     prerequisites = ["T30226", "dzackgarza/cas-dsl#31:T30274", "dzackgarza/cas-dsl#31:T30275"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Left modules over a ring (025-modules-r), part 2 of 2. Role: leaf. Items: `025.homological-dimensions` (QPA: ProjDimension, InjDimension), `025.regular-sequence-and-depth` (Singular: depth, isReg, KoszulHomology), `025.radical` (QPA: RadicalOfModule, RadicalOfModuleInclusion). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/gap_modules_r.py` and `backends/singular_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Left modules over a ring (025-modules-r), part 2 of 2. Role: leaf. Items: `025.tor` (Singular: Tor), `025.homological-dimensions` (QPA: ProjDimension, InjDimension), `025.regular-sequence-and-depth` (Singular: depth, isReg, KoszulHomology), `025.radical` (QPA: RadicalOfModule, RadicalOfModuleInclusion). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [025-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/025-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/singular_modules_r.py` and `backends/gap_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_modules_r.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/025-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/025-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 229: T30229
@@ -2959,7 +2959,7 @@ Paths: backends/*_subobjects_modules_r.py, leaves.json, audits/028-subobjects-mo
 Budget: 3h
 - [ ] T30229 id = "T30229"
     order = 228
-    prerequisites = ["T30226", "dzackgarza/cas-dsl#31:T30276"]
+    prerequisites = ["T30226", "dzackgarza/cas-dsl#31:T30277"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -2988,7 +2988,7 @@ Paths: backends/*_torsion_free_modules.py, leaves.json, audits/072-torsion-free-
 Budget: 1.5h
 - [ ] T30231 id = "T30231"
     order = 230
-    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30279", "dzackgarza/cas-dsl#31:T30280"]
+    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30280", "dzackgarza/cas-dsl#31:T30281"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3000,7 +3000,7 @@ Paths: backends/*_noetherian_modules_r.py, leaves.json, audits/noetherian-module
 Budget: 2.25h
 - [ ] T30232 id = "T30232"
     order = 231
-    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30281"]
+    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30282"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3012,7 +3012,7 @@ Paths: backends/*_torsion_modules_r.py, leaves.json, audits/torsion-modules-r.tx
 Budget: 0.75h
 - [ ] T30233 id = "T30233"
     order = 232
-    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30282"]
+    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30283"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3024,7 +3024,7 @@ Paths: backends/*_arrows_modules_r.py, leaves.json, audits/027-arrows-modules-r.
 Budget: 0.75h
 - [ ] T30234 id = "T30234"
     order = 233
-    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30284"]
+    prerequisites = ["T30230", "dzackgarza/cas-dsl#31:T30285"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3053,7 +3053,7 @@ Paths: backends/*_core_subobjects_modules_r.py, leaves.json, audits/029-core-sub
 Budget: 1.5h
 - [ ] T30236 id = "T30236"
     order = 235
-    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30287"]
+    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30288"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3065,7 +3065,7 @@ Paths: backends/*_modules_over_rings_ext.py, leaves.json, audits/071-modules-ove
 Budget: 0.75h
 - [ ] T30237 id = "T30237"
     order = 236
-    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30290"]
+    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30291"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3077,7 +3077,7 @@ Paths: backends/*_simple_modules_r.py, leaves.json, audits/simple-modules-r.txt,
 Budget: 0.75h
 - [ ] T30238 id = "T30238"
     order = 237
-    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30291"]
+    prerequisites = ["T30235", "dzackgarza/cas-dsl#31:T30292"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3106,7 +3106,7 @@ Paths: backends/*_short_complexes_modules_r.py, leaves.json, audits/short-comple
 Budget: 0.75h
 - [ ] T30240 id = "T30240"
     order = 239
-    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30298"]
+    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30299"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3118,7 +3118,7 @@ Paths: backends/*_module_points.py, leaves.json, audits/049-module-points.txt, t
 Budget: 0.75h
 - [ ] T30241 id = "T30241"
     order = 240
-    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30302"]
+    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30303"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3130,7 +3130,7 @@ Paths: backends/*_free_cover_indexed.py, leaves.json, audits/051-free-cover-inde
 Budget: 0.75h
 - [ ] T30242 id = "T30242"
     order = 241
-    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30303"]
+    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30304"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3142,7 +3142,7 @@ Paths: backends/*_free_modules.py, leaves.json, audits/057-free-modules.txt, tes
 Budget: 0.75h
 - [ ] T30243 id = "T30243"
     order = 242
-    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30305"]
+    prerequisites = ["T30239", "dzackgarza/cas-dsl#31:T30306"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3150,7 +3150,7 @@ Budget: 0.75h
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/057-free-modules.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ## Milestone v3.49: Projective modules; Flat and faithfully flat modules; Finitely generated modules (3 of 3); and 2 more categories
-Deliverable: programs with claims for 6 obligations of `projective-modules-r`, `flat-modules-r` and `058-finitely-generated-modules`, and the audit that shows which regions are covered and which are open
+Deliverable: programs with claims for 7 obligations of `projective-modules-r`, `flat-modules-r` and `058-finitely-generated-modules`, and the audit that shows which regions are covered and which are open
 Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/projective-modules-r.projective-module`; it asks the program for the example (Image of an idempotent endomorphism of R^(X)) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
@@ -3171,7 +3171,7 @@ Paths: backends/*_projective_modules_r.py, leaves.json, audits/projective-module
 Budget: 1.5h
 - [ ] T30245 id = "T30245"
     order = 244
-    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30308", "dzackgarza/cas-dsl#31:T30310"]
+    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30309", "dzackgarza/cas-dsl#31:T30311"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3180,14 +3180,14 @@ Budget: 1.5h
 
 ### Unit 246: T30246
 Paths: backends/*_flat_modules_r.py, leaves.json, audits/flat-modules-r.txt, tests/**
-Budget: 1.5h
+Budget: 2.25h
 - [ ] T30246 id = "T30246"
     order = 245
-    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30311"]
+    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30312", "dzackgarza/cas-dsl#31:T30313"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
-    description = "Implement Flat and faithfully flat modules (flat-modules-r). Role: leaf. Items: `flat-modules-r.flat-module` (Singular: isFlat), `flat-modules-r.faithfully-flat` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [flat-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/flat-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/singular_flat_modules_r.py` and `backends/python_flat_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_flat_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/flat-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    description = "Implement Flat and faithfully flat modules (flat-modules-r). Role: leaf. Items: `flat-modules-r.flat-module` (Singular: isFlat), `flat-modules-r.faithfully-flat` (own algorithm), `flat-modules-r.flat-cover` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [flat-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/flat-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/singular_flat_modules_r.py` and `backends/python_flat_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_flat_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/flat-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/flat-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ### Unit 247: T30247
@@ -3195,15 +3195,15 @@ Paths: backends/*_finitely_generated_modules.py, leaves.json, audits/058-finitel
 Budget: 1.5h
 - [ ] T30247 id = "T30247"
     order = 246
-    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30313"]
+    prerequisites = ["T30244", "dzackgarza/cas-dsl#31:T30314"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Implement Finitely generated modules (058-finitely-generated-modules). Role: leaf. Items: `058.surjective-endomorphism` (Sage: is_surjective), `058.dedekind-structure` (Hecke: pseudo_hnf). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [058-finitely-generated-modules](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/058-finitely-generated-modules.md) names the domain and the method. Answer the requests of each item in `backends/sage_finitely_generated_modules.py` and `backends/oscar_finitely_generated_modules.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finitely_generated_modules.py`. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/058-finitely-generated-modules.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/058-finitely-generated-modules.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-## Milestone v3.50: Modules with an endomorphism (2 of 2); Modules of finite length; Artinian modules; and 2 more categories
-Deliverable: programs with claims for 10 obligations of `endomorphism-modules`, `fg-abelian-groups`, `finite-length-modules-r` and `artinian-modules-r`, and the audit that shows which regions are covered and which are open
+## Milestone v3.50: Modules with an endomorphism (2 of 2); Finitely generated abelian groups (2 of 2); Modules of finite length (1 of 2); and 1 more category
+Deliverable: programs with claims for 9 obligations of `endomorphism-modules`, `fg-abelian-groups` and `finite-length-modules-r`, and the audit that shows which regions are covered and which are open
 Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/endomorphism-modules.jordan-chevalley`; it asks the program for the example (J_2(3) = 3·1_2+J_2(0)) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
@@ -3212,7 +3212,7 @@ Paths: contract.pin
 Budget: 0.25h
 - [ ] T30248 id = "T30248"
     order = 247
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#21:T30196"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#21:T30195"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3224,7 +3224,7 @@ Paths: backends/*_endomorphism_modules.py, leaves.json, audits/endomorphism-modu
 Budget: 2.25h
 - [ ] T30249 id = "T30249"
     order = 248
-    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30318", "dzackgarza/cas-dsl#31:T30319"]
+    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30319", "dzackgarza/cas-dsl#31:T30320"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3236,7 +3236,7 @@ Paths: backends/*_fg_abelian_groups.py, leaves.json, audits/fg-abelian-groups.tx
 Budget: 1.5h
 - [ ] T30250 id = "T30250"
     order = 249
-    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30320"]
+    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30321"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3248,35 +3248,23 @@ Paths: backends/*_finite_length_modules_r.py, leaves.json, audits/finite-length-
 Budget: 3h
 - [ ] T30251 id = "T30251"
     order = 250
-    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30322", "dzackgarza/cas-dsl#31:T30323"]
+    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30323", "dzackgarza/cas-dsl#31:T30324"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Implement Modules of finite length (finite-length-modules-r). Role: leaf. Items: `finite-length-modules-r.finite-length-module` (own algorithm), `finite-length-modules-r.duality` (QPA: DualOfModule, DualOfModuleHomomorphism), `finite-length-modules-r.approximations` (QPA: RightApproximationByAddM, MinimalRightApproximation, RightMinimalVersion …), `finite-length-modules-r.tilting-module` (QPA: TiltingModule). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [finite-length-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/finite-length-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/python_finite_length_modules_r.py` and `backends/gap_finite_length_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_finite_length_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/finite-length-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/finite-length-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
-### Unit 252: T30252
-Paths: backends/*_artinian_modules_r.py, leaves.json, audits/artinian-modules-r.txt, tests/**
-Budget: 0.75h
-- [ ] T30252 id = "T30252"
-    order = 251
-    prerequisites = ["T30248", "dzackgarza/cas-dsl#31:T30325"]
-    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
-    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
-    goals = []
-    description = "Implement Artinian modules (artinian-modules-r). Role: leaf. Items: `artinian-modules-r.artinian-module` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [artinian-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/artinian-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/python_artinian_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_artinian_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/artinian-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
-    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/artinian-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
-
-## Milestone v3.51: Injective modules
-Deliverable: programs with claims for 3 obligations of `injective-modules-r`, and the audit that shows which regions are covered and which are open
+## Milestone v3.51: Injective modules; Artinian modules; Modules of finite length (2 of 2)
+Deliverable: programs with claims for 5 obligations of `injective-modules-r` and `artinian-modules-r`, and the audit that shows which regions are covered and which are open
 Inspect: run `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws/injective-modules-r.self-injective-rings`; it asks the program for the example (Z/4 over itself is injective) and prints `ok` for each scenario of a claimed region; the last line of `cas-peer audit leaves.json` counts the obligations that are complete, partial and open
 Acceptance: just test-push
 
-### Unit 253: T30253
+### Unit 252: T30252
 Paths: contract.pin
 Budget: 0.25h
-- [ ] T30253 id = "T30253"
-    order = 252
+- [ ] T30252 id = "T30252"
+    order = 251
     prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#21:T30198"]
     requirements = ["FR-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -3284,17 +3272,29 @@ Budget: 0.25h
     description = "Set the contract revision to milestone v3.51. Role: integration. Set `contract.pin` to the revision published by lean-cas-dsl-leaf-contracts 007 v3.51. Earlier claims stay admitted and the new obligations are listed as open. Change nothing else; no other task of the milestone changes a revision. Working rules: [docs/roles/integration.md](https://github.com/dzackgarza/cas-dsl/blob/main/docs/roles/integration.md) of cas-dsl."
     acceptance = "`just setup` and `cas-peer audit leaves.json` exit 0; `just test-commit` exits 0."
 
-### Unit 254: T30254
+### Unit 253: T30253
 Paths: backends/*_injective_modules_r.py, leaves.json, audits/injective-modules-r.txt, tests/**
 Budget: 2.25h
-- [ ] T30254 id = "T30254"
-    order = 253
-    prerequisites = ["T30253", "dzackgarza/cas-dsl#31:T30328", "dzackgarza/cas-dsl#31:T30329"]
+- [ ] T30253 id = "T30253"
+    order = 252
+    prerequisites = ["T30252", "dzackgarza/cas-dsl#31:T30327", "dzackgarza/cas-dsl#31:T30328"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Implement Injective modules (injective-modules-r). Role: leaf. Items: `injective-modules-r.injective-module` (QPA: IsInjectiveModule), `injective-modules-r.divisible` (own algorithm), `injective-modules-r.self-injective-rings` (QPA: IsSelfinjectiveAlgebra). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [injective-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/injective-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/gap_injective_modules_r.py` and `backends/python_injective_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_injective_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/injective-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
     acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/injective-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
+
+### Unit 254: T30254
+Paths: backends/*_artinian_modules_r.py, leaves.json, audits/artinian-modules-r.txt, tests/**
+Budget: 1.5h
+- [ ] T30254 id = "T30254"
+    order = 253
+    prerequisites = ["T30252", "dzackgarza/cas-dsl#31:T30329"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
+    evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
+    goals = []
+    description = "Implement Artinian modules (artinian-modules-r). Role: leaf. Items: `artinian-modules-r.artinian-module` (own algorithm), `artinian-modules-r.attached-primes` (own algorithm). Read `api/obligations/<item>.md` of the pinned contract for each item; the `compute:` line of its entry in the category file [artinian-modules-r](https://github.com/dzackgarza/lean-categories/blob/main/specs/012-category-interfaces/items/artinian-modules-r.md) names the domain and the method. Answer the requests of each item in `backends/python_artinian_modules_r.py`, with the engine function that stands after the item in the list above. If this function does not give the value on the whole region of the `compute:` line, serve the part that it covers, or use another system of the `engines:` line in `backends/<system>_artinian_modules_r.py`. Own algorithm means: implement the method of the `compute:` line, because no installed system has it. Declare in `leaves.json` one claim for each implemented obligation. Its region holds exactly the objects on which the program is correct, and `arrows` names the class of maps on which it is correct: `none`, `isos`, `all` or another published class. Put a region that is started and not finished under `inProgress` and leave every other region undeclared; a claim on a part of an obligation completes this task. If `cas-peer audit leaves.json` lists a pair of routes of a category without an answer, give the answer in `answers` as `docs/claims.md` of the contract describes. Write the blocks of these items from the audit to `audits/artinian-modules-r.txt`. Tests of the programs themselves stand in `tests/`. Working rules: [docs/roles/leaf.md](../../docs/roles/leaf.md)."
+    acceptance = "`cas-peer audit leaves.json` exits 0 and its blocks of these items equal the committed `audits/artinian-modules-r.txt`; `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws` prints no line that begins with `failed`; `python3 scripts/check_leaf_rules.py` and `just test-commit` exit 0."
 
 ## Milestone v3.52: Matrices over a ring R (5 of 6)
 Deliverable: programs with claims for 8 obligations of `matrices-r`, and the audit that shows which regions are covered and which are open
@@ -3318,7 +3318,7 @@ Paths: backends/*_matrices_r.py, leaves.json, audits/matrices-r.txt, tests/**
 Budget: 3h
 - [ ] T30256 id = "T30256"
     order = 255
-    prerequisites = ["T30255", "dzackgarza/cas-dsl#31:T30333", "dzackgarza/cas-dsl#31:T30334"]
+    prerequisites = ["T30255", "dzackgarza/cas-dsl#31:T30334", "dzackgarza/cas-dsl#31:T30335"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3330,7 +3330,7 @@ Paths: backends/*_matrices_r.py, leaves.json, audits/matrices-r.txt, tests/**
 Budget: 3h
 - [ ] T30257 id = "T30257"
     order = 256
-    prerequisites = ["T30255", "dzackgarza/cas-dsl#31:T30334", "dzackgarza/cas-dsl#31:T30335", "dzackgarza/cas-dsl#31:T30338"]
+    prerequisites = ["T30255", "dzackgarza/cas-dsl#31:T30335", "dzackgarza/cas-dsl#31:T30336", "dzackgarza/cas-dsl#31:T30339"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3359,7 +3359,7 @@ Paths: backends/*_finite_rank_modules.py, leaves.json, audits/059-finite-rank-mo
 Budget: 0.75h
 - [ ] T30259 id = "T30259"
     order = 258
-    prerequisites = ["T30258", "dzackgarza/cas-dsl#31:T30341"]
+    prerequisites = ["T30258", "dzackgarza/cas-dsl#31:T30342"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3388,7 +3388,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30261 id = "T30261"
     order = 260
-    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30351", "dzackgarza/cas-dsl#31:T30352"]
+    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30352", "dzackgarza/cas-dsl#31:T30353"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3400,7 +3400,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30262 id = "T30262"
     order = 261
-    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30352", "dzackgarza/cas-dsl#31:T30353"]
+    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30353", "dzackgarza/cas-dsl#31:T30354"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3412,7 +3412,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30263 id = "T30263"
     order = 262
-    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30353", "dzackgarza/cas-dsl#31:T30354"]
+    prerequisites = ["T30260", "dzackgarza/cas-dsl#31:T30354", "dzackgarza/cas-dsl#31:T30355"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3441,7 +3441,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30265 id = "T30265"
     order = 264
-    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30357"]
+    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30358"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3453,7 +3453,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30266 id = "T30266"
     order = 265
-    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30357", "dzackgarza/cas-dsl#31:T30358"]
+    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30358", "dzackgarza/cas-dsl#31:T30359"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3465,7 +3465,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 3h
 - [ ] T30267 id = "T30267"
     order = 266
-    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30358", "dzackgarza/cas-dsl#31:T30359"]
+    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30359", "dzackgarza/cas-dsl#31:T30360"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3477,7 +3477,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 1.5h
 - [ ] T30268 id = "T30268"
     order = 267
-    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30359"]
+    prerequisites = ["T30264", "dzackgarza/cas-dsl#31:T30360"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3506,7 +3506,7 @@ Paths: backends/*_bimodules.py, leaves.json, audits/077-bimodules.txt, tests/**
 Budget: 3h
 - [ ] T30270 id = "T30270"
     order = 269
-    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30362", "dzackgarza/cas-dsl#31:T30363"]
+    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30363", "dzackgarza/cas-dsl#31:T30364"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3518,7 +3518,7 @@ Paths: backends/*_bimodules.py, leaves.json, audits/077-bimodules.txt, tests/**
 Budget: 3h
 - [ ] T30271 id = "T30271"
     order = 270
-    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30363", "dzackgarza/cas-dsl#31:T30364"]
+    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30364", "dzackgarza/cas-dsl#31:T30365"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3530,7 +3530,7 @@ Paths: backends/*_bimodules.py, leaves.json, audits/077-bimodules.txt, tests/**
 Budget: 0.75h
 - [ ] T30272 id = "T30272"
     order = 271
-    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30364"]
+    prerequisites = ["T30269", "dzackgarza/cas-dsl#31:T30365"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3559,7 +3559,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 3h
 - [ ] T30274 id = "T30274"
     order = 273
-    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30367", "dzackgarza/cas-dsl#31:T30368"]
+    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30368", "dzackgarza/cas-dsl#31:T30369"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3571,7 +3571,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 3h
 - [ ] T30275 id = "T30275"
     order = 274
-    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30368", "dzackgarza/cas-dsl#31:T30369"]
+    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30369", "dzackgarza/cas-dsl#31:T30370"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3583,7 +3583,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 3h
 - [ ] T30276 id = "T30276"
     order = 275
-    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30369"]
+    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30370"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3595,7 +3595,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 0.75h
 - [ ] T30277 id = "T30277"
     order = 276
-    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30369"]
+    prerequisites = ["T30273", "dzackgarza/cas-dsl#31:T30370"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3624,7 +3624,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 3h
 - [ ] T30279 id = "T30279"
     order = 278
-    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30372"]
+    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30373"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3636,7 +3636,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 3h
 - [ ] T30280 id = "T30280"
     order = 279
-    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30372", "dzackgarza/cas-dsl#31:T30373"]
+    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30373", "dzackgarza/cas-dsl#31:T30374"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3648,7 +3648,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 0.75h
 - [ ] T30281 id = "T30281"
     order = 280
-    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30373"]
+    prerequisites = ["T30278", "dzackgarza/cas-dsl#31:T30374"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3677,7 +3677,7 @@ Paths: backends/*_algebras_with_basis.py, leaves.json, audits/algebras-with-basi
 Budget: 3h
 - [ ] T30283 id = "T30283"
     order = 282
-    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30376"]
+    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30377"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3689,7 +3689,7 @@ Paths: backends/*_algebras_with_basis.py, leaves.json, audits/algebras-with-basi
 Budget: 3h
 - [ ] T30284 id = "T30284"
     order = 283
-    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30377"]
+    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30378"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3701,7 +3701,7 @@ Paths: backends/*_algebras_with_basis.py, leaves.json, audits/algebras-with-basi
 Budget: 1.5h
 - [ ] T30285 id = "T30285"
     order = 284
-    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30377", "dzackgarza/cas-dsl#31:T30378"]
+    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30378", "dzackgarza/cas-dsl#31:T30379"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3713,7 +3713,7 @@ Paths: backends/*_quaternion_algebras.py, leaves.json, audits/quaternion-algebra
 Budget: 0.75h
 - [ ] T30286 id = "T30286"
     order = 285
-    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30379"]
+    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30380"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3725,7 +3725,7 @@ Paths: backends/*_magmatic_algebras.py, leaves.json, audits/magmatic-algebras.tx
 Budget: 1.5h
 - [ ] T30287 id = "T30287"
     order = 286
-    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30380"]
+    prerequisites = ["T30282", "dzackgarza/cas-dsl#31:T30381"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3754,7 +3754,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30289 id = "T30289"
     order = 288
-    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30383"]
+    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30384"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3766,7 +3766,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30290 id = "T30290"
     order = 289
-    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30383", "dzackgarza/cas-dsl#31:T30385"]
+    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30384", "dzackgarza/cas-dsl#31:T30386"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3778,7 +3778,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30291 id = "T30291"
     order = 290
-    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30385", "dzackgarza/cas-dsl#31:T30386"]
+    prerequisites = ["T30288", "dzackgarza/cas-dsl#31:T30386", "dzackgarza/cas-dsl#31:T30387"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3807,7 +3807,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30293 id = "T30293"
     order = 292
-    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30389"]
+    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30390"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3819,7 +3819,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30294 id = "T30294"
     order = 293
-    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30389", "dzackgarza/cas-dsl#31:T30390"]
+    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30390", "dzackgarza/cas-dsl#31:T30391"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3831,7 +3831,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30295 id = "T30295"
     order = 294
-    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30390", "dzackgarza/cas-dsl#31:T30391"]
+    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30391", "dzackgarza/cas-dsl#31:T30392"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3843,7 +3843,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 0.75h
 - [ ] T30296 id = "T30296"
     order = 295
-    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30392"]
+    prerequisites = ["T30292", "dzackgarza/cas-dsl#31:T30393"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3872,7 +3872,7 @@ Paths: backends/*_algebras.py, leaves.json, audits/035-algebras.txt, tests/**
 Budget: 3h
 - [ ] T30298 id = "T30298"
     order = 297
-    prerequisites = ["T30297", "dzackgarza/cas-dsl#31:T30395", "dzackgarza/cas-dsl#31:T30396"]
+    prerequisites = ["T30297", "dzackgarza/cas-dsl#31:T30396", "dzackgarza/cas-dsl#31:T30397"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3901,7 +3901,7 @@ Paths: backends/*_coalgebras_r.py, leaves.json, audits/coalgebras-r.txt, tests/*
 Budget: 3h
 - [ ] T30300 id = "T30300"
     order = 299
-    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30399"]
+    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30400"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3913,7 +3913,7 @@ Paths: backends/*_coalgebras_r.py, leaves.json, audits/coalgebras-r.txt, tests/*
 Budget: 3h
 - [ ] T30301 id = "T30301"
     order = 300
-    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30400"]
+    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30401"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3925,7 +3925,7 @@ Paths: backends/*_coalgebras_r.py, leaves.json, audits/coalgebras-r.txt, tests/*
 Budget: 3h
 - [ ] T30302 id = "T30302"
     order = 301
-    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30400", "dzackgarza/cas-dsl#31:T30401"]
+    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30401", "dzackgarza/cas-dsl#31:T30402"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3937,7 +3937,7 @@ Paths: backends/*_coalgebras_r.py, leaves.json, audits/coalgebras-r.txt, tests/*
 Budget: 0.75h
 - [ ] T30303 id = "T30303"
     order = 302
-    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30401"]
+    prerequisites = ["T30299", "dzackgarza/cas-dsl#31:T30402"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3966,7 +3966,7 @@ Paths: backends/*_graded_modules.py, leaves.json, audits/078-graded-modules.txt,
 Budget: 3h
 - [ ] T30305 id = "T30305"
     order = 304
-    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30404"]
+    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30405"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3978,7 +3978,7 @@ Paths: backends/*_graded_modules.py, leaves.json, audits/078-graded-modules.txt,
 Budget: 3h
 - [ ] T30306 id = "T30306"
     order = 305
-    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30405"]
+    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30406"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -3990,7 +3990,7 @@ Paths: backends/*_graded_modules.py, leaves.json, audits/078-graded-modules.txt,
 Budget: 3h
 - [ ] T30307 id = "T30307"
     order = 306
-    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30405", "dzackgarza/cas-dsl#31:T30406"]
+    prerequisites = ["T30304", "dzackgarza/cas-dsl#31:T30406", "dzackgarza/cas-dsl#31:T30407"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4019,7 +4019,7 @@ Paths: backends/*_super_modules.py, leaves.json, audits/080-super-modules.txt, t
 Budget: 3h
 - [ ] T30309 id = "T30309"
     order = 308
-    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30409", "dzackgarza/cas-dsl#31:T30410"]
+    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30410", "dzackgarza/cas-dsl#31:T30411"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4031,7 +4031,7 @@ Paths: backends/*_super_modules.py, leaves.json, audits/080-super-modules.txt, t
 Budget: 2.25h
 - [ ] T30310 id = "T30310"
     order = 309
-    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30410"]
+    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30411"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4043,7 +4043,7 @@ Paths: backends/*_graded_algebras.py, leaves.json, audits/graded-algebras.txt, t
 Budget: 0.75h
 - [ ] T30311 id = "T30311"
     order = 310
-    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30411"]
+    prerequisites = ["T30308", "dzackgarza/cas-dsl#31:T30412"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4072,7 +4072,7 @@ Paths: backends/*_filtered_modules.py, leaves.json, audits/079-filtered-modules.
 Budget: 3h
 - [ ] T30313 id = "T30313"
     order = 312
-    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30414"]
+    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30415"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4084,7 +4084,7 @@ Paths: backends/*_filtered_modules.py, leaves.json, audits/079-filtered-modules.
 Budget: 3h
 - [ ] T30314 id = "T30314"
     order = 313
-    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30414", "dzackgarza/cas-dsl#31:T30415"]
+    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30415", "dzackgarza/cas-dsl#31:T30416"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4096,7 +4096,7 @@ Paths: backends/*_filtered_modules.py, leaves.json, audits/079-filtered-modules.
 Budget: 3h
 - [ ] T30315 id = "T30315"
     order = 314
-    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30415", "dzackgarza/cas-dsl#31:T30416"]
+    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30416", "dzackgarza/cas-dsl#31:T30417"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4108,7 +4108,7 @@ Paths: backends/*_filtered_modules.py, leaves.json, audits/079-filtered-modules.
 Budget: 2.25h
 - [ ] T30316 id = "T30316"
     order = 315
-    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30416"]
+    prerequisites = ["T30312", "dzackgarza/cas-dsl#31:T30417", "dzackgarza/cas-dsl#31:T30418"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4137,7 +4137,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30318 id = "T30318"
     order = 317
-    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30419", "dzackgarza/cas-dsl#31:T30420"]
+    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30421", "dzackgarza/cas-dsl#31:T30422"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4149,7 +4149,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30319 id = "T30319"
     order = 318
-    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30420"]
+    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30422"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4161,7 +4161,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30320 id = "T30320"
     order = 319
-    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30421"]
+    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30423"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4173,7 +4173,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 1.5h
 - [ ] T30321 id = "T30321"
     order = 320
-    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30421", "dzackgarza/cas-dsl#31:T30422"]
+    prerequisites = ["T30317", "dzackgarza/cas-dsl#31:T30423", "dzackgarza/cas-dsl#31:T30424"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4202,7 +4202,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30323 id = "T30323"
     order = 322
-    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30425"]
+    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30427"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4214,7 +4214,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30324 id = "T30324"
     order = 323
-    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30426"]
+    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30428"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4226,7 +4226,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30325 id = "T30325"
     order = 324
-    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30426", "dzackgarza/cas-dsl#31:T30427"]
+    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30428", "dzackgarza/cas-dsl#31:T30429"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4238,7 +4238,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 3h
 - [ ] T30326 id = "T30326"
     order = 325
-    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30427", "dzackgarza/cas-dsl#31:T30428"]
+    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30429", "dzackgarza/cas-dsl#31:T30430"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4250,7 +4250,7 @@ Paths: backends/*_complexes_modules.py, leaves.json, audits/081-complexes-module
 Budget: 0.75h
 - [ ] T30327 id = "T30327"
     order = 326
-    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30428"]
+    prerequisites = ["T30322", "dzackgarza/cas-dsl#31:T30430"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4279,7 +4279,7 @@ Paths: backends/*_graded_modules.py, leaves.json, audits/078-graded-modules.txt,
 Budget: 3h
 - [ ] T30329 id = "T30329"
     order = 328
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30431"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30433"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4291,7 +4291,7 @@ Paths: backends/*_graded_modules.py, leaves.json, audits/078-graded-modules.txt,
 Budget: 0.75h
 - [ ] T30330 id = "T30330"
     order = 329
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30431"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30433"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4303,7 +4303,7 @@ Paths: backends/*_filtered_modules.py, leaves.json, audits/079-filtered-modules.
 Budget: 0.75h
 - [ ] T30331 id = "T30331"
     order = 330
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30432"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30434"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4315,7 +4315,7 @@ Paths: backends/*_coalgebras_r.py, leaves.json, audits/coalgebras-r.txt, tests/*
 Budget: 3h
 - [ ] T30332 id = "T30332"
     order = 331
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30433"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30435"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4327,7 +4327,7 @@ Paths: backends/*_cellular_algebras.py, leaves.json, audits/cellular-algebras.tx
 Budget: 3h
 - [ ] T30333 id = "T30333"
     order = 332
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30434"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30436"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4339,7 +4339,7 @@ Paths: backends/*_cellular_algebras.py, leaves.json, audits/cellular-algebras.tx
 Budget: 1.5h
 - [ ] T30334 id = "T30334"
     order = 333
-    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30434"]
+    prerequisites = ["T30328", "dzackgarza/cas-dsl#31:T30436"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4368,7 +4368,7 @@ Paths: backends/*_bimodules.py, leaves.json, audits/077-bimodules.txt, tests/**
 Budget: 1.5h
 - [ ] T30336 id = "T30336"
     order = 335
-    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30437"]
+    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30439"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4380,7 +4380,7 @@ Paths: backends/*_filtered_algebras.py, leaves.json, audits/filtered-algebras.tx
 Budget: 1.5h
 - [ ] T30337 id = "T30337"
     order = 336
-    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30438"]
+    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30440"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4392,7 +4392,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 3h
 - [ ] T30338 id = "T30338"
     order = 337
-    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30439", "dzackgarza/cas-dsl#31:T30440"]
+    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30441", "dzackgarza/cas-dsl#31:T30442"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4404,7 +4404,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 3h
 - [ ] T30339 id = "T30339"
     order = 338
-    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30440", "dzackgarza/cas-dsl#31:T30441"]
+    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30442", "dzackgarza/cas-dsl#31:T30443"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4416,7 +4416,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 1.5h
 - [ ] T30340 id = "T30340"
     order = 339
-    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30441"]
+    prerequisites = ["T30335", "dzackgarza/cas-dsl#31:T30443"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4445,7 +4445,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 3h
 - [ ] T30342 id = "T30342"
     order = 341
-    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30445"]
+    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30447"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4457,7 +4457,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 3h
 - [ ] T30343 id = "T30343"
     order = 342
-    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30446"]
+    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30448"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4469,7 +4469,7 @@ Paths: backends/*_bialgebras_and_hopf_algebras.py, leaves.json, audits/076-bialg
 Budget: 2.25h
 - [ ] T30344 id = "T30344"
     order = 343
-    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30446", "dzackgarza/cas-dsl#31:T30447"]
+    prerequisites = ["T30341", "dzackgarza/cas-dsl#31:T30448", "dzackgarza/cas-dsl#31:T30449"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4498,7 +4498,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 3h
 - [ ] T30346 id = "T30346"
     order = 345
-    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30450"]
+    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30452"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4510,7 +4510,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 3h
 - [ ] T30347 id = "T30347"
     order = 346
-    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30451"]
+    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30453"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4522,7 +4522,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 3h
 - [ ] T30348 id = "T30348"
     order = 347
-    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30451", "dzackgarza/cas-dsl#31:T30452"]
+    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30453", "dzackgarza/cas-dsl#31:T30454"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4534,7 +4534,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 0.75h
 - [ ] T30349 id = "T30349"
     order = 348
-    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30453"]
+    prerequisites = ["T30345", "dzackgarza/cas-dsl#31:T30455"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4563,7 +4563,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 3h
 - [ ] T30351 id = "T30351"
     order = 350
-    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30456"]
+    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30458"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4575,7 +4575,7 @@ Paths: backends/*_group_modules.py, leaves.json, audits/084-group-modules.txt, t
 Budget: 3h
 - [ ] T30352 id = "T30352"
     order = 351
-    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30456", "dzackgarza/cas-dsl#31:T30457"]
+    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30458", "dzackgarza/cas-dsl#31:T30459"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4587,7 +4587,7 @@ Paths: backends/*_groups.py, leaves.json, audits/013-groups.txt, tests/**
 Budget: 0.75h
 - [ ] T30353 id = "T30353"
     order = 352
-    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30458"]
+    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30460"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4599,7 +4599,7 @@ Paths: backends/*_associative_unital_algebras.py, leaves.json, audits/075-associ
 Budget: 1.5h
 - [ ] T30354 id = "T30354"
     order = 353
-    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30460"]
+    prerequisites = ["T30350", "dzackgarza/cas-dsl#31:T30462"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4628,7 +4628,7 @@ Paths: backends/*_algebras_with_basis.py, leaves.json, audits/algebras-with-basi
 Budget: 1.5h
 - [ ] T30356 id = "T30356"
     order = 355
-    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30463"]
+    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30465"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4640,7 +4640,7 @@ Paths: backends/*_ore_modules.py, leaves.json, audits/ore-modules.txt, tests/**
 Budget: 3h
 - [ ] T30357 id = "T30357"
     order = 356
-    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30464"]
+    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30466"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4652,7 +4652,7 @@ Paths: backends/*_ore_modules.py, leaves.json, audits/ore-modules.txt, tests/**
 Budget: 3h
 - [ ] T30358 id = "T30358"
     order = 357
-    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30465"]
+    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30467"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4664,7 +4664,7 @@ Paths: backends/*_ore_modules.py, leaves.json, audits/ore-modules.txt, tests/**
 Budget: 3h
 - [ ] T30359 id = "T30359"
     order = 358
-    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30465", "dzackgarza/cas-dsl#31:T30466"]
+    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30467", "dzackgarza/cas-dsl#31:T30468"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4676,7 +4676,7 @@ Paths: backends/*_presented_groups.py, leaves.json, audits/presented-groups.txt,
 Budget: 2.25h
 - [ ] T30360 id = "T30360"
     order = 359
-    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30467"]
+    prerequisites = ["T30355", "dzackgarza/cas-dsl#31:T30469"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4705,7 +4705,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30362 id = "T30362"
     order = 361
-    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30470", "dzackgarza/cas-dsl#31:T30471"]
+    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30472", "dzackgarza/cas-dsl#31:T30473"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4717,7 +4717,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30363 id = "T30363"
     order = 362
-    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30471", "dzackgarza/cas-dsl#31:T30472"]
+    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30473", "dzackgarza/cas-dsl#31:T30474"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4729,7 +4729,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30364 id = "T30364"
     order = 363
-    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30472", "dzackgarza/cas-dsl#31:T30473"]
+    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30474", "dzackgarza/cas-dsl#31:T30475"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4741,7 +4741,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 2.25h
 - [ ] T30365 id = "T30365"
     order = 364
-    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30473"]
+    prerequisites = ["T30361", "dzackgarza/cas-dsl#31:T30475"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4770,7 +4770,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30367 id = "T30367"
     order = 366
-    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30476"]
+    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30478"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4782,7 +4782,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30368 id = "T30368"
     order = 367
-    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30476", "dzackgarza/cas-dsl#31:T30477"]
+    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30478", "dzackgarza/cas-dsl#31:T30479"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4794,7 +4794,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 3h
 - [ ] T30369 id = "T30369"
     order = 368
-    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30477", "dzackgarza/cas-dsl#31:T30478"]
+    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30479", "dzackgarza/cas-dsl#31:T30480"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4806,7 +4806,7 @@ Paths: backends/*_categories.py, leaves.json, audits/categories.txt, tests/**
 Budget: 0.75h
 - [ ] T30370 id = "T30370"
     order = 369
-    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30478"]
+    prerequisites = ["T30366", "dzackgarza/cas-dsl#31:T30480"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4835,7 +4835,7 @@ Paths: backends/*_diagrams_sets.py, leaves.json, audits/diagrams-sets.txt, tests
 Budget: 3h
 - [ ] T30372 id = "T30372"
     order = 371
-    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30481", "dzackgarza/cas-dsl#31:T30482"]
+    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30483", "dzackgarza/cas-dsl#31:T30484"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4847,7 +4847,7 @@ Paths: backends/*_diagrams_sets.py, leaves.json, audits/diagrams-sets.txt, tests
 Budget: 3h
 - [ ] T30373 id = "T30373"
     order = 372
-    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30482"]
+    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30484"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4859,7 +4859,7 @@ Paths: backends/*_diagrams_sets.py, leaves.json, audits/diagrams-sets.txt, tests
 Budget: 0.75h
 - [ ] T30374 id = "T30374"
     order = 373
-    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30483"]
+    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30485"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4871,7 +4871,7 @@ Paths: backends/*_infinite_sets.py, leaves.json, audits/infinite-sets.txt, tests
 Budget: 1.5h
 - [ ] T30375 id = "T30375"
     order = 374
-    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30486"]
+    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30488"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4883,7 +4883,7 @@ Paths: backends/*_retracts_sets.py, leaves.json, audits/retracts-sets.txt, tests
 Budget: 0.75h
 - [ ] T30376 id = "T30376"
     order = 375
-    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30487"]
+    prerequisites = ["T30371", "dzackgarza/cas-dsl#31:T30489"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4912,7 +4912,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 3h
 - [ ] T30378 id = "T30378"
     order = 377
-    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30490"]
+    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30492"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4924,7 +4924,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 3h
 - [ ] T30379 id = "T30379"
     order = 378
-    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30491", "dzackgarza/cas-dsl#31:T30492"]
+    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30493", "dzackgarza/cas-dsl#31:T30494"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4936,7 +4936,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 3h
 - [ ] T30380 id = "T30380"
     order = 379
-    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30492"]
+    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30494"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4948,7 +4948,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 0.75h
 - [ ] T30381 id = "T30381"
     order = 380
-    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30492"]
+    prerequisites = ["T30377", "dzackgarza/cas-dsl#31:T30494"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4977,7 +4977,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 3h
 - [ ] T30383 id = "T30383"
     order = 382
-    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30495"]
+    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30497"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -4989,7 +4989,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 3h
 - [ ] T30384 id = "T30384"
     order = 383
-    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30495", "dzackgarza/cas-dsl#31:T30496"]
+    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30497", "dzackgarza/cas-dsl#31:T30498"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5001,7 +5001,7 @@ Paths: backends/*_topological_spaces.py, leaves.json, audits/082-topological-spa
 Budget: 1.5h
 - [ ] T30385 id = "T30385"
     order = 384
-    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30496"]
+    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30498"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5013,7 +5013,7 @@ Paths: backends/*_frames.py, leaves.json, audits/frames.txt, tests/**
 Budget: 1.5h
 - [ ] T30386 id = "T30386"
     order = 385
-    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30497"]
+    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30499"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5025,7 +5025,7 @@ Paths: backends/*_linear_orders.py, leaves.json, audits/009-linear-orders.txt, t
 Budget: 0.75h
 - [ ] T30387 id = "T30387"
     order = 386
-    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30498"]
+    prerequisites = ["T30382", "dzackgarza/cas-dsl#31:T30500"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5054,7 +5054,7 @@ Paths: backends/*_hausdorff_spaces.py, leaves.json, audits/hausdorff-spaces.txt,
 Budget: 1.5h
 - [ ] T30389 id = "T30389"
     order = 388
-    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30503"]
+    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30505"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5066,7 +5066,7 @@ Paths: backends/*_smooth_maps.py, leaves.json, audits/smooth-maps.txt, tests/**
 Budget: 3h
 - [ ] T30390 id = "T30390"
     order = 389
-    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30505"]
+    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30507"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5078,7 +5078,7 @@ Paths: backends/*_smooth_maps.py, leaves.json, audits/smooth-maps.txt, tests/**
 Budget: 2.25h
 - [ ] T30391 id = "T30391"
     order = 390
-    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30506"]
+    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30508"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5090,7 +5090,7 @@ Paths: backends/*_uniform_spaces.py, leaves.json, audits/uniform-spaces.txt, tes
 Budget: 3h
 - [ ] T30392 id = "T30392"
     order = 391
-    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30507"]
+    prerequisites = ["T30388", "dzackgarza/cas-dsl#31:T30509"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5119,7 +5119,7 @@ Paths: backends/*_hausdorff_topological_commutative_monoids.py, leaves.json, aud
 Budget: 3h
 - [ ] T30394 id = "T30394"
     order = 393
-    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30510", "dzackgarza/cas-dsl#31:T30511"]
+    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30512", "dzackgarza/cas-dsl#31:T30513"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5131,7 +5131,7 @@ Paths: backends/*_hausdorff_topological_commutative_monoids.py, leaves.json, aud
 Budget: 2.25h
 - [ ] T30395 id = "T30395"
     order = 394
-    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30511"]
+    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30513"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5143,7 +5143,7 @@ Paths: backends/*_topological_rings.py, leaves.json, audits/topological-rings.tx
 Budget: 0.75h
 - [ ] T30396 id = "T30396"
     order = 395
-    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30513"]
+    prerequisites = ["T30393", "dzackgarza/cas-dsl#31:T30515"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5172,7 +5172,7 @@ Paths: backends/*_compact_hausdorff_spaces.py, leaves.json, audits/compact-hausd
 Budget: 2.25h
 - [ ] T30398 id = "T30398"
     order = 397
-    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30517", "dzackgarza/cas-dsl#31:T30518"]
+    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30519", "dzackgarza/cas-dsl#31:T30520"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5184,7 +5184,7 @@ Paths: backends/*_extended_pseudometric_spaces.py, leaves.json, audits/extended-
 Budget: 3h
 - [ ] T30399 id = "T30399"
     order = 398
-    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30519"]
+    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30521"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5196,7 +5196,7 @@ Paths: backends/*_extended_pseudometric_spaces.py, leaves.json, audits/extended-
 Budget: 3h
 - [ ] T30400 id = "T30400"
     order = 399
-    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30520"]
+    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30522"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5208,7 +5208,7 @@ Paths: backends/*_extended_pseudometric_spaces.py, leaves.json, audits/extended-
 Budget: 0.75h
 - [ ] T30401 id = "T30401"
     order = 400
-    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30520"]
+    prerequisites = ["T30397", "dzackgarza/cas-dsl#31:T30522"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5237,7 +5237,7 @@ Paths: backends/*_metric_spaces.py, leaves.json, audits/083-metric-spaces.txt, t
 Budget: 3h
 - [ ] T30403 id = "T30403"
     order = 402
-    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30523"]
+    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30525"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5249,7 +5249,7 @@ Paths: backends/*_metric_spaces.py, leaves.json, audits/083-metric-spaces.txt, t
 Budget: 3h
 - [ ] T30404 id = "T30404"
     order = 403
-    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30524"]
+    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30526"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5261,7 +5261,7 @@ Paths: backends/*_metric_spaces.py, leaves.json, audits/083-metric-spaces.txt, t
 Budget: 3h
 - [ ] T30405 id = "T30405"
     order = 404
-    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30525"]
+    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30527"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5273,7 +5273,7 @@ Paths: backends/*_metric_spaces.py, leaves.json, audits/083-metric-spaces.txt, t
 Budget: 1.5h
 - [ ] T30406 id = "T30406"
     order = 405
-    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30526"]
+    prerequisites = ["T30402", "dzackgarza/cas-dsl#31:T30528"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5302,7 +5302,7 @@ Paths: backends/*_complete_metric_spaces.py, leaves.json, audits/complete-metric
 Budget: 3h
 - [ ] T30408 id = "T30408"
     order = 407
-    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30529", "dzackgarza/cas-dsl#31:T30530"]
+    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30531", "dzackgarza/cas-dsl#31:T30532"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5314,7 +5314,7 @@ Paths: backends/*_metric_spaces.py, leaves.json, audits/083-metric-spaces.txt, t
 Budget: 0.75h
 - [ ] T30409 id = "T30409"
     order = 408
-    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30531"]
+    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30533"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5326,7 +5326,7 @@ Paths: backends/*_berkovich_spaces.py, leaves.json, audits/berkovich-spaces.txt,
 Budget: 3h
 - [ ] T30410 id = "T30410"
     order = 409
-    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30532"]
+    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30534"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5338,7 +5338,7 @@ Paths: backends/*_berkovich_spaces.py, leaves.json, audits/berkovich-spaces.txt,
 Budget: 1.5h
 - [ ] T30411 id = "T30411"
     order = 410
-    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30532"]
+    prerequisites = ["T30407", "dzackgarza/cas-dsl#31:T30534"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5367,7 +5367,7 @@ Paths: backends/*_real_enclosures.py, leaves.json, audits/real-enclosures.txt, t
 Budget: 3h
 - [ ] T30413 id = "T30413"
     order = 412
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30535"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30537"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5379,7 +5379,7 @@ Paths: backends/*_real_enclosures.py, leaves.json, audits/real-enclosures.txt, t
 Budget: 3h
 - [ ] T30414 id = "T30414"
     order = 413
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30535", "dzackgarza/cas-dsl#31:T30536"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30537", "dzackgarza/cas-dsl#31:T30538"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5391,7 +5391,7 @@ Paths: backends/*_real_enclosures.py, leaves.json, audits/real-enclosures.txt, t
 Budget: 1.5h
 - [ ] T30415 id = "T30415"
     order = 414
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30536"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30538"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5403,7 +5403,7 @@ Paths: backends/*_ordered_fields.py, leaves.json, audits/ordered-fields.txt, tes
 Budget: 0.75h
 - [ ] T30416 id = "T30416"
     order = 415
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30538"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30540"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5415,7 +5415,7 @@ Paths: backends/*_stone_spaces.py, leaves.json, audits/stone-spaces.txt, tests/*
 Budget: 1.5h
 - [ ] T30417 id = "T30417"
     order = 416
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30539"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30541"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5427,7 +5427,7 @@ Paths: backends/*_boolean_algebras.py, leaves.json, audits/007-boolean-algebras.
 Budget: 0.75h
 - [ ] T30418 id = "T30418"
     order = 417
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30540"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30542"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5439,7 +5439,7 @@ Paths: backends/*_valued_fields.py, leaves.json, audits/valued-fields.txt, tests
 Budget: 0.75h
 - [ ] T30419 id = "T30419"
     order = 418
-    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30541"]
+    prerequisites = ["T30412", "dzackgarza/cas-dsl#31:T30543"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5468,7 +5468,7 @@ Paths: backends/*_rational_cones.py, leaves.json, audits/rational-cones.txt, tes
 Budget: 1.5h
 - [ ] T30421 id = "T30421"
     order = 420
-    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30544"]
+    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30546"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5480,7 +5480,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 3h
 - [ ] T30422 id = "T30422"
     order = 421
-    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30545"]
+    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30547"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5492,7 +5492,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 3h
 - [ ] T30423 id = "T30423"
     order = 422
-    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30545", "dzackgarza/cas-dsl#31:T30546"]
+    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30547", "dzackgarza/cas-dsl#31:T30548"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5504,7 +5504,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 3h
 - [ ] T30424 id = "T30424"
     order = 423
-    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30546", "dzackgarza/cas-dsl#31:T30547"]
+    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30548", "dzackgarza/cas-dsl#31:T30549"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5516,7 +5516,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 2.25h
 - [ ] T30425 id = "T30425"
     order = 424
-    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30547"]
+    prerequisites = ["T30420", "dzackgarza/cas-dsl#31:T30549"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5545,7 +5545,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 3h
 - [ ] T30427 id = "T30427"
     order = 426
-    prerequisites = ["T30426", "dzackgarza/cas-dsl#31:T30550"]
+    prerequisites = ["T30426", "dzackgarza/cas-dsl#31:T30552"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5557,7 +5557,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 2.25h
 - [ ] T30428 id = "T30428"
     order = 427
-    prerequisites = ["T30426", "dzackgarza/cas-dsl#31:T30550", "dzackgarza/cas-dsl#31:T30551"]
+    prerequisites = ["T30426", "dzackgarza/cas-dsl#31:T30552", "dzackgarza/cas-dsl#31:T30553"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5586,7 +5586,7 @@ Paths: backends/*_quasicoherent_sheaves.py, leaves.json, audits/quasicoherent-sh
 Budget: 3h
 - [ ] T30430 id = "T30430"
     order = 429
-    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30554", "dzackgarza/cas-dsl#31:T30555"]
+    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30556", "dzackgarza/cas-dsl#31:T30557"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5598,7 +5598,7 @@ Paths: backends/*_quasicoherent_sheaves.py, leaves.json, audits/quasicoherent-sh
 Budget: 3h
 - [ ] T30431 id = "T30431"
     order = 430
-    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30555"]
+    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30557"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5610,7 +5610,7 @@ Paths: backends/*_quasicoherent_sheaves.py, leaves.json, audits/quasicoherent-sh
 Budget: 3h
 - [ ] T30432 id = "T30432"
     order = 431
-    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30556"]
+    prerequisites = ["T30429", "dzackgarza/cas-dsl#31:T30558"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5639,7 +5639,7 @@ Paths: backends/*_schemes_over_ring.py, leaves.json, audits/037-schemes-over-rin
 Budget: 3h
 - [ ] T30434 id = "T30434"
     order = 433
-    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30559"]
+    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30561"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5651,7 +5651,7 @@ Paths: backends/*_schemes_over_ring.py, leaves.json, audits/037-schemes-over-rin
 Budget: 3h
 - [ ] T30435 id = "T30435"
     order = 434
-    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30560", "dzackgarza/cas-dsl#31:T30561"]
+    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30562", "dzackgarza/cas-dsl#31:T30563"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5663,7 +5663,7 @@ Paths: backends/*_schemes_over_ring.py, leaves.json, audits/037-schemes-over-rin
 Budget: 3h
 - [ ] T30436 id = "T30436"
     order = 435
-    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30561"]
+    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30563"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5675,7 +5675,7 @@ Paths: backends/*_schemes_over_ring.py, leaves.json, audits/037-schemes-over-rin
 Budget: 2.25h
 - [ ] T30437 id = "T30437"
     order = 436
-    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30561", "dzackgarza/cas-dsl#31:T30562"]
+    prerequisites = ["T30433", "dzackgarza/cas-dsl#31:T30563", "dzackgarza/cas-dsl#31:T30564"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5704,7 +5704,7 @@ Paths: backends/*_schemes_over_ring.py, leaves.json, audits/037-schemes-over-rin
 Budget: 2.25h
 - [ ] T30439 id = "T30439"
     order = 438
-    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30565"]
+    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30567"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5716,7 +5716,7 @@ Paths: backends/*_divisors_line_bundles.py, leaves.json, audits/divisors-line-bu
 Budget: 3h
 - [ ] T30440 id = "T30440"
     order = 439
-    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30566"]
+    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30568"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5728,7 +5728,7 @@ Paths: backends/*_divisors_line_bundles.py, leaves.json, audits/divisors-line-bu
 Budget: 3h
 - [ ] T30441 id = "T30441"
     order = 440
-    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30566", "dzackgarza/cas-dsl#31:T30567"]
+    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30568", "dzackgarza/cas-dsl#31:T30569"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5740,7 +5740,7 @@ Paths: backends/*_divisors_line_bundles.py, leaves.json, audits/divisors-line-bu
 Budget: 3h
 - [ ] T30442 id = "T30442"
     order = 441
-    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30567", "dzackgarza/cas-dsl#31:T30568"]
+    prerequisites = ["T30438", "dzackgarza/cas-dsl#31:T30569", "dzackgarza/cas-dsl#31:T30570"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5769,7 +5769,7 @@ Paths: backends/*_schemes.py, leaves.json, audits/036-schemes.txt, tests/**
 Budget: 1.5h
 - [ ] T30444 id = "T30444"
     order = 443
-    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30571"]
+    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30573"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5781,7 +5781,7 @@ Paths: backends/*_algebraic_varieties.py, leaves.json, audits/algebraic-varietie
 Budget: 3h
 - [ ] T30445 id = "T30445"
     order = 444
-    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30572"]
+    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30574"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5793,7 +5793,7 @@ Paths: backends/*_algebraic_varieties.py, leaves.json, audits/algebraic-varietie
 Budget: 2.25h
 - [ ] T30446 id = "T30446"
     order = 445
-    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30573"]
+    prerequisites = ["T30443", "dzackgarza/cas-dsl#31:T30575"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5822,7 +5822,7 @@ Paths: backends/*_embedded_projective_schemes.py, leaves.json, audits/embedded-p
 Budget: 3h
 - [ ] T30448 id = "T30448"
     order = 447
-    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30576"]
+    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30578"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5834,7 +5834,7 @@ Paths: backends/*_embedded_projective_schemes.py, leaves.json, audits/embedded-p
 Budget: 3h
 - [ ] T30449 id = "T30449"
     order = 448
-    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30577"]
+    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30579"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5846,7 +5846,7 @@ Paths: backends/*_embedded_projective_schemes.py, leaves.json, audits/embedded-p
 Budget: 3h
 - [ ] T30450 id = "T30450"
     order = 449
-    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30577", "dzackgarza/cas-dsl#31:T30578"]
+    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30579", "dzackgarza/cas-dsl#31:T30580"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5858,7 +5858,7 @@ Paths: backends/*_embedded_projective_schemes.py, leaves.json, audits/embedded-p
 Budget: 0.75h
 - [ ] T30451 id = "T30451"
     order = 450
-    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30578"]
+    prerequisites = ["T30447", "dzackgarza/cas-dsl#31:T30580"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5887,7 +5887,7 @@ Paths: backends/*_embedded_affine_schemes.py, leaves.json, audits/embedded-affin
 Budget: 3h
 - [ ] T30453 id = "T30453"
     order = 452
-    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30581"]
+    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30583"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5899,7 +5899,7 @@ Paths: backends/*_embedded_affine_schemes.py, leaves.json, audits/embedded-affin
 Budget: 3h
 - [ ] T30454 id = "T30454"
     order = 453
-    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30582"]
+    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30584"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5911,7 +5911,7 @@ Paths: backends/*_embedded_projective_schemes.py, leaves.json, audits/embedded-p
 Budget: 0.75h
 - [ ] T30455 id = "T30455"
     order = 454
-    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30583"]
+    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30585"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5923,7 +5923,7 @@ Paths: backends/*_quasicoherent_sheaves.py, leaves.json, audits/quasicoherent-sh
 Budget: 1.5h
 - [ ] T30456 id = "T30456"
     order = 455
-    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30584"]
+    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30586"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -5935,7 +5935,7 @@ Paths: backends/*_berkovich_spaces.py, leaves.json, audits/berkovich-spaces.txt,
 Budget: 1.5h
 - [ ] T30457 id = "T30457"
     order = 456
-    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30586"]
+    prerequisites = ["T30452", "dzackgarza/cas-dsl#31:T30588"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
