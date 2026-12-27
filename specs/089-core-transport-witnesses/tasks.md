@@ -11,6 +11,7 @@ Acceptance: just test-ci
 ### Unit 1: T032
 Paths: scripts/leaf_rules/tree.py, scripts/leaf_rules/example.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
+Token budget: 4522
 - [ ] T032 id = "T032"
     order = 0
     prerequisites = []
