@@ -36,6 +36,7 @@ Budget: 0.5h
 ### Unit 3: T034
 Paths: scripts/leaf_rules/rule2.py, scripts/leaf_rules/rule4.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
+Token budget: 2860
 - [ ] T034 id = "T034"
     order = 2
     prerequisites = ["T032"]
