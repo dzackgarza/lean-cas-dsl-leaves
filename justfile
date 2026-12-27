@@ -31,3 +31,7 @@ setup-openmath-os:
         git -C "$HOME/ai" pull --ff-only
     fi
     REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os
+
+[doc("Run one test file or an exact case in that file.")]
+test-file file case="":
+    @ai-test-focus --runner pytest --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
