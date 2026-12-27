@@ -77,6 +77,15 @@ The reference for the format is [claims.md](https://github.com/dzackgarza/lean-c
 
 The public interface does not depend on the language of the program. If the interface does not let you express a correct answer, report the defect as described in [AGENTS.md](AGENTS.md#reporting-a-defect).
 
+## Check a change
+
+Run `just test-file tests/test_manifest_gate.py test_commit_checks_the_staged_manifest`
+to check how Git handles a staged manifest. Omit the case to run that file.
+This uses the prepared Python environment of [ai-review-ci](https://github.com/dzackgarza/ai-review-ci),
+which owns the focused runner, Git hooks and Python CI profile.
+The [justfile](justfile) adds the leaf boundary check to those gates.
+The [transport plan](specs/089-core-transport-witnesses/plan.md) owns backend packaging and conformance.
+
 ## Version plan
 
 The [roadmap](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/roadmap.md) of cas-dsl orders the work of all repositories. The features of this repository take part in it as follows.
