@@ -7,8 +7,9 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 ## Content and scope
 
 - [x] Later complete category versions follow version one. The finite witness
-  alone closes no category. The earlier T172 condition was withdrawn in #11
-  and is superseded here by the ordering in “Independent qualification”.
+  alone closes no category. [Independent qualification](../spec.md#independent-qualification)
+  follows the [consumer order](../research.md#owner-handoffs-and-full-downstream-work)
+  that supersedes the original condition in [issue 11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11).
 - [x] The specification addresses the mathematical, language and native leaf authors
   who use it. Public dependent APIs and constructor behavior are required
   interfaces, not private storage choices or a proposed second interpreter.

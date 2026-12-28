@@ -38,7 +38,7 @@ runner computes expected answers.
 
 | Milestone | Tasks | Begins after |
 | --- | --- | --- |
-| v1.1 | T032, T033 to T036, T010 | nothing |
+| v1.1 | T032, T037, T038, T033 to T036, T010 | nothing |
 | v1.2 | T009 | T010 |
 | v1.4a | T013, T001 | the statements of cas-dsl 001 T303 are published |
 | v1.4b | T002 | T001 |

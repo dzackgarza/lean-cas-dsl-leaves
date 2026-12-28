@@ -18,7 +18,7 @@ T032 reads `root/leaves.json`. T012 later extends the rules to all root manifest
 
 - Each `backends/*.py` file has its original text and parsed syntax, keyed by sorted relative path. A helper is available for inspection even when no entry starts it.
 - Each manifest entry names exactly one of those paths among its arguments. Options such as `-B` do not change the match. For each started path, in sorted order, the caller gets all the entry names that start it.
-- Registrations keep their manifest order and identify the operation, input and backend. The declared names are the values of `id` throughout the supplied JSON, including objects inside lists.
+- Registrations keep their manifest order and identify the operation, input and backend. A declared name is a string value of `id`. The reader visits every nested object and list, even when it is itself the value of `id`. For example, `{"id": [{"id": "inside"}, {"id": 3}]}` contributes only `inside`.
 
 In the [T032 example](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/bd32c9d1f349b59edb99edf442bb9640ea2fda95/specs/089-core-transport-witnesses/records/v1.1.md#L68-L193), `changed_tree()` gives two started programs and a third source, the codec. Pointing both entries at alpha gives one started path with two names. Zero or multiple matching arguments raise `ValueError` naming the entry. A registration for an unknown backend raises `ValueError` naming that backend. After fixing the manifest, the caller reads it again. The original snapshot stays unchanged.
 
@@ -161,6 +161,8 @@ fixtures, codecs, contract or kernel is admissible.
 
 After T184 executes both trials, T008 independently verifies the published
 tuple against the exact tested base plus allowed additions in a fresh checkout.
+The [final record T172](research.md#owner-handoffs-and-full-downstream-work)
+consumes that verification.
 Compare immutable revisions, manifests and executable and semantic identities.
 A change affecting meaning, selection, invocation, retention or any tested
 provider or consumer requires corrected qualification, a fresh freeze, fresh
@@ -238,6 +240,7 @@ This table summarizes [the task document](tasks.md), which controls order and st
 | Task | Content | Milestone |
 | --- | --- | --- |
 | T032 | The reader of files and manifest for the leaf rules | v1.1 |
+| T037, T038 | Corrections to the reader description and the order of qualification | v1.1 |
 | T033 to T036 | The leaf rules 1 to 5, one file for each | v1.1 |
 | T010 | The five rules for a leaf, checked at each commit | v1.1 |
 | T009 | Cardinality through the contract; the compiled package | v1.2 |
