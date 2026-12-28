@@ -32,6 +32,13 @@ Start at the distinct program paths in the manifest and follow references throug
 
 A [text search](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/4c8c93a8babaeade3022717062b16625d1c8aa42/justfile#L16) would count comments. Python's [module finder](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/modulefinder.py#L390-L456) consults installed packages and misses the string cases. Use [ast.walk](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/ast.py#L369-L380) on the supplied syntax to see inside function bodies without importing or running any backend. The reader checks the input first. T010 owns the combined report and exit status.
 
+## Which registration or line needs a correction?
+
+The leaf author checks the published names and the independence of the source before offering an operation (FR-001, FR-006). The [two checks](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7c43326a01f51299c10e6f8373bfde37bddca3de/specs/089-core-transport-witnesses/records/v1.1.md#L494-L595) take the same tree as the first rule. Each returns an empty list on the [unchanged example](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7c43326a01f51299c10e6f8373bfde37bddca3de/scripts/leaf_rules/example.py#L10-L43). Correct the manifest or the source, read the tree again and repeat the check. T010 reports the results.
+
+- `rule2.findings(tree)` looks up each operation and input in the declarations. The name ends at the first `#` or at the end of the identifier. Thus `op.lift#obj` uses `op.lift` and `op.lift.obj` needs its own declaration. Changing the first input to `obj.bag` gives `rule 2: obj.bag is not declared by the contract`. Report each distinct undeclared identifier once in sorted order, retaining its entire suffix. A missing declaration goes to the contract author.
+- `rule4.findings(tree)` extends the [literal search](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7c43326a01f51299c10e6f8373bfde37bddca3de/justfile#L14-L16) to all five names. Search the original text of every source, even an unused helper. Comments and docstrings count. Report each occurrence of `CasElaborator`, `tests/acceptance`, `tests/core`, `tests/fixed` and `tests/generated` in file order, then line order, then left to right. A mention of `tests/scenarios` causes no finding. Adding `# tests/core` to the first line of the codec gives `rule 4: backends/codec.py:1 names tests/core`. Repeating the name on that line gives the same message twice.
+
 ## Inputs and results of the finite witness
 
 The mathematical author defines the objects, maps, domains, laws and composites.
