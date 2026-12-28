@@ -10,6 +10,20 @@ The backends of this feature compute with finite sets, maps between them, disjoi
 
 In this text a *client* is any program that starts a backend and sends requests of the contract. A backend knows no particular client.
 
+## Reading a checkout for the five leaf rules
+
+A rule author needs to distinguish programs from helpers without starting a process or importing a backend. The checks share one reading of the checkout so that each sees the same source and the same assignment of operations. A fresh read after an edit needs no cache reset or running engine.
+
+Given a repository root and the text of the exported `api/declared-ports.json`, `read_tree(root, declared_ports)` returns the following information.
+
+- Each `backends/*.py` file has its original text and parsed syntax, keyed by sorted relative path. A helper is available for inspection even when no entry starts it.
+- Each manifest entry names exactly one of those paths among its arguments. Options such as `-B` do not change the match. For each started path, in sorted order, the caller gets all the entry names that start it.
+- Registrations keep their manifest order and identify the operation, input and backend. The declared names are the values of `id` throughout the supplied JSON, including objects inside lists.
+
+In the [T032 example](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/bd32c9d1f349b59edb99edf442bb9640ea2fda95/specs/089-core-transport-witnesses/records/v1.1.md#L68-L193), `changed_tree()` gives two started programs and a third source, the codec. Pointing both entries at alpha gives one started path with two names. Zero or multiple matching arguments raise `ValueError` naming the entry. A registration for an unknown backend raises `ValueError` naming that backend. After fixing the manifest, the caller reads it again. The original snapshot stays unchanged.
+
+This follows Python's [syntax-only parse](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/ast.py#L33-L52) and [JSON document reader](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/json/__init__.py#L299-L359). The individual rules interpret these data. T010 runs the five checks together.
+
 ## User scenarios
 
 ### User Story 1 — Use a returned map (Priority: P1)
