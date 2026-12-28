@@ -1,7 +1,7 @@
 # Feature specification: the first backends, for finite sets and pointed sets
 
 **Records:** [records/](records/) contains one file for each milestone, with every task. A task counts as done by its commit and its checks, not by this text.
-**Interface:** the requests, the forms of values and the rules of the protocol are those of [lean-cas-dsl-leaf-contracts](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/tree/main/specs/002-core-functorial-transport), at the revision in `contract.pin`. The definitions of the objects and operations are those of [lean-categories](https://github.com/dzackgarza/lean-categories).
+**Interface:** [The public contract at the initial pin](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/tree/891460982693caaafcecc61059e03d1440166b63/api) supplies the wire forms. Each subsequent release uses the revision recorded in `contract.pin`.
 **Authority:** [#11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
 
 ## Purpose
@@ -14,7 +14,7 @@ In this text a *client* is any program that starts a backend and sends requests 
 
 A rule author needs to distinguish programs from helpers without starting a process or importing a backend. The checks share one reading of the checkout so that each sees the same source and the same assignment of operations. A fresh read after an edit needs no cache reset or running engine.
 
-Given a repository root and the text of the exported `api/declared-ports.json`, `read_tree(root, declared_ports)` returns the following information.
+T032 reads `root/leaves.json`. T012 later extends the rules to all root manifests matching `leaves*.json`. Given a repository root and the text of the exported `api/declared-ports.json`, `read_tree(root, declared_ports)` returns the following information.
 
 - Each `backends/*.py` file has its original text and parsed syntax, keyed by sorted relative path. A helper is available for inspection even when no entry starts it.
 - Each manifest entry names exactly one of those paths among its arguments. Options such as `-B` do not change the match. For each started path, in sorted order, the caller gets all the entry names that start it.
@@ -23,6 +23,135 @@ Given a repository root and the text of the exported `api/declared-ports.json`, 
 In the [T032 example](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/bd32c9d1f349b59edb99edf442bb9640ea2fda95/specs/089-core-transport-witnesses/records/v1.1.md#L68-L193), `changed_tree()` gives two started programs and a third source, the codec. Pointing both entries at alpha gives one started path with two names. Zero or multiple matching arguments raise `ValueError` naming the entry. A registration for an unknown backend raises `ValueError` naming that backend. After fixing the manifest, the caller reads it again. The original snapshot stays unchanged.
 
 This follows Python's [syntax-only parse](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/ast.py#L33-L52) and [JSON document reader](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/json/__init__.py#L299-L359). The individual rules interpret these data. T010 runs the five checks together.
+
+## Inputs and results of the finite witness
+
+The mathematical author defines the objects, maps, domains, laws and composites.
+The contract author gives their addresses, dependent input and output types,
+wire forms and lifetimes. The native author binds existing routines on the
+admitted domain and declares each region actually served. The language owner
+evaluates the public compositions and independently fixes and checks the
+literal statements. Each owner decomposes its own obligations into local
+tasks with provider edges before implementation. A missing public operation
+goes back to that owner. The leaf author receives the public interface alone.
+A protected statement's publication is a prerequisite, never an input to a
+handler.
+
+The following requirements describe the native side of the
+[finite witness](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/7fb723b/specs/089-core-transport-witnesses/spec.md#exact-purpose-and-domain).
+We assume finite sets with arbitrary admitted labels, including the empty set
+and the singleton, all total finite maps and chosen points of nonempty sets.
+This is enough to distinguish the uses of the same carrier below. The
+[formal revision inspected in research](https://github.com/dzackgarza/lean-categories/tree/3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787)
+is a reference for that work. Each release must identify the actual compatible
+formal and contract revisions it consumed. Generated declarations and a
+successful handshake alone establish no computation.
+
+### Public operations
+
+A description, nested constructor, graph or live value can supply an input of
+the declared type. A constructor consumes public results at their actual
+parameters, with no ancestry, private recipe or saved initializer. A returned
+object obeys the same operations as a fresh input. Representations may use
+different orders internally. Compare public values and maps at the selected
+endpoints, independently of the allocation of a handle.
+
+* Cardinality sends `Fin n` to `finite(n)` for natural n, including 0,
+  and the naturals, positive naturals, primes, integers and rationals to
+  `aleph0()`. A negative size and a request for the reals in this result
+  type give errors. For finite Core(Sets), compute the actual extent and
+  count. Check both inverse equations of a proposed isomorphism, return
+  both maps and send the isomorphism to the common finite cardinal.
+* A graph gives one image in the target for every source element. Reject
+  missing, duplicate and out-of-range entries. The empty graph is the
+  unique map from the empty set. Supply identity, composition, evaluation
+  and pointwise equality at common endpoints. Composition requires the same
+  middle set, even when two candidate sets have the same cardinality.
+  For an arrow object return source, target and map. For a square check
+  both composites for equality and return its two side maps.
+* Return the selected coproduct S(X,Y), its injections and the copair
+  [u,v] for maps to a common target. Composing with each injection must
+  recover u and v respectively. Return the selected product P(X,Y), both
+  projections and the pair ⟨a,b⟩ for maps with a common source. Composing
+  with the projections recovers a and b. Pairing the projections gives the
+  identity. For sizes m and n the public ranks of injections are i and
+  m+j, and the pair (i,j) has rank i·n+j. Both constructions allow empty
+  factors. Return all these maps for later application and composition.
+* Keep a pointed object (X,x) with x from the singleton to X. Return its
+  point, carrier and the underlying map of a pointed arrow. Accept
+  f:(X,x) → (Y,y) precisely at the indicated endpoints with f ∘ x = y.
+  Free pointing uses S(X,1) with the right injection. On maps it uses
+  the coproduct of f and the singleton identity, at the public endpoints of
+  f. Forgetting uses the underlying object and arrow. The pointed product
+  pairs the selected points on the product of the underlying carriers.
+  An arbitrary pointed carrier supplies no cone. These constructions and
+  the sum and product actions are composites of public primitives.
+* For the fixed coslice take K = S(1,1) with points i₀ and i₁. Return
+  the structure map q:K → X and X. Accept a map u to (Y,q′) exactly
+  when u ∘ q = q′. For X = S(K,1) and q the left injection the endomap
+  [q,q ∘ i₀] has images 0,1,0 and fixes q. Direct forgetting and the two
+  routes through points q ∘ i₀ and q ∘ i₁ agree on the entire carrier
+  and underlying endomap. The two pointed results differ at their selected
+  points. Compare the objects and every image of the arrow.
+
+### Wire and lifetime
+
+At the [initial pin](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/891460982693caaafcecc61059e03d1440166b63/api/wire-examples.md)
+the cardinality method has one application without parameters and the
+declared receiver. T013 migrates the pin and handler together to the
+published contract 002 T010. In `cas-computation/3` the backend announces
+`ready` with contract, version and features, accepts `hello` and acknowledges
+it. Each request names protocol 3, a natural `request_id`, `op`, `input`,
+`args` and `scope_id`. Cardinality takes the set itself. No protocol-2
+method envelope, guessed alias or alternate receiver is accepted. Keep
+the other negotiated facility grammars, framing, structured results,
+callable maps, opaque references, scoped retention and discard. A reply
+echoes the protocol and request identity. An `ok` reply supplies the
+declared inline result or an opaque token for the exact live result.
+
+FR-006 distinguishes the following failures.
+
+* A complete invalid frame, bad negotiation or wrong reply identity is a
+  protocol violation, classified as `malformed`.
+* A well-framed request with invalid arguments, such as a graph with a
+  missing image or a false inverse equation, gets `error`. A reply whose
+  value lacks its required form or endpoints is itself malformed.
+* An absent operation yields `unsupported` naming that operation, meaning
+  `noImplementation`.
+* A missing engine, engine failure or lost connection before a complete
+  reply is `unavailable`. Report the environment or engine failure separately.
+  A well-formed but wrong mathematical result fails correctness.
+
+A failed request retains no partial result and leaves earlier valid results
+usable. Discarding a request invalidates its returned references alone.
+Refuse foreign, expired and pre-restart tokens. To transfer a finite map,
+read the two extents and every image through the public operations, then
+construct the graph in the other process. A raw token cannot cross owners.
+
+### Independent qualification
+
+The fixed controls C10, C11 and C12 check respectively a mixed-engine
+continuation, the pointed diagonal and the arrow category on unchanged
+backends. They do not stand in for independent choices. After the compatible
+base B is frozen in T182, independent authors choose the derived construction
+C16 and new source C17. T183 fixes their protected sources. T030 pins the
+base contract before T006 publishes. T031 pins the published additions
+before T007. Only the public additive formal declarations and published
+contract projections reach the implementer. C16 adds no primitive. For C17
+add only genuine new-source primitives and claims. Inherited operations
+use generic transport. No accommodation edit to B, old providers, consumers,
+fixtures, codecs, contract or kernel is admissible.
+
+After T184 executes both trials, T008 independently verifies the published
+tuple against the exact tested base plus allowed additions in a fresh checkout.
+Compare immutable revisions, manifests and executable and semantic identities.
+A change affecting meaning, selection, invocation, retention or any tested
+provider or consumer requires corrected qualification, a fresh freeze, fresh
+independent choices and new source fixation. A mechanical publication change
+requires evidence that all tested identities are preserved. Under
+[#11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11) later
+complete category versions follow version one. This witness closes no full
+category. All implementation and proof obligations remain with their owners.
 
 ## User scenarios
 
@@ -76,7 +205,18 @@ The empty set and maps from it; the empty product, which has one element; two di
 - **SC-003** For each published revision the release document lists every claim with its region, and all of them have run on that revision.
 - **SC-004** The difference between the revision before the independent additions and the final one contains additions only.
 
+SC-003 applies to every published backend revision, starting with T009.
+For each manifest the release document identifies each claim, host, region,
+arrow coverage and backend. Include the scenario and observed result
+for each claimed region. Record open and in-progress regions separately.
+Match the evidence to the pinned inputs and revision that actually ran.
+A missing or unexercised claim, a failed scenario or evidence from another
+revision leaves the release incomplete. The five rules alone publish no
+computational claim.
+
 ## Tasks and milestones
+
+This table summarizes [the task document](tasks.md), which controls order and state.
 
 | Task | Content | Milestone |
 | --- | --- | --- |
@@ -91,7 +231,9 @@ The empty set and maps from it; the empty product, which has one element; two di
 | T012 | Lifetime and transfer of returned values | v1.15 |
 | T004, T011 | The same operations in GAP; three manifests | v1.16 |
 | T005 | Derived constructions on unchanged backends | v1.17 |
-| T006, T007, T008 | Publication, additions, comparison | v1.18 |
+| T030, T006 | Pin the base contract and publish | v1.18a |
+| T031, T007 | Pin the additions and serve the new source | v1.18b |
+| T008 | Verify the final tuple | v1.18c |
 
 The feature [000](../000-feedback-loop/spec.md) gives the command for one test case and the checks at commit and push; its milestone v1.3 comes before T013.
 

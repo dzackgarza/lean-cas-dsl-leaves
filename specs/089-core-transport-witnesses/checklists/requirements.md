@@ -6,8 +6,9 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 
 ## Content and scope
 
-- [x] The complete generic mechanism has first priority; all full downstream
-  mathematical versions wait for cas-dsl T172.
+- [x] Later complete category versions follow version one. The finite witness
+  alone closes no category. The earlier T172 condition was withdrawn in #11
+  and is superseded here by the ordering in “Independent qualification”.
 - [x] The specification addresses the mathematical, language and native leaf authors
   who use it. Public dependent APIs and constructor behavior are required
   interfaces, not private storage choices or a proposed second interpreter.
@@ -54,6 +55,17 @@ formal proof tasks remain unchecked until their actual acceptance is complete.
 - [x] Fixed C10/C11/C12 controls are distinguished from independently chosen
   post-B C16/C17 qualification, and no unpublished formal post-B task ID or
   revision is cited as a published source.
+
+## Reassessment against spec.md
+
+The previous checks for scope, assumptions, selected endpoints, the coslice,
+protocol migration, ownership and independent additions were unsupported by
+the shortened specification. They were reassessed against “Inputs and results
+of the finite witness”, “Public operations”, “Wire and lifetime” and
+“Independent qualification”. The four scenarios give the user-visible tests,
+and “Success criteria” requires actual runs and per-release evidence.
+The table under “Tasks and milestones” is a derived inventory. These
+checks concern the requirements alone and confer no implementation credit.
 
 The inspected source authority and design decisions are in
 [research.md](../research.md). Native independent review of the actual candidate

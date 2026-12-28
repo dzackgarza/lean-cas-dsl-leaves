@@ -29,6 +29,13 @@ One backend in Python with Sage and one in GAP serve the same requests. A manife
 
 ## Order
 
+This is a summary of [tasks.md](tasks.md). At each publication of backends,
+reuse the manifest audit and actual conformance or scenario runs to populate
+the release document required by [SC-003](spec.md#success-criteria).
+Match each row to its manifest and a successful run on that release. The
+published revision links the document and the retained results. No second
+runner computes expected answers.
+
 | Milestone | Tasks | Begins after |
 | --- | --- | --- |
 | v1.1 | T032, T033 to T036, T010 | nothing |
@@ -39,6 +46,8 @@ One backend in Python with Sage and one in GAP serve the same requests. A manife
 | v1.15 | T012 | the lifetime rules of the contract, 002 T003 |
 | v1.16 | T004, T011 | T012 |
 | v1.17 | T005 | T011 and the derived constructions of the contract, 002 T005 |
-| v1.18a to v1.18c | T006, T007, T008 | T005 and 091 T010 |
+| v1.18a | T030, T006 | T005, 091 T010 and contract 002 T006 |
+| v1.18b | T031, T007 | T006 and contract 002 T009, then the protected fixation before T007 |
+| v1.18c | T008 | T007 and the independent trial by cas-dsl T184 |
 
 `contract.pin` changes at most once in each milestone, in its first task.

@@ -88,7 +88,7 @@ Inspect: `just conformance` prints one line for each request. Among them are `ok
 Acceptance: just conformance
 
 ### Unit 7: T009
-Paths: leaves.json, backends/sage_backend.py, tests/conformance/**, scripts/package.py, justfile
+Paths: leaves.json, backends/sage_backend.py, tests/conformance/**, scripts/package.py, justfile, docs/releases/v1.2.md
 Budget: 3h
 - [ ] T009 id = "T009"
     order = 6
@@ -97,7 +97,7 @@ Budget: 3h
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009."
-    acceptance = "```console\n$ just conformance\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ /sage/.venv/bin/python3 scripts/package.py /tmp/package\npackage 1 manifests, 2 compiled files\n$ find /tmp/package -name '*.py' | wc -l\n0\n$ python3 tests/conformance/run.py --root /tmp/package | tail -1\nconformance 13 cases  ok 13  mismatch 0\n$ python3 scripts/check_leaf_rules.py\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe third to fifth command are run in the research image."
+    acceptance = "```console\n$ just conformance\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ /sage/.venv/bin/python3 scripts/package.py /tmp/package\npackage 1 manifests, 2 compiled files\n$ find /tmp/package -name '*.py' | wc -l\n0\n$ python3 tests/conformance/run.py --root /tmp/package | tail -1\nconformance 13 cases  ok 13  mismatch 0\n$ python3 scripts/check_leaf_rules.py\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe third to fifth command are run in the research image.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.4a: Finite sets and maps in Sage
 Deliverable: A published revision whose Sage backend answers the requests for finite sets, maps, isomorphisms and squares of maps, and accepts its own returned maps as arguments.
@@ -117,7 +117,7 @@ Budget: 2h
     acceptance = "- `just conformance` prints the lines of milestone v1.2 with the same values, except the line of the replaced case, and ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `grep -c 'method_invocation' backends/sage_backend.py` prints `0`.\n- `cas-peer run` of the contract checkout, with `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 6 registrations, 0 findings`."
 
 ### Unit 9: T001
-Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, tests/focus.tsv
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, tests/focus.tsv, docs/releases/v1.4a.md
 Budget: 3h
 - [ ] T001 id = "T001"
     order = 8
@@ -126,7 +126,7 @@ Budget: 3h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Compute with finite sets and arbitrary maps between them. Role: leaf. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `002.iso`, `002.cardinality`, `005.cardinality`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: a map that the backend returned can be composed, evaluated and compared like any other. Full text: [records/v1.4.md](records/v1.4.md), section T001."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `just conformance` ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 22 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with the scenario `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `just conformance` ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 22 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with the scenario `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`.\n\nSC-003 for v1.4a requires `docs/releases/v1.4a.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.4b: Sums and products in Sage
 Deliverable: A published revision whose Sage backend computes disjoint unions and products of finite sets with their maps and their universal maps.
@@ -134,7 +134,7 @@ Inspect: `just test-file backends/sage_backend.py tests/public_contracts/test_co
 Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations
 
 ### Unit 10: T002
-Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.4b.md
 Budget: 3h
 - [ ] T002 id = "T002"
     order = 9
@@ -143,7 +143,7 @@ Budget: 3h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Compute sums and products with their universal maps. Role: leaf. Items: `001.terminal`, `001.product`, `001.coproduct`, `001.compose`, `001.equal-maps`, `002.cardinality`, `062.coslice-forget`. Agent: frontier. Proves: injections, projections and universal maps are values that later requests use. Full text: [records/v1.4.md](records/v1.4.md), section T002."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 37 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with each of the four files in `tests/scenarios/core/` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `just test-push` exits 0."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 37 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with each of the four files in `tests/scenarios/core/` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `just test-push` exits 0.\n\nSC-003 for v1.4b requires `docs/releases/v1.4b.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.5: Pointed sets in Sage
 Deliverable: A published revision whose Sage backend builds sets with a chosen point and the maps between them that preserve it, and returns the point, the set and the underlying map.
@@ -151,7 +151,7 @@ Inspect: `just test-file backends/sage_backend.py tests/public_contracts/test_co
 Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps
 
 ### Unit 11: T003
-Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py
+Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.5.md
 Budget: 3h
 - [ ] T003 id = "T003"
     order = 10
@@ -160,7 +160,7 @@ Budget: 3h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Build pointed sets and check that maps preserve the point. Role: leaf. Items: `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: the chosen point is part of the object, and a map that moves it is refused. Full text: [records/v1.5.md](records/v1.5.md), section T003."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 42 registrations, 0 findings`.\n- `just test-push` exits 0."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 42 registrations, 0 findings`.\n- `just test-push` exits 0.\n\nSC-003 for v1.5 requires `docs/releases/v1.5.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.15: Values that a backend keeps follow the lifetime rules
 Deliverable: A published revision whose backends pass the scenarios on returned maps, on loss and release, and on the transfer of a finite set or map to another process.
@@ -173,11 +173,11 @@ Budget: 2h
 - [ ] T012 id = "T012"
     order = 11
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T012", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003", "dzackgarza/cas-dsl#2:T340"]
-    requirements = ["FR-003", "FR-006"]
+    requirements = ["FR-003", "FR-006", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Adopt the lifetime and transfer rules in all backends. Role: integration. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: weaker. Proves: a returned map is used in later requests and is never answered after it was lost. Full text: [records/v1.15.md](records/v1.15.md), section T012."
-    acceptance = "- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` exits 0 with 5 passed tests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `python3 scripts/check_leaf_rules.py --self-test` prints `leaf rules self-test: 14 cases ok`, and `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 20 registrations, 0 findings`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` exits 0 with 5 passed tests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `python3 scripts/check_leaf_rules.py --self-test` prints `leaf rules self-test: 14 cases ok`, and `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 20 registrations, 0 findings`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.15 requires `docs/releases/v1.15.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.16: A second engine for finite sets and pointed sets
 Deliverable: A backend that computes finite sets, maps, sums, products and pointed sets in GAP, and two further manifests: one that uses it for all of them, and one that divides the operations between Sage and GAP.
@@ -202,11 +202,11 @@ Budget: 2h
 - [ ] T011 id = "T011"
     order = 13
     prerequisites = ["T004"]
-    requirements = ["FR-004", "SC-002"]
+    requirements = ["FR-004", "SC-002", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Write the manifests for one engine and for two engines. Role: leaf. Items: `001.map`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: weaker. Proves: the choice of an engine is data in a manifest and appears in no program. Full text: [records/v1.16.md](records/v1.16.md), section T011."
-    acceptance = "- `cas-peer audit leaves.gap.json | tail -1` and `cas-peer audit leaves.mixed.json | tail -1` print `summary: obligations 24  complete 7  partial 17  none 0  cells 68  covered 39  in-progress 0  open 29  undetermined 0  doubly-covered 0`, as for `leaves.json`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py::test_manifests_cover_the_same` exits 0.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0. It reads the three manifests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `cas-peer audit leaves.gap.json | tail -1` and `cas-peer audit leaves.mixed.json | tail -1` print `summary: obligations 24  complete 7  partial 17  none 0  cells 68  covered 39  in-progress 0  open 29  undetermined 0  doubly-covered 0`, as for `leaves.json`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py::test_manifests_cover_the_same` exits 0.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0. It reads the three manifests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.16 requires `docs/releases/v1.16.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.17: New constructions on unchanged backends
 Deliverable: A published revision in which the diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines without a new claim, handler or line of a backend.
@@ -219,11 +219,11 @@ Budget: 2h
 - [ ] T005 id = "T005"
     order = 14
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/cas-dsl#2:T223"]
-    requirements = ["FR-005", "FR-006", "SC-002"]
+    requirements = ["FR-005", "FR-006", "SC-002", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Check that the existing backends serve the diagonal and the arrow category. Role: leaf. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`, `041.identity-functor`. Agent: frontier. Proves: a derived construction reaches a backend as requests that it already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005."
-    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_diagonal_nonidentity_square` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0 with 4 passed tests: the two tests for each of the two manifests.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_diagonal_nonidentity_square` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0 with 4 passed tests: the two tests for each of the two manifests.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.17 requires `docs/releases/v1.17.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.18a: The published backends of the core
 Deliverable: One published revision in which every claim of the three manifests passes its scenarios and the tests of this repository.
@@ -252,7 +252,7 @@ Budget: 2h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Publish the backends of the core with their claims. Role: leaf. Agent: frontier. Proves: what the backends claim is stated exactly and has run on one revision. Full text: [records/v1.18.md](records/v1.18.md), section T006."
-    acceptance = "- `python3 -m pytest -q tests` exits 0.\n- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0, and `cas-peer run --manifest M` on the directories `core`, `laws`, `rankings` and `frames` below `tests/scenarios` of the contract checkout prints no line that begins with `failed`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n- `git diff --name-only HEAD~1` lists no file below `backends/` and no manifest."
+    acceptance = "- `python3 -m pytest -q tests` exits 0.\n- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0, and `cas-peer run --manifest M` on the directories `core`, `laws`, `rankings` and `frames` below `tests/scenarios` of the contract checkout prints no line that begins with `failed`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n- `git diff --name-only HEAD~1` lists no file below `backends/` and no manifest.\n\nSC-003 for v1.18a requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.18b: The operations of the independent trial
 Deliverable: A published revision that serves the new requests of the construction C17 by added functions, while every older function and claim is unchanged.
@@ -281,7 +281,7 @@ Budget: 4h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Serve the new requests of the construction C17. Role: leaf. Agent: weaker. Proves: an operation that was unknown when the backends were written is added without a change of an older one. Full text: [records/v1.18.md](records/v1.18.md), section T007."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` ends with `3 passed` and a number of deselected tests.\n- `git diff <commit of T006> -- backends/ 'leaves*.json' | grep -c '^-[^-]'` prints `0`, or the number of lines whose only change is an added comma in a manifest.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0, and `cas-peer audit M` exits 0 for the three manifests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` ends with `3 passed` and a number of deselected tests.\n- `git diff <commit of T006> -- backends/ 'leaves*.json' | grep -c '^-[^-]'` prints `0`, or the number of lines whose only change is an added comma in a manifest.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0, and `cas-peer audit M` exits 0 for the three manifests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.18b requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.18c: The verified final state of the core backends
 Deliverable: A record that the final revision differs from the one before the trial by additions only and passes every check from a fresh clone.
@@ -294,10 +294,10 @@ Budget: 1h
 - [ ] T008 id = "T008"
     order = 19
     prerequisites = ["T007", "dzackgarza/cas-dsl#2:T184"]
-    requirements = ["FR-008", "SC-004"]
+    requirements = ["FR-008", "SC-004", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Verify the final revision against the one before the trial. Role: leaf. Agent: weaker. Proves: the independent trial changed nothing that existed. Full text: [records/v1.18.md](records/v1.18.md), section T008."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.18c requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 <!-- itree-task-document:v1:end -->
