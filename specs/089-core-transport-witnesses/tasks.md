@@ -12,7 +12,7 @@ Acceptance: just test-ci
 Paths: scripts/leaf_rules/tree.py, scripts/leaf_rules/example.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
 Token budget: 4522
-- [ ] T032 id = "T032"
+- [x] T032 id = "T032"
     order = 0
     prerequisites = []
     requirements = ["FR-001", "FR-006"]
