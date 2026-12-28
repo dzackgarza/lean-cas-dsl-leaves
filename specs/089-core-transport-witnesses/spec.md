@@ -66,6 +66,19 @@ Print every finding on its own line in rule order 1 through 5 and exit 1. On suc
 
 With `--self-test` use only the built-in example. The unchanged tree must have no findings. Each mutation must give exactly its one stated message across all five rules. Print `leaf rules self-test: expected <list>, found <list>` for every difference using Python list notation and exit 1 on any difference. Otherwise exit 0 and print `leaf rules self-test: 8 cases ok` with the actual number of cases.
 
+A contributor who imports `sage_modules` in `backends/sage_symbolic.py`
+and advances the task sees
+`rule 1: backends/sage_symbolic.py uses backends/sage_modules.py`.
+The [old search](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/1752bfe2da866ef97aff6b312e86b89832c2e477/justfile#L14-L22)
+would miss that dependency. Remove the import and request the construction
+through its declared operation. On the [original manifest](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/1752bfe2da866ef97aff6b312e86b89832c2e477/leaves.json)
+the private check then reports `leaf rules: 11 backends, 115 registrations, 0 findings`.
+As with [Git's exit-code option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---exit-code),
+the result tells the caller whether a difference was found. The check reads
+the pinned object with [git show](https://git-scm.com/docs/git-show) so
+that an edit in a sibling checkout cannot change the declarations. No
+backend starts. A clean result establishes only the five source rules.
+
 ## Inputs and results of the finite witness
 
 The mathematical author defines the objects, maps, domains, laws and composites.
