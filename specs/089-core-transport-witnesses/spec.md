@@ -24,6 +24,14 @@ In the [T032 example](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/bd3
 
 This follows Python's [syntax-only parse](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/ast.py#L33-L52) and [JSON document reader](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/json/__init__.py#L299-L359). The individual rules interpret these data. T010 runs the five checks together.
 
+## Which file uses another backend?
+
+The first rule gives a leaf author the two files to check when a backend bypasses the contract (FR-001). On the [example checkout](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/4c8c93a8babaeade3022717062b16625d1c8aa42/scripts/leaf_rules/example.py), `rule1.findings(changed_tree())` returns `[]`. Alpha may use its codec. Add `import beta` inside the codec and read the checkout again. The sole result is `rule 1: backends/codec.py uses backends/beta.py`. Removing that import or making the codec unreachable clears the finding. The [T033 cases](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/4c8c93a8babaeade3022717062b16625d1c8aa42/specs/089-core-transport-witnesses/records/v1.1.md#L402-L489) fix the interface and the example edit for T010.
+
+Start at the distinct program paths in the manifest and follow references through any number of helpers. Inspect each reachable source once, even in a cycle. For a different file `backends/b.py`, count `b` as a component of a module or imported name before aliasing, including in relative imports. Also count a string equal to `b` or containing `b.py`. Report a pair only when that source directly names a manifest program, including a helper that refers back to its caller. Return one message per pair, sorted by source and then target. With no programs the list is empty. Reusing the same tree gives the same result and leaves it available to the other rules.
+
+A [text search](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/4c8c93a8babaeade3022717062b16625d1c8aa42/justfile#L16) would count comments. Python's [module finder](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/modulefinder.py#L390-L456) consults installed packages and misses the string cases. Use [ast.walk](https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Lib/ast.py#L369-L380) on the supplied syntax to see inside function bodies without importing or running any backend. The reader checks the input first. T010 owns the combined report and exit status.
+
 ## Inputs and results of the finite witness
 
 The mathematical author defines the objects, maps, domains, laws and composites.
