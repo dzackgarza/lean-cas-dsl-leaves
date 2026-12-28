@@ -243,20 +243,25 @@ than waiting for an entire unrelated formal feature. Sage Extensions repairs
 needed by Top, group actions and module powers have their own task groups and
 separate implementer; the leaf worker consumes their committed API.
 
-The original feedback-loop specification remains the owner of focused invocation,
-hook input scope and CI/timing. Focused invocation, staged/outgoing hook
-checks and current-core CI are required with the first real native slice and
-before core closure. They are planned as T001/T002/T004 in that existing
-feature. Independent feedback engineering proceeds alongside the core under
-its actual producer dependencies; substantive mathematics alone waits for
-T172. T003 preserves the complete shared timing/CI obligation and reuses the
-current-core CI without making unrelated global timing history a core blocker.
-Core failures are repaired without changing the admitted domain, replacing an
-expected answer, or accepting an empty selector.
+The [consumer order](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/tasks.md#L1465-L1539)
+supersedes the earlier condition in [issue 11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11)
+that made the mathematics of the independent trial wait for T172. That
+condition would make the trial depend on its own result. Complete category
+versions follow version one. The finite witness alone closes no category.
 
-Candidate native evidence is supplied before the contract release. Contract
-T006 publishes first, native T006 publishes against it, and cas-dsl T172 checks
-the complete compatible tuple. The final-core qualification successors T007/T008
+Candidate native evidence precedes contract 002 T006. The published contract
+allows 089 T030 to pin it and 089 T006 to publish the native baseline.
+The consumer freezes B at T182, pins the subsequent formal additions at T357
+and fixes the independent sources at T183. After 089 T031 pins the additions,
+T007 supplies its new claims for the trial at cas-dsl T184. Only then can
+089 T008 verify the published combination. T172 records the finished core
+after T184, T008 and the current-core CI of feedback 000 T004. The focused
+and commit checks of feedback 000 T001 and T002 remain prerequisites of
+their callers. T003 retains the shared timing obligation. A failing core
+check requires a repair without changing the admitted domain, replacing
+an expected answer or accepting an empty selection.
+
+The final-core qualification successors T007/T008
 cover the post-B additive tuple: T007 publishes only genuine new-source
 primitives for the independently chosen C17 source and no primitive for C16;
 T008 verifies the final published tuple retains the exact frozen base plus only

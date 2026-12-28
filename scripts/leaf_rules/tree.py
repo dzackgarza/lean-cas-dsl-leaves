@@ -36,7 +36,6 @@ class Tree:
 
 
 def identifiers(value: object) -> Iterator[str]:
-    """Yield port identifiers in all objects and arrays of a contract."""
     if isinstance(value, dict):
         for key, item in value.items():
             if key == "id" and isinstance(item, str):
@@ -49,7 +48,6 @@ def identifiers(value: object) -> Iterator[str]:
 
 
 def read_tree(root: Path, declared_ports: str) -> Tree:
-    """Read the sources without running a backend and resolve the manifest against them."""
     sources = {}
     for file in sorted((root / "backends").glob("*.py")):
         path = file.relative_to(root).as_posix()
