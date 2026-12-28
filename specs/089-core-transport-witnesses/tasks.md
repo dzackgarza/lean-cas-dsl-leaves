@@ -63,6 +63,7 @@ Token budget: 2860
 ### Unit 2: T033
 Paths: scripts/leaf_rules/rule1.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
+Token budget: 2860
 - [ ] T033 id = "T033"
     order = 4
     prerequisites = ["T032"]
@@ -295,7 +296,7 @@ Budget: 2h
 
 ## Milestone v1.18b: The operations of the independent trial
 Deliverable: A published revision that serves the new requests of the construction C17 by added functions, while every older function and claim is unchanged.
-Inspect: `git diff <commit of T006> -- backends/ 'leaves*.json'` shows added lines only; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` prints only passed tests.
+Inspect: `git diff <commit of T006> -- backends/ 'leaves*.json'` shows additions and only the necessary manifest separators on existing lines; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` prints only passed tests.
 Acceptance: just test-ci
 
 ### Unit 18: T031
@@ -323,7 +324,7 @@ Budget: 4h
     acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` ends with `3 passed` and a number of deselected tests.\n- `git diff <commit of T006> -- backends/ 'leaves*.json' | grep -c '^-[^-]'` prints `0`, or the number of lines whose only change is an added comma in a manifest.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0, and `cas-peer audit M` exits 0 for the three manifests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.18b requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
 ## Milestone v1.18c: The verified final state of the core backends
-Deliverable: A record that the final revision differs from the one before the trial by additions only and passes every check from a fresh clone.
+Deliverable: A fresh clone verifies the unchanged base, the additive publication and its contract pin, with all scenarios passing.
 Inspect: open `docs/releases/v1.18.md`, section "Verification".
 Acceptance: just test-ci
 
@@ -337,6 +338,6 @@ Budget: 1h
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
     description = "Verify the final revision against the one before the trial. Role: leaf. Agent: weaker. Proves: the independent trial changed nothing that existed. Full text: [records/v1.18.md](records/v1.18.md), section T008."
-    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.18c requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
+    acceptance = "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.18c requires `docs/releases/v1.18.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.\n\nThe workflow runs this additional check from the repository root. The\nclone has no local object sharing and the newly written test drives it.\n\n```console\n$ trial=$(mktemp -d) && git clone --quiet --no-local \"$(git remote get-url origin)\" \"$trial/leaves\" && LEAF_VERIFY_CHECKOUT=\"$trial/leaves\" python3 -m pytest -q tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions; echo $?\n...\n0\n```"
 
 <!-- itree-task-document:v1:end -->

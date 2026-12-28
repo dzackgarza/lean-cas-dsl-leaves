@@ -47,7 +47,7 @@ runner computes expected answers.
 | v1.16 | T004, T011 | T012 |
 | v1.17 | T005 | T011 and the derived constructions of the contract, 002 T005 |
 | v1.18a | T030, T006 | T005, 091 T010 and contract 002 T006 |
-| v1.18b | T031, T007 | T006 and contract 002 T009, then the protected fixation before T007 |
+| v1.18b | T031, T007 | T006 and contract 002 T009 via 002 T033, formal 010 T017 and cas-dsl T357 then T183. See [the pin order](research.md). |
 | v1.18c | T008 | T007 and the independent trial by cas-dsl T184 |
 
 `contract.pin` changes at most once in each milestone, in its first task.

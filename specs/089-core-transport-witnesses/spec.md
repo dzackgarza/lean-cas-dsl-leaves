@@ -55,6 +55,19 @@ is a reference for that work. Each release must identify the actual compatible
 formal and contract revisions it consumed. Generated declarations and a
 successful handshake alone establish no computation.
 
+A label identifies an element of its actual extent. Two sets of different
+symbols of the same size are different objects. The
+[consumer, T205 and T206](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.4.md#L300-L370)
+checks endpoints before it transports a symbol set along its enumeration.
+For enumerations e of X and d of Y, the graph sent for f from X to Y is
+the graph of d⁻¹ ∘ f ∘ e. Decode the result along d. In particular, changing
+an enumeration changes the positions of the same points. Keeping only
+cardinalities would lose the maps and chosen points. The contract has no
+operation to send a symbol set. Both engines must support every such
+transport, including the empty graph, through the published forms.
+The consumer checks the original labels in `maps-labels.cas`. No backend
+consults a private table of names.
+
 ### Public operations
 
 A description, nested constructor, graph or live value can supply an input of
@@ -208,7 +221,11 @@ A person who deploys the backends chooses for each operation whether Sage or GAP
 A new construction is published after the backends were written. If it is composed of operations that are already served, no backend changes. If it needs a new operation, one function and its claim are added.
 
 **Independent test:** the difference between the revision before the addition and the one after it.
-**Acceptance scenario:** the difference contains added lines only.
+**Acceptance scenario:** compare the published T006 and T007 revisions in a
+fresh clone. T031 changes the contract pin to the compatible publication.
+T007 adds only the new source primitives and claims. It may insert a comma
+where the manifest needs a separator. All prior entries keep their values.
+No earlier implementation, binding, fixture, codec or consumer changes.
 
 ### Edge cases
 
@@ -230,7 +247,7 @@ The empty set and maps from it; the empty product, which has one element; two di
 - **SC-001** Every contract scenario of a claimed request passes for each manifest that claims it.
 - **SC-002** Replacing the engine changes a manifest and no program. The diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines on unchanged backends.
 - **SC-003** For each published revision the release document lists every claim with its region, and all of them have run on that revision.
-- **SC-004** The difference between the revision before the independent additions and the final one contains additions only.
+- **SC-004** From a fresh clone, the [T008 comparison](records/v1.18.md#t008-verify-the-final-revision-against-the-one-before-the-trial) must establish the permitted additions and pin change above across the entire published tree. Reject any other change to the frozen base.
 
 SC-003 applies to every published backend revision, starting with T009.
 For each manifest the release document identifies each claim, host, region,

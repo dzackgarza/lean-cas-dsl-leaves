@@ -189,12 +189,16 @@ published T006 base and the published leaves089 T006 tuple.
 After B is frozen, independent authorities choose C16's new derived construction
 on old eligible objects and C17's new source category. Cas-dsl T183 fixes the
 protected literal sources and expected relations; those protected contents,
-fixtures and answers are not supplied to the leaf implementer. The formal010
-post-B additive public publication and contract002 T009's additive frozen-
-interface extension conformance/projection are the public inputs to T007. At
-the inspected formal origin/main `3696e73a0dcaa13a6dcb2dbbf5dd163d93b93787`, no
-post-B successor task is published; the actual published task IDs and immutable
-revision must be resolved before binding them and must not be invented.
+fixtures and answers are not supplied to the leaf implementer. [Formal 010 v1.18c T017](https://github.com/dzackgarza/lean-categories/blob/9dbbc92e7302c15eae3bd35d833472fe97723c3f/specs/010-public-api-functorial-transport/records/v1.18.md#L83-L235)
+publishes both constructions after T023, T016 and T606. The
+[consumer T357](https://github.com/dzackgarza/cas-dsl/blob/618af73de11c818457d2d49fb503768ff6b8e537/specs/001-categorical-research-language/records/v1.18.md#L51-L83)
+pins that immutable publication before T183.
+[Contract 002 T033](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/c127d37227c1b682f19eb3444193720220aac68d/specs/002-core-functorial-transport/records/v1.18.md#L77-L112)
+requires both T017 and T183 before contract T009 publishes its projection.
+Thus the existing prerequisite of leaf T031, dzackgarza/lean-cas-dsl-leaf-contracts#16:T009,
+already orders both providers before T007. Compare the published T017 revision
+in both pins. Stop if it is missing or differs. These links identify tasks.
+Their planning revisions cannot substitute for a publication after the freeze.
 
 T007 follows T006 and T183/T182 and those public post-B publications. It
 implements only genuine primitive obligations of the independently chosen new
