@@ -129,7 +129,7 @@ Token budget: 2860
 Paths: scripts/leaf_rules/rule5.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
 Token budget: 4522
-- [ ] T036 id = "T036"
+- [x] T036 id = "T036"
     order = 9
     prerequisites = ["T032"]
     requirements = ["FR-001", "FR-006"]
