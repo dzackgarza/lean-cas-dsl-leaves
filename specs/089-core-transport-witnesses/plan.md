@@ -31,6 +31,24 @@ T010 uses the T032 reader and example for [one commit check](spec.md#what-a-cont
 - **Returned values are references** that live as long as the contract says. A client that needs the data asks for it.
 - **The tests describe mathematics.** Each test names the sets and maps in words, so that a reader can compute the expected value by hand.
 
+## Which change introduced the handler check?
+
+The preparation of T035 used two recorded steps of run `705b4ace`.
+[Revision of the specification](https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/a47ef428596e5f0fb4e44b2c19c42e8121286dc1)
+fixed the messages and the budget in 089. The
+[repair after analysis](https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/f78a36ca896c2d88ad70d808f8660c3f7487ea3f)
+corrected the order across 089, 091, 092 and 093. Both precede binding.
+Compare their `Spec-Kit-Step` trailers with the
+[execution of T035](https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/a053e2f7415d78100f451db05b71cabb48e1b860).
+Only that commit carries `Spec-Kit-Tasks: T035`. It adds
+`scripts/leaf_rules/rule3.py`, checks the task in this feature and includes
+the two [timing records published by the workflow](https://github.com/dzackgarza/ai/blob/64e9fbd0/spec-kit/workflows/README.md#L354-L363).
+
+T041 restores the [original check of the large request](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/ec0e8dfafefa5faa693680ad6f4e273cb3200f5b/specs/092-closing-category/records/v1.19.md#L93)
+alongside the full comparison. The ten seconds apply to the request in
+`test_large`. The backend has no new runtime timeout. The check still
+belongs to [092 T001](../092-closing-category/records/v1.19.md).
+
 ## Order
 
 This is a summary of [tasks.md](tasks.md). At each publication of backends,
@@ -42,7 +60,7 @@ runner computes expected answers.
 
 | Milestone | Tasks | Begins after |
 | --- | --- | --- |
-| v1.1 | T032, T037, T038, T039, T033, T034, T040, T035, T036, T010 | nothing |
+| v1.1 | T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010 | nothing |
 | v1.2 | T009 | T010 |
 | v1.4a | T013, T001 | the statements of cas-dsl 001 T303 are published |
 | v1.4b | T002 | T001 |

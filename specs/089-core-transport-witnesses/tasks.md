@@ -112,11 +112,24 @@ Token budget: 4522
     description = "Leaf rule 3: handlers and registrations agree. Role: integration. Agent: open-high. Proves: a backend answers exactly the operations that the manifest registers for it. Full text: [records/v1.1.md](records/v1.1.md), section T035."
     acceptance = "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nfrom pathlib import Path\nfrom leaf_rules import rule3\nfrom leaf_rules.example import DECLARED_PORTS, changed_tree\nfrom leaf_rules.tree import read_tree\n\nALPHA, BETA, M = \"backends/alpha.py\", \"backends/beta.py\", \"leaves.json\"\nA, B = '{\"op.size\": size}', '{LIFT + \"#obj\": lift}'\nmore = lambda path, key: f\"rule 3: {path} handles unregistered {key}\"\nless = lambda path, key: f\"rule 3: {path} has no handler for {key}\"\nopen_ = lambda path, line: f\"rule 3: {path}:{line} handler key is not constant\"\ncases = [\n    ((), []),\n    ((ALPHA, A, '{\"op.size\": size, \"op.lift\": size, \"a\": size}'), [more(ALPHA, \"a\"), more(ALPHA, \"op.lift\")]),\n    ((ALPHA, A, \"{}\"), [less(ALPHA, \"op.size\")]),\n    ((ALPHA, A, '{\"op.sizes\": size}'), [more(ALPHA, \"op.sizes\"), less(ALPHA, \"op.size\")]),\n    ((BETA, B, \"{LIFT: lift}\"), [more(BETA, \"op.lift\"), less(BETA, \"op.lift#obj\")]),\n    ((BETA, B, '{\"op.\" + (\"lift\" + \"#obj\"): lift}'), []),\n    ((BETA, 'LIFT = \"op.lift\"', 'STEM = \"op.\"\\nLIFT = STEM + \"lift\"'), []),\n    ((BETA, 'LIFT = \"op.lift\"', 'LIFT = \"op.lift\"\\nLIFT = \"op.size\"'), [open_(BETA, 11)]),\n    ((BETA, 'LIFT = \"op.lift\"', \"LIFT = LIFT\"), [open_(BETA, 10)]),\n    ((BETA, B, \"{\\n    lift(LIFT): lift,\\n}\"), [open_(BETA, 11)]),\n    ((BETA, B, \"{**{LIFT: lift}}\"), [open_(BETA, 10)]),\n    ((BETA, B, \"dict([(LIFT, lift)])\"), [open_(BETA, 10)]),\n    ((BETA, 'serve(\"beta\", \"1\", \"0.1.0\", ' + B + \")\", \"TABLE = \" + B + '\\nserve(\"beta\", \"1\", \"0.1.0\", TABLE)'), []),\n    ((BETA, 'serve(\"beta\"', 'print({\"op.other\": lift})\\nserve(\"beta\"'), []),\n    ((BETA, 'serve(\"beta\", \"1\", \"0.1.0\", ' + B + \")\\n\", \"\"), [less(BETA, \"op.lift#obj\")]),\n    ((M, '\"input\": \"obj.set\", \"backend\": \"alpha\"', '\"input\": \"obj.set\", \"backend\": \"beta\"'),\n     [more(ALPHA, \"op.size\"), less(BETA, \"op.size\")]),\n    ((M, '\"backends/beta.py\"', '\"backends/alpha.py\"'), [less(ALPHA, \"op.lift#obj\")]),\n]\nfor change, expected in cases:\n    found = rule3.findings(changed_tree(*change))\n    assert found == expected, (change, expected, found)\nfor path, old, new, message in rule3.CASES:\n    assert rule3.findings(changed_tree(path, old, new)) == [message]\nassert len(rule3.CASES) == 3\nassert rule3.findings(read_tree(Path(\".\"), DECLARED_PORTS)) == []\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```"
 
+### Unit 25: T041
+Paths: specs/089-core-transport-witnesses/records/v1.1.md, specs/089-core-transport-witnesses/tasks.md, specs/089-core-transport-witnesses/plan.md, specs/092-closing-category/records/v1.19.md
+Budget: 0.5h
+Token budget: 2860
+- [x] T041 id = "T041"
+    order = 8
+    prerequisites = ["T035"]
+    requirements = ["FR-001", "FR-006"]
+    evidence = {"pending": "The large test keeps both assertions and the handler change matches the two declared paths."}
+    goals = []
+    description = "Preserve the large subset case and identify the handler changes. Role: integration. Agent: frontier. Proves: the test of the full list retains its original time check and the handler unit has its original scope. Full text: [records/v1.1.md](records/v1.1.md), section T041."
+    acceptance = "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, subprocess\nfrom pathlib import Path\nfrom leaf_rules import rule3\nfrom leaf_rules.example import changed_tree\ndef git(*args):\n    return subprocess.check_output([\"git\", *args], text=True)\nlarge = Path('specs/092-closing-category/records/v1.19.md')\nbefore = git(\"show\", f\"a47ef428:{large}\")\nrequirement = next(x for x in before.splitlines() if \"test_large\" in x)\nactual = next(x for x in large.read_text().splitlines() if \"test_large\" in x)\nassert actual.startswith(requirement) and \"itertools.combinations(range(40), 3)\" in actual\ntask = Path(\"specs/089-core-transport-witnesses/tasks.md\")\ndef unit(document):\n    return document.split(\"### Unit 4: T035\")[1].split(\"### Unit \")[0].strip()\nassert unit(task.read_text()) == unit(git(\"show\", f\"a053e2f:{task}\"))\nfor rev, step in [(\"a47ef428\", \"revise-spec\"), (\"f78a36ca\", \"repair-artifacts\"), (\"a053e2f\", \"execute\")]:\n    body = git(\"show\", \"-s\", \"--format=%B\", rev)\n    assert \"Spec-Kit-Run: 705b4ace\" in body and \"Spec-Kit-Step: git-commit-\" + step in body\n    assert (\"Spec-Kit-Tasks: T035\" in body) == (step == \"execute\")\nauthored = git(\"diff\", \"--name-only\", \"a053e2f^\", \"a053e2f\", \"--\", \".\", \":!records/timing/\").splitlines()\nassert authored == unit(task.read_text()).split(\"Paths: \")[1].splitlines()[0].split(\", \")\nfor path, old, new, message in rule3.CASES:\n    assert rule3.findings(changed_tree(path, old, new)) == [message]\nassert len(rule3.CASES) == 3\nprint(\"large case and handler checks preserved\")\nPY\nlarge case and handler checks preserved\n$ just test-commit; echo $?\n...\n0\n```"
+
 ### Unit 5: T036
 Paths: scripts/leaf_rules/rule5.py, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
 - [ ] T036 id = "T036"
-    order = 8
+    order = 9
     prerequisites = ["T032"]
     requirements = ["FR-001", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -128,7 +141,7 @@ Budget: 0.5h
 Paths: scripts/check_leaf_rules.py, contract.pin, .gitignore, justfile, CONTRIBUTING.md, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
 - [ ] T010 id = "T010"
-    order = 9
+    order = 10
     prerequisites = ["T032", "T033", "T034", "T035", "T036"]
     requirements = ["FR-001", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -145,7 +158,7 @@ Acceptance: just conformance
 Paths: leaves.json, backends/sage_backend.py, tests/conformance/**, scripts/package.py, justfile, docs/releases/v1.2.md
 Budget: 3h
 - [ ] T009 id = "T009"
-    order = 10
+    order = 11
     prerequisites = ["T010"]
     requirements = ["FR-006", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -162,7 +175,7 @@ Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_
 Paths: contract.pin, backends/sage_backend.py, tests/leaf_process.py, tests/conformance/cardinality.json, tests/conformance/run.py
 Budget: 2h
 - [ ] T013 id = "T013"
-    order = 11
+    order = 12
     prerequisites = ["T009", "dzackgarza/lean-cas-dsl-leaves#10:T002", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T010", "dzackgarza/cas-dsl#2:T303"]
     requirements = ["FR-001", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -174,7 +187,7 @@ Budget: 2h
 Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, tests/focus.tsv, docs/releases/v1.4a.md
 Budget: 3h
 - [ ] T001 id = "T001"
-    order = 12
+    order = 13
     prerequisites = ["T013"]
     requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -191,7 +204,7 @@ Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_
 Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.4b.md
 Budget: 3h
 - [ ] T002 id = "T002"
-    order = 13
+    order = 14
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-003", "FR-004", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -208,7 +221,7 @@ Acceptance: just test-file backends/sage_backend.py tests/public_contracts/test_
 Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.5.md
 Budget: 3h
 - [ ] T003 id = "T003"
-    order = 14
+    order = 15
     prerequisites = ["T002", "dzackgarza/cas-dsl#2:T304"]
     requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -225,7 +238,7 @@ Acceptance: just test-ci
 Paths: contract.pin, scripts/check_leaf_rules.py, tests/public_contracts/test_core_transport.py, docs/releases/v1.15.md, README.md
 Budget: 2h
 - [ ] T012 id = "T012"
-    order = 15
+    order = 16
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T012", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003"]
     requirements = ["FR-003", "FR-006", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -242,7 +255,7 @@ Acceptance: just test-ci
 Paths: backends/gap_backend.py, leaves.gap.json, tests/public_contracts/test_core_transport.py, docs/engines/gap-finsets.md
 Budget: 4h
 - [ ] T004 id = "T004"
-    order = 16
+    order = 17
     prerequisites = ["T012", "dzackgarza/cas-dsl#2:T221"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -254,7 +267,7 @@ Budget: 4h
 Paths: leaves.gap.json, leaves.mixed.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.16.md, README.md
 Budget: 2h
 - [ ] T011 id = "T011"
-    order = 17
+    order = 18
     prerequisites = ["T004"]
     requirements = ["FR-004", "SC-002", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -271,7 +284,7 @@ Acceptance: just test-ci
 Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.17.md
 Budget: 2h
 - [ ] T005 id = "T005"
-    order = 18
+    order = 19
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/cas-dsl#2:T223"]
     requirements = ["FR-005", "FR-006", "SC-002", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -288,7 +301,7 @@ Acceptance: just test-ci
 Paths: contract.pin
 Budget: 0.5h
 - [ ] T030 id = "T030"
-    order = 19
+    order = 20
     prerequisites = ["T005", "dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T006"]
     requirements = ["FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -300,7 +313,7 @@ Budget: 0.5h
 Paths: docs/releases/v1.18.md, README.md
 Budget: 2h
 - [ ] T006 id = "T006"
-    order = 20
+    order = 21
     prerequisites = ["T030"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -317,7 +330,7 @@ Acceptance: just test-ci
 Paths: contract.pin
 Budget: 0.5h
 - [ ] T031 id = "T031"
-    order = 21
+    order = 22
     prerequisites = ["T006", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T009"]
     requirements = ["FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -329,7 +342,7 @@ Budget: 0.5h
 Paths: backends/sage_backend.py, leaves.json, leaves.gap.json, leaves.mixed.json, tests/public_contracts/test_core_transport.py, docs/releases/v1.18.md
 Budget: 4h
 - [ ] T007 id = "T007"
-    order = 22
+    order = 23
     prerequisites = ["T031", "dzackgarza/cas-dsl#2:T183"]
     requirements = ["FR-005", "FR-006", "FR-007", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -346,7 +359,7 @@ Acceptance: just test-ci
 Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.18.md
 Budget: 1h
 - [ ] T008 id = "T008"
-    order = 23
+    order = 24
     prerequisites = ["T007", "dzackgarza/cas-dsl#2:T184"]
     requirements = ["FR-008", "SC-004", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
