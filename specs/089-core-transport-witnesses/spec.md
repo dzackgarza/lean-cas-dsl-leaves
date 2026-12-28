@@ -60,11 +60,17 @@ A text search cannot tell whether the path came from a [temporary directory](htt
 
 ### What a contributor sees at commit
 
-[T010](records/v1.1.md#program) replaces the commit search with `python3 scripts/check_leaf_rules.py`. It checks the repository containing the script from any working directory. With `--contract DIR` read `DIR/api/declared-ports.json`. Otherwise read that file at `contract.pin` from the sibling contract checkout. If unavailable, use `.cache/declared-ports/<pin>.json`, fetching it once from the pinned raw GitHub URL with a 30 second timeout on a miss.
+[T010](records/v1.1.md#program) replaces the commit search with `python3 scripts/check_leaf_rules.py`. An ordinary check inspects the repository containing the script from any working directory. With `--contract DIR` it reads `DIR/api/declared-ports.json` directly. Otherwise it reads the revision in `contract.pin` and tries [git show](https://git-scm.com/docs/git-show) when the sibling checkout exists.
+
+```text
+git -C ../lean-cas-dsl-leaf-contracts show <pin>:api/declared-ports.json
+```
+
+This reads the committed object even if the working copy has edits. If the checkout is absent or the command fails, read `.cache/declared-ports/<pin>.json`. On a cache miss fetch the export once from the pinned raw GitHub URL with a 30 second timeout and save it there.
 
 Print every finding on its own line in rule order 1 through 5 and exit 1. On success print `leaf rules: <n> backends, <m> registrations, 0 findings` with counts of started files and registrations, and exit 0. An error such as a missing input propagates as an exception. It cannot yield a clean result.
 
-With `--self-test` use only the built-in example. The unchanged tree must have no findings. Each mutation must give exactly its one stated message across all five rules. Print `leaf rules self-test: expected <list>, found <list>` for every difference using Python list notation and exit 1 on any difference. Otherwise exit 0 and print `leaf rules self-test: 8 cases ok` with the actual number of cases.
+With `--self-test` use only the built-in example. This mode reads neither the repository nor the contract and makes no network requests. The unchanged tree must have no findings. Each mutation must give exactly its one stated message across all five rules. Print `leaf rules self-test: expected <list>, found <list>` for every difference using Python list notation and exit 1 on any difference. With no differences across the unchanged example and seven mutations, print exactly `leaf rules self-test: 8 cases ok` and exit 0.
 
 A contributor who imports `sage_modules` in `backends/sage_symbolic.py`
 and advances the task sees
@@ -74,10 +80,7 @@ would miss that dependency. Remove the import and request the construction
 through its declared operation. On the [original manifest](https://github.com/dzackgarza/lean-cas-dsl-leaves/blob/1752bfe2da866ef97aff6b312e86b89832c2e477/leaves.json)
 the private check then reports `leaf rules: 11 backends, 115 registrations, 0 findings`.
 As with [Git's exit-code option](https://git-scm.com/docs/git-diff#Documentation/git-diff.txt---exit-code),
-the result tells the caller whether a difference was found. The check reads
-the pinned object with [git show](https://git-scm.com/docs/git-show) so
-that an edit in a sibling checkout cannot change the declarations. No
-backend starts. A clean result establishes only the five source rules.
+the result tells the caller whether a difference was found. No backend starts. A clean result establishes only the five source rules.
 
 ## Inputs and results of the finite witness
 
