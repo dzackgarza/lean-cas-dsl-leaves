@@ -112,7 +112,7 @@ Paths: backends/sage_modules.py, leaves.json, tests/conformance/test_frames.py
 Budget: 4h
 - [ ] T006 id = "T006"
     order = 7
-    prerequisites = ["T005"]
+    prerequisites = ["T014", "dzackgarza/cas-dsl#2:T306"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -124,7 +124,7 @@ Paths: tests/conformance/test_frames.py, tests/conformance/test_owner_rule.py
 Budget: 2h
 - [ ] T007 id = "T007"
     order = 8
-    prerequisites = ["T006"]
+    prerequisites = ["T005", "T006"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -136,7 +136,7 @@ Paths: backends/sage_modules.py, leaves.json, tests/conformance/test_module_acti
 Budget: 2h
 - [ ] T015 id = "T015"
     order = 9
-    prerequisites = ["T007"]
+    prerequisites = ["T006"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -148,7 +148,7 @@ Paths: docs/releases/v1.9.md
 Budget: 1h
 - [ ] T008 id = "T008"
     order = 10
-    prerequisites = ["T015"]
+    prerequisites = ["T005", "T007", "T015"]
     requirements = []
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

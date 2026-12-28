@@ -76,7 +76,7 @@ Paths: backends/sage_rings.py, leaves.json, tests/conformance/test_ring_magmas.p
 Budget: 3h
 - [ ] T006 id = "T006"
     order = 4
-    prerequisites = ["T005", "dzackgarza/cas-dsl#2:T320"]
+    prerequisites = ["T005", "dzackgarza/cas-dsl#2:T320", "dzackgarza/cas-dsl#2:T555"]
     requirements = ["FR-001", "FR-002", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

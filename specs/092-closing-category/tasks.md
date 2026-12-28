@@ -25,7 +25,7 @@ Paths: contract.pin
 Budget: 0.5h
 - [ ] T003 id = "T003"
     order = 1
-    prerequisites = ["T002", "dzackgarza/lean-cas-dsl-leaf-contracts#19:T001"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#11:T008", "dzackgarza/lean-cas-dsl-leaves#10:T004", "dzackgarza/lean-cas-dsl-leaf-contracts#19:T001"]
     requirements = ["FR-005"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -37,7 +37,7 @@ Paths: backends/sage_sets.py, leaves.json, leaves.gap.json, leaves.mixed.json, t
 Budget: 4h
 - [ ] T001 id = "T001"
     order = 2
-    prerequisites = ["T003", "dzackgarza/cas-dsl#2:T356"]
+    prerequisites = ["T002", "T003", "dzackgarza/cas-dsl#2:T356"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004", "FR-005", "SC-001", "SC-002"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []

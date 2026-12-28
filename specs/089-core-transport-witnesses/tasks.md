@@ -226,7 +226,7 @@ Paths: contract.pin, scripts/check_leaf_rules.py, tests/public_contracts/test_co
 Budget: 2h
 - [ ] T012 id = "T012"
     order = 15
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T012", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003", "dzackgarza/cas-dsl#2:T340"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T012", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T003"]
     requirements = ["FR-003", "FR-006", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
