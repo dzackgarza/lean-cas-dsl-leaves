@@ -109,13 +109,23 @@ callable maps, opaque references, scoped retention and discard. A reply
 echoes the protocol and request identity. An `ok` reply supplies the
 declared inline result or an opaque token for the exact live result.
 
-FR-006 distinguishes the following failures.
+FR-006 distinguishes the reason for refusal from the wire status.
 
-* A complete invalid frame, bad negotiation or wrong reply identity is a
-  protocol violation, classified as `malformed`.
-* A well-framed request with invalid arguments, such as a graph with a
-  missing image or a false inverse equation, gets `error`. A reply whose
-  value lacks its required form or endpoints is itself malformed.
+* A complete invalid frame, bad negotiation, ill-formed value or wrong
+  reply identity is `malformed`. This includes a returned map missing
+  its required endpoints.
+* A well-formed argument that fails a mathematical hypothesis is
+  `invalid`. Examples include a graph missing an image, a false inverse
+  equation, different middle sets for composition, an empty set offered
+  for pointing and a map that moves the distinguished point. Require
+  `invalid` for the [second engine](records/v1.16.md) and the
+  [independent source](records/v1.18.md). The caller reports
+  [refused invalid](https://github.com/dzackgarza/cas-dsl/blob/618af73d/specs/001-categorical-research-language/roadmap.md#L239-L261).
+  Preserve the raw status `error` in the [initial cardinality cases](records/v1.2.md)
+  and where the [Sage migration and map cases](records/v1.4.md) and
+  [pointed constructors](records/v1.5.md) explicitly require it.
+  That status alone cannot classify a failure. Preserve the actual
+  cause and distinguish a failed hypothesis from an ill-formed argument.
 * An absent operation yields `unsupported` naming that operation, meaning
   `noImplementation`.
 * A missing engine, engine failure or lost connection before a complete
@@ -129,6 +139,13 @@ read the two extents and every image through the public operations, then
 construct the graph in the other process. A raw token cannot cross owners.
 
 ### Independent qualification
+
+[Before the initial freeze](research.md#freeze-and-extension-trials),
+independent authors may prepare an extension in isolation. Its implementation
+and new declarations must stay outside the initial pin and the baseline
+consumer. T168 freezes the actual core, contract and existing leaf before
+the CAP trial. Preparation confers no qualification and makes no choice
+for the later post-B trials.
 
 The fixed controls C10, C11 and C12 check respectively a mixed-engine
 continuation, the pointed diagonal and the arrow category on unchanged
@@ -194,7 +211,7 @@ The empty set and maps from it; the empty product, which has one element; two di
 - **FR-003** The maps of a product, of a disjoint union and of their universal properties are returned as values that every later request accepts, within the lifetime that the contract defines.
 - **FR-004** Sets and maps of Sage and of GAP satisfy the same tests at the same public interface. The choice of the engine is data in a manifest.
 - **FR-005** A construction that is derived from served operations needs no new claim and no new line of a backend.
-- **FR-006** A violation of the protocol, a malformed value, an unsupported request and an engine that is not available are four different answers. None of them is a value.
+- **FR-006** Distinguish a protocol violation, a malformed value, an invalid mathematical input, an unsupported request and an unavailable engine. When the classification is `malformed`, preserve whether the protocol or the value was at fault. None of these failures returns a value.
 - **FR-007** A new operation is added by a new function and a new claim. Older functions and older claims stay unchanged.
 - **FR-008** The final revision is compared with the revision before the additions, from a fresh clone. The comparison is a check that a command runs.
 
