@@ -15,10 +15,14 @@ One backend in Python with Sage and one in GAP serve the same requests. A manife
 
 | Rule | How it is met |
 | --- | --- |
-| Leaves are separate | No backend imports another one. `scripts/check_leaf_rules.py` checks this at each commit. |
-| Only declared operations | Each claim names an obligation that the contract publishes. |
-| No reference to a consumer | Texts and code speak of a client and its request. |
+| 1. Leaves are separate | T033 follows imports and file references through reachable helpers. |
+| 2. Only declared operations and inputs | T034 checks names up to the first `#` against the contract export. |
+| 3. Handlers and registrations agree | T035 compares complete keys and operations per started file, reporting keys it cannot read. |
+| 4. No reference to a consumer | T034 finds every refused name in source text, including comments and helpers. |
+| 5. Values cross the boundary only through the contract | T036 reports the listed imports and file writes outside temporary paths. |
 | No invented value | An answer that is not computed is an error of the contract, as listed in FR-006. |
+
+T010 uses the T032 reader and example for [one commit check](spec.md#what-a-contributor-sees-at-commit). It loads the pinned declarations or a specified contract directory, prints findings in rule order and fails on any finding. Its self-test compares the unchanged example and every single mutation without repository or network access.
 
 ## Decisions
 
