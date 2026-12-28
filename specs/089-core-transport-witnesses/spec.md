@@ -284,6 +284,7 @@ This table summarizes [the task document](tasks.md), which controls order and st
 | T032 | The reader of files and manifest for the leaf rules | v1.1 |
 | T037, T038, T039 | Reader description, qualification order and verification of the affected paths | v1.1 |
 | T033 to T036 | The leaf rules 1 to 5, one file for each | v1.1 |
+| T040 | The distinction between a declaration name and a complete handler key | v1.1 |
 | T010 | The five rules for a leaf, checked at each commit | v1.1 |
 | T009 | Cardinality through the contract; the compiled package | v1.2 |
 | T013 | The published protocol for the cardinality backend | v1.4a |
