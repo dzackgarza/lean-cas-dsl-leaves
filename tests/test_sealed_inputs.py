@@ -294,22 +294,52 @@ def test_v1_other_contract_pin_needs_no_sealed_receipt(tmp_path):
     seal.check_staged(leaf)
 
 
+def structured_suite(cas, feature, statement="Seal statements. Role: test."):
+    write(cas, f"specs/{feature}/tasks.md",
+          docs(checked=False).replace("Unit 1:", "Unit U01:").replace("Seal statements. Role: test.", statement))
+    write(cas, f"specs/{feature}/plan.json", json.dumps({
+        "feature": feature, "issue": "dzackgarza/cas-dsl#30",
+        "units": [{"id": "U01", "milestone_id": "v2.30", "task_ids": [BACKEND]}],
+        "tasks": [{"id": BACKEND, "description": statement, "prerequisites": [], "requirements": [],
+                   "acceptance": "just test", "expected_evidence": "results"}]}))
+
+
+def structured_message(feature, step="git-commit-execute"):
+    return (f"Seal statements\n\nSpec-Kit-Feature: specs/{feature}\nSpec-Kit-Unit: U01\n"
+            f"Spec-Kit-Tasks: {BACKEND}\nSpec-Kit-Step: {step}")
+
+
 def test_structured_suite_uses_task_commit_in_own_feature(tmp_path):
     leaf, cas, _ = fixture(tmp_path)
     feature = "002-version-2"
-    write(cas, f"specs/{feature}/tasks.md", docs(checked=False).replace("Unit 1:", "Unit U01:"))
-    write(cas, f"specs/{feature}/plan.json", json.dumps({"feature": feature}))
+    structured_suite(cas, feature)
     commit(cas, "Render plan")
     write(cas, "tests/SUITE", "2.31\n")
-    commit(cas, "Another feature\n\nSpec-Kit-Feature: 003-version-3\nSpec-Kit-Unit: U01", BACKEND)
+    commit(cas, structured_message("003-version-3"))
     run(cas, "tag", "suite-2.31")
     with pytest.raises(seal.Refusal):
         seal.cas_qualification(cas, "HEAD", "v2.30", "30", {BACKEND: "v2.30"})
     write(cas, "tests/SUITE", "2.32\n")
-    commit(cas, f"Seal statements\n\nSpec-Kit-Feature: specs/{feature}\nSpec-Kit-Unit: U01", BACKEND)
+    commit(cas, structured_message(feature, "work:git-commit-execute"))
     run(cas, "tag", "suite-2.32")
     result = seal.cas_qualification(cas, "HEAD", "v2.30", "30", {BACKEND: "v2.30"})
     assert result[-1][BACKEND] == run(cas, "rev-parse", "HEAD")
+
+
+@pytest.mark.parametrize("change", ["plan", "step", "revert"])
+def test_structured_receipt_requires_an_effective_commit_of_the_current_task(tmp_path, change):
+    _, cas, _ = fixture(tmp_path)
+    feature = "002-version-2"
+    structured_suite(cas, feature)
+    commit(cas, structured_message(feature, "plan" if change == "step" else "git-commit-execute"))
+    original = run(cas, "rev-parse", "HEAD")
+    if change == "plan":
+        structured_suite(cas, feature, "Seal amended statements. Role: test.")
+    write(cas, "tests/SUITE", "2.33\n")
+    commit(cas, f"Revert seal\n\nThis reverts commit {original}." if change == "revert" else "Update suite")
+    run(cas, "tag", "suite-2.33")
+    with pytest.raises(seal.Refusal, match="no ancestor commit"):
+        seal.cas_qualification(cas, "HEAD", "v2.30", "30", {BACKEND: "v2.30"})
 
 
 def test_structured_unit_requires_receipt_without_task_view_edit(tmp_path, monkeypatch):
