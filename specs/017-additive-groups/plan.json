@@ -1,0 +1,92 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "017-additive-groups",
+  "title": "Tasks: Additive Groups category implementation",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Additive Groups category implementation",
+      "deliverable": "Tasks: Additive Groups category implementation",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 3
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_017_additive_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_017_additive_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/017-additive-groups/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_017_additive_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "Publish and integrate the complete `cat.additive_groups@0`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

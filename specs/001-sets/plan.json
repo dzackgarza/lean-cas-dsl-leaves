@@ -1,0 +1,653 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "001-sets",
+  "title": "Tasks: Sets category implementation",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Sets category implementation",
+      "deliverable": "Tasks: Sets category implementation",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 27
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v3.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v3.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v3.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v4.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v4.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T014"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v4.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T015"
+      ]
+    },
+    {
+      "id": "U16",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v5.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T016"
+      ]
+    },
+    {
+      "id": "U17",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v5.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T017"
+      ]
+    },
+    {
+      "id": "U18",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v5.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T018"
+      ]
+    },
+    {
+      "id": "U19",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v6.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T019"
+      ]
+    },
+    {
+      "id": "U20",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v6.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T020"
+      ]
+    },
+    {
+      "id": "U21",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_001_sets_v6.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T021"
+      ]
+    },
+    {
+      "id": "U22",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        "tests/public_contracts/test_finite_cones_images.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T022"
+      ]
+    },
+    {
+      "id": "U23",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        "tests/public_contracts/test_finite_cones_images.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T023"
+      ]
+    },
+    {
+      "id": "U24",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/001-sets/tasks.md",
+        "tests/public_contracts/test_finite_cones_images.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T024"
+      ]
+    },
+    {
+      "id": "U25",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_predicate_inputs.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T025"
+      ]
+    },
+    {
+      "id": "U26",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_predicate_inputs.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T026"
+      ]
+    },
+    {
+      "id": "U27",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_predicate_inputs.py",
+        "README.md",
+        "specs/001-sets/tasks.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T027"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "Publish and integrate the complete `cat.sets@0`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "Publish and integrate the complete `cat.sets@1`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T007",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T008",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T009",
+      "description": "Publish and integrate the complete `cat.sets@2`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T010",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T011",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T012",
+      "description": "Publish and integrate the complete `cat.sets@3`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T013",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T014",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T015",
+      "description": "Publish and integrate the complete `cat.sets@4`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T016",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T017",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T018",
+      "description": "Publish and integrate the complete `cat.sets@5`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T019",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T020",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T021",
+      "description": "Publish and integrate the complete `cat.sets@6`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T022",
+      "description": "Bind the complete selected finite-diagram cone/cocone and image",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T023",
+      "description": "Bind all compatible finite cone/cocone mediators,",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T024",
+      "description": "Publish the complete selected finite cone/cocone/image/factor",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T025",
+      "description": "Bind the actual Symbols/literal and finite-subset inputs published by formal001 T365/A01 before admitting them here. Reuse core089 finite objects/maps and native006 T012 selected mono/square machinery. Supply the finite extent and its actual inclusion into the selected ambient, including Symbols, and the genuine public predicate objects/evaluation boundaries. Preserve the distinction between a finite-subset point, its extent object and its mono inclusion. Generic Core/Elements objects and whole/domain actions execute their checked public bodies; add no packet or special Contains forwarding port.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T026",
+      "description": "For a supplied core square (a:E\u2245E\u2032, b:X\u2245X\u2032), verify b\u2218i=j\u2218a and both inverse-square equations. Invoke the published point-predicate action p\u21a6p\u2218b\u207b\u00b9 and subset-predicate action P\u21a6(A\u21a6P(b\u207b\u00b9[A])) through the common evaluator, then evaluate Contains and SetEq on actual points/subsets. Whole maps f to the genuine square (f,f); domain returns the actual domain map. Preserve the selected Core(Sets) cardinality action and exact method/functor reference identities.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T027",
+      "description": "Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

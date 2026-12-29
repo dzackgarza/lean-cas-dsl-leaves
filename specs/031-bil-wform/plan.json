@@ -1,0 +1,233 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "031-bil-wform",
+  "title": "Tasks: Bil Wform category implementation",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Bil Wform category implementation",
+      "deliverable": "Tasks: Bil Wform category implementation",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 9
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/031-bil-wform/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/031-bil-wform/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_031_bil_wform_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_bilinear_inputs.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_bilinear_inputs.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_selected_bilinear_inputs.py",
+        "README.md",
+        "specs/031-bil-wform/tasks.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "Publish and integrate the complete `cat.bil_wform@0`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "Publish and integrate the complete `cat.bil_wform@1`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T010",
+      "description": "Bind the genuine bilinear-map object and its application/admission/evidence, fixed-value (M,b) and variable-value (M,W,b) constructors, and actual carrier/value projections. A formed map has public carrier/value maps (f,\u03b1) satisfying \u03b1(b(x,y))=b\u2032(f(x),f(y)); fixed-value maps have \u03b1=id_W. Read the selected form through its public object API on independently obtained native objects; constructor arguments or a creation recipe cannot supply it.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T011",
+      "description": "Return pairing_b(x,y)=b(x)(y), formMap_b:1\u2192Bil_R(M,M;W), quadratic_b(x)=b(x)(x), and restriction along the actual selected inclusion i:N\u21aaM by b(i x)(i y). Execute derived diagonal/restriction expressions through their checked public bodies, with no native route descriptors. Check compatibility for actual formed maps, identity/composition, the fixed-value embedding and the genuine carrier comparison component.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T012",
+      "description": "Run the complete owner-local public conformance for this exact narrow domain, including every linked typed value, map/action, defining equation, admission condition and selected comparison. Reuse the two preceding selectors and exercise all additional required public continuations. Publish the compatible formal/contract/native tuple only after it passes, then deliver that actual revision to every receiving category task listed by the owner map. The consumer separately pins this completed producer; its acceptance is not a prerequisite to this release.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

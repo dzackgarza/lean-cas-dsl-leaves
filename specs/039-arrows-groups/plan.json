@@ -1,0 +1,162 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "039-arrows-groups",
+  "title": "Tasks: Arrows Groups category implementation",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Arrows Groups category implementation",
+      "deliverable": "Tasks: Arrows Groups category implementation",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 6
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/039-arrows-groups/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/039-arrows-groups/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_039_arrows_groups_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "Publish and integrate the complete `cat.arrows_groups@0`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "Publish and integrate the complete `cat.arrows_groups@1`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

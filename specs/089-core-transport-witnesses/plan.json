@@ -1,0 +1,640 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "089-core-transport-witnesses",
+  "title": "Tasks for core transport witnesses",
+  "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "SC-003",
+      "statement": "Requirement SC-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-003"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "SC-002",
+      "statement": "Requirement SC-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-002"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
+      "id": "SC-004",
+      "statement": "Requirement SC-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-004"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "v1.1",
+      "title": "The five rules for a leaf are checked at each commit",
+      "deliverable": "A check that refuses a backend which breaks one of the five rules, run by the commit recipe.",
+      "inspect": "`CONTRIBUTING.md` gives the five rules with the reason for each; a reader can judge whether they separate the backends. After `sed -i '1i import sage_modules' backends/sage_symbolic.py` the command `python3 scripts/check_leaf_rules.py` prints `rule 1: backends/sage_symbolic.py uses backends/sage_modules.py`",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.2",
+      "title": "The Sage leaf answers cardinality through the contract",
+      "deliverable": "A manifest that the pinned contract admits, and a Sage backend that answers the complete cardinality request for the six countable named sets, and a compiled package of the backends that other repositories run without their source.",
+      "inspect": "`just conformance` prints one line for each request. Among them are `ok obj.sets.fin(3) = finite(3)`, `ok obj.sets.integers() = aleph0()` and `ok obj.sets.rationals() = aleph0()`: \u2124 and \u211a have the same cardinality \u2135\u2080. The request for the real numbers is answered with an error and not with \u2135\u2080.",
+      "acceptance_cmd": "just conformance",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.4a",
+      "title": "Finite sets and maps in Sage",
+      "deliverable": "A published revision whose Sage backend answers the requests for finite sets, maps, isomorphisms and squares of maps, and accepts its own returned maps as arguments.",
+      "inspect": "`just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints the two maps of the test and the values 1, 0, 1 of their composite, which Sage computed; a reader can compose the two maps by hand and compare",
+      "acceptance_cmd": "just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps",
+      "budget_hours": 5
+    },
+    {
+      "id": "v1.4b",
+      "title": "Sums and products in Sage",
+      "deliverable": "A published revision whose Sage backend computes disjoint unions and products of finite sets with their maps and their universal maps.",
+      "inspect": "`just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`; the report shows the values 1, 0, 1 of the copairing",
+      "acceptance_cmd": "just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.5",
+      "title": "Pointed sets in Sage",
+      "deliverable": "A published revision whose Sage backend builds sets with a chosen point and the maps between them that preserve it, and returns the point, the set and the underlying map.",
+      "inspect": "`just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` shows that the swap of {0, 1} is accepted as a map from (M, 0) to (M, 1) with the values 1, 0, and that the identity is refused for the same two pointed sets, because it does not send the point 0 to the point 1",
+      "acceptance_cmd": "just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.15",
+      "title": "Values that a backend keeps follow the lifetime rules",
+      "deliverable": "A published revision whose backends pass the scenarios on returned maps, on loss and release, and on the transfer of a finite set or map to another process.",
+      "inspect": "`docs/releases/v1.15.md` shows for X = Fin 2 and Y = Fin 3 a map out of the sum X + Y that was returned by one request and is composed with the two injections in later ones, with the values of both composites; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` prints `5 passed`.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 2
+    },
+    {
+      "id": "v1.16",
+      "title": "A second engine for finite sets and pointed sets",
+      "deliverable": "A backend that computes finite sets, maps, sums, products and pointed sets in GAP, and two further manifests: one that uses it for all of them, and one that divides the operations between Sage and GAP.",
+      "inspect": "`docs/engines/gap-finsets.md` shows the product of {0, 1} and {0, 1, 2} as the engine lists it and as the backend publishes it, with (1, 0) at position 3 in the second list; `cas-peer audit leaves.gap.json` ends with the same summary as `cas-peer audit leaves.json`.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 6
+    },
+    {
+      "id": "v1.17",
+      "title": "New constructions on unchanged backends",
+      "deliverable": "A published revision in which the diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines without a new claim, handler or line of a backend.",
+      "inspect": "`docs/releases/v1.17.md` shows the square (u, v) from h to k with its four maps, the two equal composites 0 \u21a6 0, 1 \u21a6 1, and its image under the diagonal functor at 1, computed by Sage and by GAP; `git diff --stat <commit of 091 T010> -- backends/ 'leaves*.json'` prints nothing.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.18a",
+      "title": "The published backends of the core",
+      "deliverable": "One published revision in which every claim of the three manifests passes its scenarios and the tests of this repository.",
+      "inspect": "open `docs/releases/v1.18.md`; it lists each claim with its region, its engine and the scenarios that reach it.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 3
+    },
+    {
+      "id": "v1.18b",
+      "title": "The operations of the independent trial",
+      "deliverable": "A published revision that serves the new requests of the construction C17 by added functions, while every older function and claim is unchanged.",
+      "inspect": "`git diff <commit of T006> -- backends/ 'leaves*.json'` shows added lines only; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` prints only passed tests.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 5
+    },
+    {
+      "id": "v1.18c",
+      "title": "The verified final state of the core backends",
+      "deliverable": "A record that the final revision differs from the one before the trial by additions only and passes every check from a fresh clone.",
+      "inspect": "open `docs/releases/v1.18.md`, section \"Verification\".",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 1
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.1",
+      "paths": [
+        "scripts/check_leaf_rules.py",
+        "contract.pin",
+        ".gitignore",
+        "justfile",
+        "CONTRIBUTING.md",
+        "specs/089-core-transport-witnesses/tasks.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.2",
+      "paths": [
+        "leaves.json",
+        "backends/sage_backend.py",
+        "tests/conformance/**",
+        "scripts/package.py",
+        "justfile"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.4a",
+      "paths": [
+        "contract.pin",
+        "backends/sage_backend.py",
+        "tests/leaf_process.py",
+        "tests/conformance/cardinality.json",
+        "tests/conformance/run.py"
+      ],
+      "budget_hours": 2,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T013"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.4a",
+      "paths": [
+        "backends/sage_backend.py",
+        "leaves.json",
+        "tests/public_contracts/test_core_transport.py",
+        "tests/focus.tsv"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.4b",
+      "paths": [
+        "backends/sage_backend.py",
+        "leaves.json",
+        "tests/public_contracts/test_core_transport.py"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.5",
+      "paths": [
+        "backends/sage_backend.py",
+        "leaves.json",
+        "tests/public_contracts/test_core_transport.py"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.15",
+      "paths": [
+        "contract.pin",
+        "scripts/check_leaf_rules.py",
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.15.md",
+        "README.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.16",
+      "paths": [
+        "backends/gap_backend.py",
+        "leaves.gap.json",
+        "tests/public_contracts/test_core_transport.py",
+        "docs/engines/gap-finsets.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.16",
+      "paths": [
+        "leaves.gap.json",
+        "leaves.mixed.json",
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.16.md",
+        "README.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.17",
+      "paths": [
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.17.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.18a",
+      "paths": [
+        "contract.pin"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T030"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.18a",
+      "paths": [
+        "docs/releases/v1.18.md",
+        "README.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U13",
+      "milestone_id": "v1.18b",
+      "paths": [
+        "contract.pin"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T031"
+      ]
+    },
+    {
+      "id": "U14",
+      "milestone_id": "v1.18b",
+      "paths": [
+        "backends/sage_backend.py",
+        "leaves.json",
+        "leaves.gap.json",
+        "leaves.mixed.json",
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.18.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U15",
+      "milestone_id": "v1.18c",
+      "paths": [
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.18.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T008"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T010",
+      "description": "Check the five leaf rules at each commit. Role: leaf. Agent: frontier. Proves: a leaf reaches other leaves only through the published interface. Full text: [records/v1.1.md](records/v1.1.md), section T010.",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001",
+        "FR-006"
+      ],
+      "acceptance": "```console\n$ python3 scripts/check_leaf_rules.py --self-test && python3 scripts/check_leaf_rules.py; echo $?\nleaf rules self-test: 8 cases ok\nleaf rules: 11 backends, 115 registrations, 0 findings\n0\n$ sed -i '1i import sage_modules' backends/sage_symbolic.py && just test-commit; echo $?\nrule 1: backends/sage_symbolic.py uses backends/sage_modules.py\n...\n1\n$ git checkout backends/sage_symbolic.py && just test-ci; echo $?\n...\n0\n```",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T009",
+      "description": "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009.",
+      "prerequisites": [
+        "T010"
+      ],
+      "requirements": [
+        "FR-006",
+        "SC-003"
+      ],
+      "acceptance": "```console\n$ just conformance\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ /sage/.venv/bin/python3 scripts/package.py /tmp/package\npackage 1 manifests, 2 compiled files\n$ find /tmp/package -name '*.py' | wc -l\n0\n$ python3 tests/conformance/run.py --root /tmp/package | tail -1\nconformance 13 cases  ok 13  mismatch 0\n$ python3 scripts/check_leaf_rules.py\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe third to fifth command are run in the research image.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T013",
+      "description": "Speak the published protocol with the cardinality backend. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: the same thirteen answers are given after a change of the protocol. Full text: [records/v1.4.md](records/v1.4.md), section T013.",
+      "prerequisites": [
+        "T009",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "task": "T002"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T010"
+        },
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T303"
+        }
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-006"
+      ],
+      "acceptance": "- `just conformance` prints the lines of milestone v1.2 with the same values, except the line of the replaced case, and ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `grep -c 'method_invocation' backends/sage_backend.py` prints `0`.\n- `cas-peer run` of the contract checkout, with `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 6 registrations, 0 findings`.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T001",
+      "description": "Compute with finite sets and arbitrary maps between them. Role: leaf. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `002.iso`, `002.cardinality`, `005.cardinality`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`. Agent: frontier. Proves: a map that the backend returned can be composed, evaluated and compared like any other. Full text: [records/v1.4.md](records/v1.4.md), section T001.",
+      "prerequisites": [
+        "T013"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-006",
+        "SC-003"
+      ],
+      "acceptance": "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_map_composition` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `just conformance` ends with `conformance 13 cases  ok 13  mismatch 0`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 22 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with the scenario `tests/scenarios/core/cardinality.json` and the command of the manifest, prints `\"status\":\"ok\"`.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T002",
+      "description": "Compute sums and products with their universal maps. Role: leaf. Items: `001.terminal`, `001.product`, `001.coproduct`, `001.compose`, `001.equal-maps`, `002.cardinality`, `062.coslice-forget`. Agent: frontier. Proves: injections, projections and universal maps are values that later requests use. Full text: [records/v1.4.md](records/v1.4.md), section T002.",
+      "prerequisites": [
+        "T001"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-003",
+        "FR-004",
+        "SC-003"
+      ],
+      "acceptance": "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_copair_returned_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_finite_public_objects_maps` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 37 registrations, 0 findings`.\n- `cas-peer run` of the contract checkout, with each of the four files in `tests/scenarios/core/` and the command of the manifest, prints `\"status\":\"ok\"`.\n- `just test-push` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T003",
+      "description": "Build pointed sets and check that maps preserve the point. Role: leaf. Items: `062.point`, `062.pointed-set`, `062.forget`. Agent: frontier. Proves: the chosen point is part of the object, and a map that moves it is refused. Full text: [records/v1.5.md](records/v1.5.md), section T003.",
+      "prerequisites": [
+        "T002",
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T304"
+        }
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-004",
+        "FR-006",
+        "SC-003"
+      ],
+      "acceptance": "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_swap_map` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_pointed_constructor_and_maps` prints `1 passed`.\n- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_selected_sum_product_continuations` prints `1 passed`.\n- `python3 scripts/check_leaf_rules.py` prints `leaf rules: 1 backends, 42 registrations, 0 findings`.\n- `just test-push` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T012",
+      "description": "Adopt the lifetime and transfer rules in all backends. Role: integration. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: weaker. Proves: a returned map is used in later requests and is never answered after it was lost. Full text: [records/v1.15.md](records/v1.15.md), section T012.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#15",
+          "task": "T012"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T003"
+        },
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T340"
+        }
+      ],
+      "requirements": [
+        "FR-003",
+        "FR-006"
+      ],
+      "acceptance": "- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` exits 0 with 5 passed tests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `python3 scripts/check_leaf_rules.py --self-test` prints `leaf rules self-test: 14 cases ok`, and `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 20 registrations, 0 findings`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T004",
+      "description": "Bind the finite sets and maps of the GAP package FinSetsForCAP. Role: leaf. Items: `001.finite-set`, `001.map`, `001.evaluate`, `001.identity`, `001.compose`, `001.equal-maps`, `001.product`, `001.coproduct`, `002.cardinality`, `062.pointed-set`, `062.point`, `062.forget`. Agent: frontier. Proves: a second representation of finite sets satisfies the same equations at the same public interface. Full text: [records/v1.16.md](records/v1.16.md), section T004.",
+      "prerequisites": [
+        "T012",
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T221"
+        }
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004"
+      ],
+      "acceptance": "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_cap_nonidentity_map_comparison` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k cap` exits 0 with 4 passed tests.\n- `python3 scripts/check_leaf_rules.py` exits 0; rule 1 finds no use of another backend.\n- `git diff --name-only HEAD~1 -- backends/` prints only `backends/gap_backend.py`.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T011",
+      "description": "Write the manifests for one engine and for two engines. Role: leaf. Items: `001.map`, `001.product`, `001.coproduct`, `062.pointed-set`. Agent: weaker. Proves: the choice of an engine is data in a manifest and appears in no program. Full text: [records/v1.16.md](records/v1.16.md), section T011.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-004",
+        "SC-002"
+      ],
+      "acceptance": "- `cas-peer audit leaves.gap.json | tail -1` and `cas-peer audit leaves.mixed.json | tail -1` print `summary: obligations 24  complete 7  partial 17  none 0  cells 68  covered 39  in-progress 0  open 29  undetermined 0  doubly-covered 0`, as for `leaves.json`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py::test_manifests_cover_the_same` exits 0.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0. It reads the three manifests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T005",
+      "description": "Check that the existing backends serve the diagonal and the arrow category. Role: leaf. Items: `001.diagonal`, `041.arrow`, `041.square`, `041.domain`, `041.codomain`, `041.identity-functor`. Agent: frontier. Proves: a derived construction reaches a backend as requests that it already serves. Full text: [records/v1.17.md](records/v1.17.md), section T005.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#15",
+          "task": "T010"
+        },
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T223"
+        }
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-006",
+        "SC-002"
+      ],
+      "acceptance": "- `just test-file backends/gap_backend.py tests/public_contracts/test_core_transport.py::test_arrow_square_left_component` exits 0.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k \"arrow or frozen\"` exits 0.\n- `git diff --exit-code HEAD~1 -- backends/ 'leaves*.json' contract.pin` prints nothing after the commit.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T030",
+      "description": "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030.",
+      "prerequisites": [
+        "T005",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#15",
+          "task": "T010"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T006"
+        }
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0 with the summary of v1.17.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T006",
+      "description": "Publish the backends of the core with their claims. Role: leaf. Agent: frontier. Proves: what the backends claim is stated exactly and has run on one revision. Full text: [records/v1.18.md](records/v1.18.md), section T006.",
+      "prerequisites": [
+        "T030"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-003",
+        "FR-004",
+        "FR-006",
+        "SC-003"
+      ],
+      "acceptance": "- `python3 -m pytest -q tests` exits 0.\n- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0, and `cas-peer run --manifest M` on the directories `core`, `laws`, `rankings` and `frames` below `tests/scenarios` of the contract checkout prints no line that begins with `failed`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n- `git diff --name-only HEAD~1` lists no file below `backends/` and no manifest.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T031",
+      "description": "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Full text: [records/v1.18.md](records/v1.18.md), section T031.",
+      "prerequisites": [
+        "T006",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T009"
+        }
+      ],
+      "requirements": [
+        "FR-003"
+      ],
+      "acceptance": "- `cas-peer audit leaves.json` exits 0. Each primitive of C17 has a block whose regions are all `open`, and the state of every older region is that of T006.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T007",
+      "description": "Serve the new requests of the construction C17. Role: leaf. Agent: weaker. Proves: an operation that was unknown when the backends were written is added without a change of an older one. Full text: [records/v1.18.md](records/v1.18.md), section T007.",
+      "prerequisites": [
+        "T031",
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T183"
+        }
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-006",
+        "FR-007",
+        "SC-003"
+      ],
+      "acceptance": "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_post_b_new_source_primitives` prints `1 passed`.\n- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` ends with `3 passed` and a number of deselected tests.\n- `git diff <commit of T006> -- backends/ 'leaves*.json' | grep -c '^-[^-]'` prints `0`, or the number of lines whose only change is an added comma in a manifest.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0, and `cas-peer audit M` exits 0 for the three manifests.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T008",
+      "description": "Verify the final revision against the one before the trial. Role: leaf. Agent: weaker. Proves: the independent trial changed nothing that existed. Full text: [records/v1.18.md](records/v1.18.md), section T008.",
+      "prerequisites": [
+        "T007",
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T184"
+        }
+      ],
+      "requirements": [
+        "FR-008",
+        "SC-004"
+      ],
+      "acceptance": "- `just test-file backends/sage_backend.py tests/public_contracts/test_core_transport.py::test_final_tuple_base_and_additions` prints `1 passed`.\n- `git diff --name-only HEAD~1` lists the two paths of this task.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    }
+  ]
+}

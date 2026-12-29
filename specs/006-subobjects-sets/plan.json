@@ -1,0 +1,302 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "006-subobjects-sets",
+  "title": "Tasks: Subobjects Sets category implementation",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Tasks: Subobjects Sets category implementation",
+      "deliverable": "Tasks: Subobjects Sets category implementation",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 12
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/006-subobjects-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v0.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T004"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/006-subobjects-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v1.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T006"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T007"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T008"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/006-subobjects-sets/tasks.md",
+        ":(glob)records/timing/**",
+        "tests/public_contracts/test_006_subobjects_sets_v2.py"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        "tests/public_contracts/test_finite_mono_slice.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U11",
+      "milestone_id": "v1.0",
+      "paths": [
+        ":(glob)backends/**",
+        "leaves.json",
+        "tests/public_contracts/test_finite_mono_slice.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U12",
+      "milestone_id": "v1.0",
+      "paths": [
+        "leaves.json",
+        "README.md",
+        "specs/006-subobjects-sets/tasks.md",
+        "tests/public_contracts/test_finite_mono_slice.py",
+        ":(glob)records/timing/**"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T003",
+      "description": "Publish and integrate the complete `cat.subobjects_sets@0`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T004",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T005",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T006",
+      "description": "Publish and integrate the complete `cat.subobjects_sets@1`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T007",
+      "description": "Bind the native constructors and primitive computations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T008",
+      "description": "Connect the arrow actions and public continuations for",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T009",
+      "description": "Publish and integrate the complete `cat.subobjects_sets@2`.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T010",
+      "description": "Bind all selected finite mono-arrow, Arrow and Over objects and",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T011",
+      "description": "Bind every supplied finite commuting square and fixed-base",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T012",
+      "description": "Publish the complete tested finite mono/Arrow/Over interface.",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}

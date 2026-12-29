@@ -1,0 +1,162 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "092-closing-category",
+  "title": "Tasks for sets with injective maps, native part",
+  "issue": "dzackgarza/lean-cas-dsl-leaves#16",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "SC-001",
+      "statement": "Requirement SC-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-001"
+    },
+    {
+      "id": "SC-002",
+      "statement": "Requirement SC-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-002"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "v1.19",
+      "title": "Sage computes with injective maps of finite sets",
+      "deliverable": "A published revision that answers the four requests of the category of sets with injective maps on finite sets, and the document of the leaf role, checked against the finished tools.",
+      "inspect": "`cas-peer audit leaves.json` prints four blocks `087.\u2026` with the finite region covered by `sage-sets` and the infinite region open; `python3 -m pytest -q tests/conformance/test_mono_sets.py` prints only passed tests; one of them counts the 24 injections of a set of 4 elements into itself.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 6
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.19",
+      "paths": [
+        "docs/roles/leaf.md",
+        "AGENTS.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.19",
+      "paths": [
+        "contract.pin"
+      ],
+      "budget_hours": 1,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T003"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.19",
+      "paths": [
+        "backends/sage_sets.py",
+        "leaves.json",
+        "leaves.gap.json",
+        "leaves.mixed.json",
+        "tests/conformance/test_mono_sets.py",
+        "docs/releases/v1.19.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T001"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T002",
+      "description": "Run the commands of the leaf role document. Role: integration. Agent: weaker. Proves: a new author can work in this repository from one document. Full text: [records/v1.19.md](records/v1.19.md), section T002.",
+      "prerequisites": [
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+          "task": "T008"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "task": "T004"
+        }
+      ],
+      "requirements": [
+        "FR-006"
+      ],
+      "acceptance": "- `test \"$(wc -l < docs/roles/leaf.md)\" -lt 150` exits 0.\n- The commit message lists every command of the table with its first output line.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T003",
+      "description": "Pin the interface of sets with injective maps. Role: integration. Agent: weaker. Proves: the new category reaches the leaves as published pages. Full text: [records/v1.19.md](records/v1.19.md), section T003.",
+      "prerequisites": [
+        "T002",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#19",
+          "task": "T001"
+        }
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0. It has a block for each of the four requests `087.\u2026` with both regions `open`, and the state of every older region is unchanged.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T001",
+      "description": "Compute injections, fixed-size subsets and partial inverses with Sage. Role: leaf. Items: `087.injection`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.partial-inverse`. Agent: weaker. Proves: a new category is served by an author who knows the published interface only. Full text: [records/v1.19.md](records/v1.19.md), section T001.",
+      "prerequisites": [
+        "T003",
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T356"
+        }
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "SC-001",
+        "SC-002"
+      ],
+      "acceptance": "- `just test-file backends/sage_sets.py tests/conformance/test_mono_sets.py::test_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_mono_sets.py` ends with `7 passed`.\n- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M | awk '/^[0-9]/{k=$1} k ~ /^087/ && /residual: infinite/' | wc -l` prints `4`, and the last line of `cas-peer audit M` differs from the one after T003 by 4 more `partial`, 4 fewer `none`, 4 more `covered` and 4 fewer `open`.\n- `cas-peer run --manifest leaves.json` on the directories `087.*` below `tests/scenarios/laws` of the contract checkout reports no failure and skips none.\n- `git diff HEAD~1 -- backends/sage_sets.py | grep -c '^-def '` prints `0`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    }
+  ]
+}
