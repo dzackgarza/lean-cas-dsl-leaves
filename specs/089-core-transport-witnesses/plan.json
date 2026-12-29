@@ -7,58 +7,58 @@
   "requirements": [
     {
       "id": "FR-001",
-      "statement": "Requirement FR-001 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-001"
+      "statement": "Every argument of a request is a value of the contract or a value that an earlier request returned. No backend needs data that another backend keeps for itself, and no backend starts or imports another one.",
+      "acceptance": "Run the five source and manifest rules in T010. Pass contract values between requests without importing another backend."
     },
     {
       "id": "FR-006",
-      "statement": "Requirement FR-006 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-006"
+      "statement": "Distinguish a protocol violation, a malformed value, an invalid mathematical input, an unsupported request and an unavailable engine. When the classification is `malformed`, preserve whether the protocol or the value was at fault. None of these failures returns a value.",
+      "acceptance": "Check the exact status and absence of a result on each refusal. In T009 require three errors and one unsupported request at the original pin. In T013 exercise the full protocol classification."
     },
     {
       "id": "SC-003",
-      "statement": "Requirement SC-003 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-003"
+      "statement": "For each published revision the release document lists every claim with its region, and all of them have run on that revision.",
+      "acceptance": "Compare the release rows to the manifests, pins and observations on each published revision. Reject a missing, stale or untested claim."
     },
     {
       "id": "FR-004",
-      "statement": "Requirement FR-004 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-004"
+      "statement": "Sets and maps of Sage and of GAP satisfy the same tests at the same public interface. The choice of the engine is data in a manifest.",
+      "acceptance": "Run the same finite sets and maps cases against the Sage and GAP manifests in T004 and T011. Compare the returned contract values."
     },
     {
       "id": "FR-003",
-      "statement": "Requirement FR-003 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-003"
+      "statement": "The maps of a product, of a disjoint union and of their universal properties are returned as values that every later request accepts, within the lifetime that the contract defines.",
+      "acceptance": "In T002 and T012 feed each returned structural map into a subsequent request and verify the published lifetime and transfer rules."
     },
     {
       "id": "FR-002",
-      "statement": "Requirement FR-002 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-002"
+      "statement": "Free pointing and forgetting the point are composites that the formal library publishes. A backend serves the operations in them and has no function for a composite.",
+      "acceptance": "In T004 exercise pointing and forgetting through the published composites and check that only their constituent operations have handlers."
     },
     {
       "id": "SC-002",
-      "statement": "Requirement SC-002 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-002"
+      "statement": "Replacing the engine changes a manifest and no program. The diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines on unchanged backends.",
+      "acceptance": "In T011 and T005 select the engine through the manifest. Verify the diagonal and arrow results on both engines without backend edits."
     },
     {
       "id": "FR-005",
-      "statement": "Requirement FR-005 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-005"
+      "statement": "A construction that is derived from served operations needs no new claim and no new line of a backend.",
+      "acceptance": "In T005 run the diagonal and arrow constructions without changing the handlers or adding manifest claims."
     },
     {
       "id": "FR-007",
-      "statement": "Requirement FR-007 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-007"
+      "statement": "A new operation is added by a new function and a new claim. Older functions and older claims stay unchanged.",
+      "acceptance": "Use the final T008 comparison to reject changes to existing functions or registrations while adding a new operation."
     },
     {
       "id": "FR-008",
-      "statement": "Requirement FR-008 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-008"
+      "statement": "The final revision is compared with the revision before the additions, from a fresh clone. The comparison is a check that a command runs.",
+      "acceptance": "Run the T008 tree comparison on the published revisions from a fresh clone and require the recorded success result."
     },
     {
       "id": "SC-004",
-      "statement": "Requirement SC-004 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-004"
+      "statement": "From a fresh clone, the [T008 comparison](records/v1.18.md#t008-verify-the-final-revision-against-the-one-before-the-trial) must establish the permitted additions and pin change above across the entire published tree. Reject any other change to the frozen base.",
+      "acceptance": "Use the T008 fresh clone to verify the exact set of permitted additions and pin change. Verify rejection of any other change to the frozen base."
     },
     {
       "id": "FR-101",
@@ -89,6 +89,11 @@
       "id": "SC-102",
       "statement": "Requirement SC-102 (see spec.md)",
       "acceptance": "Verified by tasks referencing SC-102"
+    },
+    {
+      "id": "SC-001",
+      "statement": "Every contract scenario of a claimed request passes for each manifest that claims it.",
+      "acceptance": "For each manifest run every scenario in the claimed region and require zero failures or skips. T009 must report thirteen successes in each installation."
     }
   ],
   "milestones": [
@@ -96,8 +101,8 @@
       "id": "v1.1",
       "title": "Sage cardinality answers through the public contract",
       "deliverable": "The published Sage backend answers cardinality requests for the six countable named sets through the pinned contract, while the contributor checks refuse violations of the five leaf rules.",
-      "inspect": "Run just conformance and compare the cardinality answers for finite sets, integers and rationals with the stated cases. Run the leaf-rule self-test and one deliberate rule violation as described in CONTRIBUTING.md.",
-      "acceptance_cmd": "just test-ci",
+      "inspect": "Run `just conformance` from the source and the compiled package trial in [T009](records/v1.2.md). Require 13 successes and zero mismatches at each installation. Check the manifest, the three compiled files and the refusal cases. Run the rule self-test and the deliberate violation in CONTRIBUTING.md.",
+      "acceptance_cmd": "just conformance && just test-ci",
       "budget_hours": 8.5
     },
     {
@@ -238,7 +243,7 @@
       ]
     },
     {
-      "id": "U04",
+      "id": "4",
       "milestone_id": "v1.1",
       "paths": [
         "scripts/leaf_rules/rule3.py",
@@ -381,7 +386,8 @@
         "backends/gap_backend.py",
         "leaves.gap.json",
         "tests/public_contracts/test_core_transport.py",
-        "docs/engines/gap-finsets.md"
+        "docs/engines/gap-finsets.md",
+        "tests/focus.tsv"
       ],
       "budget_hours": 4,
       "agent_class": "frontier",
@@ -664,15 +670,16 @@
     },
     {
       "id": "T009",
-      "description": "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009.",
+      "description": "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009. Budget: 3h. Token budget: 14571.",
       "prerequisites": [
         "T010"
       ],
       "requirements": [
         "FR-006",
-        "SC-003"
+        "SC-003",
+        "SC-001"
       ],
-      "acceptance": "```console\n$ bash -euo pipefail <<'SOURCE'\nreport=$(just conformance)\nprintf '%s\\n' \"$report\"\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nSOURCE\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ bash -euo pipefail <<'TRIAL'\nengine=${CAS_DOCKER:-}\nif [[ -z $engine ]]; then\n    engine=docker\n    if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi\nfi\nsocket=/run/user/$(id -u)/docker.sock\nif [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi\nsource_dir=${CAS_DOCKER_SOURCE:-$PWD}\n[[ \"$source_dir\" -ef \"$PWD\" ]]\n\"$engine\" run --rm -i --volume \"$source_dir:$PWD\" --workdir \"$PWD\" \\\n    --tmpfs \"$PWD/.git\" --tmpfs \"$PWD/.specify\" \\\n    \"${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}\" bash -euo pipefail -s <<'PACKAGE'\ntest ! -e /tmp/package\n/sage/.venv/bin/python3 scripts/package.py /tmp/package\ntest -s /tmp/package/leaves.json\ncmp contract.pin /tmp/package/contract.pin\ntest -s /tmp/package/backends/sage_backend.pyc\ntest -s /tmp/package/backends/wire.pyc\nfind /tmp/package -name '*.py' | wc -l\ntest -z \"$(find /tmp/package -name '*.py' -print -quit)\"\nreport=$(python3 tests/conformance/run.py --root /tmp/package)\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nprintf '%s\\n' \"$report\" | tail -1\nPACKAGE\necho \"package trial passed\"\nTRIAL\npackage 1 manifests, 2 compiled files\n0\nconformance 13 cases  ok 13  mismatch 0\npackage trial passed\n$ python3 scripts/check_leaf_rules.py || exit 1\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe package creation, source count and second conformance run share one\nfresh research container, filesystem and Sage interpreter. The workflow\nrequires both compiled files, an unchanged pin, no Python sources and a\nsuccessful run of the same thirteen cases. A missing, empty or failed\ntrial cannot produce the final confirmation.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.",
+      "acceptance": "```console\n$ bash -euo pipefail <<'TRIAL'\nengine=${CAS_DOCKER:-}\nif [[ -z $engine ]]; then\n    engine=docker\n    if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi\nfi\nsocket=/run/user/$(id -u)/docker.sock\nif [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi\nsource_dir=${CAS_DOCKER_SOURCE:-$PWD}\n[[ \"$source_dir\" -ef \"$PWD\" ]]\nhost_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$host_mount\"\n\"$engine\" run --rm -i --volume \"$source_dir:$PWD\" --workdir \"$PWD\" \\\n    --tmpfs \"$PWD/.git\" --tmpfs \"$PWD/.specify\" \\\n    \"${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}\" bash -euo pipefail -s -- \"$host_mount\" <<'PACKAGE'\nimage_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$image_mount\"\ntest \"$image_mount\" != \"$1\"\ntest -x /sage/.venv/bin/python3\ntest \"$(command -v python3)\" = /sage/.venv/bin/python3\nif [[ -e /tmp/package || -L /tmp/package ]]; then\n    echo 'package trial requires a fresh /tmp/package' >&2\n    exit 1\nfi\nreport=$(just conformance)\nprintf '%s\\n' \"$report\"\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nsummary=$(/sage/.venv/bin/python3 scripts/package.py /tmp/package)\ntest \"$summary\" = 'package 1 manifests, 3 compiled files'\ntest -s /tmp/package/leaves.json\ncmp contract.pin /tmp/package/contract.pin\ntest -s /tmp/package/backends/sage_backend.pyc\ntest -s /tmp/package/backends/wire.pyc\ntest -s /tmp/package/backends/engine_python.pyc\ninventory=$(find /tmp/package -mindepth 1 -printf '%P\\n' | LC_ALL=C sort)\ntest \"$inventory\" = \"$(printf '%s\\n' backends backends/engine_python.pyc backends/sage_backend.pyc backends/wire.pyc contract.pin leaves.json)\"\ntest -z \"$(find /tmp/package -type l -print -quit)\"\nprintf '%s\\n' \"$summary\" \"$inventory\"\nfind /tmp/package -name '*.py' | wc -l\ntest -z \"$(find /tmp/package -name '*.py' -print -quit)\"\nreport=$(python3 tests/conformance/run.py --root /tmp/package)\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nprintf '%s\\n' \"$report\" | tail -1\nPACKAGE\necho \"package trial passed\"\nTRIAL\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\npackage 1 manifests, 3 compiled files\nbackends\nbackends/engine_python.pyc\nbackends/sage_backend.pyc\nbackends/wire.pyc\ncontract.pin\nleaves.json\n0\nconformance 13 cases  ok 13  mismatch 0\npackage trial passed\n$ python3 scripts/check_leaf_rules.py || exit 1\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nStart a fresh container even when the host has Sage. Before any case,\nrefuse an existing `/tmp/package` inside it, including an empty directory\nor a dangling symlink. Never reuse or delete a previous package to pass.\nThe host's temporary directory is outside the trial. The mount namespace must differ from the host's. Only\nthe checkout is mounted as data. Before the source command the image\nmust resolve `python3` to `/sage/.venv/bin/python3`. The ordinary recipe's\ndirect branch therefore runs inside that container. No source run\non the host can satisfy this trial. The package must contain exactly\n`backends/engine_python.pyc`, `backends/sage_backend.pyc` and\n`backends/wire.pyc` as compiled files. The trial checks the packager's\noutput against the full transitive imports of the launched program\nand refuses missing or extra files. Item 5 selects the engine and image once. In a\nsingle fresh `run --rm` container, the private conformance recipe uses\nthe installed Sage Python. That same container compiles the package,\ncounts source files and runs the packaged backend with Sage Python.\nIt mounts only the checkout as data, never a package directory. An\nexisting destination in the image stops the trial. Correct the image\nand rerun in a fresh container.\nCreation, inspection and the second run share that one container. The workflow\nrequires the exact manifest and three compiled files, an unchanged pin, no Python sources and a\nsuccessful run of the same thirteen cases. A missing, empty or failed\ntrial cannot produce the final confirmation.\n\nUnder its own v1.2 heading, `docs/releases/v1.2.md` must identify the\npin and the source and packaged manifests. Give one row per registration.\nThe operation is `meth.cardinality`, the host is `cat.sets` at version 0,\nthe backend is Sage and the requests concern objects only. Claim no\naction on arrows. List Fin at 0, 1, 3 and 1000003, the naturals, positive\nnaturals, primes, integers and rationals. For each region give its\ncase, both commands and the actual replies. Include the three errors\nand the unsupported request. State open and in-progress regions separately.\n\nThe repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.\n\nT009 is the last and only task of v1.2. The workflow requires exit\nstatus 0 from `just test-commit` on the candidate. At its native push\nstep the workflow must run `just test-push` on the outgoing commit,\nrequire exit status 0 and retain the result. On that revision the push\nhook must run all thirteen conformance cases and report\n`conformance 13 cases  ok 13  mismatch 0`. A skipped or failed case\nprevents publication. Preserve the output with the release evidence.\n\nAfter the native checks and push succeed, the T009 publisher posts the\nfull release commit, a link to its release document and the observed\nsource, package, rules and hook results on [issue 11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11).\nThe post belongs to convergence because only the workflow creates the\ncommit.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task.",
       "token_budget": 14571
     },
@@ -794,7 +801,7 @@
     },
     {
       "id": "T030",
-      "description": "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030.",
+      "description": "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030. Budget: 0.5h.",
       "prerequisites": [
         "T005",
         {
@@ -830,7 +837,7 @@
     },
     {
       "id": "T031",
-      "description": "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Before backend work in milestone v1.18b, the integrator verifies the held suite and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T007 uses T183. Full text: [records/v1.18.md](records/v1.18.md), section T031.",
+      "description": "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Before backend work in milestone v1.18b, the integrator verifies the held suite and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T007 uses T183. Full text: [records/v1.18.md](records/v1.18.md), section T031. Budget: 0.5h.",
       "prerequisites": [
         "T006",
         {

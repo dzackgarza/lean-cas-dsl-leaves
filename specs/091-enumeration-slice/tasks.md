@@ -24,7 +24,7 @@ Agent: weaker
     acceptance = "- `just conformance` ends with `mismatch 0`.\n- `python3 scripts/check_leaf_rules.py` exits 0.\n- `python3 -m pytest -q tests/public_contracts` exits 0 in the research image."
 
 ### Unit U02: T001
-Paths: backends/sage_sets.py, leaves.json, tests/conformance/contract.py, tests/conformance/run.py, tests/conformance/scenario.py, tests/conformance/test_sets_process.py
+Paths: backends/sage_sets.py, leaves.json, tests/conformance/contract.py, tests/conformance/run.py, tests/conformance/scenario.py, tests/conformance/test_sets_process.py, tests/focus.tsv
 Budget: 2h
 Agent: weaker
 - [ ] T001 id = "T001"
@@ -94,7 +94,7 @@ Agent: weaker
     acceptance = "- `just conformance` ends with `mismatch 0`.\n- `python3 -m pytest -q tests/conformance` exits 0 in the research image.\n- `python3 scripts/check_leaf_rules.py` exits 0."
 
 ### Unit U07: T005
-Paths: backends/sage_rings.py, leaves.json, tests/conformance/test_rings.py
+Paths: backends/sage_rings.py, leaves.json, tests/conformance/test_rings.py, tests/focus.tsv
 Budget: 3h
 Agent: weaker
 - [ ] T005 id = "T005"
@@ -107,7 +107,7 @@ Agent: weaker
     acceptance = "- `just test-file backends/sage_rings.py tests/conformance/test_rings.py::test_power_ring_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_rings.py` exits 0.\n- `python3 -c \"import json; print(sum(r['backend'] == 'sage-rings' for r in json.load(open('leaves.json'))['registrations']))\"` prints `13`.\n- `python3 scripts/check_leaf_rules.py` exits 0."
 
 ### Unit U08: T006
-Paths: backends/sage_modules.py, leaves.json, tests/conformance/test_frames.py
+Paths: backends/sage_modules.py, leaves.json, tests/conformance/test_frames.py, tests/focus.tsv
 Budget: 4h
 Agent: frontier
 - [ ] T006 id = "T006"

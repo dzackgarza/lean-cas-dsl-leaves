@@ -107,7 +107,8 @@
         "tests/conformance/contract.py",
         "tests/conformance/run.py",
         "tests/conformance/scenario.py",
-        "tests/conformance/test_sets_process.py"
+        "tests/conformance/test_sets_process.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 2,
       "agent_class": "weaker",
@@ -177,7 +178,8 @@
       "paths": [
         "backends/sage_rings.py",
         "leaves.json",
-        "tests/conformance/test_rings.py"
+        "tests/conformance/test_rings.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 3,
       "agent_class": "weaker",
@@ -191,7 +193,8 @@
       "paths": [
         "backends/sage_modules.py",
         "leaves.json",
-        "tests/conformance/test_frames.py"
+        "tests/conformance/test_frames.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 4,
       "agent_class": "frontier",

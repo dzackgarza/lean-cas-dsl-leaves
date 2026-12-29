@@ -45,12 +45,12 @@ Each object of the contract is a subclass: `Ordinal(n)`, `Integers()`, `Power(fa
 | Task | Files |
 | --- | --- |
 | T013 | `contract.pin` |
-| T001 | `backends/sage_sets.py`, `leaves.json`, `tests/conformance/contract.py`, `tests/conformance/scenario.py`, `tests/conformance/test_sets_process.py` |
+| T001 | `backends/sage_sets.py`, `leaves.json`, `tests/conformance/contract.py`, `tests/conformance/run.py`, `tests/focus.tsv`, `tests/conformance/scenario.py`, `tests/conformance/test_sets_process.py` |
 | T002 | `backends/sage_sets.py`, `leaves.json`, `tests/conformance/test_rankings.py` |
 | T003 | `backends/sage_sets.py`, `leaves.json`, `tests/conformance/test_rankings.py` |
 | T004 | `scripts/check_leaf_rules.py`, `tests/conformance/test_rankings.py`, `README.md`, `docs/releases/v1.7.md` |
 | T014 | `contract.pin` |
-| T005–T007 | `backends/sage_rings.py`, `backends/sage_modules.py`, `leaves.json` and their tests |
+| T005–T007 | `backends/sage_rings.py`, `backends/sage_modules.py`, `leaves.json`, their tests and the rows for both backends in `tests/focus.tsv` at T005 and T006 |
 | T015 | `backends/sage_modules.py`, `leaves.json`, `tests/conformance/test_module_action.py` |
 | T008 | `docs/releases/v1.9.md` |
 | T011, T012, T032 | `backends/sage_sets.py`, `backends/sage_modules.py`, `contract.pin`, retained-value checks and their tests |

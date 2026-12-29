@@ -1,58 +1,51 @@
-"""The Sage backend: `meth.cardinality` and `prop.is_finite` on named sets of the catalogue.
+"""Answer meth.cardinality for named sets through Sage's Parent.cardinality().
 
-Engine: Sage (`sage.all`), run under `$CAS_SAGE_PYTHON` or the
-workspace's `.venv/bin/python` (`engine_python`). Each named set is sent to the Sage parent that
-models it, and the operation to that parent's own routine:
-
-* `meth.cardinality`: `Parent.cardinality()`, an integer or `+Infinity`;
-* `prop.is_finite`: `Parent.is_finite()`.
-
-Speaks the port protocol through the contract's `cas_port` (on `PYTHONPATH`).
+The method envelope contains the actual receiver and one application of
+fun.sets.cardinality with no parameters. Sage's infinity alone does not
+prove countability. Only the countable forms below yield aleph0.
 """
 
 import json
 
+from cas_port import method_invocation, serve
 from engine_python import require_engine
+from wire import aleph0, carrier_object, finite_cardinal, finite_inventory, numeral
 
 engine = require_engine("CAS_SAGE_PYTHON", ("sage.all__sagemath_modules", "sage.all"))
 
-from cas_port import serve  # noqa: E402  the leaf contract's reference port
-QQ = engine.QQ
-ZZ = engine.ZZ
-Infinity = engine.Infinity
-from sage.rings.cc import CC  # noqa: E402
-from sage.rings.real_mpfr import RR  # noqa: E402
-from sage.sets.integer_range import IntegerRange  # noqa: E402
-from sage.sets.non_negative_integers import NonNegativeIntegers  # noqa: E402
-from sage.sets.positive_integers import PositiveIntegers  # noqa: E402
-from sage.sets.primes import Primes  # noqa: E402
-from sage.version import version as SAGE_VERSION  # noqa: E402
-
-from wire import aleph0, carrier_object, decision, finite_cardinal, finite_inventory, named_object, numeral  # noqa: E402
-
 ADAPTER_VERSION = "0.2.0"
 
-# The Sage parent of each named set, from its numeral parameters.
-PARENTS = {
-    "obj.sets.fin": lambda n: IntegerRange(0, numeral(n)),  # {0, …, n-1}: sage.sets.integer_range
-    "obj.finite_sets.fin": lambda n: IntegerRange(0, numeral(n)),
-    "obj.sets.naturals": lambda: NonNegativeIntegers(),  # sage.sets.non_negative_integers
-    "obj.sets.positive_naturals": lambda: PositiveIntegers(),  # sage.sets.positive_integers
-    "obj.sets.primes": lambda: Primes(),  # sage.sets.primes
-    "obj.sets.integers": lambda: ZZ,  # sage.rings.integer_ring
-    "obj.sets.rationals": lambda: QQ,  # sage.rings.rational_field
-    "obj.sets.reals": lambda: RR,  # sage.rings.real_mpfr
-    "obj.sets.complexes": lambda: CC,  # sage.rings.cc
-}
 
-# Sage's `cardinality()` answers `+Infinity` for every infinite parent, which does not say which
-# infinite cardinal. It is read as `aleph0` only on the countable named sets; on the others this
-# backend answers no cardinality (it is not registered there).
+def sage_parents():
+    """Load the concrete set constructors after engine selection."""
+    from sage.rings.cc import CC
+    from sage.rings.real_mpfr import RR
+    from sage.sets.integer_range import IntegerRange
+    from sage.sets.non_negative_integers import NonNegativeIntegers
+    from sage.sets.positive_integers import PositiveIntegers
+    from sage.sets.primes import Primes
+    from sage.version import version
+
+    return version, {
+        "obj.sets.fin": lambda n: IntegerRange(0, numeral(n)),
+        "obj.finite_sets.fin": lambda n: IntegerRange(0, numeral(n)),
+        "obj.sets.naturals": NonNegativeIntegers,
+        "obj.sets.positive_naturals": PositiveIntegers,
+        "obj.sets.primes": Primes,
+        "obj.sets.integers": lambda: engine.ZZ,
+        "obj.sets.rationals": lambda: engine.QQ,
+        "obj.sets.reals": lambda: RR,
+        "obj.sets.complexes": lambda: CC,
+    }
+
+
+SAGE_VERSION, PARENTS = sage_parents()
 COUNTABLE = {"obj.sets.fin", "obj.sets.naturals", "obj.sets.positive_naturals",
              "obj.sets.primes", "obj.sets.integers", "obj.sets.rationals", "obj.finite_sets.fin"}
 
 
 def parent(value):
+    """Resolve a wire object to its name and Sage parent."""
     inventory = finite_inventory(value)
     if inventory is not None:
         from sage.sets.finite_enumerated_set import FiniteEnumeratedSet
@@ -63,21 +56,20 @@ def parent(value):
     return ctor, PARENTS[ctor](*params)
 
 
-def op_cardinality(value):
-    # Sage: Parent.cardinality()
-    ctor, S = parent(value)
+def op_cardinality(args):
+    """Compute on the receiver of a single, unparameterized set cardinality."""
+    _, applications, receiver = method_invocation(args, "meth.cardinality", "fun.sets.cardinality")
+    if len(applications) != 1 or applications[0]["args"]:
+        raise ValueError("expected only the parameterless cardinality functor")
+    ctor, carrier = parent(receiver)
     if ctor not in COUNTABLE and ctor != "finiteData":
-        raise ValueError("Sage's cardinality() does not distinguish infinite cardinals on %s"
-                         % ctor)
-    c = S.cardinality()
-    return aleph0() if c == Infinity else finite_cardinal(int(c))
+        raise ValueError("Sage cannot distinguish infinite cardinals on %s" % ctor)
+    size = carrier.cardinality()
+    if size == engine.Infinity:
+        if ctor not in COUNTABLE:
+            raise ValueError("no countable cardinality for %s" % ctor)
+        return aleph0()
+    return finite_cardinal(int(size))
 
 
-def op_is_finite(value):
-    # Sage: Parent.is_finite()
-    _, S = parent(value)
-    return decision(bool(S.is_finite()))
-
-
-serve("sage", SAGE_VERSION, ADAPTER_VERSION,
-      {"meth.cardinality": op_cardinality, "prop.is_finite": op_is_finite})
+serve("sage", SAGE_VERSION, ADAPTER_VERSION, {"meth.cardinality": op_cardinality})
