@@ -7,58 +7,63 @@
   "requirements": [
     {
       "id": "FR-001",
-      "statement": "Requirement FR-001 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-001"
-    },
-    {
-      "id": "FR-006",
-      "statement": "Requirement FR-006 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-006"
-    },
-    {
-      "id": "SC-003",
-      "statement": "Requirement SC-003 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-003"
-    },
-    {
-      "id": "FR-004",
-      "statement": "Requirement FR-004 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-004"
-    },
-    {
-      "id": "FR-003",
-      "statement": "Requirement FR-003 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-003"
+      "statement": "Every argument of a request is a value of the contract or a value that an earlier request returned. No backend needs data that another backend keeps for itself, and no backend starts or imports another one.",
+      "acceptance": "Run the five source and manifest rules in T010. Pass contract values between requests without importing another backend."
     },
     {
       "id": "FR-002",
-      "statement": "Requirement FR-002 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-002"
+      "statement": "Free pointing and forgetting the point are composites that the formal library publishes. A backend serves the operations in them and has no function for a composite.",
+      "acceptance": "In T004 exercise pointing and forgetting through the published composites and check that only their constituent operations have handlers."
     },
     {
-      "id": "SC-002",
-      "statement": "Requirement SC-002 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-002"
+      "id": "FR-003",
+      "statement": "The maps of a product, of a disjoint union and of their universal properties are returned as values that every later request accepts, within the lifetime that the contract defines.",
+      "acceptance": "In T002 and T012 feed each returned structural map into a subsequent request and verify the published lifetime and transfer rules."
+    },
+    {
+      "id": "FR-004",
+      "statement": "Sets and maps of Sage and of GAP satisfy the same tests at the same public interface. The choice of the engine is data in a manifest.",
+      "acceptance": "Run the same finite sets and maps cases against the Sage and GAP manifests in T004 and T011. Compare the returned contract values."
     },
     {
       "id": "FR-005",
-      "statement": "Requirement FR-005 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-005"
+      "statement": "A construction that is derived from served operations needs no new claim and no new line of a backend.",
+      "acceptance": "In T005 run the diagonal and arrow constructions without changing the handlers or adding manifest claims."
+    },
+    {
+      "id": "FR-006",
+      "statement": "Distinguish a protocol violation, a malformed value, an invalid mathematical input, an unsupported request and an unavailable engine. When the classification is `malformed`, preserve whether the protocol or the value was at fault. None of these failures returns a value.",
+      "acceptance": "Check the exact status and absence of a result on each refusal. In T009 require three errors and one unsupported request at the original pin. In T013 exercise the full protocol classification."
     },
     {
       "id": "FR-007",
-      "statement": "Requirement FR-007 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-007"
+      "statement": "A new operation is added by a new function and a new claim. Older functions and older claims stay unchanged.",
+      "acceptance": "Use the final T008 comparison to reject changes to existing functions or registrations while adding a new operation."
     },
     {
       "id": "FR-008",
-      "statement": "Requirement FR-008 (see spec.md)",
-      "acceptance": "Verified by tasks referencing FR-008"
+      "statement": "The final revision is compared with the revision before the additions, from a fresh clone. The comparison is a check that a command runs.",
+      "acceptance": "Run the T008 tree comparison on the published revisions from a fresh clone and require the recorded success result."
+    },
+    {
+      "id": "SC-001",
+      "statement": "Every contract scenario of a claimed request passes for each manifest that claims it.",
+      "acceptance": "For each manifest run every scenario in the claimed region and require zero failures or skips. T009 must report thirteen successes in each installation."
+    },
+    {
+      "id": "SC-002",
+      "statement": "Replacing the engine changes a manifest and no program. The diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines on unchanged backends.",
+      "acceptance": "In T011 and T005 select the engine through the manifest. Verify the diagonal and arrow results on both engines without backend edits."
+    },
+    {
+      "id": "SC-003",
+      "statement": "For each published revision the release document lists every claim with its region, and all of them have run on that revision.",
+      "acceptance": "Compare the release rows to the manifests, pins and observations on each published revision. Reject a missing, stale or untested claim."
     },
     {
       "id": "SC-004",
-      "statement": "Requirement SC-004 (see spec.md)",
-      "acceptance": "Verified by tasks referencing SC-004"
+      "statement": "From a fresh clone, the [T008 comparison](records/v1.18.md#t008-verify-the-final-revision-against-the-one-before-the-trial) must establish the permitted additions and pin change above across the entire published tree. Reject any other change to the frozen base.",
+      "acceptance": "Use the T008 fresh clone to verify the exact set of permitted additions and pin change. Verify rejection of any other change to the frozen base."
     }
   ],
   "milestones": [
@@ -68,13 +73,13 @@
       "deliverable": "A check that refuses a backend which breaks one of the five rules, run by the commit recipe.",
       "inspect": "`CONTRIBUTING.md` gives the five rules with the reason for each; a reader can judge whether they separate the backends. After `echo 'import sage_modules' >> backends/sage_symbolic.py` the command `python3 scripts/check_leaf_rules.py` prints `rule 1: backends/sage_symbolic.py uses backends/sage_modules.py`",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 11
+      "budget_hours": 5.5
     },
     {
       "id": "v1.2",
       "title": "The Sage leaf answers cardinality through the contract",
       "deliverable": "A manifest that the pinned contract admits, and a Sage backend that answers the complete cardinality request for the six countable named sets, and a compiled package of the backends that other repositories run without their source.",
-      "inspect": "`just conformance` prints one line for each request. Among them are `ok obj.sets.fin(3) = finite(3)`, `ok obj.sets.integers() = aleph0()` and `ok obj.sets.rationals() = aleph0()`: \u2124 and \u211a have the same cardinality \u2135\u2080. The request for the real numbers is answered with an error and not with \u2135\u2080.",
+      "inspect": "`just conformance` prints one line for each request. Among them are `ok obj.sets.fin(3) = finite(3)`, `ok obj.sets.integers() = aleph0()` and `ok obj.sets.rationals() = aleph0()`: ℤ and ℚ have the same cardinality ℵ₀. The request for the real numbers is answered with an error and not with ℵ₀.",
       "acceptance_cmd": "just conformance",
       "budget_hours": 3
     },
@@ -122,7 +127,7 @@
       "id": "v1.17",
       "title": "New constructions on unchanged backends",
       "deliverable": "A published revision in which the diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines without a new claim, handler or line of a backend.",
-      "inspect": "`docs/releases/v1.17.md` shows the square (u, v) from h to k with its four maps, the two equal composites 0 \u21a6 0, 1 \u21a6 1, and its image under the diagonal functor at 1, computed by Sage and by GAP; `git diff --stat <commit of 091 T010> -- backends/ 'leaves*.json'` prints nothing.",
+      "inspect": "`docs/releases/v1.17.md` shows the square (u, v) from h to k with its four maps, the two equal composites 0 ↦ 0, 1 ↦ 1, and its image under the diagonal functor at 1, computed by Sage and by GAP; `git diff --stat <commit of 091 T010> -- backends/ 'leaves*.json'` prints nothing.",
       "acceptance_cmd": "just test-ci",
       "budget_hours": 2
     },
@@ -132,7 +137,7 @@
       "deliverable": "One published revision in which every claim of the three manifests passes its scenarios and the tests of this repository.",
       "inspect": "open `docs/releases/v1.18.md`; it lists each claim with its region, its engine and the scenarios that reach it.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
+      "budget_hours": 2.5
     },
     {
       "id": "v1.18b",
@@ -140,7 +145,7 @@
       "deliverable": "A published revision that serves the new requests of the construction C17 by added functions, while every older function and claim is unchanged.",
       "inspect": "`git diff <commit of T006> -- backends/ 'leaves*.json'` shows additions and only the necessary manifest separators on existing lines; `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k post_b` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 5
+      "budget_hours": 4.5
     },
     {
       "id": "v1.18c",
@@ -160,7 +165,7 @@
         "scripts/leaf_rules/example.py",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T032"
@@ -176,7 +181,7 @@
         "specs/089-core-transport-witnesses/records/v1.1.md",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "standard",
       "task_ids": [
         "T037"
@@ -192,7 +197,7 @@
         "specs/089-core-transport-witnesses/records/v1.1.md",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "standard",
       "task_ids": [
         "T038"
@@ -207,7 +212,7 @@
         "specs/089-core-transport-witnesses/plan.md",
         "specs/089-core-transport-witnesses/spec.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "frontier",
       "task_ids": [
         "T039"
@@ -220,7 +225,7 @@
         "scripts/leaf_rules/rule1.py",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T033"
@@ -234,7 +239,7 @@
         "scripts/leaf_rules/rule4.py",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-standard",
       "task_ids": [
         "T034"
@@ -249,20 +254,20 @@
         "specs/089-core-transport-witnesses/plan.md",
         "specs/089-core-transport-witnesses/spec.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "frontier",
       "task_ids": [
         "T040"
       ]
     },
     {
-      "id": "U04",
+      "id": "4",
       "milestone_id": "v1.1",
       "paths": [
         "scripts/leaf_rules/rule3.py",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T035"
@@ -277,7 +282,7 @@
         "specs/089-core-transport-witnesses/plan.md",
         "specs/092-closing-category/records/v1.19.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "frontier",
       "task_ids": [
         "T041"
@@ -290,7 +295,7 @@
         "scripts/leaf_rules/rule5.py",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "open-high",
       "task_ids": [
         "T036"
@@ -307,7 +312,7 @@
         "CONTRIBUTING.md",
         "specs/089-core-transport-witnesses/tasks.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "frontier",
       "task_ids": [
         "T010"
@@ -458,7 +463,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T030"
@@ -483,7 +488,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T031"
@@ -530,7 +535,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, tempfile\nfrom pathlib import Path\nfrom leaf_rules.example import DECLARED_PORTS, FILES, changed_tree\nfrom leaf_rules.tree import Registration, identifiers, read_tree\n\nports = {\"id\": \"a\", \"x\": [{\"id\": \"b\", \"y\": {\"id\": \"c\"}}, {\"name\": \"d\"}], \"z\": [\"e\"]}\nassert sorted(identifiers(ports)) == [\"a\", \"b\", \"c\"]\ntree = changed_tree()\nassert sorted(tree.sources) == [\"backends/alpha.py\", \"backends/beta.py\", \"backends/codec.py\"]\nassert tree.backends == {\"backends/alpha.py\": {\"alpha\"}, \"backends/beta.py\": {\"beta\"}}\nassert tree.registrations == (\n    Registration(\"op.size\", \"obj.set\", \"alpha\"),\n    Registration(\"op.lift#obj\", \"obj.set\", \"beta\"),\n)\nassert tree.declared == {\"op.size\", \"obj.set\", \"op.lift\"}\nassert tree.sources[\"backends/codec.py\"].text == FILES[\"backends/codec.py\"]\nassert tree.sources[\"backends/codec.py\"].syntax.body[0].name == \"number\"\n\ntwo = changed_tree(\"leaves.json\", '\"backends/beta.py\"', '\"backends/alpha.py\"')\nassert two.backends == {\"backends/alpha.py\": {\"alpha\", \"beta\"}}\noption = changed_tree(\"leaves.json\", '[\"backends/beta.py\"]', '[\"-B\", \"backends/beta.py\"]')\nassert option.backends == tree.backends\nfor case, error in [\n    ((\"leaves.json\", \"backends/beta.py\", \"backends/none.py\"), \"the entry beta does not start one file of backends/\"),\n    ((\"leaves.json\", '\"backend\": \"beta\"', '\"backend\": \"gamma\"'), \"a registration names the unknown backend gamma\"),\n    ((\"backends/beta.py\", \"value\", \"x\"), \"'value' does not occur once in backends/beta.py\"),\n]:\n    try:\n        changed_tree(*case)\n    except ValueError as raised:\n        assert str(raised) == error, raised\n    else:\n        raise AssertionError(case)\n\nreal = read_tree(Path(\".\"), DECLARED_PORTS)\nmanifest = json.loads(Path(\"leaves.json\").read_text())\nassert set(real.sources) == {str(path) for path in Path(\"backends\").glob(\"*.py\")}\nassert set().union(*real.backends.values()) == {entry[\"name\"] for entry in manifest[\"backends\"]}\nassert len(real.registrations) == len(manifest[\"registrations\"]) > 0\nassert not {\"backends/wire.py\", \"backends/engine_python.py\"} & set(real.backends)\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 4522
     },
     {
       "id": "T037",
@@ -544,7 +550,8 @@
         "SC-003"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, tempfile\nfrom pathlib import Path\nfrom leaf_rules.example import DECLARED_PORTS, FILES, changed_tree\nfrom leaf_rules.tree import Registration, identifiers, read_tree\n\nports = {\"id\": \"a\", \"x\": [{\"id\": \"b\", \"y\": {\"id\": \"c\"}}, {\"name\": \"d\"}], \"z\": [\"e\"]}\nassert sorted(identifiers(ports)) == [\"a\", \"b\", \"c\"]\ntree = changed_tree()\nassert sorted(tree.sources) == [\"backends/alpha.py\", \"backends/beta.py\", \"backends/codec.py\"]\nassert tree.backends == {\"backends/alpha.py\": {\"alpha\"}, \"backends/beta.py\": {\"beta\"}}\nassert tree.registrations == (\n    Registration(\"op.size\", \"obj.set\", \"alpha\"),\n    Registration(\"op.lift#obj\", \"obj.set\", \"beta\"),\n)\nassert tree.declared == {\"op.size\", \"obj.set\", \"op.lift\"}\nassert tree.sources[\"backends/codec.py\"].text == FILES[\"backends/codec.py\"]\nassert tree.sources[\"backends/codec.py\"].syntax.body[0].name == \"number\"\n\ntwo = changed_tree(\"leaves.json\", '\"backends/beta.py\"', '\"backends/alpha.py\"')\nassert two.backends == {\"backends/alpha.py\": {\"alpha\", \"beta\"}}\noption = changed_tree(\"leaves.json\", '[\"backends/beta.py\"]', '[\"-B\", \"backends/beta.py\"]')\nassert option.backends == tree.backends\nfor case, error in [\n    ((\"leaves.json\", \"backends/beta.py\", \"backends/none.py\"), \"the entry beta does not start one file of backends/\"),\n    ((\"leaves.json\", '\"backend\": \"beta\"', '\"backend\": \"gamma\"'), \"a registration names the unknown backend gamma\"),\n    ((\"backends/beta.py\", \"value\", \"x\"), \"'value' does not occur once in backends/beta.py\"),\n]:\n    try:\n        changed_tree(*case)\n    except ValueError as raised:\n        assert str(raised) == error, raised\n    else:\n        raise AssertionError(case)\n\nreal = read_tree(Path(\".\"), DECLARED_PORTS)\nmanifest = json.loads(Path(\"leaves.json\").read_text())\nassert set(real.sources) == {str(path) for path in Path(\"backends\").glob(\"*.py\")}\nassert set().union(*real.backends.values()) == {entry[\"name\"] for entry in manifest[\"backends\"]}\nassert len(real.registrations) == len(manifest[\"registrations\"]) > 0\nassert not {\"backends/wire.py\", \"backends/engine_python.py\"} & set(real.backends)\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```\nCompare the recorded order with cas-dsl 001 T182, T183, T184 and T172 and with local T006, T007 and T008. Check that the original T032 example and declarations are unchanged. Review progress belongs to issue 11.",
-      "expected_evidence": "The native checkpoint repeats the T032 behavior checks and the contribution audit checks DOC001 against the consumer order."
+      "expected_evidence": "The native checkpoint repeats the T032 behavior checks and the contribution audit checks DOC001 against the consumer order.",
+      "token_budget": 2860
     },
     {
       "id": "T038",
@@ -558,7 +565,8 @@
         "SC-003"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, tempfile\nfrom pathlib import Path\nfrom leaf_rules.example import DECLARED_PORTS, FILES, changed_tree\nfrom leaf_rules.tree import Registration, identifiers, read_tree\n\nports = {\"id\": \"a\", \"x\": [{\"id\": \"b\", \"y\": {\"id\": \"c\"}}, {\"name\": \"d\"}], \"z\": [\"e\"]}\nassert sorted(identifiers(ports)) == [\"a\", \"b\", \"c\"]\nassert list(identifiers({\"id\": [{\"id\": \"inside\"}, {\"id\": 3}]})) == [\"inside\"]\ntree = changed_tree()\nassert sorted(tree.sources) == [\"backends/alpha.py\", \"backends/beta.py\", \"backends/codec.py\"]\nassert tree.backends == {\"backends/alpha.py\": {\"alpha\"}, \"backends/beta.py\": {\"beta\"}}\nassert tree.registrations == (\n    Registration(\"op.size\", \"obj.set\", \"alpha\"),\n    Registration(\"op.lift#obj\", \"obj.set\", \"beta\"),\n)\nassert tree.declared == {\"op.size\", \"obj.set\", \"op.lift\"}\nassert tree.sources[\"backends/codec.py\"].text == FILES[\"backends/codec.py\"]\nassert tree.sources[\"backends/codec.py\"].syntax.body[0].name == \"number\"\n\ntwo = changed_tree(\"leaves.json\", '\"backends/beta.py\"', '\"backends/alpha.py\"')\nassert two.backends == {\"backends/alpha.py\": {\"alpha\", \"beta\"}}\noption = changed_tree(\"leaves.json\", '[\"backends/beta.py\"]', '[\"-B\", \"backends/beta.py\"]')\nassert option.backends == tree.backends\nfor case, error in [\n    ((\"leaves.json\", \"backends/beta.py\", \"backends/none.py\"), \"the entry beta does not start one file of backends/\"),\n    ((\"leaves.json\", '\"backend\": \"beta\"', '\"backend\": \"gamma\"'), \"a registration names the unknown backend gamma\"),\n    ((\"backends/beta.py\", \"value\", \"x\"), \"'value' does not occur once in backends/beta.py\"),\n]:\n    try:\n        changed_tree(*case)\n    except ValueError as raised:\n        assert str(raised) == error, raised\n    else:\n        raise AssertionError(case)\n\nreal = read_tree(Path(\".\"), DECLARED_PORTS)\nmanifest = json.loads(Path(\"leaves.json\").read_text())\nassert set(real.sources) == {str(path) for path in Path(\"backends\").glob(\"*.py\")}\nassert set().union(*real.backends.values()) == {entry[\"name\"] for entry in manifest[\"backends\"]}\nassert len(real.registrations) == len(manifest[\"registrations\"]) > 0\nassert not {\"backends/wire.py\", \"backends/engine_python.py\"} & set(real.backends)\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```\nVerify the T032 prefix and example byte for byte. Follow the checklist links to the qualification order and confirm that the inventory and the record agree with the task document, including the deletion in T037.",
-      "expected_evidence": "The checkpoint checks the original reader and nested string identifiers. Compare the derived inventory with the record and the consumer order."
+      "expected_evidence": "The checkpoint checks the original reader and nested string identifiers. Compare the derived inventory with the record and the consumer order.",
+      "token_budget": 2860
     },
     {
       "id": "T039",
@@ -572,7 +580,8 @@
         "SC-003"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ python3 - <<'PY'\nimport subprocess\nfrom pathlib import Path\ndef history(*args):\n    return subprocess.check_output([\"git\", *args], text=True)\nroot = \"specs/089-core-transport-witnesses/\"\ndef record(rev):\n    return history(\"show\", rev + \":\" + root + \"tasks.md\").split(\"### Unit 1: T032\")[1].split(\"\\n### Unit\")[0]\noriginal = record(\"bd32c9d1\")\nassert record(\"aaab410a\") == original\nassert record(\"8489d6ac\") == original.replace(\"- [ ] T032\", \"- [x] T032\")\nfor sha, task in [(\"8489d6ac\", \"T032\"), (\"52848520\", \"T037\"), (\"ac242336\", \"T038\")]:\n    assert history(\"show\", \"-s\", \"--format=%(trailers:key=Spec-Kit-Tasks,valueonly)\", sha).strip() == task\n    text = history(\"show\", sha + \":\" + root + \"tasks.md\")\n    paths = text.split(\": \" + task + \"\\nPaths: \", 1)[1].splitlines()[0].split(\", \")\n    changed = history(\"diff\", \"--name-only\", sha + \"^\", sha).splitlines()\n    assert set(paths) == {p for p in changed if not p.startswith(\"records/timing/\")}\nassert history(\"diff\", \"--diff-filter=D\", \"--name-only\", \"8489d6ac\", \"52848520\").strip() == root + \"debt.md\"\nassert not Path(root + \"debt.md\").exists()\nassert not history(\"diff\", \"52848520\", \"ac242336\", \"--\", root + \"research.md\")\nprint(\"reader paths verified\")\nPY\nreader paths verified\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "The reader and both returned records name the paths each commit changed. Check the deletion and read-only input separately."
+      "expected_evidence": "The reader and both returned records name the paths each commit changed. Check the deletion and read-only input separately.",
+      "token_budget": 2860
     },
     {
       "id": "T033",
@@ -585,7 +594,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nfrom pathlib import Path\nfrom leaf_rules import rule1\nfrom leaf_rules.example import DECLARED_PORTS, changed_tree\nfrom leaf_rules.tree import read_tree\n\nALPHA, BETA, CODEC = (f\"backends/{name}.py\" for name in (\"alpha\", \"beta\", \"codec\"))\nA, C = \"from codec import number\\n\", \"def number(value):\\n\"\nyes = [f\"rule 1: {ALPHA} uses {BETA}\"]\nhelper = [f\"rule 1: {CODEC} uses {BETA}\"]\ncases = [\n    ((), []),\n    ((ALPHA, A, A + \"import beta\\n\"), yes),\n    ((ALPHA, A, A + \"import os, beta as other\\n\"), yes),\n    ((ALPHA, A, A + \"import beta\\nfrom beta import lift\\n\"), yes),\n    ((ALPHA, A, A + \"from beta import lift\\n\"), yes),\n    ((ALPHA, A, A + \"from backends import beta\\n\"), yes),\n    ((ALPHA, A, A + \"import backends.beta\\n\"), yes),\n    ((ALPHA, \"    return number\", \"    import beta\\n    return number\"), yes),\n    ((ALPHA, A, A + 'import importlib\\nimportlib.import_module(\"beta\")\\n'), yes),\n    ((ALPHA, A, A + 'OTHER = \"/srv/backends/beta.py\"\\n'), yes),\n    ((ALPHA, A, A + 'OTHER = \"the beta function\"\\n'), []),\n    ((ALPHA, A, A + \"import betamax\\nimport alpha\\n\"), []),\n    ((CODEC, C, \"import beta\\n\" + C), helper),\n    ((CODEC, C, \"import alpha\\n\" + C), [f\"rule 1: {CODEC} uses {ALPHA}\"]),\n]\nfor change, expected in cases:\n    assert rule1.findings(changed_tree(*change)) == expected, (change, expected)\n# A helper counts only when a backend uses it, also through another helper.\nfor start, expected in [(A, helper), (\"def number(value):\\n    return value\\n\", [])]:\n    tree = changed_tree(ALPHA, A, start)\n    tree.sources[CODEC] = changed_tree(CODEC, C, \"import beta\\n\" + C).sources[CODEC]\n    assert rule1.findings(tree) == expected, start\ntree = changed_tree(CODEC, C, \"import deep\\n\" + C)\ntree.sources[\"backends/deep.py\"] = changed_tree(CODEC, C, \"import beta, codec\\n\" + C).sources[CODEC]\nassert rule1.findings(tree) == [f\"rule 1: backends/deep.py uses {BETA}\"]\nfor path, old, new, message in rule1.CASES:\n    assert rule1.findings(changed_tree(path, old, new)) == [message]\nassert len(rule1.CASES) == 1\nassert rule1.findings(read_tree(Path(\".\"), DECLARED_PORTS)) == []\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 2860
     },
     {
       "id": "T034",
@@ -598,7 +608,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nfrom pathlib import Path\nfrom leaf_rules import rule2, rule4\nfrom leaf_rules.example import DECLARED_PORTS, changed_tree\nfrom leaf_rules.tree import read_tree\n\nM = \"leaves.json\"\nfirst = '\"operation\": \"op.size\", \"input\": \"obj.set\"'\ncases = [\n    ((), []),\n    ((M, first, '\"operation\": \"op.size\", \"input\": \"obj.bag\"'), [\"obj.bag\"]),\n    ((M, first, '\"operation\": \"op.norm\", \"input\": \"obj.set\"'), [\"op.norm\"]),\n    ((M, first, '\"operation\": \"op.norm\", \"input\": \"obj.bag\"'), [\"obj.bag\", \"op.norm\"]),\n    ((M, first, '\"operation\": \"op.norm\", \"input\": \"op.norm\"'), [\"op.norm\"]),\n    ((M, first, '\"operation\": \"op.size#a#b\", \"input\": \"obj.set#x\"'), []),\n    ((M, \"op.lift#obj\", \"op.lif#obj\"), [\"op.lif#obj\"]),\n    ((M, \"op.lift#obj\", \"op.lift.obj\"), [\"op.lift.obj\"]),\n    ((M, \"op.lift#obj\", \"op\"), [\"op\"]),\n]\nfor change, identifiers in cases:\n    expected = [f\"rule 2: {name} is not declared by the contract\" for name in identifiers]\n    assert rule2.findings(changed_tree(*change)) == expected, (change, expected)\nfor path, old, new, message in rule2.CASES:\n    assert rule2.findings(changed_tree(path, old, new)) == [message]\nassert len(rule2.CASES) == 1\n\nCODEC, C = \"backends/codec.py\", \"def number(value):\\n\"\ncases = [\n    (\"\", []),\n    (\"# CasElaborator\\n\", [(1, \"CasElaborator\")]),\n    ('X = \"../tests/acceptance/a.py\"\\n', [(1, \"tests/acceptance\")]),\n    (\"\\n# tests/core, tests/fixed\\n\", [(2, \"tests/core\"), (2, \"tests/fixed\")]),\n    ('\"\"\"\\ntests/generated\\n\"\"\"\\n', [(2, \"tests/generated\")]),\n    (\"# tests/scenarios, tests/leaf_process.py, tests\\n\", []),\n]\nfor text, found in cases:\n    expected = [f\"rule 4: {CODEC}:{line} names {name}\" for line, name in found]\n    assert rule4.findings(changed_tree(CODEC, C, text + C)) == expected, (text, expected)\nlast = changed_tree(\"backends/beta.py\", \"    return value\\n\", \"    return value  # tests/core\\n\")\nassert rule4.findings(last) == [\"rule 4: backends/beta.py:7 names tests/core\"]\nfor path, old, new, message in rule4.CASES:\n    assert rule4.findings(changed_tree(path, old, new)) == [message]\nassert len(rule4.CASES) == 1\nassert rule4.findings(read_tree(Path(\".\"), DECLARED_PORTS)) == []\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 2860
     },
     {
       "id": "T040",
@@ -611,7 +622,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, subprocess\nfrom pathlib import Path\nfrom leaf_rules import rule2\nfrom leaf_rules.example import changed_tree\nroot = Path(\"specs/089-core-transport-witnesses\")\ndef check(text):\n    return json.loads(text.split('T034 id = \"T034\"')[1].split('    acceptance = ')[1].splitlines()[0])\noriginal = subprocess.check_output([\"git\", \"show\", \"33a3d499:\" + str(root / \"tasks.md\")], text=True)\nassert check(original) == check((root / \"tasks.md\").read_text())\nassert check(original) == (root / \"records/v1.1.md\").read_text().split(\"## T034:\")[1].split(\"### Accept\\n\")[1].split(\"\\n## \")[0].strip()\nassert rule2.findings(changed_tree()) == []\nassert rule2.findings(changed_tree(\"leaves.json\", \"op.lift#obj\", \"op.lift.obj\")) == [\n    \"rule 2: op.lift.obj is not declared by the contract\"\n]\nprint(\"declaration lookup verified\")\nPY\ndeclaration lookup verified\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "The lookup examples and the unchanged T034 acceptance agree."
+      "expected_evidence": "The lookup examples and the unchanged T034 acceptance agree.",
+      "token_budget": 2860
     },
     {
       "id": "T035",
@@ -624,7 +636,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nfrom pathlib import Path\nfrom leaf_rules import rule3\nfrom leaf_rules.example import DECLARED_PORTS, changed_tree\nfrom leaf_rules.tree import read_tree\n\nALPHA, BETA, M = \"backends/alpha.py\", \"backends/beta.py\", \"leaves.json\"\nA, B = '{\"op.size\": size}', '{LIFT + \"#obj\": lift}'\nmore = lambda path, key: f\"rule 3: {path} handles unregistered {key}\"\nless = lambda path, key: f\"rule 3: {path} has no handler for {key}\"\nopen_ = lambda path, line: f\"rule 3: {path}:{line} handler key is not constant\"\ncases = [\n    ((), []),\n    ((ALPHA, A, '{\"op.size\": size, \"op.lift\": size, \"a\": size}'), [more(ALPHA, \"a\"), more(ALPHA, \"op.lift\")]),\n    ((ALPHA, A, \"{}\"), [less(ALPHA, \"op.size\")]),\n    ((ALPHA, A, '{\"op.sizes\": size}'), [more(ALPHA, \"op.sizes\"), less(ALPHA, \"op.size\")]),\n    ((BETA, B, \"{LIFT: lift}\"), [more(BETA, \"op.lift\"), less(BETA, \"op.lift#obj\")]),\n    ((BETA, B, '{\"op.\" + (\"lift\" + \"#obj\"): lift}'), []),\n    ((BETA, 'LIFT = \"op.lift\"', 'STEM = \"op.\"\\nLIFT = STEM + \"lift\"'), []),\n    ((BETA, 'LIFT = \"op.lift\"', 'LIFT = \"op.lift\"\\nLIFT = \"op.size\"'), [open_(BETA, 11)]),\n    ((BETA, 'LIFT = \"op.lift\"', \"LIFT = LIFT\"), [open_(BETA, 10)]),\n    ((BETA, B, \"{\\n    lift(LIFT): lift,\\n}\"), [open_(BETA, 11)]),\n    ((BETA, B, \"{**{LIFT: lift}}\"), [open_(BETA, 10)]),\n    ((BETA, B, \"dict([(LIFT, lift)])\"), [open_(BETA, 10)]),\n    ((BETA, 'serve(\"beta\", \"1\", \"0.1.0\", ' + B + \")\", \"TABLE = \" + B + '\\nserve(\"beta\", \"1\", \"0.1.0\", TABLE)'), []),\n    ((BETA, 'serve(\"beta\"', 'print({\"op.other\": lift})\\nserve(\"beta\"'), []),\n    ((BETA, 'serve(\"beta\", \"1\", \"0.1.0\", ' + B + \")\\n\", \"\"), [less(BETA, \"op.lift#obj\")]),\n    ((M, '\"input\": \"obj.set\", \"backend\": \"alpha\"', '\"input\": \"obj.set\", \"backend\": \"beta\"'),\n     [more(ALPHA, \"op.size\"), less(BETA, \"op.size\")]),\n    ((M, '\"backends/beta.py\"', '\"backends/alpha.py\"'), [less(ALPHA, \"op.lift#obj\")]),\n]\nfor change, expected in cases:\n    found = rule3.findings(changed_tree(*change))\n    assert found == expected, (change, expected, found)\nfor path, old, new, message in rule3.CASES:\n    assert rule3.findings(changed_tree(path, old, new)) == [message]\nassert len(rule3.CASES) == 3\nassert rule3.findings(read_tree(Path(\".\"), DECLARED_PORTS)) == []\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 4522
     },
     {
       "id": "T041",
@@ -637,7 +650,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, subprocess\nfrom pathlib import Path\nfrom leaf_rules import rule3\nfrom leaf_rules.example import changed_tree\ndef git(*args):\n    return subprocess.check_output([\"git\", *args], text=True)\nlarge = Path('specs/092-closing-category/records/v1.19.md')\nbefore = git(\"show\", f\"a47ef428:{large}\")\nrequirement = next(x for x in before.splitlines() if \"test_large\" in x)\nactual = next(x for x in large.read_text().splitlines() if \"test_large\" in x)\nassert actual.startswith(requirement) and \"itertools.combinations(range(40), 3)\" in actual\ntask = Path(\"specs/089-core-transport-witnesses/tasks.md\")\ndef unit(document):\n    return document.split(\"### Unit 4: T035\")[1].split(\"### Unit \")[0].strip()\nassert unit(task.read_text()) == unit(git(\"show\", f\"a053e2f:{task}\"))\nfor rev, step in [(\"a47ef428\", \"revise-spec\"), (\"f78a36ca\", \"repair-artifacts\"), (\"a053e2f\", \"execute\")]:\n    body = git(\"show\", \"-s\", \"--format=%B\", rev)\n    assert \"Spec-Kit-Run: 705b4ace\" in body and \"Spec-Kit-Step: git-commit-\" + step in body\n    assert (\"Spec-Kit-Tasks: T035\" in body) == (step == \"execute\")\nauthored = git(\"diff\", \"--name-only\", \"a053e2f^\", \"a053e2f\", \"--\", \".\", \":!records/timing/\").splitlines()\nassert authored == unit(task.read_text()).split(\"Paths: \")[1].splitlines()[0].split(\", \")\nfor path, old, new, message in rule3.CASES:\n    assert rule3.findings(changed_tree(path, old, new)) == [message]\nassert len(rule3.CASES) == 3\nprint(\"large case and handler checks preserved\")\nPY\nlarge case and handler checks preserved\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "The large test keeps both assertions and the handler change matches the two declared paths."
+      "expected_evidence": "The large test keeps both assertions and the handler change matches the two declared paths.",
+      "token_budget": 2860
     },
     {
       "id": "T036",
@@ -650,7 +664,8 @@
         "FR-006"
       ],
       "acceptance": "At the root of the repository:\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nfrom pathlib import Path\nfrom leaf_rules import rule5\nfrom leaf_rules.example import DECLARED_PORTS, changed_tree\nfrom leaf_rules.tree import read_tree\n\nBETA, B = \"backends/beta.py\", \"    return value\\n\"\ncases = [\n    (\"\", []),\n    (\"import socket\", [\"socket\"]),\n    (\"import os, pickle as p\", [\"pickle\"]),\n    (\"from multiprocessing import Pool\", [\"multiprocessing\"]),\n    (\"from multiprocessing.shared_memory import SharedMemory\", [\"multiprocessing\"]),\n    (\"import shelve, pickle\", [\"pickle\", \"shelve\"]),\n    (\"import socketserver, json\", []),\n    (\"socket = value\", []),\n    ('open(\"a\")', []),\n    ('open(\"w\", \"r\")', []),\n    ('open(\"a\", \"rb\")', []),\n    ('open(\"a\", \"w\")', [\"open\"]),\n    ('open(\"a\", mode=\"ab\")', [\"open\"]),\n    ('open(\"a\", \"x\")', [\"open\"]),\n    ('open(\"a\", \"r+\")', [\"open\"]),\n    ('open(\"a\", value)', [\"open\"]),\n    ('import io; io.open(\"a\", \"w\")', [\"open\"]),\n    ('from pathlib import Path; Path(\"a\").open(\"w\")', [\"open\"]),\n    ('from pathlib import Path; Path(\"a\").open()', []),\n    ('from pathlib import Path; Path(\"a\").read_text()', []),\n    ('from pathlib import Path; Path(\"a\").write_text(\"b\")', [\"write_text\"]),\n    ('from pathlib import Path; Path(\"a\").write_bytes(b\"b\")', [\"write_bytes\"]),\n    ('import tempfile; tempfile.NamedTemporaryFile(\"w\").write(\"b\")', []),\n    ('import tempfile; open(tempfile.mkstemp()[1], \"w\")', []),\n    ('import tempfile; name = tempfile.mkdtemp(); path = name + \"/a\"; open(path, \"w\")', []),\n    ('import tempfile; name = tempfile.mkdtemp(); open(\"a\", \"w\")', [\"open\"]),\n    ('from tempfile import mkdtemp; open(mkdtemp() + \"/a\", \"w\")', []),\n    ('from tempfile import mkdtemp as new; open(new() + \"/a\", \"w\")', []),\n]\nfor text, names in cases:\n    expected = [f\"rule 5: {BETA}:7 uses {name}\" for name in names]\n    found = rule5.findings(changed_tree(BETA, B, f\"    {text}\\n{B}\"))\n    assert found == expected, (text, expected, found)\nblock = \"\"\"    import tempfile\n    from pathlib import Path\n    with tempfile.TemporaryDirectory() as directory:\n        file = Path(directory) / \"a\"\n        file.write_text(\"b\")\n        with file.open(\"w\") as stream:\n            stream.write(\"c\")\n    Path(\"a\").write_text(\"d\")\n\"\"\"\nassert rule5.findings(changed_tree(BETA, B, block + B)) == [f\"rule 5: {BETA}:14 uses write_text\"]\nhelper = changed_tree(\"backends/codec.py\", \"def number\", \"import pickle\\n\\n\\ndef number\")\nassert rule5.findings(helper) == [\"rule 5: backends/codec.py:1 uses pickle\"]\nfor path, old, new, message in rule5.CASES:\n    assert rule5.findings(changed_tree(path, old, new)) == [message]\nassert len(rule5.CASES) == 1\nassert rule5.findings(read_tree(Path(\".\"), DECLARED_PORTS)) == []\nprint(\"accepted\")\nPY\naccepted\n$ just test-commit; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 4522
     },
     {
       "id": "T010",
@@ -667,11 +682,12 @@
         "FR-006"
       ],
       "acceptance": "The first test uses a copy of `scripts/` in a temporary directory, a small contract repository there, and no network.\n```console\n$ PYTHONPATH=scripts python3 - <<'PY'\nimport json, os, shutil, subprocess, sys, tempfile\nfrom pathlib import Path\nfrom leaf_rules.example import DECLARED_PORTS, FILES\n\nALPHA = \"backends/alpha.py\"\n\n\ndef run(root, *arguments):\n    command = [sys.executable, str(root / \"scripts/check_leaf_rules.py\"), *arguments]\n    done = subprocess.run(command, capture_output=True, text=True, cwd=\"/\")\n    return done.returncode, done.stdout, done.stderr\n\n\ndef write(file, text):\n    file.parent.mkdir(parents=True, exist_ok=True)\n    file.write_text(text)\n\n\nok = (0, \"leaf rules: 2 backends, 2 registrations, 0 findings\\n\", \"\")\nwith tempfile.TemporaryDirectory() as directory:\n    root, contract = Path(directory) / \"leaves\", Path(directory) / \"elsewhere\"\n    shutil.copytree(\"scripts\", root / \"scripts\")\n    for name, text in FILES.items():\n        write(root / name, text)\n    write(contract / \"api/declared-ports.json\", DECLARED_PORTS)\n    assert run(root, \"--self-test\") == (0, \"leaf rules self-test: 8 cases ok\\n\", \"\")\n    assert run(root, \"--contract\", str(contract)) == ok, run(root, \"--contract\", str(contract))\n    write(root / ALPHA, FILES[ALPHA].replace(\"import tempfile\\n\", \"import tempfile, pickle, beta\\n\"))\n    expected = f\"rule 1: {ALPHA} uses backends/beta.py\\nrule 5: {ALPHA}:1 uses pickle\\n\"\n    assert run(root, \"--contract\", str(contract)) == (1, expected, \"\")\n    write(root / ALPHA, FILES[ALPHA])\n\n    # The revision in contract.pin, from the cache and then from the checkout beside the repository.\n    write(root / \"contract.pin\", \"0\" * 40 + \"\\n\")\n    cached = root / \".cache/declared-ports\" / (\"0\" * 40 + \".json\")\n    write(cached, DECLARED_PORTS)\n    assert run(root) == ok, run(root)\n    checkout = Path(directory) / \"lean-cas-dsl-leaf-contracts\"\n    git = [\"git\", \"-C\", str(checkout), \"-c\", \"user.name=t\", \"-c\", \"user.email=t@example.org\"]\n    write(checkout / \"api/declared-ports.json\", DECLARED_PORTS)\n    for arguments in ([\"init\", \"-q\"], [\"add\", \".\"], [\"commit\", \"-q\", \"--no-verify\", \"-m\", \"a\"]):\n        subprocess.run([*git, *arguments], check=True)\n    pin = subprocess.run([*git, \"rev-parse\", \"HEAD\"], check=True, capture_output=True, text=True).stdout\n    write(checkout / \"api/declared-ports.json\", \"{}\")\n    assert run(root) == ok, run(root)\n    cached.unlink()\n    write(root / \"contract.pin\", pin)\n    assert run(root) == ok, run(root)\n\n    # A rule that no longer finds its case makes the self-test fail.\n    rule = root / \"scripts/leaf_rules/rule4.py\"\n    write(rule, rule.read_text() + \"\\n\\ndef findings(tree):\\n    return []\\n\")\n    status, output, _ = run(root, \"--self-test\")\n    message = \"rule 4: backends/codec.py:1 names tests/core\"\n    assert (status, output) == (1, f\"leaf rules self-test: expected ['{message}'], found []\\n\")\n\n    # Without the revision at hand the program fetches it once and keeps it.\n    sys.path.insert(0, str(root / \"scripts\"))\n    import check_leaf_rules as program\n\n    assert program.SOURCE == \"https://raw.githubusercontent.com/dzackgarza/lean-cas-dsl-leaf-contracts\"\n    program.SOURCE = (Path(directory) / \"remote\").as_uri()\n    write(Path(directory) / \"remote\" / (\"1\" * 40) / \"api/declared-ports.json\", DECLARED_PORTS)\n    write(root / \"contract.pin\", \"1\" * 40 + \"\\n\")\n    assert program.declared_ports(root, None) == DECLARED_PORTS\n    shutil.rmtree(Path(directory) / \"remote\")\n    assert program.declared_ports(root, None) == DECLARED_PORTS\n    assert run(root) == ok, run(root)\nprint(\"accepted\")\nPY\naccepted\n$ python3 scripts/check_leaf_rules.py --self-test && python3 scripts/check_leaf_rules.py; echo $?\nleaf rules self-test: 8 cases ok\nleaf rules: 11 backends, 115 registrations, 0 findings\n0\n$ echo 'import sage_modules' >> backends/sage_symbolic.py && just test-commit; echo $?\nrule 1: backends/sage_symbolic.py uses backends/sage_modules.py\n...\n1\n$ git checkout backends/sage_symbolic.py && just test-ci; echo $?\n...\n0\n```",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 4522
     },
     {
       "id": "T009",
-      "description": "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009.",
+      "description": "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009. Budget: 3h. Token budget: 14571.",
       "prerequisites": [
         "T010"
       ],
@@ -679,8 +695,9 @@
         "FR-006",
         "SC-003"
       ],
-      "acceptance": "```console\n$ bash -euo pipefail <<'SOURCE'\nreport=$(just conformance)\nprintf '%s\\n' \"$report\"\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nSOURCE\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\n$ bash -euo pipefail <<'TRIAL'\nengine=${CAS_DOCKER:-}\nif [[ -z $engine ]]; then\n    engine=docker\n    if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi\nfi\nsocket=/run/user/$(id -u)/docker.sock\nif [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi\nsource_dir=${CAS_DOCKER_SOURCE:-$PWD}\n[[ \"$source_dir\" -ef \"$PWD\" ]]\n\"$engine\" run --rm -i --volume \"$source_dir:$PWD\" --workdir \"$PWD\" \\\n    --tmpfs \"$PWD/.git\" --tmpfs \"$PWD/.specify\" \\\n    \"${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}\" bash -euo pipefail -s <<'PACKAGE'\ntest ! -e /tmp/package\n/sage/.venv/bin/python3 scripts/package.py /tmp/package\ntest -s /tmp/package/leaves.json\ncmp contract.pin /tmp/package/contract.pin\ntest -s /tmp/package/backends/sage_backend.pyc\ntest -s /tmp/package/backends/wire.pyc\nfind /tmp/package -name '*.py' | wc -l\ntest -z \"$(find /tmp/package -name '*.py' -print -quit)\"\nreport=$(python3 tests/conformance/run.py --root /tmp/package)\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nprintf '%s\\n' \"$report\" | tail -1\nPACKAGE\necho \"package trial passed\"\nTRIAL\npackage 1 manifests, 2 compiled files\n0\nconformance 13 cases  ok 13  mismatch 0\npackage trial passed\n$ python3 scripts/check_leaf_rules.py || exit 1\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nThe package creation, source count and second conformance run share one\nfresh research container, filesystem and Sage interpreter. The workflow\nrequires both compiled files, an unchanged pin, no Python sources and a\nsuccessful run of the same thirteen cases. A missing, empty or failed\ntrial cannot produce the final confirmation.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.",
-      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+      "acceptance": "```console\n$ bash -euo pipefail <<'TRIAL'\nif [[ -e /tmp/package || -L /tmp/package ]]; then\n    echo 'package trial requires a fresh /tmp/package on the host' >&2\n    exit 1\nfi\nengine=${CAS_DOCKER:-}\nif [[ -z $engine ]]; then\n    engine=docker\n    if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi\nfi\nsocket=/run/user/$(id -u)/docker.sock\nif [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi\nsource_dir=${CAS_DOCKER_SOURCE:-$PWD}\n[[ \"$source_dir\" -ef \"$PWD\" ]]\nhost_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$host_mount\"\n\"$engine\" run --rm -i --volume \"$source_dir:$PWD\" --workdir \"$PWD\" \\\n    --tmpfs \"$PWD/.git\" --tmpfs \"$PWD/.specify\" \\\n    \"${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}\" bash -euo pipefail -s -- \"$host_mount\" <<'PACKAGE'\nimage_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$image_mount\"\ntest \"$image_mount\" != \"$1\"\ntest -x /sage/.venv/bin/python3\ntest \"$(command -v python3)\" = /sage/.venv/bin/python3\nif [[ -e /tmp/package || -L /tmp/package ]]; then\n    echo 'package trial requires a fresh /tmp/package' >&2\n    exit 1\nfi\nreport=$(just conformance)\nprintf '%s\\n' \"$report\"\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nsummary=$(/sage/.venv/bin/python3 scripts/package.py /tmp/package)\ntest \"$summary\" = 'package 1 manifests, 3 compiled files'\ntest -s /tmp/package/leaves.json\ncmp contract.pin /tmp/package/contract.pin\ntest -s /tmp/package/backends/sage_backend.pyc\ntest -s /tmp/package/backends/wire.pyc\ntest -s /tmp/package/backends/engine_python.pyc\ninventory=$(find /tmp/package -mindepth 1 -printf '%P\\n' | LC_ALL=C sort)\ntest \"$inventory\" = \"$(printf '%s\\n' backends backends/engine_python.pyc backends/sage_backend.pyc backends/wire.pyc contract.pin leaves.json)\"\ntest -z \"$(find /tmp/package -type l -print -quit)\"\nprintf '%s\\n' \"$summary\" \"$inventory\"\nfind /tmp/package -name '*.py' | wc -l\ntest -z \"$(find /tmp/package -name '*.py' -print -quit)\"\nreport=$(python3 tests/conformance/run.py --root /tmp/package)\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nprintf '%s\\n' \"$report\" | tail -1\nPACKAGE\necho \"package trial passed\"\nTRIAL\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\npackage 1 manifests, 3 compiled files\nbackends\nbackends/engine_python.pyc\nbackends/sage_backend.pyc\nbackends/wire.pyc\ncontract.pin\nleaves.json\n0\nconformance 13 cases  ok 13  mismatch 0\npackage trial passed\n$ python3 scripts/check_leaf_rules.py || exit 1\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n$ just test-push; echo $?\n...\n0\n```\n\nBefore starting the engine, refuse any existing `/tmp/package` on\nthe host, including an empty directory or a dangling symlink. Never\nreuse or delete a previous package to pass. On a clean host the\nacceptance starts a fresh container even when Sage is installed.\nInside it, check the destination again before running any case. The mount namespace must differ from the host's. Only\nthe checkout is mounted as data. Before the source command the image\nmust resolve `python3` to `/sage/.venv/bin/python3`. The ordinary recipe's\ndirect branch therefore runs inside that container. No source run\non the host can satisfy this trial. The package must contain exactly\n`backends/engine_python.pyc`, `backends/sage_backend.pyc` and\n`backends/wire.pyc` as compiled files. The trial checks the packager's\noutput against the full transitive imports of the launched program\nand refuses missing or extra files. Item 5 selects the engine and image once. In a\nsingle fresh `run --rm` container, the private conformance recipe uses\nthe installed Sage Python. That same container compiles the package,\ncounts source files and runs the packaged backend with Sage Python.\nIt mounts only the checkout as data, never a package directory. An\nexisting destination in the image stops the trial. Correct the image\nand rerun in a fresh container.\nCreation, inspection and the second run share that one container. The workflow\nrequires the exact manifest and three compiled files, an unchanged pin, no Python sources and a\nsuccessful run of the same thirteen cases. A missing, empty or failed\ntrial cannot produce the final confirmation.\n\nUnder its own v1.2 heading, `docs/releases/v1.2.md` must identify the\npin and the source and packaged manifests. Give one row per registration.\nThe operation is `meth.cardinality`, the host is `cat.sets` at version 0,\nthe backend is Sage and the requests concern objects only. Claim no\naction on arrows. List Fin at 0, 1, 3 and 1000003, the naturals, positive\nnaturals, primes, integers and rationals. For each region give its\ncase, both commands and the actual replies. Include the three errors\nand the unsupported request. State open and in-progress regions separately.\n\nThe repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.\n\nT009 is the last and only task of v1.2. The workflow runs the private\ncommit and push checks. Require exit status 0 from each. At the outgoing\ncommit, `just test-push` must run the conformance cases and report\n`conformance 13 cases  ok 13  mismatch 0`. A skipped or failed case\nprevents publication. Preserve the output with the release evidence.\n\nAfter the native checks and push succeed, the T009 publisher posts the\nfull release commit, a link to its release document and the observed\nsource, package, rules and hook results on [issue 11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11).\nThe post belongs to convergence because only the workflow creates the\ncommit.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task.",
+      "token_budget": 14571
     },
     {
       "id": "T013",
@@ -834,7 +851,7 @@
     },
     {
       "id": "T030",
-      "description": "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030.",
+      "description": "Pin the published contract of the core. Role: integration. Agent: weaker. Proves: the backends and the frozen kernel use one contract revision. Full text: [records/v1.18.md](records/v1.18.md), section T030. Budget: 0.5h.",
       "prerequisites": [
         "T005",
         {
@@ -870,7 +887,7 @@
     },
     {
       "id": "T031",
-      "description": "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Full text: [records/v1.18.md](records/v1.18.md), section T031.",
+      "description": "Pin the contract with the two independent constructions. Role: integration. Agent: weaker. Proves: the new operations reach the leaves as published pages and in no other way. Full text: [records/v1.18.md](records/v1.18.md), section T031. Budget: 0.5h.",
       "prerequisites": [
         "T006",
         {
