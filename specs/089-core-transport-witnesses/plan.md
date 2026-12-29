@@ -50,11 +50,13 @@ interpreter lacks Sage, the loader can restart it in the image. The
 package starts with the compiler's interpreter and imports the same
 loader and wire helper. The existing [reference reader](../../scripts/leaf_rules/rule1.py)
 finds those two local dependencies of the backend and none from either
-helper. Compile all three. Before starting the trial, refuse a file,
-directory or link at `/tmp/package` on the host. Start one fresh
-container on a clean host and repeat the refusal inside it. Never
+helper. Compile all three. Start one fresh container. Its private
+`/tmp` holds the entire trial. Refuse a file, directory or link at
+`/tmp/package` there before the first request. Never
 reuse or delete a previous package to pass. Check the exact inventory and the packager's
 summary before asking the installed program the same thirteen questions.
+The push hook must exercise the source on the outgoing commit after
+the workflow creates it. Require status 0 and all thirteen successes.
 
 The loader at this revision does not yet honor an explicit interpreter.
 [000 T001](../000-feedback-loop/records/v1.3.md) changes it and checks
