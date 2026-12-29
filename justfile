@@ -24,6 +24,27 @@ test-commit:
 test-push:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
     @just test
+    @just conformance
+
+[private]
+conformance:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -f /sage/.venv/bin/python3 ]]; then
+        exec python3 tests/conformance/run.py
+    fi
+    engine=${CAS_DOCKER:-}
+    if [[ -z $engine ]]; then
+        engine=docker
+        if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi
+    fi
+    socket=/run/user/$(id -u)/docker.sock
+    if [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi
+    source_dir=${CAS_DOCKER_SOURCE:-$PWD}
+    [[ "$source_dir" -ef "$PWD" ]]
+    exec "$engine" run --rm --volume "$source_dir:$PWD" --workdir "$PWD" \
+        --tmpfs "$PWD/.git" --tmpfs "$PWD/.specify" \
+        "${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}" python3 tests/conformance/run.py
 
 [private]
 test-ci:

@@ -1,0 +1,132 @@
+[
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [0]}
+    },
+    "status": "ok",
+    "value": {"ctor": "finite", "args": [0]}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [1]}
+    },
+    "status": "ok",
+    "value": {"ctor": "finite", "args": [1]}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [3]}
+    },
+    "status": "ok",
+    "value": {"ctor": "finite", "args": [3]}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [1000003]}
+    },
+    "status": "ok",
+    "value": {"ctor": "finite", "args": [1000003]}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.naturals", "args": []}
+    },
+    "status": "ok",
+    "value": {"ctor": "aleph0", "args": []}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.positive_naturals", "args": []}
+    },
+    "status": "ok",
+    "value": {"ctor": "aleph0", "args": []}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.primes", "args": []}
+    },
+    "status": "ok",
+    "value": {"ctor": "aleph0", "args": []}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.integers", "args": []}
+    },
+    "status": "ok",
+    "value": {"ctor": "aleph0", "args": []}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.rationals", "args": []}
+    },
+    "status": "ok",
+    "value": {"ctor": "aleph0", "args": []}
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.reals", "args": []}
+    },
+    "status": "error",
+    "value": null
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [-1]}
+    },
+    "status": "error",
+    "value": null
+  },
+  {
+    "op": "meth.cardinality",
+    "args": {
+      "ctor": "meth.cardinality",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}, {"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [3]}
+    },
+    "status": "error",
+    "value": null
+  },
+  {
+    "op": "meth.unknown",
+    "args": {
+      "ctor": "meth.unknown",
+      "args": [{"ctor": "fun.sets.cardinality", "args": []}],
+      "receiver": {"ctor": "obj.sets.fin", "args": [3]}
+    },
+    "status": "unsupported",
+    "value": null
+  }
+]
