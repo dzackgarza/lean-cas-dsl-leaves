@@ -178,10 +178,14 @@ For the reals the same infinity does not justify that answer. The caller
 gets the error, can correct a request and can continue using the service.
 
 [Unit 7](records/v1.2.md) must give the same answers and refusals from
-the checkout and the installed package. Testing the parent directly
-would miss a wrong receiver or a missing compiled helper. The workflow
+the checkout and the installed package. The old handler passed the whole invocation to the set constructor.
+Calling the constructor directly skips the envelope and the packaged
+wire helper. That check would miss both a wrong receiver and a missing
+compiled helper. The workflow
 therefore sends the same thirteen requests to each real process. It
-builds and tests the package in one fresh image instance. The
+builds and tests the package in one fresh image instance. Each run
+must report thirteen successes and zero mismatches. An empty run fails
+even when the process exits successfully. The
 [conformance suite](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11#issuecomment-8176405532)
 is private because it runs all cases and may prepare the contract.
 The author can still select a single test file or case while editing.
