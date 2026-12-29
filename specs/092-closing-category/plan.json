@@ -53,7 +53,7 @@
       "deliverable": "A published revision that answers the four requests of the category of sets with injective maps on finite sets, and the document of the leaf role, checked against the finished tools.",
       "inspect": "`cas-peer audit leaves.json` prints four blocks `087.\u2026` with the finite region covered by `sage-sets` and the infinite region open; `python3 -m pytest -q tests/conformance/test_mono_sets.py` prints only passed tests; one of them counts the 24 injections of a set of 4 elements into itself.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 6
+      "budget_hours": 5.5
     }
   ],
   "units": [
@@ -76,7 +76,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T003"

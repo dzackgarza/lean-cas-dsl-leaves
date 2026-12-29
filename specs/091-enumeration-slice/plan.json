@@ -75,7 +75,7 @@
       "deliverable": "Sage enumerates the functions of finite support with values in an infinite or a finite enumerated set, and converts between polynomials over \u2124, \u211a, \u2124/m and their powers and the coefficients in the basis 1, x, x\u00b2, \u2026.",
       "inspect": "`docs/releases/v1.14.md` shows the polynomials at the positions 0 to 11 over \u2124 and over \u2124/2 in two columns, among them -1 - x and 1 + x\u00b2 at position 5; `python3 -m pytest -q tests/conformance/test_finite_support.py tests/conformance/test_polynomials.py` prints only passed tests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 8
+      "budget_hours": 7.5
     },
     {
       "id": "v1.17",
@@ -83,7 +83,7 @@
       "deliverable": "The sets backend gives the rational number at a position and the position of a rational number, and vectors over \u211a are enumerated by the existing traversal of tuples.",
       "inspect": "`docs/releases/v1.17-rationals.md` shows the first twelve rationals of the published order with their codes, and beside them the first twelve that Sage lists; `git diff --stat <commit of 089 T012> -- backends/sage_modules.py backends/sage_rings.py` prints nothing.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 5
+      "budget_hours": 4.5
     }
   ],
   "units": [
@@ -108,7 +108,8 @@
         "tests/conformance/contract.py",
         "tests/conformance/run.py",
         "tests/conformance/scenario.py",
-        "tests/conformance/test_sets_process.py"
+        "tests/conformance/test_sets_process.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 2,
       "agent_class": "weaker",
@@ -178,7 +179,8 @@
       "paths": [
         "backends/sage_rings.py",
         "leaves.json",
-        "tests/conformance/test_rings.py"
+        "tests/conformance/test_rings.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 3,
       "agent_class": "weaker",
@@ -192,7 +194,8 @@
       "paths": [
         "backends/sage_modules.py",
         "leaves.json",
-        "tests/conformance/test_frames.py"
+        "tests/conformance/test_frames.py",
+        "tests/focus.tsv"
       ],
       "budget_hours": 4,
       "agent_class": "frontier",
@@ -250,7 +253,7 @@
         "tests/conformance/data/other-answer.json",
         "README.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T030"
@@ -291,7 +294,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T031"

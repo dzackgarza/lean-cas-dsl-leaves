@@ -11,8 +11,6 @@ One backend in Python with Sage and one in GAP serve the same requests. A manife
 - `leaves.json`, `leaves.gap.json` and `leaves.mixed.json` are the three manifests, in the format of the contract. A test that needs a manifest with a conflict makes a changed copy in its temporary directory.
 - `scripts/package.py` makes the package that other repositories install: the manifest, `contract.pin` and the compiled backends. At T009 the only compiled files are `backends/engine_python.pyc`, `backends/sage_backend.pyc` and `backends/wire.pyc`.
 
-### The task list for the first Sage release
-
 ### Planning corrections and publication
 
 [ccf182c](https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/ccf182c8051ee615c44b30156105587c2921296b)

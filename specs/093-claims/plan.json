@@ -58,7 +58,7 @@
       "deliverable": "The leaves conform to the contract revision that publishes the operations with their regions, so that the statements about partial claims can be written against it.",
       "inspect": "`api/obligations/046.nth.md` in the contract checkout `.cache/contract/<revision>` states the element at a position in plain words, with its laws and its regions; `just conformance` ends with the line that it had before the pin changed.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "budget_hours": 0.5
     },
     {
       "id": "v1.11b",
@@ -74,7 +74,7 @@
       "deliverable": "A published revision whose present programs conform to the contract that shows pairs of parallel functors and asks for answers.",
       "inspect": "`cas-peer manifest leaves.json` admits the unchanged manifest; `grep -A 8 '^pair.associative_algebras.modules_total' .cache/contract/$(cat contract.pin)/api/routes/cat.associative_algebras.txt` prints the question that part b answers: is the module of an algebra A over R the module over R or the module over A?",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
+      "budget_hours": 0.5
     },
     {
       "id": "v1.12b",
@@ -92,7 +92,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T004"
@@ -142,7 +142,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T005"
@@ -258,6 +258,10 @@
         {
           "issue": "dzackgarza/cas-dsl#2",
           "task": "T320"
+        },
+        {
+          "issue": "dzackgarza/cas-dsl#2",
+          "task": "T555"
         }
       ],
       "requirements": [

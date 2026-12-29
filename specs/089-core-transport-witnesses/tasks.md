@@ -176,7 +176,7 @@ Agent: frontier
 - [ ] T009 id = "T009"
     order = 11
     prerequisites = ["T010"]
-    requirements = ["FR-006", "SC-003"]
+    requirements = ["FR-006", "SC-003", "SC-001"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
     description = "Admit the cardinality leaf and check it by requests on the wire. Role: leaf. Items: `002.cardinality`. Agent: frontier. Proves: a leaf is usable from its published interface alone. Full text: [records/v1.2.md](records/v1.2.md), section T009. Budget: 3h. Token budget: 14571."
@@ -273,7 +273,7 @@ Inspect: `docs/engines/gap-finsets.md` shows the product of {0, 1} and {0, 1, 2}
 Acceptance: just test-ci
 
 ### Unit U13: T004
-Paths: backends/gap_backend.py, leaves.gap.json, tests/public_contracts/test_core_transport.py, docs/engines/gap-finsets.md
+Paths: backends/gap_backend.py, leaves.gap.json, tests/public_contracts/test_core_transport.py, docs/engines/gap-finsets.md, tests/focus.tsv
 Budget: 4h
 Agent: frontier
 - [ ] T004 id = "T004"
