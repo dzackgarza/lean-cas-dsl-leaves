@@ -165,6 +165,27 @@ endpoints, independently of the allocation of a handle.
   and underlying endomap. The two pointed results differ at their selected
   points. Compare the objects and every image of the arrow.
 
+### Asking for the size of a set at the initial pin
+
+A caller starts the command listed for the operation and the receiver.
+After the ready frame it can ask for the size of Fin 3, then ℤ and ℚ
+in the same process. The first answer is `finite(3)` and both later
+answers are `aleph0()`. The [Sage comparison](../002-core-sets/research.md)
+and the [binding example](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/891460982693caaafcecc61059e03d1440166b63/api/wire-examples.md#L461-L474)
+explain the two inputs to this answer. Sage supplies the size. The
+declared domain tells us whether its infinity means countable infinity.
+For the reals the same infinity does not justify that answer. The caller
+gets the error, can correct a request and can continue using the service.
+
+[Unit 7](records/v1.2.md) must give the same answers and refusals from
+the checkout and the installed package. Testing the parent directly
+would miss a wrong receiver or a missing compiled helper. The workflow
+therefore sends the same thirteen requests to each real process. It
+builds and tests the package in one fresh image instance. The
+[conformance suite](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11#issuecomment-8176405532)
+is private because it runs all cases and may prepare the contract.
+The author can still select a single test file or case while editing.
+
 ### Wire and lifetime
 
 At the [initial pin](https://github.com/dzackgarza/lean-cas-dsl-leaf-contracts/blob/891460982693caaafcecc61059e03d1440166b63/api/wire-examples.md)
