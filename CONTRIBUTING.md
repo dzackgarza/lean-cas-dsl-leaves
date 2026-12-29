@@ -11,3 +11,13 @@ The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.speci
 - **DAT002 — Fail explicitly.** An input outside the claimed regions does not reach the program. If a program cannot compute a claimed input, it answers with a declared failure class. Never substitute a point, a heuristic value or a default.
 - **DOC001 — Durable decisions.** Maintain the required computations in the category's spec.md and the native API comparison, source evidence, rationale, limitations, and superseded choices in its research.md. A decision or correction in chat or a commit message is not a substitute. Keep transient progress logs out of the specifications; update the operative plan and dependent interfaces when a decision changes.
 - **DOC002 — Cross-repository authority.** This repository has no separate constitution; it adopts the constitution of cas-dsl and the common [ownership model](https://github.com/dzackgarza/cas-dsl/issues/29). Definitions, hypotheses, selected maps, comparisons and proofs belong to lean-categories; the generated typed interface belongs to the contract repository; the independent tests belong to cas-dsl. A category `spec.md` states the computations and their inputs and cites the catalogue item or the formal declaration for the meaning. `research.md` compares native routines and the completeness of their results; the tasks fix algorithms, bindings, tests and claims. Never change the meaning that another repository owns.
+
+## The five leaf rules
+
+`python3 scripts/check_leaf_rules.py` checks these rules at every commit. They keep the backends replaceable: an implementation of one operation can change without a change of any other backend.
+
+1. **Leaves are separate.** A backend does not import, start or name another backend, and no helper does so for it. A leaf that needs a construction of another category asks for it through the published operation, so that any implementation can supply it.
+2. **The manifest registers only declared operations.** An operation or an input without a declaration in the contract has no stated meaning, so no test and no other leaf could use the answer.
+3. **Handlers and registrations agree.** A handler without a registration is never called, and a registration without a handler fails only when a user asks for it.
+4. **A leaf does not refer to the program or the tests that consume it.** An adapter that knows its tests can satisfy them without computing the mathematics.
+5. **Values leave a backend only as contract values.** A value that goes through a file, a socket or shared memory has no declared type, and the next leaf would depend on the one that wrote it.

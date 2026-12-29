@@ -13,7 +13,7 @@ default:
 
 [private]
 test:
-    ! grep -rn 'CasElaborator\|tests/acceptance' backends/ --include='*.py'
+    python3 scripts/check_leaf_rules.py
 
 [private]
 test-commit:

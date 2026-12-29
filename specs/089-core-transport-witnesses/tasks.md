@@ -142,7 +142,7 @@ Token budget: 4522
 Paths: scripts/check_leaf_rules.py, contract.pin, .gitignore, justfile, CONTRIBUTING.md, specs/089-core-transport-witnesses/tasks.md
 Budget: 0.5h
 Token budget: 4522
-- [ ] T010 id = "T010"
+- [x] T010 id = "T010"
     order = 10
     prerequisites = ["T032", "T033", "T034", "T035", "T036"]
     requirements = ["FR-001", "FR-006"]
