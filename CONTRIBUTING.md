@@ -1,5 +1,28 @@
 # Contributing to lean-cas-dsl-leaves
 
+For backend pins in features 089–097 that have a `sealed-inputs.tsv`, the
+integration role qualifies the independently sealed CAS suite in its local
+checkout. Feature 089 qualifies T004 and T005 before their backend work.
+T013 also updates the contract pin. Stage `contract.pin` and qualify the
+unit before its workflow commit.
+
+```console
+python3 scripts/check_sealed_inputs.py qualify --feature FEATURE --pin TASK --cas-checkout PATH --target COMMIT
+```
+
+Use the held suite commit and its local `suite-<tests/SUITE>` tag. The tag is
+numeric. The leaf and CAS milestone names in `sealed-inputs.tsv` may have
+letter suffixes. Each listed test needs an effective ancestor commit in the
+specified CAS delivery. For structured plans the workflow trailers identify
+the feature, execution step, unit and tasks. The committed test must still
+have the same statement, requirements, prerequisites, acceptance and evidence
+requirements. For authored checklists the commit must record completion in
+the checklist. The command writes a receipt under this repository's private
+Git directory. The commit check revalidates the receipt, staged mapping,
+tag and exact contract revision before the backend can use the input.
+Unlisted backend tasks need no suite receipt. An ordinary commit or a pin
+outside these features has no sealed-input receipt.
+
 The [kernel constitution](https://github.com/dzackgarza/cas-dsl/blob/main/.specify/memory/constitution.md) governs all leaves. Work in the feature that the [version plan](README.md#version-plan) names; the [category directories](specs/README.md) hold the native research.
 
 - **INP001 — Independent requirements and implementation.** The interface of an operation is specified in the interface catalogue and published by the contract repository, independently of every engine. A leaf author reads that interface and the engines, and nothing of the callers or their tests; [AGENTS.md](AGENTS.md#role-inputs-and-order-of-work) lists what may be read. No program may recognize particular test inputs or determine the expected results.

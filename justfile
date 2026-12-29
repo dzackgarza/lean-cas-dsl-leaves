@@ -17,6 +17,7 @@ test:
 
 [private]
 test-commit:
+    python3 scripts/check_sealed_inputs.py check-staged
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
     @just test
 
