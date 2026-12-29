@@ -1,4 +1,9 @@
-# Milestone v2.17: Timing records of every run of this repository
+# Milestone v2.17: Maintained transport and traceable backend runs
+
+The original [094 T610](../094-version-2/records/V2-M00.md) transport
+migration precedes T003 and T600 in this milestone. T610 keeps its
+original acceptance under the 000 task list. This record describes the
+timing work that makes the new transport traceable.
 Deliverable: Every setup, test, hook and CI run of this repository leaves one record in the shared format, with one child for each backend process that it started, and the published records are compared from a fresh clone.
 Inspect: `just timing-history test-file` prints one line for each recorded run of `just test-file` with its revision, result and duration.
 Acceptance: just test-ci
@@ -7,13 +12,13 @@ The recorder, the reader and the publication are not written here. The recorder 
 
 A record contains the run, its parent and its children, the process id, the source revision and the state of the working tree, the environment and the versions of the interpreter and the engine, the operation and its input, a monotonic start and end, and the exit status. Work that was not executed is recorded as not executed. The recorder does not change the output, the exit status or the time limit of a run. A record says how long a computation took and how its process ended. It says nothing about the correctness of a value.
 
-The mathematical tasks of this repository do not depend on this milestone.
+Catalogue backend pins depend on T611. Timing data does not determine admission.
 
 ## T003: Record each run and each request to a backend
 Role: integration
 Agent: frontier
 Budget: 4h
-Prerequisites: T001, T002, T004, 089 T008, ai 000 T004, ai-review-ci 000 T009, ai-review-ci 000 T010
+Prerequisites: T001, T002, 089 T042 (formerly this feature's T004), 089 T008, ai 000 T004, ai-review-ci 000 T009, ai-review-ci 000 T010
 Paths: justfile, tests/conftest.py, tests/leaf_process.py, tests/test_feedback_history.py, .github/workflows/ci.yml, CONTRIBUTING.md, records/timing/**
 Requirements: FR-005, FR-006, FR-007
 Catalogue items: 001.map, 001.compose, 001.evaluate
@@ -56,3 +61,21 @@ Proves: failed, interrupted and successful runs are published once and with thei
 - `python3 -m pytest -q tests/test_feedback_history.py::test_current_history_tuple_identity` prints `1 passed` in a clone in which no test was run.
 - `just timing-history test-push` lists one run for each of the two commits.
 - `just test-ci` exits 0.
+
+## T611: Bind each backend change to independently sealed examples
+Role: integration
+Agent: frontier
+Budget: 4h
+Prerequisites: T610, T600
+Paths: scripts/check_sealed_inputs.py, tests/test_sealed_inputs.py, justfile, CONTRIBUTING.md
+Requirements: FR-009
+
+### Write
+
+For features 094–097, read the staged pin task and its feature's `sealed-inputs.tsv`. Use the delivery, pin, backend ID and CAS issue together. Derive the complete expected set from the independent task references in the approved task document. Require exact agreement, including every backend task depending on that pin. Reject duplicate rows, empty sets, omitted pins and changed mappings. Ignore unrelated historical pins. A backend author cannot supply a substitute map or a successful check result.
+
+At pin commit time use the integration role's read-only CAS checkout. Resolve the immutable local suite tag to one commit. Verify its suite version and content manifest, checked task identities in the named issue, and ancestry of every task commit. Bind the receipt to the tag, target, input table digest, delivery, task IDs and exact contract revision. Recheck the target before completing the pin. Let the existing commit check reject a missing or invalid receipt and retain it as integration evidence. Never request a push, CI run or network publication for this check. Only the integration role sees the held revision. Match the final published target against the same receipt.
+
+### Accept
+
+Run `just test-file tests/test_sealed_inputs.py`. A valid held suite admits the pin and records the exact target without a push. Missing, extra or duplicated rows, a wrong issue, a task from a sibling branch, a moved tag, an unchecked task, changed seal contents and a missing receipt each refuse admission. The backend workspace receives no test files or expected values.

@@ -60,16 +60,15 @@ runner computes expected answers.
 
 | Milestone | Tasks | Begins after |
 | --- | --- | --- |
-| v1.1 | T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010 | nothing |
-| v1.2 | T009 | T010 |
-| v1.4a | T013, T001 | the statements of cas-dsl 001 T303 are published |
-| v1.4b | T002 | T001 |
-| v1.5 | T003 | the statements of cas-dsl 001 T304 are published |
-| v1.15 | T012 | the lifetime rules of the contract, 002 T003 |
-| v1.16 | T004, T011 | T012 |
-| v1.17 | T005 | T011 and the derived constructions of the contract, 002 T005 |
-| v1.18a | T030, T006 | T005, 091 T010 and contract 002 T006 |
-| v1.18b | T031, T007 | T006 and contract 002 T009 via 002 T033, formal 010 T017 and cas-dsl T357 then T183. See [the pin order](research.md). |
-| v1.18c | T008 | T007 and the independent trial by cas-dsl T184 |
+| v1.1 | T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010, T009 | the checked rule units precede the cardinality backend; the whole result answers cardinality through the public contract |
+| v1.4a | T013, T001, T002, T003 | the statements of cas-dsl 001 T303 and T304 are published; the combined outcome includes finite and pointed sets, maps, sums, products and their returned universal maps |
+| v1.16 | T004, T011 | the retained-value qualification in 091 T032 |
+| v1.18a | T005, T030, T006 | T011, the derived constructions of contract 002 T005, 091 T010 and contract 002 T006. The complete core claims and derived constructions are checked together. |
+| v1.18b | T031, T007, T008, T042 | T006 and contract 002 T009 via 002 T033, formal 010 T017 and cas-dsl T357 then T183. The candidate is compared against the frozen core and qualified with real-engine CI before cas-dsl T184 runs the independent trial. |
 
-`contract.pin` changes at most once in each milestone, in its first task.
+`contract.pin` changes at most once in each milestone. The retained-value pin
+is owned by 091 T032 in v1.14; T030 owns the next pin in v1.18a and T031 in v1.18b.
+The v1.1 rule units are already checked and committed. Their published
+history remains intact. The open T009 completes the larger Sage cardinality
+outcome in this plan. The prior rule-only publication is historical evidence,
+not the acceptance of the whole outcome.

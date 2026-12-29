@@ -1,0 +1,6 @@
+delivery	pin	backend	cas_issue	sealed_task	cas_delivery
+v1.4a	T013	T013	2	T303	v1.4b
+v1.4a	T013	T003	2	T304	v1.4b
+v1.18b	T031	T007	2	T183	v1.18d
+v1.16	T004	T004	2	T221	v1.16a
+v1.18a	T005	T005	2	T223	v1.17a

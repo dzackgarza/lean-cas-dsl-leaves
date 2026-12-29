@@ -41,6 +41,11 @@
       "acceptance": "Verified by tasks referencing SC-002"
     },
     {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
       "id": "FR-006",
       "statement": "Requirement FR-006 (see spec.md)",
       "acceptance": "Verified by tasks referencing FR-006"
@@ -49,38 +54,35 @@
       "id": "FR-007",
       "statement": "Requirement FR-007 (see spec.md)",
       "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-009",
+      "statement": "Requirement FR-009 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-009"
     }
   ],
   "milestones": [
     {
-      "id": "v1.3",
-      "title": "One backend, one test, one command",
-      "deliverable": "A command that runs one test case against one real backend process, and commit and push checks that run these cases on exactly the committed content.",
-      "inspect": "`just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection` prints `1 passed`; after `finite_cardinal(int(c))` is replaced by `finite_cardinal(int(c) + 1)` in `backends/sage_backend.py` the same command fails and shows that the set {0, 1, 2} was expected to have 3 elements and was given 4.",
+      "id": "v1.4",
+      "title": "Contributors can test and deliver the finite-set backend",
+      "deliverable": "A contributor can run one real registered backend case and see commit and push checks exercise the exact content being delivered with the finite-set backend.",
+      "inspect": "Run the focused finite-set case through just test-file, then make a deliberate staged binding error and confirm the commit check refuses that content.",
       "acceptance_cmd": "just test-file backends/sage_backend.py tests/test_feedback_hooks.py::test_index_is_the_test_input",
       "budget_hours": 5
     },
     {
-      "id": "v1.18",
-      "title": "The complete check of the backends in CI",
-      "deliverable": "A CI run that starts the real engines, sends requests through the contract, and states what it did and did not establish.",
-      "inspect": "`gh run view --log` of the last run on `main` ends with the table of the recipe `test-ci`, with one row for each of the steps syntax, manifest, rules, requests, scenarios and tests, and with the sentence that says what this run does not decide.",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 2
-    },
-    {
       "id": "v2.17",
-      "title": "Timing records of every run of this repository",
-      "deliverable": "Every setup, test, hook and CI run of this repository leaves one record in the shared format, with one child for each backend process that it started, and the published records are compared from a fresh clone.",
-      "inspect": "`just timing-history test-file` prints one line for each recorded run of `just test-file` with its revision, result and duration.",
+      "title": "Maintained transport and traceable backend runs",
+      "deliverable": "Backends answer through the maintained message transport, and a contributor can trace each request, process and result to the published revision that ran it and verify which independent examples preceded implementation.",
+      "inspect": "Run just conformance and compare answers with the prior release. Run just timing-history test-file and inspect one run with its revision, result, duration and child backend requests.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 7
+      "budget_hours": 14
     }
   ],
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v1.3",
+      "milestone_id": "v1.4",
       "paths": [
         "justfile",
         "backends/engine_python.py",
@@ -100,7 +102,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v1.3",
+      "milestone_id": "v1.4",
       "paths": [
         "justfile",
         "scripts/check_committed.sh",
@@ -115,19 +117,20 @@
       ]
     },
     {
-      "id": "U03",
-      "milestone_id": "v1.18",
+      "id": "U06",
+      "milestone_id": "v2.17",
       "paths": [
-        "justfile",
-        ".github/workflows/ci.yml",
-        "scripts/ci_summary.py",
-        "tests/ci/**",
-        "README.md"
+        "contract.pin",
+        "tests/conformance/**",
+        "tests/leaf_process.py",
+        "tests/test_transport.py",
+        "README.md",
+        "CONTRIBUTING.md"
       ],
-      "budget_hours": 2,
+      "budget_hours": 3,
       "agent_class": "weaker",
       "task_ids": [
-        "T004"
+        "T610"
       ]
     },
     {
@@ -159,6 +162,21 @@
       "agent_class": "weaker",
       "task_ids": [
         "T600"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v2.17",
+      "paths": [
+        "scripts/check_sealed_inputs.py",
+        "tests/test_sealed_inputs.py",
+        "justfile",
+        "CONTRIBUTING.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T611"
       ]
     }
   ],
@@ -197,26 +215,19 @@
       "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
     },
     {
-      "id": "T004",
-      "description": "Run the real engines in CI with the same commands as at the desk. Role: integration. Agent: weaker. Proves: a wrong backend cannot pass CI, and CI does not claim more than it checked. Full text: [records/v1.18.md](records/v1.18.md), section T004.",
+      "id": "T610",
+      "description": "Move the backends and their test clients to cas-computation/4. Role: integration. Agent: weaker. Proves: the actual leaves use the published transport. Full text: [the original record](../094-version-2/records/V2-M00.md), section T610. This is the original issue #18 T610 obligation, moved here without changing its acceptance.",
       "prerequisites": [
-        "T001",
-        "T002",
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
-          "task": "T008"
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#20",
+          "task": "T612"
         }
       ],
       "requirements": [
-        "FR-001",
-        "FR-002",
-        "FR-004",
-        "FR-006",
-        "SC-001",
-        "SC-002"
+        "FR-008"
       ],
-      "acceptance": "- `python3 -m pytest -q tests/ci` ends with `4 passed`.\n- `just test-ci` exits 0, and its table has six rows with 0 failures and a positive number of cases in each.\n- After the push, `gh run list --commit \"$(git rev-parse HEAD)\" --json conclusion --jq '.[].conclusion' | sort -u` prints `success`.",
-      "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+      "acceptance": "- `just conformance` prints the same lines as at the previous commit and exits 0.\n- `git diff --name-only HEAD~1 -- backends | wc -l` prints `0`.\n- `cas-peer audit leaves.json` exits 0.\n- `just test-commit` exits 0.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {
       "id": "T003",
@@ -224,7 +235,10 @@
       "prerequisites": [
         "T001",
         "T002",
-        "T004",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+          "task": "T042"
+        },
         {
           "issue": "dzackgarza/lean-cas-dsl-leaves#11",
           "task": "T008"
@@ -262,6 +276,19 @@
       ],
       "acceptance": "- `python3 -m pytest -q tests/test_feedback_history.py::test_current_history_tuple_identity` prints `1 passed` in a clone in which no test was run.\n- `just timing-history test-push` lists one run for each of the two commits.\n- `just test-ci` exits 0.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
+      "id": "T611",
+      "description": "Bind each backend change to independently sealed examples. Role: integration. Agent: frontier. Proves: a contributor cannot start backend work against an unsealed or substituted suite. Full text: [records/later.md](records/later.md), section T611.",
+      "prerequisites": [
+        "T610",
+        "T600"
+      ],
+      "requirements": [
+        "FR-009"
+      ],
+      "acceptance": "Run `just test-file tests/test_sealed_inputs.py`. A valid held suite admits the pin and records the exact target without a push. Missing, extra or duplicated rows, a wrong issue, a task from a sibling branch, a moved tag, an unchecked task, changed seal contents and a missing receipt each refuse admission. The backend workspace receives no test files or expected values.",
+      "expected_evidence": "Focused cases and the receipt for a held integration revision."
     }
   ]
 }

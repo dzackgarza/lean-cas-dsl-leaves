@@ -7,7 +7,7 @@
 | T002 | leaf | `backends/gap_smith.py`, a second Smith form | 3h |
 | T003 | integration | the four manifests of the exchange, all scenarios, the published revision | 2h |
 
-T001 and T002 have different authors and do not depend on each other. Both follow cas-dsl 003 T374, where the statements that judge them were fixed. There is one push, after T003. The complete texts are in [records/V3-BASE.md](records/V3-BASE.md); [research.md](research.md) compares the systems that can compute the operations.
+T001 and T002 have different authors and do not depend on each other. The receipt at T004 checks the held cas-dsl 003 commit at T374, including T181 and T373 for the nine additions and T374 for the exchange. There is one push, after T003. The complete texts are in [records/V3-BASE.md](records/V3-BASE.md); [research.md](research.md) compares the systems that can compute the operations.
 
 ## Choices already made
 

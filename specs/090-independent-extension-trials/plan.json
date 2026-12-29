@@ -38,22 +38,22 @@
   ],
   "milestones": [
     {
-      "id": "v3.116",
+      "id": "v3.118",
       "title": "Sage serves the nine additions, and GAP a second Smith form",
       "deliverable": "A published revision that computes with quandles, Heisenberg groups, double covers, disjoint families and lifts, and in which the Smith form can be taken from Sage or from GAP.",
-      "inspect": "`python3 -m pytest -q tests/conformance/test_additions.py -k heisenberg -s` prints `(1,0,0)\u00b7(0,1,0) = (1,1,1)` and `(0,1,0)\u00b7(1,0,0) = (1,1,0)` modulo 2; `python3 -m pytest -q tests/conformance/test_smith_exchange.py -s` prints the transformations of both programs for one matrix, which differ, and the common diagonal 2, 2, 156.",
+      "inspect": "`python3 -m pytest -q tests/conformance/test_additions.py -k heisenberg -s` prints `(1,0,0)·(0,1,0) = (1,1,1)` and `(0,1,0)·(1,0,0) = (1,1,0)` modulo 2; `python3 -m pytest -q tests/conformance/test_smith_exchange.py -s` prints the transformations of both programs for one matrix, which differ, and the common diagonal 2, 2, 156.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 10
+      "budget_hours": 9.5
     }
   ],
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v3.116",
+      "milestone_id": "v3.118",
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T004"
@@ -61,7 +61,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v3.116",
+      "milestone_id": "v3.118",
       "paths": [
         "backends/sage_additions.py",
         "leaves.json",
@@ -75,7 +75,7 @@
     },
     {
       "id": "U03",
-      "milestone_id": "v3.116",
+      "milestone_id": "v3.118",
       "paths": [
         "backends/gap_smith.py",
         "tests/fixtures/leaves-smith-gap.json",
@@ -89,7 +89,7 @@
     },
     {
       "id": "U04",
-      "milestone_id": "v3.116",
+      "milestone_id": "v3.118",
       "paths": [
         "leaves.json",
         "tests/fixtures/**",
@@ -106,15 +106,15 @@
   "tasks": [
     {
       "id": "T004",
-      "description": "Pin the contract revision with the nine additions. Role: integration. Agent: weaker. Proves: the authors of the programs read one published interface. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T004.",
+      "description": "Pin the contract revision with the nine additions. Role: integration. Agent: weaker. Proves: the authors of the programs read one published interface. Before backend work in milestone v3.118, the integrator verifies the held suite and records its receipt. Required test commits from dzackgarza/cas-dsl#31: T001 uses T181, T373, T374; T002 uses T374. Full text: [records/V3-BASE.md](records/V3-BASE.md), section T004.",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#21",
           "task": "T501"
         },
         {
-          "issue": "dzackgarza/cas-dsl#31",
-          "task": "T374"
+          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "task": "T611"
         }
       ],
       "requirements": [

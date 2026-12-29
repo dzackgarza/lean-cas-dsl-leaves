@@ -255,10 +255,11 @@ add only genuine new-source primitives and claims. Inherited operations
 use generic transport. No accommodation edit to B, old providers, consumers,
 fixtures, codecs, contract or kernel is admissible.
 
-After T184 executes both trials, T008 independently verifies the published
-tuple against the exact tested base plus allowed additions in a fresh checkout.
-The [final record T172](research.md#owner-handoffs-and-full-downstream-work)
-consumes that verification.
+T008 independently verifies the candidate tuple against the exact tested base
+plus allowed additions in a fresh checkout before cas-dsl T184 runs the
+independent trial. T184 checks that the trial left the published leaf revision
+and its meaning unchanged. The [final record T172](research.md#owner-handoffs-and-full-downstream-work)
+consumes both checks.
 Compare immutable revisions, manifests and executable and semantic identities.
 A change affecting meaning, selection, invocation, retention or any tested
 provider or consumer requires corrected qualification, a fresh freeze, fresh
@@ -315,14 +316,27 @@ The empty set and maps from it; the empty product, which has one element; two di
 - **FR-005** A construction that is derived from served operations needs no new claim and no new line of a backend.
 - **FR-006** Distinguish a protocol violation, a malformed value, an invalid mathematical input, an unsupported request and an unavailable engine. When the classification is `malformed`, preserve whether the protocol or the value was at fault. None of these failures returns a value.
 - **FR-007** A new operation is added by a new function and a new claim. Older functions and older claims stay unchanged.
-- **FR-008** The final revision is compared with the revision before the additions, from a fresh clone. The comparison is a check that a command runs.
+- **FR-008** Before the independent trial, a fresh clone compares the candidate revision with the revision before the additions. After the trial, cas-dsl T184 compares the final published leaf revision and its tested identity with that candidate. Both checks exercise the actual tuple.
+
+- **FR-101** This feature carries the original
+  [feedback-loop FR-001](../000-feedback-loop/spec.md#requirements) for T042.
+- **FR-102** This feature carries the original
+  [feedback-loop FR-002](../000-feedback-loop/spec.md#requirements) for T042.
+- **FR-104** This feature carries the original
+  [feedback-loop FR-004](../000-feedback-loop/spec.md#requirements) for T042.
+- **FR-106** This feature carries the original
+  [feedback-loop FR-006](../000-feedback-loop/spec.md#requirements) for T042.
 
 ## Success criteria
 
 - **SC-001** Every contract scenario of a claimed request passes for each manifest that claims it.
 - **SC-002** Replacing the engine changes a manifest and no program. The diagonal of a pointed set and the category of arrows of pointed sets are computed by both engines on unchanged backends.
 - **SC-003** For each published revision the release document lists every claim with its region, and all of them have run on that revision.
-- **SC-004** From a fresh clone, the [T008 comparison](records/v1.18.md#t008-verify-the-final-revision-against-the-one-before-the-trial) must establish the permitted additions and pin change above across the entire published tree. Reject any other change to the frozen base.
+- **SC-004** From a fresh clone, the [T008 candidate comparison](records/v1.18.md#t008-verify-the-candidate-revision-against-the-published-core) establishes the permitted additions and pin change across the entire published tree. Cas-dsl T184 establishes that the independent trial made no further change to the tested leaf tuple. Reject any other change to the frozen base.
+- **SC-101** This feature carries the original
+  [feedback-loop SC-001](../000-feedback-loop/spec.md#success-criteria) for T042.
+- **SC-102** This feature carries the original
+  [feedback-loop SC-002](../000-feedback-loop/spec.md#success-criteria) for T042.
 
 SC-003 applies to every published backend revision, starting with T009.
 For each manifest the release document identifies each claim, host, region,
@@ -344,19 +358,25 @@ This table summarizes [the task document](tasks.md), which controls order and st
 | T033 to T036 | The leaf rules 1 to 5, one file for each | v1.1 |
 | T040 | The distinction between a declaration name and a complete handler key | v1.1 |
 | T010 | The five rules for a leaf, checked at each commit | v1.1 |
-| T009 | Cardinality through the contract; the compiled package | v1.2 |
+| T009 | Cardinality through the contract; the compiled package | v1.1 |
 | T013 | The published protocol for the cardinality backend | v1.4a |
 | T001 | Finite sets and maps in Sage | v1.4a |
-| T002 | Disjoint unions and products in Sage | v1.4b |
-| T003 | Pointed sets in Sage | v1.5 |
-| T012 | Lifetime and transfer of returned values | v1.15 |
+| T002 | Disjoint unions and products in Sage | v1.4a |
+| T003 | Pointed sets in Sage | v1.4a |
+| 091 T032 (original T012) | Lifetime and transfer of returned values | v1.14 |
 | T004, T011 | The same operations in GAP; three manifests | v1.16 |
-| T005 | Derived constructions on unchanged backends | v1.17 |
+| T005 | Derived constructions on unchanged backends | v1.18a |
 | T030, T006 | Pin the base contract and publish | v1.18a |
 | T031, T007 | Pin the additions and serve the new source | v1.18b |
-| T008 | Verify the final tuple | v1.18c |
+| T008 | Verify the candidate tuple before the independent trial | v1.18b |
+| T042 | Run the original feedback-loop T004 CI acceptance on the qualified backend tuple | v1.18b |
 
-The feature [000](../000-feedback-loop/spec.md) gives the command for one test case and the checks at commit and push; its milestone v1.3 comes before T013.
+T042 carries the original [feedback-loop T004](../000-feedback-loop/records/v1.18.md)
+obligation and acceptance. The issue #10 record remains its source. The
+larger outcome here includes both additive backend behavior and the CI
+qualification of the published tuple.
+
+The feature [000](../000-feedback-loop/spec.md) gives the command for one test case and the checks at commit and push; its v1.4 work precedes T013 within the finite-set delivery.
 
 ## What this feature does not claim
 

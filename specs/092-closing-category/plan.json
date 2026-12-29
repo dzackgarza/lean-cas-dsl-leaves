@@ -51,9 +51,9 @@
       "id": "v1.19",
       "title": "Sage computes with injective maps of finite sets",
       "deliverable": "A published revision that answers the four requests of the category of sets with injective maps on finite sets, and the document of the leaf role, checked against the finished tools.",
-      "inspect": "`cas-peer audit leaves.json` prints four blocks `087.\u2026` with the finite region covered by `sage-sets` and the infinite region open; `python3 -m pytest -q tests/conformance/test_mono_sets.py` prints only passed tests; one of them counts the 24 injections of a set of 4 elements into itself.",
+      "inspect": "`cas-peer audit leaves.json` prints four blocks `087.…` with the finite region covered by `sage-sets` and the infinite region open; `python3 -m pytest -q tests/conformance/test_mono_sets.py` prints only passed tests; one of them counts the 24 injections of a set of 4 elements into itself.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 6
+      "budget_hours": 5.5
     }
   ],
   "units": [
@@ -76,7 +76,7 @@
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T003"
@@ -110,8 +110,8 @@
           "task": "T008"
         },
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
-          "task": "T004"
+          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+          "task": "T042"
         }
       ],
       "requirements": [
@@ -122,9 +122,16 @@
     },
     {
       "id": "T003",
-      "description": "Pin the interface of sets with injective maps. Role: integration. Agent: weaker. Proves: the new category reaches the leaves as published pages. Full text: [records/v1.19.md](records/v1.19.md), section T003.",
+      "description": "Pin the interface of sets with injective maps. Role: integration. Agent: weaker. Proves: the new category reaches the leaves as published pages. Before backend work in milestone v1.19, the integrator verifies the held suite with scripts/check_sealed_inputs.py and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T001 uses T356. Full text: [records/v1.19.md](records/v1.19.md), section T003.",
       "prerequisites": [
-        "T002",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+          "task": "T008"
+        },
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaves#11",
+          "task": "T042"
+        },
         {
           "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#19",
           "task": "T001"
@@ -133,18 +140,15 @@
       "requirements": [
         "FR-005"
       ],
-      "acceptance": "- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0. It has a block for each of the four requests `087.\u2026` with both regions `open`, and the state of every older region is unchanged.\n- `just test-commit` exits 0.",
+      "acceptance": "- For M in `leaves.json`, `leaves.gap.json`, `leaves.mixed.json`: `cas-peer audit M` exits 0. It has a block for each of the four requests `087.…` with both regions `open`, and the state of every older region is unchanged.\n- `just test-commit` exits 0.",
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {
       "id": "T001",
       "description": "Compute injections, fixed-size subsets and partial inverses with Sage. Role: leaf. Items: `087.injection`, `087.k-subsets`, `087.k-subsets-inclusion`, `087.partial-inverse`. Agent: weaker. Proves: a new category is served by an author who knows the published interface only. Full text: [records/v1.19.md](records/v1.19.md), section T001.",
       "prerequisites": [
-        "T003",
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T356"
-        }
+        "T002",
+        "T003"
       ],
       "requirements": [
         "FR-001",

@@ -53,5 +53,5 @@ Each object of the contract is a subclass: `Ordinal(n)`, `Integers()`, `Power(fa
 | T005–T007 | `backends/sage_rings.py`, `backends/sage_modules.py`, `leaves.json` and their tests |
 | T015 | `backends/sage_modules.py`, `leaves.json`, `tests/conformance/test_module_action.py` |
 | T008 | `docs/releases/v1.9.md` |
-| T011, T012 | `backends/sage_sets.py`, `backends/sage_modules.py` and their tests |
+| T011, T012, T032 | `backends/sage_sets.py`, `backends/sage_modules.py`, `contract.pin`, retained-value checks and their tests |
 | T009, T010 | `backends/sage_sets.py`, `backends/sage_rings.py` and their tests |

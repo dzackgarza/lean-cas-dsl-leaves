@@ -52,9 +52,9 @@ Two functors can send the same object to different objects of one category. A ri
 
 | Task | Content | Milestone |
 | --- | --- | --- |
-| T004 | The contract revision with claims | v1.11a |
+| T004 | The contract revision with claims | v1.11b |
 | T001 | Residues, listed sets, initial segments, coordinates over every ring | v1.11b |
 | T002 | The manifest as claims, the check of the audit, publication | v1.11b |
-| T005 | The contract revision with parallel functors | v1.12a |
+| T005 | The contract revision with parallel functors | v1.12b |
 | T006 | The ring ℤ/m and the two magmas of a ring | v1.12b |
 | T003 | The module of an algebra and the answer for its two readings, publication | v1.12b |

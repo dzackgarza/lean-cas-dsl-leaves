@@ -34,62 +34,61 @@
       "id": "FR-004",
       "statement": "Requirement FR-004 (see spec.md)",
       "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-103",
+      "statement": "Requirement FR-103 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-103"
+    },
+    {
+      "id": "FR-106",
+      "statement": "Requirement FR-106 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-106"
+    },
+    {
+      "id": "SC-103",
+      "statement": "Requirement SC-103 (see spec.md)",
+      "acceptance": "Verified by tasks referencing SC-103"
     }
   ],
   "milestones": [
     {
-      "id": "v1.7a",
-      "title": "The process for enumerated sets starts and speaks the protocol",
-      "deliverable": "A backend process `sage-sets` that negotiates and refuses every request, and a driver that runs the scenarios of the contract against any backend of this repository.",
-      "inspect": "the pinned contract lists the first pairs of integers, (0, 0), (0, \u22121), (\u22121, 0), (0, 1), (\u22121, \u22121), in the section \"Positions in enumerated sets\" of its `api/wire-examples.md`, and `backends/sage_sets.py` contains no order yet: `python3 -m pytest -q tests/conformance/test_sets_process.py::test_unsupported` shows that the new process refuses a request instead of guessing an answer",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 3
-    },
-    {
       "id": "v1.7b",
       "title": "Sage enumerates the integers, finite sets and their powers",
-      "deliverable": "A backend that returns the element at any position of \u2124, of {0, \u2026, n\u22121} and of their finite powers, and the position of any element.",
-      "inspect": "`docs/releases/v1.7.md` shows the first eleven pairs of \u2124\u00b2 as the backend returned them, position 4 with the value (\u22121, \u22121), and the position 204 of (7, \u22123); a reader can compare the list with the order that the contract describes",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 9
-    },
-    {
-      "id": "v1.9a",
-      "title": "The leaves conform to the contract with coordinates and ring operations",
-      "deliverable": "A published revision whose present backends conform to the contract that declares coordinates, ring operations and modules given by an action.",
-      "inspect": "`just conformance` prints the same answers as before for the cardinalities of the finite sets and of \u2115, \u2124 and \u211a, now with the newer contract revision; the answers are data that a reader can judge",
-      "acceptance_cmd": "just test-ci",
-      "budget_hours": 1
-    },
-    {
-      "id": "v1.9b",
-      "title": "Power rings and coordinates in a chosen basis",
-      "deliverable": "Sage computes in \u2124, \u211a and their powers, converts between vectors and coordinates in a chosen basis, and multiplies in a module that is given by an action, and no module or ring backend contains a request about positions.",
-      "inspect": "`docs/releases/v1.9.md` shows answers of the backends: for the basis b_i = e_{\u03c3(i)} of \u2124\u00b3 with \u03c3 = (1, 2, 0) the coordinates (5, 6, 7) give the vector (7, 5, 6), and for two actions of the ring \u2124\u00b2 on the group \u2124\u00b2 the products (2, 3) \u2022 (5, 7) are (3, 21) and (10, 21). A family of matrices that is no action is refused. A reader can check the values by hand.",
+      "deliverable": "A backend that returns the element at any position of ℤ, of {0, …, n−1} and of their finite powers, and the position of any element, through the public contract and its scenario driver.",
+      "inspect": "`docs/releases/v1.7.md` shows the first eleven pairs of ℤ² as the backend returned them, position 4 with the value (−1, −1), and the position 204 of (7, −3); a reader can compare the list with the order that the contract describes.",
       "acceptance_cmd": "just test-ci",
       "budget_hours": 12
     },
     {
-      "id": "v1.14",
-      "title": "Functions of finite support and the modules of polynomials",
-      "deliverable": "Sage enumerates the functions of finite support with values in an infinite or a finite enumerated set, and converts between polynomials over \u2124, \u211a, \u2124/m and their powers and the coefficients in the basis 1, x, x\u00b2, \u2026.",
-      "inspect": "`docs/releases/v1.14.md` shows the polynomials at the positions 0 to 11 over \u2124 and over \u2124/2 in two columns, among them -1 - x and 1 + x\u00b2 at position 5; `python3 -m pytest -q tests/conformance/test_finite_support.py tests/conformance/test_polynomials.py` prints only passed tests.",
+      "id": "v1.9b",
+      "title": "Power rings and coordinates in a chosen basis",
+      "deliverable": "On the pinned contract revision, Sage computes in ℤ, ℚ and their powers, converts between vectors and coordinates in a chosen basis, and multiplies in a module that is given by an action, and no module or ring backend contains a request about positions.",
+      "inspect": "`docs/releases/v1.9.md` shows answers of the backends: for the basis b_i = e_{σ(i)} of ℤ³ with σ = (1, 2, 0) the coordinates (5, 6, 7) give the vector (7, 5, 6), and for two actions of the ring ℤ² on the group ℤ² the products (2, 3) • (5, 7) are (3, 21) and (10, 21). A family of matrices that is no action is refused. A reader can check the values by hand.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 8
+      "budget_hours": 13
+    },
+    {
+      "id": "v1.14",
+      "title": "Finite-support and polynomial values retained across requests",
+      "deliverable": "Sage enumerates finite-support functions, converts polynomials over ℤ, ℚ, ℤ/m and their powers to monomial coefficients, and retains returned maps for use in later requests under the public lifetime and transfer rules.",
+      "inspect": "`docs/releases/v1.14.md` shows polynomial positions over ℤ and ℤ/2 and a returned map used in a later request; the finite-support, polynomial and lifetime tests pass on the same revision.",
+      "acceptance_cmd": "just test-ci",
+      "budget_hours": 9.5
     },
     {
       "id": "v1.17",
       "title": "The enumeration of the rationals",
-      "deliverable": "The sets backend gives the rational number at a position and the position of a rational number, and vectors over \u211a are enumerated by the existing traversal of tuples.",
-      "inspect": "`docs/releases/v1.17-rationals.md` shows the first twelve rationals of the published order with their codes, and beside them the first twelve that Sage lists; `git diff --stat <commit of 089 T012> -- backends/sage_modules.py backends/sage_rings.py` prints nothing.",
+      "deliverable": "The sets backend gives the rational number at a position and the position of a rational number, and vectors over ℚ are enumerated by the existing traversal of tuples.",
+      "inspect": "`docs/releases/v1.17-rationals.md` shows the first twelve rationals of the published order with their codes, and beside them the first twelve that Sage lists; `git diff --stat <commit of 091 T032> -- backends/sage_modules.py backends/sage_rings.py` prints nothing.",
       "acceptance_cmd": "just test-ci",
-      "budget_hours": 5
+      "budget_hours": 4.5
     }
   ],
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v1.7a",
+      "milestone_id": "v1.7b",
       "paths": [
         "contract.pin"
       ],
@@ -101,7 +100,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v1.7a",
+      "milestone_id": "v1.7b",
       "paths": [
         "backends/sage_sets.py",
         "leaves.json",
@@ -162,7 +161,7 @@
     },
     {
       "id": "U06",
-      "milestone_id": "v1.9a",
+      "milestone_id": "v1.9b",
       "paths": [
         "contract.pin"
       ],
@@ -250,7 +249,7 @@
         "tests/conformance/data/other-answer.json",
         "README.md"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T030"
@@ -286,12 +285,28 @@
       ]
     },
     {
+      "id": "U18",
+      "milestone_id": "v1.14",
+      "paths": [
+        "contract.pin",
+        "scripts/check_leaf_rules.py",
+        "tests/public_contracts/test_core_transport.py",
+        "docs/releases/v1.15.md",
+        "README.md"
+      ],
+      "budget_hours": 2,
+      "agent_class": "weaker",
+      "task_ids": [
+        "T032"
+      ]
+    },
+    {
       "id": "U15",
       "milestone_id": "v1.17",
       "paths": [
         "contract.pin"
       ],
-      "budget_hours": 1,
+      "budget_hours": 0.5,
       "agent_class": "weaker",
       "task_ids": [
         "T031"
@@ -327,7 +342,7 @@
   "tasks": [
     {
       "id": "T013",
-      "description": "Pin the contract of enumerated sets. Role: integration. Agent: weaker. Proves: the present backends conform to the newer contract revision. Full text: [records/v1.7.md](records/v1.7.md), section T013.",
+      "description": "Pin the contract of enumerated sets. Role: integration. Agent: weaker. Proves: the present backends conform to the newer contract revision. Before backend work in milestone v1.7b, the integrator verifies the held suite with scripts/check_sealed_inputs.py and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T002 uses T305. Full text: [records/v1.7.md](records/v1.7.md), section T013.",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-cas-dsl-leaves#11",
@@ -360,11 +375,7 @@
       "id": "T002",
       "description": "Enumerate the standard finite sets and the integers. Role: leaf. Items: `046.nth`, `046.rank`, `046.integers-traversal`, `046.enumeration`. Agent: weaker. Proves: an enumeration is part of the object and is not the iteration order of the engine. Full text: [records/v1.7.md](records/v1.7.md), section T002.",
       "prerequisites": [
-        "T001",
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T305"
-        }
+        "T001"
       ],
       "requirements": [
         "FR-001",
@@ -405,7 +416,7 @@
     },
     {
       "id": "T014",
-      "description": "Pin the contract of coordinates, rings and actions. Role: integration. Agent: weaker. Proves: the present backends conform to the newer contract revision. Full text: [records/v1.9.md](records/v1.9.md), section T014.",
+      "description": "Pin the contract of coordinates, rings and actions. Role: integration. Agent: weaker. Proves: the present backends conform to the newer contract revision. Before backend work in milestone v1.9b, the integrator verifies the held suite with scripts/check_sealed_inputs.py and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T005 uses T306; T006 uses T306. Full text: [records/v1.9.md](records/v1.9.md), section T014.",
       "prerequisites": [
         "T004",
         {
@@ -423,11 +434,7 @@
       "id": "T005",
       "description": "Compute in the integers, the rationals and their powers. Role: leaf. Items: `022.function-ring`, `022.limit`. Agent: weaker. Proves: the product ring is computed from its factor. Full text: [records/v1.9.md](records/v1.9.md), section T005.",
       "prerequisites": [
-        "T014",
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T306"
-        }
+        "T014"
       ],
       "requirements": [],
       "acceptance": "- `just test-file backends/sage_rings.py tests/conformance/test_rings.py::test_power_ring_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_rings.py` exits 0.\n- `python3 -c \"import json; print(sum(r['backend'] == 'sage-rings' for r in json.load(open('leaves.json'))['registrations']))\"` prints `13`.\n- `python3 scripts/check_leaf_rules.py` exits 0.",
@@ -437,7 +444,7 @@
       "id": "T006",
       "description": "Convert between vectors and coordinates in a chosen basis. Role: leaf. Items: `054.coordinates`, `056.coordinates`, `054.basis`. Agent: frontier. Proves: a chosen basis gives a coordinate bijection, computed by the free modules of Sage. Full text: [records/v1.9.md](records/v1.9.md), section T006.",
       "prerequisites": [
-        "T005"
+        "T014"
       ],
       "requirements": [],
       "acceptance": "- `just test-file backends/sage_modules.py tests/conformance/test_frames.py::test_permuted_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_frames.py` exits 0.\n- `git diff --numstat HEAD~1 -- backends/sage_modules.py` shows added lines, and `git diff HEAD~1 -- backends/sage_modules.py | grep -c '^+def '` prints `4`.\n- `python3 scripts/check_leaf_rules.py` exits 0.",
@@ -447,6 +454,7 @@
       "id": "T007",
       "description": "Check the laws of the bases and the separation from enumerations. Role: leaf. Items: `054.coordinates`, `054.basis`. Agent: weaker. Proves: the module backend knows nothing about positions. Full text: [records/v1.9.md](records/v1.9.md), section T007.",
       "prerequisites": [
+        "T005",
         "T006"
       ],
       "requirements": [],
@@ -457,7 +465,7 @@
       "id": "T015",
       "description": "Multiply in a module that is given by an action. Role: leaf. Items: `025.from-action`. Agent: frontier. Proves: the group and the action determine the module, and a family that is no action is refused. Full text: [records/v1.9.md](records/v1.9.md), section T015.",
       "prerequisites": [
-        "T007"
+        "T006"
       ],
       "requirements": [],
       "acceptance": "- `just test-file backends/sage_modules.py tests/conformance/test_module_action.py::test_action_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_module_action.py` prints `3 passed`.\n- `python3 scripts/check_leaf_rules.py` exits 0.",
@@ -467,6 +475,8 @@
       "id": "T008",
       "description": "Publish the ring and coordinate backends. Role: leaf. Agent: weaker. Proves: the registrations for rings and coordinates are published together. Full text: [records/v1.9.md](records/v1.9.md), section T008.",
       "prerequisites": [
+        "T005",
+        "T007",
         "T015"
       ],
       "requirements": [],
@@ -475,7 +485,7 @@
     },
     {
       "id": "T030",
-      "description": "Pin the contract of functions of finite support. Role: integration. Items: `075.forget-to-modules`. Agent: weaker. Proves: an answer that is published for everybody leaves the manifest. Full text: [records/v1.14.md](records/v1.14.md), section T030.",
+      "description": "Pin the contract of functions of finite support. Role: integration. Items: `075.forget-to-modules`. Agent: weaker. Proves: an answer that is published for everybody leaves the manifest. Before backend work in milestone v1.14, the integrator verifies the held suite with scripts/check_sealed_inputs.py and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T011 uses T340. Full text: [records/v1.14.md](records/v1.14.md), section T030.",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-cas-dsl-leaves#17",
@@ -494,11 +504,7 @@
       "id": "T011",
       "description": "Enumerate the functions of finite support in the sets backend. Role: leaf. Items: `046.finite-support-traversal`, `001.finitely-supported-functions`. Agent: frontier. Proves: a second traversal is a new form of the same operations. Full text: [records/v1.14.md](records/v1.14.md), section T011.",
       "prerequisites": [
-        "T030",
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T340"
-        }
+        "T030"
       ],
       "requirements": [],
       "acceptance": "- `just test-file backends/sage_sets.py tests/conformance/test_finite_support.py::test_scenarios` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_finite_support.py` prints `4 passed`.\n- `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `cas-peer audit leaves.json | tail -1` prints `summary: obligations 24  complete 7  partial 17  none 0  cells 68  covered 39  in-progress 0  open 29  undetermined 0  doubly-covered 0`.\n- `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 18 registrations, 0 findings`.",
@@ -515,16 +521,34 @@
       "expected_evidence": "Output of the acceptance commands at the commit of this task."
     },
     {
+      "id": "T032",
+      "description": "Adopt the lifetime and transfer rules in all backends. Role: integration. Items: `001.map`, `001.evaluate`, `001.product`, `001.coproduct`. Agent: weaker. Proves: a returned map is used in later requests and is never answered after it was lost. Full text: [the original record](../089-core-transport-witnesses/records/v1.15.md), section T012. This is the original issue #11 T012 lifetime obligation, moved here as T032.",
+      "prerequisites": [
+        "T012",
+        {
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
+          "task": "T021"
+        }
+      ],
+      "requirements": [
+        "FR-103",
+        "FR-106",
+        "SC-103"
+      ],
+      "acceptance": "- `python3 -m pytest -q tests/public_contracts/test_core_transport.py -k lifetime` exits 0 with 5 passed tests.\n- `git diff --exit-code HEAD~1 -- backends/ leaves.json` prints nothing after the commit.\n- `python3 scripts/check_leaf_rules.py --self-test` prints `leaf rules self-test: 14 cases ok`, and `python3 scripts/check_leaf_rules.py --require-peer` prints `leaf rules: 4 backends, 28 claims, 20 registrations, 0 findings`.\n- `just test-push` exits 0 on the outgoing commits, and `just test-ci` exits 0.\n\nSC-003 for v1.15 requires `docs/releases/v1.15.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases.",
+      "expected_evidence": "Output of the acceptance commands at the commit of this task."
+    },
+    {
       "id": "T031",
-      "description": "Pin the requests for the rationals and the arrows. Role: integration. Items: `046.rationals-traversal`, `001.diagonal`, `041.arrow`. Agent: weaker. Proves: one contract revision serves the two leaf milestones of v1.17. Full text: [records/v1.17.md](records/v1.17.md), section T031.",
+      "description": "Pin the requests for the rationals and the arrows. Role: integration. Items: `046.rationals-traversal`, `001.diagonal`, `041.arrow`. Agent: weaker. Proves: one contract revision serves the two leaf milestones of v1.17. Before backend work in milestone v1.17, the integrator verifies the held suite and records its receipt. Required test commits from dzackgarza/cas-dsl#2: T009 uses T279. Full text: [records/v1.17.md](records/v1.17.md), section T031.",
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-cas-dsl-leaves#11",
           "task": "T011"
         },
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#17",
-          "task": "T004"
+          "issue": "dzackgarza/lean-cas-dsl-leaf-contracts#16",
+          "task": "T039"
         }
       ],
       "requirements": [],
@@ -535,11 +559,7 @@
       "id": "T009",
       "description": "Enumerate the rationals in the sets backend. Role: leaf. Items: `046.rationals-traversal`, `046.nth`, `046.rank`, `046.initial-segment`. Agent: frontier. Proves: a new enumerated set is one more form of the same two requests. Full text: [records/v1.17.md](records/v1.17.md), section T009.",
       "prerequisites": [
-        "T031",
-        {
-          "issue": "dzackgarza/cas-dsl#2",
-          "task": "T279"
-        }
+        "T031"
       ],
       "requirements": [],
       "acceptance": "- `just test-file backends/sage_sets.py tests/conformance/test_rationals.py::test_values` prints `1 passed`.\n- `python3 -m pytest -q tests/conformance/test_rationals.py` exits 0.\n- `cas-peer run --manifest leaves.json .cache/contract/$(cat contract.pin)/tests/scenarios/laws | grep -c '^failed'` prints `0`.\n- `python3 scripts/check_leaf_rules.py --require-peer` exits 0.\n- `git diff --name-only HEAD~1 -- backends/ 'leaves*.json'` prints only `backends/sage_sets.py`.",

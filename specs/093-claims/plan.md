@@ -31,4 +31,4 @@ The programs first learn the objects that are still missing in the regions which
 
 ## Order
 
-v1.11: T004, then T001 and T002 after the statements of cas-dsl are sealed. v1.12: T005, then T006 and T003 after the statements of cas-dsl are sealed. The tasks T004 and T005 set `contract.pin` and publish; no other task changes the pin.
+v1.11b: T004 pins the contract, then T001 and T002 establish the region claims after the statements of cas-dsl are sealed. v1.12b: T005 pins the parallel-functor contract, then T006 and T003 implement and answer its requests after the statements of cas-dsl are sealed. Each section publishes after its complete behavior passes acceptance. No other task changes `contract.pin`.

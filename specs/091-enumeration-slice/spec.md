@@ -58,6 +58,8 @@ The rational numbers and the functions of finite support are added to `sage-sets
 - **FR-007** `sage-modules` keeps the given basis. It returns coordinates in this basis and not in an echelon form of it.
 - **FR-008** The iteration order of an engine object is never used as the published order.
 - **FR-009** `sage-modules` checks the equations of an action before it multiplies. A family of matrices that is no action is refused as `malformed`.
+- **FR-103** This feature carries the original [089 FR-003](../089-core-transport-witnesses/spec.md#requirements) for T032: returned maps remain usable by later requests within the contract lifetime.
+- **FR-106** This feature carries the original [089 FR-006](../089-core-transport-witnesses/spec.md#requirements) for T032: a failure returns no value and keeps its distinct classification.
 
 ## Success Criteria
 
@@ -65,19 +67,20 @@ The rational numbers and the functions of finite support are added to `sage-sets
 - **SC-002** For the powers of length at most 3 the first positions agree with a list that the test builds from the definition of the order and sorts itself.
 - **SC-003** The element at position 10³⁰ of ℤ² is returned within one second, and its position is 10³⁰.
 - **SC-004** A copy of `leaves.json` with an enumeration request registered for `sage-modules` or `sage-rings` is refused by the rule check.
+- **SC-103** This feature carries the original [089 SC-003](../089-core-transport-witnesses/spec.md#success-criteria) for T032: the release evidence matches its manifest and exact tested revision.
 
 ## Tasks and milestones
 
 | Task | Content | Milestone |
 | --- | --- | --- |
-| T013 | Contract revision with enumerated sets | v1.7a |
-| T001 | Process `sage-sets` and the driver for contract scenarios | v1.7a |
+| T013 | Contract revision with enumerated sets | v1.7b |
+| T001 | Process `sage-sets` and the driver for contract scenarios | v1.7b |
 | T002, T003 | Standard finite sets, integers, powers | v1.7b |
 | T004 | Laws, owner rule, publication | v1.7b |
-| T014 | Contract revision with coordinates, rings and actions | v1.9a |
+| T014 | Contract revision with coordinates, rings and actions | v1.9b |
 | T005, T006 | Rings, coordinates | v1.9b |
 | T007 | Separation from enumerations | v1.9b |
 | T015 | Modules given by an action | v1.9b |
 | T008 | Publication | v1.9b |
-| T011, T012 | Finite support, polynomials | v1.14 |
+| T011, T012, T032 | Finite support, polynomials and retained values across requests (T032 carries the original 089 T012 obligation) | v1.14 |
 | T009, T010 | Rational numbers | v1.17 |

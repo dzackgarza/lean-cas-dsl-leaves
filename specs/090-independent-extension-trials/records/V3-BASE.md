@@ -1,4 +1,4 @@
-# Milestone v3.117: Sage serves the nine additions, and GAP a second Smith form
+# Milestone v3.118: Sage serves the nine additions, and GAP a second Smith form
 Deliverable: A published revision that computes with quandles, Heisenberg groups, double covers, disjoint families and lifts, and in which the Smith form can be taken from Sage or from GAP.
 Inspect: `python3 -m pytest -q tests/conformance/test_additions.py -k heisenberg -s` prints `(1,0,0)·(0,1,0) = (1,1,1)` and `(0,1,0)·(1,0,0) = (1,1,0)` modulo 2; `python3 -m pytest -q tests/conformance/test_smith_exchange.py -s` prints the transformations of both programs for one matrix, which differ, and the common diagonal 2, 2, 156.
 Acceptance: just test-ci
@@ -9,11 +9,13 @@ The mathematics of the additions is stated in the [specification](../spec.md). T
 Role: integration
 Agent: weaker
 Budget: 0.5h
-Prerequisites: lean-cas-dsl-leaf-contracts 007 T501, cas-dsl 003 T374
+Prerequisites: lean-cas-dsl-leaf-contracts 007 T501, lean-cas-dsl-leaves 000 T611
 Paths: contract.pin
 Requirements: FR-002
 Catalogue items: none, infrastructure
 Proves: the authors of the programs read one published interface
+
+Before backend work in milestone v3.118, the integrator verifies the held suite and records its receipt. Required test commits from dzackgarza/cas-dsl#31: T001 uses T181, T373, T374; T002 uses T374.
 
 ### Write
 `contract.pin`: the commit of lean-cas-dsl-leaf-contracts 007 T501. No program and no line of `leaves.json` changes.
@@ -107,7 +109,7 @@ Proves: which program answers is decided by the manifest and by nothing else
 1. Write four manifests in `tests/fixtures/`, equal to `leaves.json` except for the claims of the Smith form: `leaves-smith-replaced.json` with the claim of `gap-smith` alone, `leaves-smith-both.json` with the claim of the present program and then the one of `gap-smith` on the same region, `leaves-smith-both-reversed.json` with the same two in the other order, and `leaves-smith-none.json` without a claim. `leaves.json` keeps the present program for the Smith form; it gets the entry `gap-smith` in `backends` and no claim for it, so that the four manifests name programs that the package contains.
 2. `tests/conformance/test_exchange_manifests.py`: `cas-peer manifest` admits the five manifests; `cas-peer audit` prints the Smith form over ℤ as covered by one program for `leaves.json` and `leaves-smith-replaced.json`, as doubly covered for the two manifests with both, with equal output for both orders except for the order of the names, and as open for `leaves-smith-none.json`; a derived addition, the commuting pairs of ℤ/3, has the result 9 with the requests of its published body and with the manifest of the baseline.
 3. `README.md`: a table with the programs, the operations that each one serves, and the system it uses.
-4. Push the three commits after T004 and wait for a green CI run.
+4. Publish the entire delivery, including T004, once the new computations and the exchange have passed their comparisons.
 
 ### Accept
 - `python3 -m pytest -q tests/conformance/test_exchange_manifests.py` prints `5 passed`, one test per manifest.

@@ -4,7 +4,7 @@
 **Implementation**: [tasks.md](tasks.md) and the task records in [records/](records/); the section [Order](#order) gives the milestones. A task counts as done by its commit and its checks, not by this text.
 **Status**: Baseline specification of the existing loop and its unmet requirements
 **Governing rules**: [AGENTS.md](../../AGENTS.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) of this repository; it has no constitution of its own. This spec states how the workflow of edit, commit, push, CI and review applies to the leaves and what the repository does today. It is the one feedback-loop specification for this repository and is not a category directory; category directories begin at `001-sets`. A *client* is any program that starts a leaf and sends it requests of the published contract.
-Authority: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10) (T001); [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12) (T002, T004 and T003).
+Authority: [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10) (T001 and the original T004 obligation); [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12) (T002 and T003); [#11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11) (T042, which carries the original T004 acceptance); [#18](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/18) (the original T610 transport obligation, now implemented with the version 2 feedback loop).
 
 ## Current state (measured from the repository at the commit that added this spec)
 
@@ -61,6 +61,14 @@ A reviewer reading a green CI run needs to know that it covers manifest syntax, 
   The repository has no recorder of its own. The recorder never commits, pushes, invents events or repeats work to publish them, and a fresh checkout can read the published records.
   T003 implements this. No task of version 1 waits for it: until then `just test-file` prints the elapsed time of each case, and the commit and push checks print what had no result. *Current state: not met.*
 
+- **FR-008** The transport migration in this feature carries
+  [version 2 FR-002](../094-version-2/spec.md#requirements). T610 retains the
+  original obligation that claims stay truthful when backends and their
+  clients move to the maintained message transport. The original owner is
+  issue #18.
+
+- **FR-009** A maintainer can trace each backend implementation to independent examples sealed before programming began. The integration workspace must refuse a pin whose held suite fails the [input checks](records/later.md#t611-bind-each-backend-change-to-independently-sealed-examples). Until the pin lands, native prerequisites keep the backend tasks unavailable.
+
 ### Key Entities
 
 - **Leaf**: an implementation of a category/version; a backend program may implement several leaves and each registration names a port.
@@ -79,10 +87,11 @@ cost afterwards. A faster check never weakens a mathematical test.
 
 | Task | Milestone | Result |
 | --- | --- | --- |
-| T001 | v1.3 | one case against one real backend process |
-| T002 | v1.3 | commit and push checks test the committed content |
-| T004 | v1.18 | the real engines run in CI |
-| T003 | version 2 | recorded and published times |
+| T001 | v1.4 | one case against one real backend process |
+| T002 | v1.4 | commit and push checks test the committed content |
+| T042, formerly T004 | 089 v1.18b | the real engines run in CI as part of the published backend qualification |
+| T610, formerly 094 T610 | v2.17 | the backends and their test clients use the maintained transport |
+| T003 | v2.17 | recorded and published times |
 
 T001 follows 089 T009, which registers the first backend that the contract admits.
 T001 and T002 precede 089 T001, so that every later backend is written with them.
