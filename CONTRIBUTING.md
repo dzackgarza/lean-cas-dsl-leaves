@@ -1,5 +1,16 @@
 # Contributing to lean-cas-dsl-leaves
 
+After the workflow prepares the pinned contract, use
+`just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection`
+to check the three-element set, or pick the matching row of
+[tests/focus.tsv](tests/focus.tsv). Set `CAS_SAGE_PYTHON` or
+`CAS_GAP_PYTHON` to one executable path for that engine, including any
+spaces. An invalid choice stops startup with 78. A selected Python
+without the engine exits 69. The test reports that diagnostic and keeps
+its own pytest status. `CAS_TEST_PYTHON` selects the Python with pytest
+(default `python3`). Exit 5 means no test ran. Exit 124 means the test
+group timed out. `CAS_TEST_TIMEOUT` can shorten the 60-second limit.
+
 For backend pins in features 089–097 that have a `sealed-inputs.tsv`, the
 integration role qualifies the independently sealed CAS suite in its local
 checkout. Feature 089 qualifies T004 and T005 before their backend work.

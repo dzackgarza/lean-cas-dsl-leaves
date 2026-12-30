@@ -68,6 +68,29 @@ setup-openmath-os:
     fi
     REPO="$HOME/ai" just -f "$HOME/ai/justfile" setup-openmath-os
 
-[doc("Run one test file or an exact case in that file.")]
-test-file file case="":
-    @ai-test-focus --runner pytest --python {{quote(env("AI_REVIEW_CI_TEST_PYTHON", home_directory() / "ai-review-ci/.venv/bin/python"))}} --file {{quote(file)}} {{if case == "" { "" } else { "--case " + quote(case) }}}
+[private]
+setup:
+    python3 tests/conformance/run.py --prepare
+
+[doc("Run one exact pytest case against a selected backend file.")]
+[positional-arguments]
+test-file BACKEND_FILE="" CASE="" *extra:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    usage() { echo 'expected backends/FILE.py tests/FILE.py::test_name' >&2; exit 2; }
+    [[ $# == 2 && $1 =~ ^backends/[A-Za-z_][A-Za-z_0-9]*\.py$ && -f $1 && ! -L $1 ]] || usage
+    if [[ $2 =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]]; then
+        while IFS= read -r match; do printf '%s::%s\n' "$match" "$2" >&2; done < <(
+            grep -rlE --include='*.py' "^(async )?def $2[[:space:]]*\\(" tests | sort
+        )
+        usage
+    fi
+    [[ $2 =~ ^(tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py)::([A-Za-z_][A-Za-z_0-9]*)$ ]] || usage
+    file=${BASH_REMATCH[1]}
+    name=${BASH_REMATCH[3]}
+    [[ -f $file && ! -L $file && $(realpath "$file") == "$PWD/$file" ]] || usage
+    limit=${CAS_TEST_TIMEOUT:-60}
+    [[ $limit =~ ^([0-9]|[1-5][0-9])(\.[0-9]+)?$ || $limit =~ ^60(\.0+)?$ ]] || usage
+    export CAS_LEAF_BACKEND_FILE="$1"
+    exec ai-test-focus --runner pytest --python "${CAS_TEST_PYTHON:-python3}" \
+        --file "$file" --case "$name" --timeout "$limit"

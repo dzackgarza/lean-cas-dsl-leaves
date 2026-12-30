@@ -1,0 +1,3 @@
+backends/engine_python.py	tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection
+backends/sage_backend.py	tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection
+backends/wire.py	tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection
