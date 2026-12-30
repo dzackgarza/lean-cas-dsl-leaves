@@ -49,7 +49,7 @@ Agent: frontier
     requirements = ["FR-004", "FR-005", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002. Budget: 2h. Token budget: 14571."
+    description = "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002. This assignment covers only T002 under [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12). T001 and its correction T612 were completed under [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10#issuecomment-8223279854). Budget: 2h. Token budget: 14571."
     acceptance = "```console\n$ just test-file backends/sage_backend.py tests/test_feedback_hooks.py::test_staged_broken_binding_is_selected\n...\n1 passed in ...\n$ just test-file backends/sage_backend.py tests/test_feedback_hooks.py::test_index_is_the_test_input\n...\n1 passed in ...\n$ git add -A && just test-commit; echo $?\n...\n0\n```"
 
 ## Milestone v2.17: Maintained transport and traceable backend runs

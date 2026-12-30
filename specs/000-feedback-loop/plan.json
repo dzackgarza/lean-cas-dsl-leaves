@@ -235,7 +235,7 @@
     },
     {
       "id": "T002",
-      "description": "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002. Budget: 2h. Token budget: 14571.",
+      "description": "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002. This assignment covers only T002 under [#12](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/12). T001 and its correction T612 were completed under [#10](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/10#issuecomment-8223279854). Budget: 2h. Token budget: 14571.",
       "token_budget": 14571,
       "prerequisites": [
         "T001"
