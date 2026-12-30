@@ -1,10 +1,12 @@
 # Finite free rank property category
 
-The [concrete implementation tasks](tasks.md) must decompose every version below into
-native construction, arrow/continuation and complete-version publication work.
-Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+> **Reading the versions.** The versions below are groups of obligations with the inputs for which they were demanded. A leaf covers a region of an obligation by a [claim](../../README.md#what-a-leaf-declares); nothing here requires one leaf to cover a whole version. The milestone of an operation is that of its item in the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). See [Reading the version numbers](../README.md#reading-the-version-numbers).
+
+The [task list](tasks.md) records the native constructions, the actions on maps, the
+pitfalls and the test examples for the obligations below. The work on them starts
+after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
-bounded computational restriction and does not establish this version's completion.
+bounded computational restriction and does not provide the obligations below.
 Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
 no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
 
@@ -23,7 +25,7 @@ Use the [higher-categorical API notation](../README.md#mathematical-api-notation
 
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
-| @0 | The public property is finite free rank (finite free modules): the formal predicate IsFiniteRank R M means freeness with a finite basis index, i.e. M is free on some finite index, and its full subcategory FiniteRankModuleCat forgets to FreeModuleCat and Mod_R. The identifier IsFiniteRank/FiniteRankModuleCat and leaf key cat.finiterankmodules denote this finite-free property; they are not the general property "finite cardinal module rank", not finite generation, and not finite projective. Explicit correspondence: IsFiniteRank R M ↔ ∃ n, Nonempty (Basis (Fin n) R M). For example ℤ/2 has finite intrinsic ℤ-rank 0 and is not free, hence not an object; ℤ is free of finite rank 1 and is an object; ℤ⊕ℤ/4 has rank 1 but is not free. | Modules/Mathlib.IsFiniteRank, FiniteRankModuleCat; formal convention and explicit correspondence to finite free modules; not arbitrary finite-rank or finitely generated modules. |
+| @0 | The public property is finite free rank (finite free modules): the formal predicate IsFiniteRank R M means freeness with a finite basis index, i.e. M is free on some finite index, and its full subcategory FiniteRankModuleCat forgets to FreeModuleCat and Mod_R. The identifier IsFiniteRank/FiniteRankModuleCat and leaf key cat.finiterankmodules denote this finite-free property; they are not the general property "finite cardinal module rank", not finite generation, and not finite projective. Explicit correspondence: IsFiniteRank R M ↔ ∃ n, Nonempty (Basis (Fin n) R M). The definition applies to left modules over every ring R, commutative or not. The number n is determined by M when R has the invariant basis number property, in particular when R≠0 is commutative; over the zero ring every module is zero and free on every index set, so n is not determined. For example ℤ/2 has finite intrinsic ℤ-rank 0 and is not free, hence not an object; ℤ is free of finite rank 1 and is an object; ℤ⊕ℤ/4 has rank 1 but is not free; ℚ as a ℤ-module has rank 1 and is neither free nor finitely generated, hence not an object. | Modules/Mathlib.IsFiniteRank, FiniteRankModuleCat; formal convention and explicit correspondence to finite free modules; not arbitrary finite-rank or finitely generated modules. |
 | @0 | At a selected ring with the admitted rank comparison (in particular ℤ and fields), rank is card of the basis index under invariant basis number and the basis-index theorem; choose a Fin(n)-indexed actual framing if requested, with inverse. The finite natural-cardinal observation of n is distinct from the cardinal rank, and two selected frames compare using the actual Coord operations. | Core(Mod_R), BasedModule and Coord; formal rank theorem and basis-index/finite-cardinal comparisons, not a second numerical rank. |
 
 ## Version 0

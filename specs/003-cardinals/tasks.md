@@ -1,11 +1,13 @@
 # Tasks: Cardinals category implementation
 
+> **These tasks are not implemented from this file.** The work on this category is in the generated tasks of the features [094](../094-version-2/spec.md), [095](../095-version-3/spec.md), [096](../096-version-4/spec.md) and [097](../097-version-5/spec.md), one task for each group of catalogue items. The records below are kept because they name the engine routines, the bindings and the hand-computed cases of this category, which a generated task uses as its source. The old tasks of the other repositories that they cite are listed with their successors in [earlier-task-records.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) of cas-dsl and in the files `replaced-tasks.md` of lean-categories.
+
 **Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
 [shared task rules](../README.md#implementation-task-rules), this category's
 [specification](spec.md) and [native research](research.md). Formal and contract
 work uses separate implementers at the exact receiving tasks below.
 
-**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
 these tasks. Reuse valid code; a wholly formal/derived interface needs no
 fabricated native port. Each version owes every API row through that version
@@ -32,11 +34,11 @@ working-step command selects only its fixed case on the prepared tuple.
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T006](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.cardinals@0`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T386/T387/T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T386](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T387](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T006](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.cardinals@0`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T386/T387/T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T386](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T387](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -75,7 +77,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Sage ZZ arbitrary-precision values for finite cardinal data, exact product/sum/power. Use the existing finite_cardinal encoding (not a standalone integer type). python-flint fmpz and native Rust bigint can perform the same arithmetic, but would not reduce adapter work in the shared Sage domain.
-  **After:** cas-dsl T172 and formal constructor/input child [T386](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T386](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -102,7 +104,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.cardinals@0`, including `fun.cardinals.to_cardinalities`. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 0](spec.md#version-0) requires
-  them. **After:** T001 and formal map/action child [T387](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  them. **After:** T001 and formal map/action child [T387](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -130,7 +132,7 @@ Run the complete public contract for this exact Version 0: every API row through
 
 - [ ] T003 Publish and integrate the complete `cat.cardinals@0`.
   **After:** T001, T002, the exact formal law/release child
-  [T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T388](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T006.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just
@@ -152,11 +154,11 @@ Run the complete public contract for this exact Version 0: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T008](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
-`cat.cardinals@1`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T389/T390/T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
-Its separate constructor/input task is [T389](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md),
-map/action task is [T390](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and full-law release task is
-[T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), at this exact version's scope in
+**Parent integration:** [cas-dsl T008](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
+`cat.cardinals@1`. **Formal implementer:** [001-catalogue-inputs-for-the-cas T389/T390/T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
+Its separate constructor/input task is [T389](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md),
+map/action task is [T390](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and full-law release task is
+[T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), at this exact version's scope in
 [the formal owner matrix](https://github.com/dzackgarza/lean-categories/blob/main/specs/010-public-api-functorial-transport/downstream-owners.md).
 
 
@@ -197,7 +199,7 @@ Exercise the actual public constructor or primitive family below at each newly a
   every expressly required per-port extension. Use the existing public SDK, the accepted primitive signatures and
   exact category registrations; derived compositions require no extra port.
   **Native work:** Carry the formal ℵ₀ and 2^ℵ₀ objects and apply their declared exact cardinal arithmetic/comparisons for the admitted expressions. Sage Infinity is insufficient to distinguish these cardinals. The finite-cardinal inverse is used only after finiteness; no arbitrary infinite-cardinal arithmetic library is assumed.
-  **After:** cas-dsl T172 and formal constructor/input child [T389](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  **After:** cas-dsl T172 and formal constructor/input child [T389](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** every
   required primitive returns its complete typed result,
   with the actual parameters, objects and selected maps required by the API.
@@ -224,7 +226,7 @@ Invoke the returned public arrows in later framed requests at their actual endpo
   `cat.cardinals@1`, including the actual arrows, structural actions, defining maps and comparisons in the version-tagged API. Use source public API results as
   target-constructor inputs, with actual endpoints, defining maps, mediators
   and both comparison maps wherever [Version 1](spec.md#version-1) requires
-  them. **After:** T004 and formal map/action child [T390](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md).
+  them. **After:** T004 and formal map/action child [T390](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** identities,
   nonidentity maps, composition and the complete
   declared continuations work on their specified input domains; the specification's invalid
@@ -252,7 +254,7 @@ Run the complete public contract for this exact Version 1: every API row through
 
 - [ ] T006 Publish and integrate the complete `cat.cardinals@1`.
   **After:** T004, T005 and the complete previous-version release T003, the exact formal law/release child
-  [T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/tasks.md), and every exact published contract form named
+  [T391](https://github.com/dzackgarza/lean-categories/blob/main/specs/001-catalogue-inputs-for-the-cas/replaced-tasks.md), and every exact published contract form named
   above for this domain. Run real public-protocol wiring checks and supply the compatible
   revision to the separate cas-dsl implementer of T008.
   **Commit check:** the exact focused native command above through `just test-commit`. **Milestone push check:** `just

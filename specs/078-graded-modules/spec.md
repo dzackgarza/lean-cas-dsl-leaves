@@ -1,10 +1,12 @@
 # Graded modules
 
-The [concrete implementation tasks](tasks.md) must decompose every version below into
-native construction, arrow/continuation and complete-version publication work.
-Those full-version tasks are gated by [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+> **Reading the versions.** The versions below are groups of obligations with the inputs for which they were demanded. A leaf covers a region of an obligation by a [claim](../../README.md#what-a-leaf-declares); nothing here requires one leaf to cover a whole version. The milestone of an operation is that of its item in the [interface catalogue](https://github.com/dzackgarza/lean-categories/tree/main/specs/012-category-interfaces). See [Reading the version numbers](../README.md#reading-the-version-numbers).
+
+The [task list](tasks.md) records the native constructions, the actions on maps, the
+pitfalls and the test examples for the obligations below. The work on them starts
+after [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The earlier [core witness](../089-core-transport-witnesses/spec.md) is a separate
-bounded computational restriction and does not establish this version's completion.
+bounded computational restriction and does not provide the obligations below.
 Every version uses the [same public-API composition rule](../README.md#implementation-task-rules);
 no later mathematical leaf gains a separate inheritance or saved-constructor mechanism.
 
@@ -25,7 +27,7 @@ Basic Sage Graded and ModulesWithBasis.Graded construction; tensor algebra and p
 | Since | Categorical signature and required domain | Formal interface |
 | --- | --- | --- |
 | @0 | For a selected discrete index I, GradedObject I (Mod_R) consists of families M_i and degree-preserving maps f_i:M_i→N_i; degree evaluation is the actual functor to Mod_R. Direct sum realizes the underlying graded module, with each degree inclusion and projection. A supplied underlying linear map admits a graded lift precisely when it preserves each selected degree; retain its actual component f_i with iota_N,i f_i = f iota_M,i. The component maps determine f on the sum. For the admitted finite generating families check degree preservation on the actual homogeneous generators, not the host class or carrier. | LeanCategories/Modules/Graded.lean: GradedModuleCat, gradedModuleEval. |
-| @0 | For an additive grading monoid I, tensor convolution has degree k equal to ⊕_{i+j=k}M_i⊗N_j, on the admitted finite-support domain. Its maps, pure tensors and unit/associativity comparisons come from the actual module tensors. For a group grading, shifts translate degrees with their actual maps. | Actual monoidal structure on graded objects; separate degree indexing and underlying scalar ring. |
+| @0 | For commutative R and an additive grading monoid I, the tensor product of I-graded R-modules has degree k equal to ⊕_{i+j=k}M_i⊗_R N_j. This is a direct sum over all pairs with i+j=k, possibly infinitely many, and it is defined for all graded modules without a condition on their supports; the symmetry M⊗N≅N⊗M needs I commutative. At version 0 the computation is required for modules with finitely many nonzero degrees. Its maps, pure tensors and unit/associativity comparisons come from the actual module tensors. For a group grading, shifts translate degrees with their actual maps. | Actual monoidal structure on graded objects; separate degree indexing and underlying scalar ring. |
 | @0 | For a graded algebra, homogeneous multiplication has components A_i⊗A_j→A_{i+j}; evaluate the actual degree projections and unit. Tensor, symmetric and exterior algebra grading is their actual degree-family construction. | Actual algebra objects in the graded monoidal category; AlgAss(R) and degree evaluation. |
 
 ## Version 0

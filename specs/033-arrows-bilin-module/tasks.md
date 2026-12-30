@@ -1,11 +1,13 @@
 # Tasks: Arrows Bilin Module category implementation
 
+> **These tasks are not implemented from this file.** The work on this category is in the generated tasks of the features [094](../094-version-2/spec.md), [095](../095-version-3/spec.md), [096](../096-version-4/spec.md) and [097](../097-version-5/spec.md), one task for each group of catalogue items. The records below are kept because they name the engine routines, the bindings and the hand-computed cases of this category, which a generated task uses as its source. The old tasks of the other repositories that they cite are listed with their successors in [earlier-task-records.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) of cas-dsl and in the files `replaced-tasks.md` of lean-categories.
+
 **Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
 [shared task rules](../README.md#implementation-task-rules), this category's
 [specification](spec.md) and [native research](research.md). Formal and contract
 work uses separate implementers at the exact receiving tasks below.
 
-**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
 these tasks. Reuse valid code; a wholly formal/derived interface needs no
 fabricated native port. Each version owes every API row through that version
@@ -32,7 +34,7 @@ working-step command selects only its fixed case on the prepared tuple.
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T041](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+**Parent integration:** [cas-dsl T041](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
 `cat.arrows_bilin_module@0`. **Formal implementer:** [003-arithmetic-lattice-foundations T075/T076/T077](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md).
 Its separate constructor/input task is [T075](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md),
 map/action task is [T076](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and full-law release task is
@@ -154,7 +156,7 @@ Run the complete public contract for this exact Version 0: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T072](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+**Parent integration:** [cas-dsl T072](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
 `cat.arrows_bilin_module@1`. **Formal implementer:** [003-arithmetic-lattice-foundations T078/T079/T080](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md).
 Its separate constructor/input task is [T078](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md),
 map/action task is [T079](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and full-law release task is
@@ -276,7 +278,7 @@ Run the complete public contract for this exact Version 1: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T123](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+**Parent integration:** [cas-dsl T123](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
 `cat.arrows_bilin_module@2`. **Formal implementer:** [003-arithmetic-lattice-foundations T081/T082/T083](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md).
 Its separate constructor/input task is [T081](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md),
 map/action task is [T082](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and full-law release task is

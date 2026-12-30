@@ -1,11 +1,13 @@
 # Tasks: Bil Wform category implementation
 
+> **These tasks are not implemented from this file.** The work on this category is in the generated tasks of the features [094](../094-version-2/spec.md), [095](../095-version-3/spec.md), [096](../096-version-4/spec.md) and [097](../097-version-5/spec.md), one task for each group of catalogue items. The records below are kept because they name the engine routines, the bindings and the hand-computed cases of this category, which a generated task uses as its source. The old tasks of the other repositories that they cite are listed with their successors in [earlier-task-records.md](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md) of cas-dsl and in the files `replaced-tasks.md` of lean-categories.
+
 **Owner:** a separate native implementer in lean-cas-dsl-leaves. Follow the
 [shared task rules](../README.md#implementation-task-rules), this category's
 [specification](spec.md) and [native research](research.md). Formal and contract
 work uses separate implementers at the exact receiving tasks below.
 
-**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate).
+**Gate:** all full-version tasks require [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core).
 The [minimal witness](../089-core-transport-witnesses/tasks.md) does not close
 these tasks. Reuse valid code; a wholly formal/derived interface needs no
 fabricated native port. Each version owes every API row through that version
@@ -32,7 +34,7 @@ working-step command selects only its fixed case on the prepared tuple.
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T039](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+**Parent integration:** [cas-dsl T039](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
 `cat.bil_wform@0`. **Formal implementer:** [003-arithmetic-lattice-foundations T060/T061/T062](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md).
 Its separate constructor/input task is [T060](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md),
 map/action task is [T061](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and full-law release task is
@@ -154,7 +156,7 @@ Run the complete public contract for this exact Version 0: every API row through
 port on its declared admitted inputs and extend that port only where this
 version explicitly requires it; new carriers do not enlarge every port's domain.
 
-**Parent integration:** [cas-dsl T074](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md),
+**Parent integration:** [cas-dsl T074](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/earlier-task-records.md),
 `cat.bil_wform@1`. **Formal implementer:** [003-arithmetic-lattice-foundations T063/T064/T065](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md).
 Its separate constructor/input task is [T063](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md),
 map/action task is [T064](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), and full-law release task is
@@ -309,7 +311,7 @@ The complete fixed controls above and every linked constructor/action clause rem
 **Actual public input prerequisites:** [025-modules-r T012](../025-modules-r/tasks.md). These complete native phase interfaces must supply the actual admitted objects, maps or continuations used here before this unit runs. A constructor or action child publishes its exact qualified interface; it does not claim the whole category version. Formal-only declarations and internal engine calls are not additional native providers.
 
 - [ ] T010 Bind the genuine bilinear-map object and its application/admission/evidence, fixed-value (M,b) and variable-value (M,W,b) constructors, and actual carrier/value projections. A formed map has public carrier/value maps (f,α) satisfying α(b(x,y))=b′(f(x),f(y)); fixed-value maps have α=id_W. Read the selected form through its public object API on independently obtained native objects; constructor arguments or a creation recipe cannot supply it.
-  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/tasks.md#core-transport-gate), [003-arithmetic-lattice-foundations T102](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), [025-modules-r T012](../025-modules-r/tasks.md).
+  **After:** [cas-dsl T172](https://github.com/dzackgarza/cas-dsl/blob/main/specs/001-categorical-research-language/records/v1.18.md#t172-record-the-finished-core), [003-arithmetic-lattice-foundations T102](https://github.com/dzackgarza/lean-categories/blob/main/specs/003-arithmetic-lattice-foundations/tasks.md), [025-modules-r T012](../025-modules-r/tasks.md).
   **Commit check:** the exact focused working-step command above through `just test-commit`. **Acceptance:** the complete typed scope at this task's boundary
   passes through the actual native program and public binding, with its
   declared domain and actual returned maps. Existing mathematical claims
