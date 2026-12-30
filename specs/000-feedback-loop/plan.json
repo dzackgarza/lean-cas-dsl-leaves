@@ -2,7 +2,7 @@
   "schema_version": "speckit.plan.v1",
   "feature": "000-feedback-loop",
   "title": "Tasks for native development feedback",
-  "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+  "issue": "dzackgarza/lean-cas-dsl-leaves#12",
   "workflow": "owner-sdd",
   "requirements": [
     {
@@ -235,7 +235,8 @@
     },
     {
       "id": "T002",
-      "description": "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002.",
+      "description": "Check the staged content and the outgoing commits. Role: leaf. Agent: frontier. Proves: the content that is tested is the content that is committed or pushed. Full text: [records/v1.3.md](records/v1.3.md), section T002. Budget: 2h. Token budget: 14571.",
+      "token_budget": 14571,
       "prerequisites": [
         "T001"
       ],
