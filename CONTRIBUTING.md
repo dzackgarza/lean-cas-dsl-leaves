@@ -11,6 +11,13 @@ its own pytest status. `CAS_TEST_PYTHON` selects the Python with pytest
 (default `python3`). Exit 5 means no test ran. Exit 124 means the test
 group timed out. `CAS_TEST_TIMEOUT` can shorten the 60-second limit.
 
+The commit hook checks the staged index. The push hook checks each
+outgoing commit and runs conformance there. You can keep editing while
+they run. Give each backend file a row in [tests/focus.tsv](tests/focus.tsv)
+so a change selects its case. A failed assertion stops the operation.
+`No result` means a case is missing, an optional engine is unavailable or
+the check ran out of time. It permits the operation without a passing result.
+
 For backend pins in features 089–097 that have a `sealed-inputs.tsv`, the
 integration role qualifies the independently sealed CAS suite in its local
 checkout. Feature 089 qualifies T004 and T005 before their backend work.
