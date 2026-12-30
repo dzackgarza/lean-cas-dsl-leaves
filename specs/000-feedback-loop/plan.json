@@ -183,7 +183,8 @@
   "tasks": [
     {
       "id": "T001",
-      "description": "Run one test case against the process that the manifest names. Role: leaf. Agent: frontier. Proves: a change of a backend is seen in the reply of the real process within a minute. Full text: [records/v1.3.md](records/v1.3.md), section T001.",
+      "description": "Run one test case against the process that the manifest names. Role: leaf. Agent: frontier. Proves: a change of a backend is seen in the reply of the real process within a minute. Full text: [records/v1.3.md](records/v1.3.md), section T001. Budget: 3h. Token budget: 14571.",
+      "token_budget": 14571,
       "prerequisites": [
         {
           "issue": "dzackgarza/lean-cas-dsl-leaves#11",

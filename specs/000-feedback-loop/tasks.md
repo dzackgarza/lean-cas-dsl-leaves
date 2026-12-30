@@ -13,6 +13,7 @@ Acceptance: just test-file backends/sage_backend.py tests/test_feedback_hooks.py
 ### Unit U01: T001
 Paths: justfile, backends/engine_python.py, tests/leaf_process.py, tests/conftest.py, tests/focus.tsv, tests/test_feedback_invocation.py, tests/conformance/run.py, CONTRIBUTING.md, specs/000-feedback-loop/**
 Budget: 3h
+Token budget: 14571
 Agent: frontier
 - [ ] T001 id = "T001"
     order = 0
@@ -20,7 +21,7 @@ Agent: frontier
     requirements = ["FR-001", "FR-002", "FR-003", "FR-005", "SC-001"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []
-    description = "Run one test case against the process that the manifest names. Role: leaf. Agent: frontier. Proves: a change of a backend is seen in the reply of the real process within a minute. Full text: [records/v1.3.md](records/v1.3.md), section T001."
+    description = "Run one test case against the process that the manifest names. Role: leaf. Agent: frontier. Proves: a change of a backend is seen in the reply of the real process within a minute. Full text: [records/v1.3.md](records/v1.3.md), section T001. Budget: 3h. Token budget: 14571."
     acceptance = "```console\n$ just setup && just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection\n...\n1 passed in ...\n$ just test-file backends/no_such_file.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection; echo $?\n...\n2\n$ python3 -m pytest -q tests/test_feedback_invocation.py; echo $?\n7 passed in ...\n0\n```\n\n`just conformance` prints the same lines as before the commit, and `just test-commit` exits 0."
 
 ### Unit U02: T002
