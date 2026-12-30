@@ -43,7 +43,7 @@ Paths: justfile, scripts/check_committed.sh, tests/test_feedback_hooks.py, CONTR
 Budget: 2h
 Token budget: 14571
 Agent: frontier
-- [ ] T002 id = "T002"
+- [x] T002 id = "T002"
     order = 2
     prerequisites = ["T001"]
     requirements = ["FR-004", "FR-005", "SC-002"]
