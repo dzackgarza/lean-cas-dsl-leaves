@@ -97,3 +97,20 @@ def test_index_is_the_test_input(project):
     result = check_gate(f"refs/heads/next {bad} refs/heads/main {base}\n")
     assert result.returncode != 0 and git("rev-parse", "--short", bad) in result.stdout, result.stdout
     assert CASE in result.stdout and "meth.cardinality obj.sets.fin(3) expected" in result.stdout, result.stdout
+
+def test_hook_selectors_are_accepted(project):
+    """The shared push check names a changed test file and at most one of its cases."""
+    test = "tests/test_unavailable_leaf.py"
+    case = "test_unavailable_leaf_exits_before_ready"
+
+    def run(*selector):
+        return subprocess.run(
+            ["just", "test-file", *selector], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False,
+        )
+
+    for selector in ((test,), (test, case)):
+        accepted = run(*selector)
+        assert accepted.returncode == 0 and "1 passed" in accepted.stdout, accepted.stdout
+    for selector in (("tests/no_such_file.py",), ("tests/../" + test,), (test, "test_*"), (test, BACKEND, case)):
+        refused = run(*selector)
+        assert refused.returncode == 2 and "Command:" not in refused.stdout, refused.stdout

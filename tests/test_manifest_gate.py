@@ -24,7 +24,7 @@ def test_commit_checks_the_staged_manifest(tmp_path: Path) -> None:
     manifest.write_bytes(source)
     stage = [*git, "add", "leaves.json"]
     commit = [*git, "-c", "user.name=Test", "-c", "user.email=test@example.org", "commit", "-qm", "Manifest"]
-    subprocess.run(stage, env=env, check=True)
+    subprocess.run([*git, "add", "-A"], env=env, check=True)
     fixture_env = dict(env, SPECKIT_TRIVIAL="1")
     subprocess.run(commit, env=fixture_env, check=True)
 

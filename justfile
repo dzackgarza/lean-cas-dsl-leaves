@@ -17,21 +17,46 @@ test:
 
 [private]
 test-commit:
+    #!/usr/bin/env bash
+    set -euo pipefail
     python3 scripts/check_sealed_inputs.py check-staged
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
-    @just test
+    just -f ~/ai-review-ci/justfiles/python.just -d . test-commit
+    parent=()
+    if head=$(git rev-parse --verify --quiet HEAD); then parent=(-p "$head"); fi
+    index=$(git write-tree)
+    commit=$(git commit-tree "$index" "${parent[@]}" -m 'Staged content')
+    exec bash scripts/check_committed.sh "$commit"
 
 [private]
 test-push:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-push
-    @just test
-    @just conformance
+    #!/usr/bin/env bash
+    set -euo pipefail
+    refs=
+    if [[ ! -t 0 ]]; then refs=$(cat); fi
+    if [[ -n $refs ]]; then
+        AI_REVIEW_CI_PRE_PUSH_REMOTE="${AI_REVIEW_CI_PRE_PUSH_REMOTE:-origin}" \
+            just -f ~/ai-review-ci/justfiles/python.just -d . test-push <<<"$refs"
+    else
+        just -f ~/ai-review-ci/justfiles/python.just -d . test-push </dev/null
+        published=$(git rev-parse --verify --quiet origin/main) || published=0
+        refs="HEAD $(git rev-parse HEAD) refs/heads/main $published"
+    fi
+    empty=$(git hash-object -t tree /dev/null)
+    while read -r _ outgoing _ remote; do
+        if [[ $outgoing =~ ^0+$ ]]; then continue; fi
+        if [[ $(git rev-parse "$outgoing^{tree}") == "$empty" ]]; then continue; fi
+        if [[ $remote =~ ^0+$ ]] || ! git cat-file -e "$remote^{commit}"; then
+            remote=$(git merge-base "$outgoing" origin/main) || remote=$empty
+        fi
+        bash scripts/check_committed.sh "$outgoing" "$remote" </dev/null
+    done <<<"$refs"
+    if [[ -z ${AI_REVIEW_CI_PRE_PUSH_REMOTE:-} ]]; then ai-review-ci repo-sweep; fi
 
 [private]
 conformance:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [[ -f /sage/.venv/bin/python3 ]]; then
+    if [[ -n ${CAS_SAGE_PYTHON:-} || -f /sage/.venv/bin/python3 ]]; then
         exec python3 tests/conformance/run.py
     fi
     engine=${CAS_DOCKER:-}
@@ -43,14 +68,17 @@ conformance:
     if [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi
     source_dir=${CAS_DOCKER_SOURCE:-$PWD}
     [[ "$source_dir" -ef "$PWD" ]]
-    exec "$engine" run --rm --volume "$source_dir:$PWD" --workdir "$PWD" \
-        --tmpfs "$PWD/.git" --tmpfs "$PWD/.specify" \
+    mask=(--tmpfs "$PWD/.git")
+    if [[ -f .git ]]; then mask=(--volume "/dev/null:$PWD/.git:ro"); fi
+    exec "$engine" run --rm --pull never --env PYTHONDONTWRITEBYTECODE=1 \
+        --volume "$source_dir:$PWD" --workdir "$PWD" "${mask[@]}" --tmpfs "$PWD/.specify" \
         "${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}" python3 tests/conformance/run.py
 
 [private]
 test-ci:
     @just -f ~/ai-review-ci/justfiles/python.just -d . test-ci
     @just test
+    @echo 'Local static checks: scripts/check_leaf_rules.py; no backend was started'
 
 [private]
 ambient:
@@ -72,25 +100,36 @@ setup-openmath-os:
 setup:
     python3 tests/conformance/run.py --prepare
 
-[doc("Run one exact pytest case against a selected backend file.")]
+[doc("Run one exact pytest case against a selected backend file, or a test file against its own backend.")]
 [positional-arguments]
 test-file BACKEND_FILE="" CASE="" *extra:
     #!/usr/bin/env bash
     set -euo pipefail
-    usage() { echo 'expected backends/FILE.py tests/FILE.py::test_name' >&2; exit 2; }
-    [[ $# == 2 && $1 =~ ^backends/[A-Za-z_][A-Za-z_0-9]*\.py$ && -f $1 && ! -L $1 ]] || usage
-    if [[ $2 =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]]; then
+    usage() { echo 'expected backends/FILE.py tests/FILE.py::test_name, or tests/FILE.py [test_name]' >&2; exit 2; }
+    [[ $# == 2 ]] || usage
+    selector='^(tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py)::([A-Za-z_][A-Za-z_0-9]*)$'
+    if [[ $1 == tests/* ]]; then
+        set -- '' "$1${2:+::$2}"
+        selector='^(tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py)(::(([A-Za-z_][A-Za-z_0-9]*::)*[A-Za-z_][A-Za-z_0-9]*))?$'
+    elif [[ ! ( $1 =~ ^backends/[A-Za-z_][A-Za-z_0-9]*\.py$ && -f $1 && ! -L $1 ) ]]; then
+        usage
+    elif [[ $2 =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]]; then
         while IFS= read -r match; do printf '%s::%s\n' "$match" "$2" >&2; done < <(
             grep -rlE --include='*.py' "^(async )?def $2[[:space:]]*\\(" tests | sort
         )
         usage
     fi
-    [[ $2 =~ ^(tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py)::([A-Za-z_][A-Za-z_0-9]*)$ ]] || usage
+    [[ $2 =~ $selector ]] || usage
     file=${BASH_REMATCH[1]}
-    name=${BASH_REMATCH[3]}
+    name=()
+    if [[ $2 == *::* ]]; then name=(--case "${2#*::}"); fi
     [[ -f $file && ! -L $file && $(realpath "$file") == "$PWD/$file" ]] || usage
     limit=${CAS_TEST_TIMEOUT:-60}
     [[ $limit =~ ^([0-9]|[1-5][0-9])(\.[0-9]+)?$ || $limit =~ ^60(\.0+)?$ ]] || usage
     export CAS_LEAF_BACKEND_FILE="$1"
-    exec ai-test-focus --runner pytest --python "${CAS_TEST_PYTHON:-python3}" \
-        --file "$file" --case "$name" --timeout "$limit"
+    python=${CAS_TEST_PYTHON:-python3}
+    if [[ -z ${CAS_TEST_PYTHON:-} ]] && ! python3 -c 'import pytest' 2>/dev/null; then
+        python=$HOME/ai-review-ci/.venv/bin/python
+    fi
+    exec ai-test-focus --runner pytest --python "$python" \
+        --file "$file" "${name[@]}" --timeout "$limit"

@@ -11,6 +11,23 @@ its own pytest status. `CAS_TEST_PYTHON` selects the Python with pytest
 (default `python3`). Exit 5 means no test ran. Exit 124 means the test
 group timed out. `CAS_TEST_TIMEOUT` can shorten the 60-second limit.
 
+`just test-commit` and `just test-push` test Git content and not the
+working tree. The commit check reads the index. The push check reads
+each outgoing commit that Git names, or `HEAD` without this input.
+[scripts/check_committed.sh](scripts/check_committed.sh) checks the
+content out into a temporary worktree and runs the leaf rules and the
+cases of [tests/focus.tsv](tests/focus.tsv) for each changed backend.
+Every file in `backends/` therefore has a row there. A push also runs
+the conformance cases. Run `just setup` first. A failed case stops the
+commit or the push. A line `No result` names a check without evidence:
+no row, no engine on this machine, another focused test or the end of
+the 60 seconds. It permits the operation. `CAS_REQUIRE_ENGINE=1` makes a
+missing engine a failure. `CAS_SAGE_PYTHON` also selects the engine of
+the conformance cases. On a host with the Sage container launcher it is
+`$HOME/.local/bin/sage-docker-python`. `just test-file tests/FILE.py [CASE]`
+runs a test file against the backend that the file names. The shared
+push check uses this form for a changed test.
+
 For backend pins in features 089–097 that have a `sealed-inputs.tsv`, the
 integration role qualifies the independently sealed CAS suite in its local
 checkout. Feature 089 qualifies T004 and T005 before their backend work.
