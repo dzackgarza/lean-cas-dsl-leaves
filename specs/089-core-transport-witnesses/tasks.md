@@ -196,6 +196,25 @@ Agent: frontier
     description = "Restrict the Sage package to the local imports of the manifest entry points. Resolve review 633 F1 and F2 in [T009](records/v1.2.md) using only the standard library. Test a cyclic chain of imports and an unused script named in a string. Role: leaf. Agent: frontier. Budget: 0.5h. Token budget: 4522. The [measured Python command and fixture](https://github.com/dzackgarza/cas-dsl/issues/2#issuecomment-8125408680) in ai-review-ci 003 T001 supplies the comparison."
     acceptance = "```console\n$ just test-file tests/conformance/test_cardinality.py test_package_uses_only_reachable_helpers >/dev/null && echo \"import closure passed\"\nimport closure passed\n$ bash -euo pipefail <<'TRIAL'\nengine=${CAS_DOCKER:-}\nif [[ -z $engine ]]; then\n    engine=docker\n    if [[ -x $HOME/bin/docker ]]; then engine=$HOME/bin/docker; fi\nfi\nsocket=/run/user/$(id -u)/docker.sock\nif [[ ! -v DOCKER_HOST && -S $socket ]]; then export DOCKER_HOST=unix://$socket; fi\nsource_dir=${CAS_DOCKER_SOURCE:-$PWD}\n[[ \"$source_dir\" -ef \"$PWD\" ]]\nhost_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$host_mount\"\n\"$engine\" run --rm -i --volume \"$source_dir:$PWD\" --workdir \"$PWD\" \\\n    --tmpfs \"$PWD/.git\" --tmpfs \"$PWD/.specify\" \\\n    \"${CAS_IMAGE:-ghcr.io/dzackgarza/sage:develop}\" bash -euo pipefail -s -- \"$host_mount\" <<'PACKAGE'\nimage_mount=$(readlink /proc/self/ns/mnt)\ntest -n \"$image_mount\"\ntest \"$image_mount\" != \"$1\"\ntest -x /sage/.venv/bin/python3\ntest \"$(command -v python3)\" = /sage/.venv/bin/python3\nif [[ -e /tmp/package || -L /tmp/package ]]; then\n    echo 'package trial requires a fresh /tmp/package' >&2\n    exit 1\nfi\nreport=$(just conformance)\nprintf '%s\\n' \"$report\"\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nsummary=$(/sage/.venv/bin/python3 scripts/package.py /tmp/package)\ntest \"$summary\" = 'package 1 manifests, 3 compiled files'\ntest -s /tmp/package/leaves.json\ncmp contract.pin /tmp/package/contract.pin\ntest -s /tmp/package/backends/sage_backend.pyc\ntest -s /tmp/package/backends/wire.pyc\ntest -s /tmp/package/backends/engine_python.pyc\ninventory=$(find /tmp/package -mindepth 1 -printf '%P\\n' | LC_ALL=C sort)\ntest \"$inventory\" = \"$(printf '%s\\n' backends backends/engine_python.pyc backends/sage_backend.pyc backends/wire.pyc contract.pin leaves.json)\"\ntest -z \"$(find /tmp/package -type l -print -quit)\"\nprintf '%s\\n' \"$summary\" \"$inventory\"\nfind /tmp/package -name '*.py' | wc -l\ntest -z \"$(find /tmp/package -name '*.py' -print -quit)\"\nreport=$(python3 tests/conformance/run.py --root /tmp/package)\ntest \"$(printf '%s\\n' \"$report\" | tail -1)\" = 'conformance 13 cases  ok 13  mismatch 0'\nprintf '%s\\n' \"$report\" | tail -1\nPACKAGE\necho \"package trial passed\"\nTRIAL\nok obj.sets.fin(0) = finite(0)\nok obj.sets.fin(1) = finite(1)\nok obj.sets.fin(3) = finite(3)\nok obj.sets.fin(1000003) = finite(1000003)\nok obj.sets.naturals() = aleph0()\nok obj.sets.positive_naturals() = aleph0()\nok obj.sets.primes() = aleph0()\nok obj.sets.integers() = aleph0()\nok obj.sets.rationals() = aleph0()\nok meth.cardinality obj.sets.reals() error\nok meth.cardinality obj.sets.fin(-1) error\nok meth.cardinality obj.sets.fin(3) error\nok meth.unknown obj.sets.fin(3) unsupported\nconformance 13 cases  ok 13  mismatch 0\npackage 1 manifests, 3 compiled files\nbackends\nbackends/engine_python.pyc\nbackends/sage_backend.pyc\nbackends/wire.pyc\ncontract.pin\nleaves.json\n0\nconformance 13 cases  ok 13  mismatch 0\npackage trial passed\n$ python3 scripts/check_leaf_rules.py || exit 1\nleaf rules: 1 backends, 6 registrations, 0 findings\n$ just test-commit; echo $?\n...\n0\n```\n\nStart a fresh container even when the host has Sage. Before any case,\nrefuse an existing `/tmp/package` inside it, including an empty directory\nor a dangling symlink. Never reuse or delete a previous package to pass.\nThe host's temporary directory is outside the trial. The mount namespace must differ from the host's. Only\nthe checkout is mounted as data. Before the source command the image\nmust resolve `python3` to `/sage/.venv/bin/python3`. The ordinary recipe's\ndirect branch therefore runs inside that container. No source run\non the host can satisfy this trial. The package must contain exactly\n`backends/engine_python.pyc`, `backends/sage_backend.pyc` and\n`backends/wire.pyc` as compiled files. The trial checks the packager's\noutput against the full transitive imports of the launched program\nand refuses missing or extra files. Item 5 selects the engine and image once. In a\nsingle fresh `run --rm` container, the private conformance recipe uses\nthe installed Sage Python. That same container compiles the package,\ncounts source files and runs the packaged backend with Sage Python.\nIt mounts only the checkout as data, never a package directory. An\nexisting destination in the image stops the trial. Correct the image\nand rerun in a fresh container.\nCreation, inspection and the second run share that one container. The workflow\nrequires the exact manifest and three compiled files, an unchanged pin, no Python sources and a\nsuccessful run of the same thirteen cases. A missing, empty or failed\ntrial cannot produce the final confirmation.\n\nUnder its own v1.2 heading, `docs/releases/v1.2.md` must identify the\npin and the source and packaged manifests. Give one row per registration.\nThe operation is `meth.cardinality`, the host is `cat.sets` at version 0,\nthe backend is Sage and the requests concern objects only. Claim no\naction on arrows. List Fin at 0, 1, 3 and 1000003, the naturals, positive\nnaturals, primes, integers and rationals. For each region give its\ncase, both commands and the actual replies. Include the three errors\nand the unsupported request. State open and in-progress regions separately.\n\nThe repository is pushed after the last task of each `## Milestone` section, when `just test-push` has passed, and at no other point.\n\nT009 is the last and only task of v1.2. The workflow requires exit\nstatus 0 from `just test-commit` on the candidate. At its native push\nstep the workflow must run `just test-push` on the outgoing commit,\nrequire exit status 0 and retain the result. On that revision the push\nhook must run all thirteen conformance cases and report\n`conformance 13 cases  ok 13  mismatch 0`. A skipped or failed case\nprevents publication. Preserve the output with the release evidence.\n\nAfter the native checks and push succeed, the T009 publisher posts the\nfull release commit, a link to its release document and the observed\nsource, package, rules and hook results on [issue 11](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11).\nThe post belongs to convergence because only the workflow creates the\ncommit.\n\nSC-003 for v1.2 requires `docs/releases/v1.2.md` to agree with the manifests and the run output on this exact revision. Each claimed region must have a successful exercise. Reject missing, skipped, failed or stale evidence. Link the release revision, document and results at #11. Retain earlier releases."
 
+## Milestone v1.1b: Observed trials of the cardinality release
+Deliverable: The release identifies the two tested revisions, the thirteen replies at each installation and the evidence for the native checks.
+Inspect: Compare the source and installed columns with both linked results on #11. Check the pin, inventory and refusal cases.
+Acceptance: just conformance && just test-ci
+
+### Unit U28: T044
+Paths: docs/releases/v1.2.md, specs/089-core-transport-witnesses/plan.json, specs/089-core-transport-witnesses/plan.md, specs/089-core-transport-witnesses/tasks.md
+Budget: 0.5h
+Token budget: 2057
+Agent: frontier
+- [x] T044 id = "T044"
+    order = 13
+    prerequisites = ["T043"]
+    requirements = ["FR-006", "SC-003", "SC-001"]
+    evidence = {"pending": "Compare the two result columns with the release and repeat trial logs. Verify the two commit and issue links and the source, installation, package and hook results."}
+    goals = []
+    description = "Identify both observed installations and the native check results in [the release](../../docs/releases/v1.2.md). Resolve decision 651 F1 by linking the actual revisions and results at #11. Keep the thirteen request rows and limits of the claim. Role: correction. Agent: frontier. The [measured 003 T011](https://github.com/dzackgarza/cas-dsl/issues/2#issuecomment-8125408680) supplies a comparison for one command with exact arguments and a small fixed output check."
+    acceptance = "```console\n$ bash -eu <<'EVIDENCE'\nrelease=docs/releases/v1.2.md\nfor rev in daf51ffc60842f2c9bd45ffef0cf8b2fceae9e44 75812d9df6d3fcd7c7643d2914fbd9ba461cffe3; do\n    git merge-base --is-ancestor \"$rev\" HEAD\n    grep -Fq \"https://github.com/dzackgarza/lean-cas-dsl-leaves/commit/$rev)\" \"$release\"\ndone\nfor ref in 8190223134 8212130926; do\n    grep -Fq \"https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11#issuecomment-$ref)\" \"$release\"\ndone\nfor host in Source Installed; do\n    grep -Fxq \"| $host | \\`conformance 13 cases  ok 13  mismatch 0\\` |\" \"$release\"\ndone\ngrep -Fq 'package 1 manifests, 3 compiled files' \"$release\"\ngrep -Fq 'leaf rules: 1 backends, 6 registrations, 0 findings' \"$release\"\ngrep -Fq 'Native commit and push | Both exited 0' \"$release\"\necho \"release and repeat trial identified\"\nEVIDENCE\nrelease and repeat trial identified\n```"
+
 ## Milestone v1.4a: Finite and pointed sets with their maps in Sage
 Deliverable: Sage computes finite sets, pointed sets, their maps, composition, sums and products. Returned universal maps work in later requests, and maps of pointed sets preserve the chosen point.
 Inspect: Run finite-map composition, selected sum and product continuations, and pointed-swap cases in tests/public_contracts/test_core_transport.py. Compare the returned maps and their values with the stated finite examples.
@@ -206,7 +225,7 @@ Paths: contract.pin, backends/sage_backend.py, tests/leaf_process.py, tests/conf
 Budget: 2h
 Agent: frontier
 - [ ] T013 id = "T013"
-    order = 13
+    order = 14
     prerequisites = ["T009", "dzackgarza/lean-cas-dsl-leaves#10:T002", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T010"]
     requirements = ["FR-001", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -219,7 +238,7 @@ Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_t
 Budget: 3h
 Agent: frontier
 - [ ] T001 id = "T001"
-    order = 14
+    order = 15
     prerequisites = ["T013"]
     requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -232,7 +251,7 @@ Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_t
 Budget: 3h
 Agent: frontier
 - [ ] T002 id = "T002"
-    order = 15
+    order = 16
     prerequisites = ["T001"]
     requirements = ["FR-001", "FR-003", "FR-004", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -245,7 +264,7 @@ Paths: backends/sage_backend.py, leaves.json, tests/public_contracts/test_core_t
 Budget: 3h
 Agent: frontier
 - [ ] T003 id = "T003"
-    order = 16
+    order = 17
     prerequisites = ["T002"]
     requirements = ["FR-001", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -263,7 +282,7 @@ Paths: backends/gap_backend.py, leaves.gap.json, tests/public_contracts/test_cor
 Budget: 4h
 Agent: frontier
 - [ ] T004 id = "T004"
-    order = 17
+    order = 18
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T032"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-004"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -276,7 +295,7 @@ Paths: leaves.gap.json, leaves.mixed.json, tests/public_contracts/test_core_tran
 Budget: 2h
 Agent: weaker
 - [ ] T011 id = "T011"
-    order = 18
+    order = 19
     prerequisites = ["T004"]
     requirements = ["FR-004", "SC-002", "SC-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -294,7 +313,7 @@ Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.17.md
 Budget: 2h
 Agent: frontier
 - [ ] T005 id = "T005"
-    order = 19
+    order = 20
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#15:T010"]
     requirements = ["FR-005", "FR-006", "SC-002", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -307,7 +326,7 @@ Paths: contract.pin
 Budget: 0.5h
 Agent: weaker
 - [ ] T030 id = "T030"
-    order = 20
+    order = 21
     prerequisites = ["T005", "dzackgarza/lean-cas-dsl-leaves#15:T010", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T006"]
     requirements = ["FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -320,7 +339,7 @@ Paths: docs/releases/v1.18.md, README.md
 Budget: 2h
 Agent: frontier
 - [ ] T006 id = "T006"
-    order = 21
+    order = 22
     prerequisites = ["T030"]
     requirements = ["FR-001", "FR-003", "FR-004", "FR-006", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -338,7 +357,7 @@ Paths: contract.pin
 Budget: 0.5h
 Agent: weaker
 - [ ] T031 id = "T031"
-    order = 22
+    order = 23
     prerequisites = ["T006", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T009"]
     requirements = ["FR-003"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -351,7 +370,7 @@ Paths: backends/sage_backend.py, leaves.json, leaves.gap.json, leaves.mixed.json
 Budget: 4h
 Agent: weaker
 - [ ] T007 id = "T007"
-    order = 23
+    order = 24
     prerequisites = ["T031"]
     requirements = ["FR-005", "FR-006", "FR-007", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -364,7 +383,7 @@ Paths: tests/public_contracts/test_core_transport.py, docs/releases/v1.18.md
 Budget: 1h
 Agent: weaker
 - [ ] T008 id = "T008"
-    order = 24
+    order = 25
     prerequisites = ["T007"]
     requirements = ["FR-008", "SC-004", "SC-003"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -377,7 +396,7 @@ Paths: justfile, .github/workflows/ci.yml, scripts/ci_summary.py, tests/ci/**, R
 Budget: 2h
 Agent: weaker
 - [ ] T042 id = "T042"
-    order = 25
+    order = 26
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#10:T001", "dzackgarza/lean-cas-dsl-leaves#10:T002", "T008"]
     requirements = ["FR-101", "FR-102", "FR-104", "FR-106", "SC-101", "SC-102"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}

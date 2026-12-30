@@ -115,6 +115,8 @@ runner computes expected answers.
 | Milestone | Tasks | Begins after |
 | --- | --- | --- |
 | v1.1 | T032, T037, T038, T039, T033, T034, T040, T035, T041, T036, T010, T009 | the checked rule units precede the cardinality backend; the whole result answers cardinality through the public contract |
+| v1.1a | T043 | T009. The installation includes only imported helpers. |
+| v1.1b | T044 | T043. The [release](../../docs/releases/v1.2.md) identifies both trials and the package inventory. |
 | v1.4a | T013, T001, T002, T003 | T013 verifies the held statements of cas-dsl 001 T303 and T304. The combined outcome includes finite and pointed sets, maps, sums, products and their returned universal maps |
 | v1.16 | T004, T011 | the retained-value qualification in 091 T032 and the held cas-dsl 001 T221 checked at T004 |
 | v1.18a | T005, T030, T006 | T011, the derived constructions of contract 002 T005, 091 T010 and contract 002 T006. The complete core claims and derived constructions are checked together. |
