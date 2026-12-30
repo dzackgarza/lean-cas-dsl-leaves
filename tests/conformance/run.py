@@ -7,9 +7,11 @@ import sys
 from contextlib import ExitStack
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from leaf_process import LeafProcess, prepare_contract
+from leaf_process import read_frame as read_frame
+
 CHECKOUT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(CHECKOUT / "tests"))
-from leaf_process import LeafProcess, contract_root, read_frame as read_frame
 
 FIELDS = {"operation", "input", "backend", "preferredRoutes", "category", "version"}
 
@@ -81,7 +83,7 @@ if __name__ == "__main__":
     options = parser.parse_args()
     root = options.root.resolve()
     if options.prepare:
-        contract_root(root, prepare=True)
+        prepare_contract(root)
         sys.exit(0)
     examples = json.loads(Path(__file__).with_name("cardinality.json").read_text())
     if len(examples) != 13:

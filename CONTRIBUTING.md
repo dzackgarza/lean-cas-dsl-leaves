@@ -28,6 +28,13 @@ the conformance cases. On a host with the Sage container launcher it is
 runs a test file against the backend that the file names. The shared
 push check uses this form for a changed test.
 
+CI has two jobs, and both run `just setup` first. `qc-ci` runs
+`just test-ci` without an engine and leaves out the tests with the marker
+`sage_boundary`. `sage` runs `just test-sage` in the Sage image: the
+tests with this marker, then the conformance cases. Give the marker to each
+test that starts the registered Sage backend. `pytest tests` runs both
+groups.
+
 For backend pins in features 089–097 that have a `sealed-inputs.tsv`, the
 integration role qualifies the independently sealed CAS suite in its local
 checkout. Feature 089 qualifies T004 and T005 before their backend work.

@@ -8,10 +8,8 @@ import sys
 from pathlib import Path
 
 import pytest
-
 from conftest import start_leaf
 from leaf_process import ROOT, EngineUnavailable, ProtocolFailure, contract_root
-
 
 BACKEND_FILE = "backends/sage_backend.py"
 
@@ -20,29 +18,32 @@ def test_invalid_choice_has_no_fallback():
     """Even a working ambient Sage cannot override an explicit bad path."""
     root = Path(__file__).resolve().parents[1]
     pin = (root / "contract.pin").read_text().strip()
-    contract = Path(os.environ.get("CAS_CONTRACT_DIR", root / ".cache" / "contract" / pin))
+    contract = Path(os.environ["CAS_CONTRACT_DIR"]) if "CAS_CONTRACT_DIR" in os.environ else root / ".cache" / "contract" / pin
     assert (contract / "python/cas_port.py").is_file(), f"contract {pin} is not prepared; run: just setup"
     entries = json.loads((root / "leaves.json").read_text())["backends"]
-    entry, = (row for row in entries if BACKEND_FILE in row["args"])
+    (entry,) = (row for row in entries if BACKEND_FILE in row["args"])
     env = os.environ | {"PYTHONPATH": str(contract / "python"), "CAS_SAGE_PYTHON": "/nonexistent/python"}
     result = subprocess.run(
-        [entry["command"], *entry["args"]], cwd=root, env=env,
-        input=b"", capture_output=True, check=False,
+        [entry["command"], *entry["args"]],
+        cwd=root,
+        env=env,
+        input=b"",
+        capture_output=True,
+        check=False,
     )
     assert result.returncode == 78, (result.stdout, result.stderr)
     assert result.stdout == b""
     assert result.stderr.splitlines() == [b"CAS_SAGE_PYTHON=/nonexistent/python is not an executable file"]
 
+
 LABEL = "a label with spaces"
 CASES = json.loads((ROOT / "tests/conformance/cardinality.json").read_text())
-SAGE = os.environ.get("CAS_SAGE_PYTHON", "/sage/.venv/bin/python3")
+SAGE = os.environ["CAS_SAGE_PYTHON"] if "CAS_SAGE_PYTHON" in os.environ else "/sage/.venv/bin/python3"
 
 
 def _case(ctor, arguments):
-    result, = (
-        case for case in CASES
-        if case["op"] == "meth.cardinality" and len(case["args"]["args"]) == 1
-        and case["args"]["receiver"] == {"ctor": ctor, "args": arguments}
+    (result,) = (
+        case for case in CASES if case["op"] == "meth.cardinality" and len(case["args"]["args"]) == 1 and case["args"]["receiver"] == {"ctor": ctor, "args": arguments}
     )
     return result
 
@@ -52,9 +53,7 @@ def _check_three(process):
     response = process.request(case["op"], "obj.sets.fin", case["args"])
     assert response["status"] == case["status"], response
     expected, actual = case["value"], response["value"]
-    assert json.dumps(actual, sort_keys=True) == json.dumps(expected, sort_keys=True), (
-        f"{case['op']} obj.sets.fin(3) expected {expected} received {actual}"
-    )
+    assert json.dumps(actual, sort_keys=True) == json.dumps(expected, sort_keys=True), f"{case['op']} obj.sets.fin(3) expected {expected} received {actual}"
 
 
 _OBSERVE = """
@@ -72,15 +71,20 @@ def observe(key):
     print(key, json.dumps([os.getpid(), argv, sage_module.__file__, version]), file=sys.stderr, flush=True)
 """
 
-_SELECTED = _OBSERVE + """
+_SELECTED = (
+    _OBSERVE
+    + """
 import runpy
 observe('selected')
 sys.argv = sys.argv[1:]
 sys.path.insert(0, str(Path(sys.argv[0]).resolve().parent))
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
+)
 
-_AMBIENT = _OBSERVE + """
+_AMBIENT = (
+    _OBSERVE
+    + """
 import tempfile
 observe('ambient')
 launcher = Path(tempfile.mkdtemp()) / 'selected python'
@@ -91,6 +95,7 @@ os.environ.pop('CAS_LEAVES_ENGINE_REEXEC', None)
 os.environ['CAS_SAGE_PYTHON'] = str(launcher)
 os.execv(sys.executable, [sys.executable, *sys.argv[2:]])
 """
+)
 
 
 def _trial(entry, launcher):
@@ -117,6 +122,7 @@ def _competing_choice(entry, reporter):
     reporter.write_line(f"selected pid={pid} argv={argv!r} Sage {version} {path}")
 
 
+@pytest.mark.sage_boundary
 def test_manifest_argv_explicit_selection(registered, report_leaf, pytestconfig):
     """Validate both the manifest launch and the interpreter that serves a request."""
     entry = dict(registered, args=[*registered["args"], LABEL])
@@ -131,6 +137,7 @@ def test_manifest_argv_explicit_selection(registered, report_leaf, pytestconfig)
     _competing_choice(registered, pytestconfig.pluginmanager.getplugin("terminalreporter"))
 
 
+@pytest.mark.sage_boundary
 def test_ordered_launch_prefix(registered, tmp_path):
     """A classic launcher consumes its flag before starting Python."""
     launcher = tmp_path / "sage"
@@ -146,6 +153,7 @@ def test_ordered_launch_prefix(registered, tmp_path):
     assert conflict.value.status == 78
 
 
+@pytest.mark.sage_boundary
 def test_failures_are_distinguished(leaf, registered, tmp_path):
     """Keep setup, protocol and mathematical responses separate."""
     with pytest.raises(EngineUnavailable) as missing:
@@ -165,12 +173,7 @@ def test_failures_are_distinguished(leaf, registered, tmp_path):
         return start_leaf({"command": sys.executable, "args": ["-c", code]}, os.environ)
 
     script = tmp_path / "missing_engine.py"
-    script.write_text(
-        "import sys\n"
-        f"sys.path.insert(0, {str(ROOT)!r})\n"
-        "from backends.engine_python import require_engine\n"
-        "require_engine('', ('no_such_engine',))\n"
-    )
+    script.write_text(f"import sys\nsys.path.insert(0, {str(ROOT)!r})\nfrom backends.engine_python import require_engine\nrequire_engine('', ('no_such_engine',))\n")
     with pytest.raises(EngineUnavailable, match="no_such_engine is not importable") as absent:
         start_leaf({"command": sys.executable, "args": [str(script)]}, os.environ)
     assert absent.value.status == 69
@@ -194,7 +197,12 @@ send(dict(hello, status='ok'))
 send(dict(request_id=0, status='ok', value=read_frame(sys.stdin.buffer)))
 """) as peer:
         assert peer.request("probe", "domain", [3])["value"] == {
-            "op": "probe", "request_id": 0, "protocol": 3, "input": "domain", "scope_id": "test", "args": [3],
+            "op": "probe",
+            "request_id": 0,
+            "protocol": 3,
+            "input": "domain",
+            "scope_id": "test",
+            "args": [3],
         }
     case = _case("obj.sets.reals", [])
     reply = leaf.request(case["op"], "obj.sets.reals", case["args"])
@@ -217,8 +225,13 @@ def checkout(tmp_path):
 
     def invoke(*args, **overrides):
         return subprocess.run(
-            ["just", "test-file", *args], cwd=tmp_path, env=env | overrides, check=False,
-            text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            ["just", "test-file", *args],
+            cwd=tmp_path,
+            env=env | overrides,
+            check=False,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
         )
 
     return invoke
@@ -227,13 +240,15 @@ def checkout(tmp_path):
 def test_selection_errors(checkout, tmp_path):
     """Reject ambiguous input before launch and refuse a selector with no evidence."""
     extra = tmp_path / "tests/test_other.py"
-    extra.write_text(
-        'import pytest\n\ndef test_manifest_argv_explicit_selection():\n    pytest.skip("no case")\n'
-    )
+    extra.write_text('import pytest\n\ndef test_manifest_argv_explicit_selection():\n    pytest.skip("no case")\n')
     for arguments in (
-        ("backends/no_such_file.py", MAIN), ("backends/", MAIN), ("backends/*.py", MAIN),
-        (BACKEND_FILE, BACKEND_FILE, MAIN), (BACKEND_FILE, "tests/../" + MAIN),
-        (BACKEND_FILE, MAIN + "*"), (BACKEND_FILE, MAIN.split("::")[0]),
+        ("backends/no_such_file.py", MAIN),
+        ("backends/", MAIN),
+        ("backends/*.py", MAIN),
+        (BACKEND_FILE, BACKEND_FILE, MAIN),
+        (BACKEND_FILE, "tests/../" + MAIN),
+        (BACKEND_FILE, MAIN + "*"),
+        (BACKEND_FILE, MAIN.split("::")[0]),
     ):
         refused = checkout(*arguments)
         assert refused.returncode == 2 and "Command:" not in refused.stdout, refused.stdout
@@ -247,6 +262,7 @@ def test_selection_errors(checkout, tmp_path):
     assert skipped.returncode == 5 and "1 skipped" in skipped.stdout, skipped.stdout
 
 
+@pytest.mark.sage_boundary
 def test_wrong_binding_is_red(checkout, tmp_path):
     """One wrong numeral in the selected script must fail the real command."""
     path = tmp_path / BACKEND_FILE
@@ -267,14 +283,9 @@ def test_wrong_binding_is_red(checkout, tmp_path):
 
 def test_limit_ends_the_group(checkout, tmp_path):
     """The shared timeout must reach a backend waiting before ready."""
-    (tmp_path / "backends/sleeper.py").write_text(
-        "import os, time\nfrom pathlib import Path\n"
-        "Path('backend.pid').write_text(str(os.getpid()))\ntime.sleep(30)\n"
-    )
+    (tmp_path / "backends/sleeper.py").write_text("import os, time\nfrom pathlib import Path\nPath('backend.pid').write_text(str(os.getpid()))\ntime.sleep(30)\n")
     (tmp_path / "tests/test_wait.py").write_text(
-        "import os, sys\nfrom conftest import start_leaf\n\n"
-        "def test_wait():\n"
-        "    start_leaf(dict(command=sys.executable, args=['backends/sleeper.py']), os.environ)\n"
+        "import os, sys\nfrom conftest import start_leaf\n\ndef test_wait():\n    start_leaf(dict(command=sys.executable, args=['backends/sleeper.py']), os.environ)\n"
     )
     timed = checkout("backends/sleeper.py", "tests/test_wait.py::test_wait", CAS_TEST_TIMEOUT="3")
     assert timed.returncode == 124, timed.stdout

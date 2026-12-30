@@ -16,3 +16,39 @@ jobs:
       enforcement: correctness
       profile: python
       infra_ref: main
+      setup_recipe: setup
+  sage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: ghcr.io/dzackgarza/sage:develop-ci
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Trust the CI checkout
+      run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+    - name: Clone QC infrastructure
+      run: git clone --depth 1 https://github.com/dzackgarza/ai-review-ci.git "$HOME/ai-review-ci"
+    - uses: extractions/setup-just@v4
+      with:
+        github-token: ${{ github.token }}
+        just-version: '1.59.0'
+    - uses: astral-sh/setup-uv@v6
+      with:
+        enable-cache: false
+    - uses: oven-sh/setup-bun@v2
+    - name: Install QC commands
+      run: just -f "$HOME/ai-review-ci/ci/runner.just" setup-infra
+    - name: Install pytest in the Sage interpreter
+      run: uv pip install --python /sage/.venv/bin/python3 pytest
+    - name: Prepare the pinned contract
+      run: just setup
+    - name: Run the Sage tests and the conformance cases
+      env:
+        CAS_TEST_PYTHON: /sage/.venv/bin/python3
+      run: just test-sage

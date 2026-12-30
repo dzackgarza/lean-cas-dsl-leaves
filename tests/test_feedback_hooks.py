@@ -6,7 +6,6 @@ import subprocess
 from pathlib import Path
 
 import pytest
-
 from leaf_process import ROOT, contract_root
 
 BACKEND = "backends/sage_backend.py"
@@ -57,7 +56,11 @@ def check_gate(refs=None):
     before = snapshot()
     recipe = "test-commit" if refs is None else "test-push"
     result = subprocess.run(
-        ["just", recipe], input=refs or "", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+        ["just", recipe],
+        input=refs or "",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
         env=os.environ | {"GIT_INDEX_FILE": str(Path(".git/index").resolve())},
     )
     assert snapshot() == before
@@ -77,11 +80,13 @@ def stage_broken(project):
     assert "'args': [3]" in result.stdout and "'args': [4]" in result.stdout, result.stdout
 
 
+@pytest.mark.sage_boundary
 def test_staged_broken_binding_is_selected(project):
     """The unstaged repair cannot make the wrong three-point answer pass."""
     stage_broken(project)
 
 
+@pytest.mark.sage_boundary
 def test_index_is_the_test_input(project):
     """Change the index independently of both the working tree and the outgoing commit."""
     stage_broken(project)
@@ -98,6 +103,7 @@ def test_index_is_the_test_input(project):
     assert result.returncode != 0 and git("rev-parse", "--short", bad) in result.stdout, result.stdout
     assert CASE in result.stdout and "meth.cardinality obj.sets.fin(3) expected" in result.stdout, result.stdout
 
+
 def test_hook_selectors_are_accepted(project):
     """The shared push check names a changed test file and at most one of its cases."""
     test = "tests/test_unavailable_leaf.py"
@@ -105,7 +111,11 @@ def test_hook_selectors_are_accepted(project):
 
     def run(*selector):
         return subprocess.run(
-            ["just", "test-file", *selector], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False,
+            ["just", "test-file", *selector],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            check=False,
         )
 
     for selector in ((test,), (test, case)):

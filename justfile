@@ -76,9 +76,17 @@ conformance:
 
 [private]
 test-ci:
-    @just -f ~/ai-review-ci/justfiles/python.just -d . test-ci
+    @PYTEST_ADDOPTS='-m "not sage_boundary"' just -f ~/ai-review-ci/justfiles/python.just -d . test-ci
     @just test
-    @echo 'Local static checks: scripts/check_leaf_rules.py; no backend was started'
+    @echo 'Local static checks: scripts/check_leaf_rules.py; no backend was started; just test-sage starts Sage'
+
+[private]
+test-sage:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    export CAS_REQUIRE_ENGINE=1
+    "${CAS_TEST_PYTHON:-python3}" -m pytest -q -m sage_boundary tests
+    just conformance
 
 [private]
 ambient:

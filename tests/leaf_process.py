@@ -23,27 +23,43 @@ class ProtocolFailure(Exception):
     """The process did not speak the advertised protocol."""
 
 
-def contract_root(root=ROOT, *, prepare=False) -> Path:
-    """Only the preparation step may populate the checkout."""
+def _contract_location(root) -> tuple[str, Path]:
+    """The pinned revision and the directory that should hold it."""
     revision = (root / "contract.pin").read_text().strip()
     if not re.fullmatch("[0-9a-f]{40}", revision):
         raise ValueError("contract.pin must name one full Git revision")
-    cache = ROOT / ".cache" / "contract" / revision
-    path = Path(os.environ.get("CAS_CONTRACT_DIR", cache)).resolve()
-    if prepare and "CAS_CONTRACT_DIR" not in os.environ and not path.exists():
+    if "CAS_CONTRACT_DIR" in os.environ:
+        return revision, Path(os.environ["CAS_CONTRACT_DIR"]).resolve()
+    return revision, (ROOT / ".cache" / "contract" / revision).resolve()
+
+
+def prepare_contract(root=ROOT) -> Path:
+    """Fetch the pinned checkout. No other function populates it."""
+    revision, path = _contract_location(root)
+    if "CAS_CONTRACT_DIR" not in os.environ and not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=path.parent) as temporary:
             subprocess.run(["git", "init", "-q"], cwd=temporary, check=True)
             subprocess.run(
                 ["git", "fetch", "-q", "--depth", "1", CONTRACT, revision],
-                cwd=temporary, check=True,
+                cwd=temporary,
+                check=True,
             )
             subprocess.run(["git", "checkout", "-q", "--detach", revision], cwd=temporary, check=True)
             Path(temporary).rename(path)
+    return contract_root(root)
+
+
+def contract_root(root=ROOT) -> Path:
+    """Return the prepared checkout, or fail when it is missing or wrong."""
+    revision, path = _contract_location(root)
     if not (path / "python/cas_port.py").is_file():
         raise ValueError(f"contract {revision} is not prepared; run: just setup")
     head = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel", "HEAD"], cwd=path, text=True, capture_output=True,
+        ["git", "rev-parse", "--show-toplevel", "HEAD"],
+        cwd=path,
+        text=True,
+        capture_output=True,
     )
     if head.returncode or head.stdout.splitlines() != [str(path), revision]:
         raise ValueError(f"missing or incorrect contract in {path}")
@@ -68,14 +84,19 @@ class LeafProcess:
         self.argv = [entry["command"], *entry["args"]]
         if self.argv[1:2] == ["-python"] and "CAS_SAGE_PYTHON" in environment:
             raise EngineUnavailable(
-                78, f"{self.argv[0]} -python conflicts with CAS_SAGE_PYTHON={environment['CAS_SAGE_PYTHON']}",
+                78,
+                f"{self.argv[0]} -python conflicts with CAS_SAGE_PYTHON={environment['CAS_SAGE_PYTHON']}",
             )
         self.next_id = 0
         env = dict(environment, PYTHONPATH=str(contract_root(root) / "python"))
         self._errors = tempfile.TemporaryFile()
         try:
             self._process = subprocess.Popen(
-                self.argv, cwd=root, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                self.argv,
+                cwd=root,
+                env=env,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
                 stderr=self._errors,
             )
         except OSError as exc:
@@ -106,9 +127,14 @@ class LeafProcess:
 
     def _negotiate(self, name):
         ready = self._frame()
-        if (ready.get("op") != "ready" or not isinstance(ready.get("backend"), str)
-                or not ready["backend"] or (name and ready["backend"] != name)
-                or not isinstance(ready.get("backend_version"), str) or not ready["backend_version"]):
+        if (
+            ready.get("op") != "ready"
+            or not isinstance(ready.get("backend"), str)
+            or not ready["backend"]
+            or (name and ready["backend"] != name)
+            or not isinstance(ready.get("backend_version"), str)
+            or not ready["backend_version"]
+        ):
             raise ProtocolFailure(f"unexpected ready frame {ready}")
         self.backend = ready["backend"]
         self.backend_version = ready["backend_version"]

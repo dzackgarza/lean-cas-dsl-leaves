@@ -5,7 +5,6 @@ import os
 import subprocess
 
 import pytest
-
 from leaf_process import ROOT, LeafProcess
 
 
@@ -39,17 +38,18 @@ def report_leaf(pytestconfig):
             return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
         head = subprocess.run(
-            ["git", "rev-parse", "--verify", "--quiet", "HEAD"], cwd=ROOT, text=True, capture_output=True,
+            ["git", "rev-parse", "--verify", "--quiet", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
         )
         if head.returncode not in (0, 1):
             pytest.fail(head.stderr)
         version = head.stdout.strip() or "unborn"
         if git("status", "--porcelain"):
             version += " modified"
-        selected = os.environ.get("CAS_LEAF_BACKEND_FILE", process.argv[-1])
-        reporter.write_line(
-            f"{selected} {process.argv!r} pid={process.pid} {process.backend} {process.backend_version} {version}"
-        )
+        selected = os.environ.get("CAS_LEAF_BACKEND_FILE") or process.argv[-1]
+        reporter.write_line(f"{selected} {process.argv!r} pid={process.pid} {process.backend} {process.backend_version} {version}")
 
     return report
 
