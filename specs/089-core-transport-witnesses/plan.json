@@ -98,28 +98,12 @@
   ],
   "milestones": [
     {
-      "id": "v1.1",
+      "id": "v1.2",
       "title": "Sage cardinality answers through the public contract",
-      "deliverable": "The published Sage backend answers cardinality requests for the six countable named sets through the pinned contract, while the contributor checks refuse violations of the five leaf rules.",
-      "inspect": "Run `just conformance` from the source and the compiled package trial in [T009](records/v1.2.md). Require 13 successes and zero mismatches at each installation. Check the manifest, the three compiled files and the refusal cases. Run the rule self-test and the deliberate violation in CONTRIBUTING.md.",
+      "deliverable": "The published Sage backend answers cardinality requests for the six countable named sets through the pinned contract, while the contributor checks refuse violations of the five leaf rules. The installed package contains only imported helpers. Its release identifies the source and installed trials and the inventory of compiled files.",
+      "inspect": "Run `just conformance` from the source and the compiled package trial in [T009](records/v1.2.md). Require 13 successes and zero mismatches at each installation. Check the manifest, the three compiled files and the refusal cases. Run the rule self-test and the deliberate violation in CONTRIBUTING.md. Run `just test-file tests/conformance/test_cardinality.py test_package_uses_only_reachable_helpers`. Inspect the inventory and both trial summaries in the T043 acceptance output. Compare the source and installed columns with both linked results on #11. Check the pin, inventory and refusal cases.",
       "acceptance_cmd": "just conformance && just test-ci",
-      "budget_hours": 8.5
-    },
-    {
-      "id": "v1.1a",
-      "title": "Sage package with only imported helpers",
-      "deliverable": "The installed Sage backend answers the same thirteen requests as the source. A filename in a string cannot add an unimported script to the package.",
-      "inspect": "Run `just test-file tests/conformance/test_cardinality.py test_package_uses_only_reachable_helpers`. Inspect the inventory and both trial summaries in the T043 acceptance output.",
-      "acceptance_cmd": "just conformance && just test-ci",
-      "budget_hours": 0.5
-    },
-    {
-      "id": "v1.1b",
-      "title": "Observed trials of the cardinality release",
-      "deliverable": "The release identifies the two tested revisions, the thirteen replies at each installation and the evidence for the native checks.",
-      "inspect": "Compare the source and installed columns with both linked results on #11. Check the pin, inventory and refusal cases.",
-      "acceptance_cmd": "just conformance && just test-ci",
-      "budget_hours": 0.5
+      "budget_hours": 9.5
     },
     {
       "id": "v1.4a",
@@ -157,7 +141,7 @@
   "units": [
     {
       "id": "U01",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/tree.py",
         "scripts/leaf_rules/example.py",
@@ -171,7 +155,7 @@
     },
     {
       "id": "U21",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/tree.py",
         "specs/089-core-transport-witnesses/research.md",
@@ -187,7 +171,7 @@
     },
     {
       "id": "U22",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "specs/089-core-transport-witnesses/spec.md",
         "specs/089-core-transport-witnesses/plan.md",
@@ -203,7 +187,7 @@
     },
     {
       "id": "U23",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "specs/089-core-transport-witnesses/records/v1.1.md",
         "specs/089-core-transport-witnesses/tasks.md",
@@ -218,7 +202,7 @@
     },
     {
       "id": "U02",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/rule1.py",
         "specs/089-core-transport-witnesses/tasks.md"
@@ -231,7 +215,7 @@
     },
     {
       "id": "U03",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/rule2.py",
         "scripts/leaf_rules/rule4.py",
@@ -245,7 +229,7 @@
     },
     {
       "id": "U24",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "specs/089-core-transport-witnesses/records/v1.1.md",
         "specs/089-core-transport-witnesses/tasks.md",
@@ -260,7 +244,7 @@
     },
     {
       "id": "4",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/rule3.py",
         "specs/089-core-transport-witnesses/tasks.md"
@@ -273,7 +257,7 @@
     },
     {
       "id": "U25",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "specs/089-core-transport-witnesses/records/v1.1.md",
         "specs/089-core-transport-witnesses/tasks.md",
@@ -288,7 +272,7 @@
     },
     {
       "id": "U05",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/leaf_rules/rule5.py",
         "specs/089-core-transport-witnesses/tasks.md"
@@ -301,7 +285,7 @@
     },
     {
       "id": "U06",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/check_leaf_rules.py",
         "contract.pin",
@@ -318,7 +302,7 @@
     },
     {
       "id": "U07",
-      "milestone_id": "v1.1",
+      "milestone_id": "v1.2",
       "paths": [
         "leaves.json",
         "backends/sage_backend.py",
@@ -335,7 +319,7 @@
     },
     {
       "id": "U27",
-      "milestone_id": "v1.1a",
+      "milestone_id": "v1.2",
       "paths": [
         "scripts/package.py",
         "tests/conformance/test_cardinality.py",
@@ -351,7 +335,7 @@
     },
     {
       "id": "U28",
-      "milestone_id": "v1.1b",
+      "milestone_id": "v1.2",
       "paths": [
         "docs/releases/v1.2.md",
         "specs/089-core-transport-witnesses/plan.json",

@@ -87,13 +87,13 @@ cost afterwards. A faster check never weakens a mathematical test.
 
 | Task | Milestone | Result |
 | --- | --- | --- |
-| T001 | v1.4 | one case against one real backend process |
-| T002 | v1.4 | commit and push checks test the committed content |
+| T001 | v1.1 | one case against one real backend process |
+| T002 | v1.1 | commit and push checks test the committed content |
 | T042, formerly T004 | 089 v1.18b | the real engines run in CI as part of the published backend qualification |
 | T610, formerly 094 T610 | v2.17 | the backends and their test clients use the maintained transport |
 | T003 | v2.17 | recorded and published times |
 
-T001 follows 089 T009, which registers the first backend that the contract admits.
+T001 runs on the [released cardinality backend](../../docs/releases/v1.2.md) from 089 T009. The contributor can test a wrong answer on that backend before implementing maps or sums.
 T001 and T002 precede 089 T001, so that every later backend is written with them.
 
 ## Success Criteria

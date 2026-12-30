@@ -377,7 +377,7 @@ obligation and acceptance. The issue #10 record remains its source. The
 larger outcome here includes both additive backend behavior and the CI
 qualification of the published tuple.
 
-The feature [000](../000-feedback-loop/spec.md) gives the command for one test case and the checks at commit and push; its v1.4 work precedes T013 within the finite-set delivery.
+After the release of T009, [000 v1.1](../000-feedback-loop/spec.md) uses that backend to test the staged and outgoing changes. T013 needs both T009 and the checks from 000 T002.
 
 ## What this feature does not claim
 

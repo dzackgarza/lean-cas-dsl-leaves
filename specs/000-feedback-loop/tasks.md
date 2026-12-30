@@ -5,9 +5,9 @@
 - **Workflow:** `owner-sdd`
 
 <!-- itree-task-document:v1:start -->
-## Milestone v1.4: Contributors can test and deliver the finite-set backend
-Deliverable: A contributor can run one real registered backend case and see commit and push checks exercise the exact content being delivered with the finite-set backend.
-Inspect: Run the focused finite-set case through just test-file, then make a deliberate staged binding error and confirm the commit check refuses that content.
+## Milestone v1.1: Contributors can verify the backend change they are about to share
+Deliverable: A contributor can test a registered backend through its real process, detect a wrong answer in under a minute and verify that checks run on exactly the staged or outgoing content.
+Inspect: Run just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection on the released cardinality backend. Change the answer for a three-element set to four and check that the failure names both values. Stage a broken binding, repair only the working tree and confirm the commit check still refuses the staged content. Compare the revisions checked on push with the outgoing commits.
 Acceptance: just test-file backends/sage_backend.py tests/test_feedback_hooks.py::test_index_is_the_test_input
 
 ### Unit U01: T001
