@@ -113,15 +113,14 @@ class LeafProcess:
         self.backend = ready["backend"]
         self.backend_version = ready["backend_version"]
         self.protocol = ready.get("protocol")
-        if type(self.protocol) is not int:
+        if type(self.protocol) is not int or self.protocol < 1:
             raise ProtocolFailure(f"invalid protocol in {ready}")
+        self.contract = ready.get("contract")
         if "contract" not in ready:
-            if self.protocol != 1:
-                raise ProtocolFailure(f"missing contract in {ready}")
             return
-        if (self.protocol, ready["contract"]) != (2, "cas-computation/2"):
-            raise ProtocolFailure(f"unknown contract in {ready}")
-        hello = {"op": "hello", "protocol": self.protocol, "contract": ready["contract"]}
+        if not isinstance(self.contract, str) or not self.contract:
+            raise ProtocolFailure(f"invalid contract in {ready}")
+        hello = {"op": "hello", "protocol": self.protocol, "contract": self.contract}
         ack = self._frame(hello)
         if ack != dict(hello, status="ok") or type(ack["protocol"]) is not int:
             raise ProtocolFailure(f"unexpected hello acknowledgement {ack}")
@@ -129,7 +128,7 @@ class LeafProcess:
     def _send(self, op, **fields):
         request_id = self.next_id
         self.next_id += 1
-        if self.protocol == 2:
+        if self.contract is not None:
             fields["protocol"] = self.protocol
         reply = self._frame(dict(fields, op=op, request_id=request_id))
         if type(reply.get("request_id")) is not int or reply["request_id"] != request_id:
@@ -140,7 +139,7 @@ class LeafProcess:
 
     def request(self, op, input, args) -> dict:
         """Send one invocation in the negotiated version."""
-        if self.protocol == 1:
+        if self.contract is None:
             return self._send(op, args=args)
         return self._send(op, input=input, scope_id="test", args=args)
 

@@ -146,7 +146,7 @@ def test_ordered_launch_prefix(registered, tmp_path):
     assert conflict.value.status == 78
 
 
-def test_failures_are_distinguished(leaf, registered):
+def test_failures_are_distinguished(leaf, registered, tmp_path):
     """Keep setup, protocol and mathematical responses separate."""
     with pytest.raises(EngineUnavailable) as missing:
         start_leaf({"command": "/nonexistent/executable", "args": []}, os.environ)
@@ -164,12 +164,38 @@ def test_failures_are_distinguished(leaf, registered):
     def python(code):
         return start_leaf({"command": sys.executable, "args": ["-c", code]}, os.environ)
 
+    script = tmp_path / "missing_engine.py"
+    script.write_text(
+        "import sys\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        "from backends.engine_python import require_engine\n"
+        "require_engine('', ('no_such_engine',))\n"
+    )
     with pytest.raises(EngineUnavailable, match="no_such_engine is not importable") as absent:
-        python("from backends.engine_python import require_engine; require_engine('', ('no_such_engine',))")
+        start_leaf({"command": sys.executable, "args": [str(script)]}, os.environ)
     assert absent.value.status == 69
     for code in ("pass", "print('broken')"):
         with pytest.raises(ProtocolFailure):
             python(code)
+    with python("""
+import json, sys
+sys.path.insert(0, 'tests')
+from leaf_process import read_frame
+
+def send(frame):
+    payload = json.dumps(frame).encode()
+    sys.stdout.buffer.write(str(len(payload)).encode() + b'\\n' + payload)
+    sys.stdout.buffer.flush()
+
+send(dict(op='ready', backend='echo', backend_version='1', protocol=3, contract='cas-computation/3'))
+hello = read_frame(sys.stdin.buffer)
+assert hello == dict(op='hello', protocol=3, contract='cas-computation/3'), hello
+send(dict(hello, status='ok'))
+send(dict(request_id=0, status='ok', value=read_frame(sys.stdin.buffer)))
+""") as peer:
+        assert peer.request("probe", "domain", [3])["value"] == {
+            "op": "probe", "request_id": 0, "protocol": 3, "input": "domain", "scope_id": "test", "args": [3],
+        }
     case = _case("obj.sets.reals", [])
     reply = leaf.request(case["op"], "obj.sets.reals", case["args"])
     assert reply["status"] == "error", reply

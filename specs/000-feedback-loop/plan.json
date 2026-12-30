@@ -101,6 +101,21 @@
       ]
     },
     {
+      "id": "U08",
+      "milestone_id": "v1.1",
+      "paths": [
+        "tests/leaf_process.py",
+        "tests/test_feedback_invocation.py",
+        "specs/000-feedback-loop/plan.json",
+        "specs/000-feedback-loop/tasks.md"
+      ],
+      "budget_hours": 0.5,
+      "agent_class": "frontier",
+      "task_ids": [
+        "T612"
+      ]
+    },
+    {
       "id": "U02",
       "milestone_id": "v1.1",
       "paths": [
@@ -200,6 +215,23 @@
       ],
       "acceptance": "```console\n$ just setup && just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection\n...\n1 passed in ...\n$ just test-file backends/no_such_file.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection; echo $?\n...\n2\n$ python3 -m pytest -q tests/test_feedback_invocation.py; echo $?\n7 passed in ...\n0\n```\n\n`just conformance` prints the same lines as before the commit, and `just test-commit` exits 0.",
       "expected_evidence": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."
+    },
+    {
+      "id": "T612",
+      "description": "Correct T001 after decision 797 F1 and F2. Select the request format by the advertised contract and echo the protocol and contract in hello. Check a protocol 3 request over pipes alongside the released backend. Make the missing engine test survive an interpreter restart and retain exit 69. Role: leaf. Agent: frontier. Budget: 0.5h. Token budget: 4522. The [measured Python module and subprocess fixture](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11#issuecomment-8124593283) on gpt-6.3-astra, receipt 9fccfe8e736e, bounds this pair of corrections with a new framed peer.",
+      "token_budget": 4522,
+      "prerequisites": [
+        "T001"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003",
+        "FR-005",
+        "SC-001"
+      ],
+      "acceptance": "```console\n$ just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_failures_are_distinguished\n...\n1 passed in ...\n$ just setup && just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection\n...\n1 passed in ...\n$ just test-file backends/no_such_file.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection; echo $?\n...\n2\n$ python3 -m pytest -q tests/test_feedback_invocation.py; echo $?\n7 passed in ...\n0\n```\n\n`just conformance` prints the same lines as before the commit, and `just test-commit` exits 0.",
+      "expected_evidence": "The peer must observe the exact version 3 handshake and request. The missing module still reports EngineUnavailable with status 69. Keep all original T001 observations and acceptance."
     },
     {
       "id": "T002",

@@ -15,7 +15,7 @@ Paths: justfile, backends/engine_python.py, tests/leaf_process.py, tests/conftes
 Budget: 3h
 Token budget: 14571
 Agent: frontier
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 0
     prerequisites = ["dzackgarza/lean-cas-dsl-leaves#11:T009"]
     requirements = ["FR-001", "FR-002", "FR-003", "FR-005", "SC-001"]
@@ -24,12 +24,26 @@ Agent: frontier
     description = "Run one test case against the process that the manifest names. Role: leaf. Agent: frontier. Proves: a change of a backend is seen in the reply of the real process within a minute. Full text: [records/v1.3.md](records/v1.3.md), section T001. Budget: 3h. Token budget: 14571."
     acceptance = "```console\n$ just setup && just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection\n...\n1 passed in ...\n$ just test-file backends/no_such_file.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection; echo $?\n...\n2\n$ python3 -m pytest -q tests/test_feedback_invocation.py; echo $?\n7 passed in ...\n0\n```\n\n`just conformance` prints the same lines as before the commit, and `just test-commit` exits 0."
 
+### Unit U08: T612
+Paths: tests/leaf_process.py, tests/test_feedback_invocation.py, specs/000-feedback-loop/plan.json, specs/000-feedback-loop/tasks.md
+Budget: 0.5h
+Token budget: 4522
+Agent: frontier
+- [x] T612 id = "T612"
+    order = 1
+    prerequisites = ["T001"]
+    requirements = ["FR-001", "FR-002", "FR-003", "FR-005", "SC-001"]
+    evidence = {"pending": "The peer must observe the exact version 3 handshake and request. The missing module still reports EngineUnavailable with status 69. Keep all original T001 observations and acceptance."}
+    goals = []
+    description = "Correct T001 after decision 797 F1 and F2. Select the request format by the advertised contract and echo the protocol and contract in hello. Check a protocol 3 request over pipes alongside the released backend. Make the missing engine test survive an interpreter restart and retain exit 69. Role: leaf. Agent: frontier. Budget: 0.5h. Token budget: 4522. The [measured Python module and subprocess fixture](https://github.com/dzackgarza/lean-cas-dsl-leaves/issues/11#issuecomment-8124593283) on gpt-6.3-astra, receipt 9fccfe8e736e, bounds this pair of corrections with a new framed peer."
+    acceptance = "```console\n$ just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_failures_are_distinguished\n...\n1 passed in ...\n$ just setup && just test-file backends/sage_backend.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection\n...\n1 passed in ...\n$ just test-file backends/no_such_file.py tests/test_feedback_invocation.py::test_manifest_argv_explicit_selection; echo $?\n...\n2\n$ python3 -m pytest -q tests/test_feedback_invocation.py; echo $?\n7 passed in ...\n0\n```\n\n`just conformance` prints the same lines as before the commit, and `just test-commit` exits 0."
+
 ### Unit U02: T002
 Paths: justfile, scripts/check_committed.sh, tests/test_feedback_hooks.py, CONTRIBUTING.md, specs/000-feedback-loop/**
 Budget: 2h
 Agent: frontier
 - [ ] T002 id = "T002"
-    order = 1
+    order = 2
     prerequisites = ["T001"]
     requirements = ["FR-004", "FR-005", "SC-002"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -47,7 +61,7 @@ Paths: contract.pin, tests/conformance/**, tests/leaf_process.py, tests/test_tra
 Budget: 3h
 Agent: weaker
 - [ ] T610 id = "T610"
-    order = 2
+    order = 3
     prerequisites = ["dzackgarza/lean-cas-dsl-leaf-contracts#20:T612"]
     requirements = ["FR-008"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -60,7 +74,7 @@ Paths: justfile, tests/conftest.py, tests/leaf_process.py, tests/test_feedback_h
 Budget: 4h
 Agent: frontier
 - [ ] T003 id = "T003"
-    order = 3
+    order = 4
     prerequisites = ["T001", "T002", "dzackgarza/lean-cas-dsl-leaves#11:T042", "dzackgarza/lean-cas-dsl-leaves#11:T008", "dzackgarza/ai#84:T004", "dzackgarza/ai-review-ci#573:T009", "dzackgarza/ai-review-ci#573:T010"]
     requirements = ["FR-005", "FR-006", "FR-007"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
@@ -73,7 +87,7 @@ Paths: tests/test_feedback_history.py, records/timing/**
 Budget: 3h
 Agent: weaker
 - [ ] T600 id = "T600"
-    order = 4
+    order = 5
     prerequisites = ["T003"]
     requirements = ["FR-006", "FR-007"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
@@ -86,7 +100,7 @@ Paths: scripts/check_sealed_inputs.py, tests/test_sealed_inputs.py, justfile, CO
 Budget: 4h
 Agent: frontier
 - [ ] T611 id = "T611"
-    order = 5
+    order = 6
     prerequisites = ["T610", "T600"]
     requirements = ["FR-009"]
     evidence = {"pending": "Focused cases and the receipt for a held integration revision."}
