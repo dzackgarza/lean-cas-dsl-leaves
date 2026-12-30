@@ -7,10 +7,25 @@ import shutil
 import sys
 from pathlib import Path
 
-from leaf_rules.rule1 import references
-from leaf_rules.tree import Source
-
 SAGE = "/sage/.venv/bin/python3"
+
+
+def local_imports(tree, files):
+    """Resolve modules in the flat backend directory, ignoring symbols and aliases."""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names = [item.name for item in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.level <= 1:
+            if node.module is None or (node.level == 0 and node.module == "backends"):
+                names = [item.name for item in node.names]
+            else:
+                names = [node.module]
+        else:
+            continue
+        for name in names:
+            module = name.removeprefix("backends.")
+            if module in files:
+                yield files[module]
 
 
 def package_inputs(root):
@@ -36,7 +51,8 @@ def package_inputs(root):
         script = pending.pop()
         sources.add(script)
         text = (root / script).read_text()
-        pending.update(references(Source(text, ast.parse(text, script)), files) - sources)
+        imports = local_imports(ast.parse(text, script), files)
+        pending.update(path for path in imports if path not in sources)
     return manifests, sources
 
 

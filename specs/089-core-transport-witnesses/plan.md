@@ -48,9 +48,11 @@ The repository is pushed after the last task of each `## Milestone` section, whe
 The source command is `python3 backends/sage_backend.py`. If that
 interpreter lacks Sage, the loader can restart it in the image. The
 package starts with the compiler's interpreter and imports the same
-loader and wire helper. The existing [reference reader](../../scripts/leaf_rules/rule1.py)
-finds those two local dependencies of the backend and none from either
-helper. Compile all three. Start one fresh container. Its private
+loader and wire helper. The [packager](../../scripts/package.py) reads
+Python import statements with the standard library's `ast` module. It
+follows each local helper once. A filename in a string, an imported
+symbol or an alias cannot add another file. The backend imports two
+local helpers. Compile all three files. Start one fresh container. Its private
 `/tmp` holds the entire trial. Refuse a file, directory or link at
 `/tmp/package` there before the first request. Never
 reuse or delete a previous package to pass. Check the exact inventory and the packager's

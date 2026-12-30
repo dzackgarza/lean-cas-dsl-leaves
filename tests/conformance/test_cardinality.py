@@ -61,12 +61,21 @@ def test_package_uses_only_reachable_helpers(tmp_path, monkeypatch):
     helpers = tmp_path / "backends"
     helpers.mkdir()
     copyfile("leaves.json", tmp_path / "leaves.json")
-    (helpers / "sage_backend.py").write_text("from first import show\n")
-    (helpers / "first.py").write_text("import second\n")
-    (helpers / "second.py").write_text("import first\n")
+    (helpers / "sage_backend.py").write_text('DESCRIPTION = "unused.py"\n')
     (helpers / "unused.py").write_text("pass\n")
+    assert package_inputs(tmp_path)[1] == {"backends/sage_backend.py"}
+    (helpers / "sage_backend.py").write_text(
+        "from first import show as unused\n"
+        "from sage.rings import unused\n"
+        "import sage.unused as alias\n"
+    )
+    (helpers / "first.py").write_text("import second as nested, first\n")
+    (helpers / "second.py").write_text("import first\n")
     _, closure = package_inputs(tmp_path)
     assert closure == {"backends/sage_backend.py", "backends/first.py", "backends/second.py"}
+    (helpers / "sage_backend.py").write_text("from backends import first as entry\n")
+    (helpers / "first.py").write_text("from . import second as local\n")
+    assert package_inputs(tmp_path)[1] == closure
 
 
 def test_reject_unpublished_registration():
