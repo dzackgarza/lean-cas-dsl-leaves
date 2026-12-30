@@ -11,6 +11,12 @@ its own pytest status. `CAS_TEST_PYTHON` selects the Python with pytest
 (default `python3`). Exit 5 means no test ran. Exit 124 means the test
 group timed out. `CAS_TEST_TIMEOUT` can shorten the 60-second limit.
 
+For a change to a test, the shared push check uses the same selector.
+`just test-file tests/test_feedback_invocation.py` runs that file with
+the module's default backend. Add `test_invalid_choice_has_no_fallback`
+to run only that case. With a backend path the fully qualified case
+remains required.
+
 The commit hook checks the staged index. The push hook checks each
 outgoing commit and runs conformance there. You can keep editing while
 they run. Give each backend file a row in [tests/focus.tsv](tests/focus.tsv)

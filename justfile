@@ -94,25 +94,36 @@ setup-openmath-os:
 setup:
     python3 tests/conformance/run.py --prepare
 
-[doc("Run one exact pytest case against a selected backend file.")]
+[doc("Check one pytest file, one exact case, or a backend with its qualified case.")]
 [positional-arguments]
 test-file BACKEND_FILE="" CASE="" *extra:
     #!/usr/bin/env bash
     set -euo pipefail
-    usage() { echo 'expected backends/FILE.py tests/FILE.py::test_name' >&2; exit 2; }
-    [[ $# == 2 && $1 =~ ^backends/[A-Za-z_][A-Za-z_0-9]*\.py$ && -f $1 && ! -L $1 ]] || usage
-    if [[ $2 =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]]; then
-        while IFS= read -r match; do printf '%s::%s\n' "$match" "$2" >&2; done < <(
-            grep -rlE --include='*.py' "^(async )?def $2[[:space:]]*\\(" tests | sort
-        )
-        usage
+    usage() { echo 'expected backends/FILE.py tests/FILE.py::test_name or tests/FILE.py [test_name]' >&2; exit 2; }
+    [[ $# == 2 ]] || usage
+    if [[ $1 == tests/* ]]; then
+        file=$1
+        name=$2
+        [[ -z $name || $name =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]] || usage
+        unset CAS_LEAF_BACKEND_FILE
+    else
+        [[ $1 =~ ^backends/[A-Za-z_][A-Za-z_0-9]*\.py$ && -f $1 && ! -L $1 ]] || usage
+        if [[ $2 =~ ^[A-Za-z_][A-Za-z_0-9]*$ ]]; then
+            while IFS= read -r match; do printf '%s::%s\n' "$match" "$2" >&2; done < <(
+                grep -rlE --include='*.py' "^(async )?def $2[[:space:]]*\\(" tests | sort
+            )
+            usage
+        fi
+        [[ $2 =~ ^([^:]+)::([A-Za-z_][A-Za-z_0-9]*)$ ]] || usage
+        file=${BASH_REMATCH[1]}
+        name=${BASH_REMATCH[2]}
+        export CAS_LEAF_BACKEND_FILE="$1"
     fi
-    [[ $2 =~ ^(tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py)::([A-Za-z_][A-Za-z_0-9]*)$ ]] || usage
-    file=${BASH_REMATCH[1]}
-    name=${BASH_REMATCH[3]}
+    [[ $file =~ ^tests/([a-zA-Z_0-9-]+/)*[a-zA-Z_0-9-]+\.py$ ]] || usage
     [[ -f $file && ! -L $file && $(realpath "$file") == "$PWD/$file" ]] || usage
     limit=${CAS_TEST_TIMEOUT:-60}
     [[ $limit =~ ^([0-9]|[1-5][0-9])(\.[0-9]+)?$ || $limit =~ ^60(\.0+)?$ ]] || usage
-    export CAS_LEAF_BACKEND_FILE="$1"
+    selector=()
+    if [[ -n $name ]]; then selector=(--case "$name"); fi
     exec ai-test-focus --runner pytest --python "${CAS_TEST_PYTHON:-python3}" \
-        --file "$file" --case "$name" --timeout "$limit"
+        --file "$file" "${selector[@]}" --timeout "$limit"
