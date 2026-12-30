@@ -216,7 +216,7 @@ Budget: 2h
 Agent: frontier
 - [ ] T013 id = "T013"
     order = 14
-    prerequisites = ["T009", "dzackgarza/lean-cas-dsl-leaves#10:T002", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T010"]
+    prerequisites = ["T009", "dzackgarza/lean-cas-dsl-leaves#12:T002", "dzackgarza/lean-cas-dsl-leaf-contracts#16:T010"]
     requirements = ["FR-001", "FR-006"]
     evidence = {"pending": "Output of the acceptance commands at the commit of this task."}
     goals = []
@@ -387,7 +387,7 @@ Budget: 2h
 Agent: weaker
 - [ ] T042 id = "T042"
     order = 26
-    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#10:T001", "dzackgarza/lean-cas-dsl-leaves#10:T002", "T008"]
+    prerequisites = ["dzackgarza/lean-cas-dsl-leaves#12:T001", "dzackgarza/lean-cas-dsl-leaves#12:T002", "T008"]
     requirements = ["FR-101", "FR-102", "FR-104", "FR-106", "SC-101", "SC-102"]
     evidence = {"pending": "Workflow-owned result of this task's focused check and complete stated acceptance at its commit."}
     goals = []

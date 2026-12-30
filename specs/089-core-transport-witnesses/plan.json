@@ -750,7 +750,7 @@
       "prerequisites": [
         "T009",
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "issue": "dzackgarza/lean-cas-dsl-leaves#12",
           "task": "T002"
         },
         {
@@ -946,11 +946,11 @@
       "description": "Run the real engines in CI with the same commands as at the desk. Role: integration. Agent: weaker. Proves: a wrong backend cannot pass CI, and CI does not claim more than it checked. Full text: [the original record](../000-feedback-loop/records/v1.18.md), section T004. This is the original issue #10 T004 obligation, moved here as T042.",
       "prerequisites": [
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "issue": "dzackgarza/lean-cas-dsl-leaves#12",
           "task": "T001"
         },
         {
-          "issue": "dzackgarza/lean-cas-dsl-leaves#10",
+          "issue": "dzackgarza/lean-cas-dsl-leaves#12",
           "task": "T002"
         },
         "T008"
